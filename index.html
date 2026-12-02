@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baca Alkitab 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, devotional and calm
+   IDEA a bound reading journal with a year of small boxes to fill in
+   PICTURE the year grid: 12 rows of day cells that fill wine-red as days are ticked
+   COLOUR white page, deep wine leading, soft rose for partial, gold ribbon for today
+   TYPE Literata display + Figtree text
+   LAYOUT title and grid band on top, then today's card, month tabs, day list; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--band:light-dark(#f7eef0,#221719);--ink:light-dark(#1d1416,#f3ecea);--mute:light-dark(#6d5c60,#b4a5a7);--line:light-dark(#e6d9dc,#3a2b2e);--wine:light-dark(#8a1f3f,#e06b8b);--rose:light-dark(#efc3cf,#6b2c3d);--empty:light-dark(#efe7e9,#2c2124);--gold:light-dark(#b98a1e,#e2b54a);--card:light-dark(#ffffff,#1d1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);padding-block:28px 24px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+h1{font:700 clamp(32px,6vw,46px)/1.05 Literata,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:16px}
+.stat b{display:block;font:700 28px/1.1 Literata,Georgia,serif;color:var(--wine);white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:3px 8px;align-items:center}
+.gm{font-size:13px;color:var(--mute);font-weight:600;cursor:pointer}
+.cells{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
+.c{aspect-ratio:1;border-radius:2px;background:var(--empty);border:0;padding:0;cursor:pointer}
+.c.p{background:var(--rose)}.c.f{background:var(--wine)}
+.c.t{outline:2px solid var(--gold);outline-offset:1px}
+.c.x{visibility:hidden}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+.tabrow{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:40px}
+.tab[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:var(--bg)}
+.tab small{font-weight:500;opacity:.75;margin-left:4px}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
+.mhead span{color:var(--mute);font-size:14px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px}
+.day{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.day.today{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%);border-left:3px solid var(--gold);padding-left:8px;margin-left:-11px}
+.dn b{display:block;font:700 26px/1 Literata,Georgia,serif}
+.dn span{font-size:13px;color:var(--mute)}
+.day.done .dn b{color:var(--wine)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:760px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.it{display:flex;gap:9px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 10px;cursor:pointer;font:inherit;min-height:52px}
+.it .bx{flex:0 0 20px;height:20px;border:2px solid var(--mute);border-radius:5px;margin-top:2px;display:grid;place-items:center}
+.it.on{border-color:var(--wine);background:color-mix(in srgb,var(--wine) 8%,var(--card))}
+.it.on .bx{background:var(--wine);border-color:var(--wine)}
+.it.on .bx::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.it small{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.it span{font-weight:600;font-size:15px;line-height:1.3}
+.it.na{opacity:.6;cursor:default}
+.notes{color:var(--mute);font-size:14px;padding-block:28px 40px}
+.notes p{margin:0 0 8px}
+.sync{font-size:13px;color:var(--mute)}
+.bk{grid-column:2}
+.bkbtn{background:none;border:0;color:var(--wine);font:600 14px Figtree,sans-serif;padding:8px 0 0;cursor:pointer;min-height:36px}
+.bkp{border:1px solid var(--line);border-radius:10px;padding:4px 12px 12px;background:var(--card);margin-top:6px}
+.note{padding:10px 0;border-bottom:1px solid var(--line)}
+.note b{font-size:14px}.note small{color:var(--mute);font-size:13px;margin-left:6px}
+.note p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.del{background:none;border:0;color:var(--mute);font:500 13px Figtree,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+.frm{display:grid;gap:8px;margin-top:10px}
+.frm select,.frm textarea,.frm input{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+.frm textarea{min-height:80px;resize:vertical}
+.frm .btn{background:var(--wine);color:var(--bg);border-color:var(--wine);justify-self:start}
+.ro{color:var(--mute);font-size:14px;margin-top:8px}
+.acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
+.acct .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.acct .btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
+
+<div class="top"><div class="wrap">
+  <h1>Baca Alkitab 2027</h1>
+  <p class="sub">Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.</p>
+  <div class="acct" id="acct"></div>
+  <div class="stats">
+    <div class="stat"><b id="sDays">0</b><span>hari tuntas dari 365</span></div>
+    <div class="stat"><b id="sPct">0%</b><span>bacaan dicentang</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>hari berturut-turut</span></div>
+  </div>
+  <div class="grid" id="year"></div>
+  <div class="legend"><span><i style="background:var(--wine)"></i>Tuntas</span><span><i style="background:var(--rose)"></i>Sebagian</span><span><i style="background:var(--empty)"></i>Belum</span><span><i style="outline:2px solid var(--gold);background:transparent"></i>Hari ini</span><span class="sync" id="sync"></span></div>
+</div></div>
+
+<div class="tabs"><div class="wrap"><div class="tabrow" id="tabs" role="tablist"></div></div></div>
+
+<main class="wrap">
+  <div class="mhead"><h2 id="mTitle">Januari 2027</h2><span id="mInfo"></span><button class="btn" id="goToday">Ke hari ini</button></div>
+  <div id="days"></div>
+  <div class="notes">
+    <p>Mazmur dibaca 5 pasal sehari (tanggal 1: pasal 1–5, tanggal 30: 146–150). Tanggal 31 tidak ada Mazmur. Amsal mengikuti tanggal (tanggal 5 = Amsal 5). Di bulan 30 hari, Amsal 31 digabung ke tanggal 30.</p>
+    <p>2027 bukan tahun kabisat, jadi bacaan 29 Februari digabung ke 28 Februari. Hari itu juga menuntaskan Mazmur 136–150 dan Amsal 28–31.</p>
+  </div>
+</main>
+
+<script>
+{
+const S=[[["MAT 1","KEJ 1-2"],["MAT 2","KEJ 3-5"],["MAT 3","KEJ 6-8"],["MAT 4","KEJ 9-11"],["MAT 5:1-26","KEJ 12-14"],["MAT 5:27-48","KEJ 15-17"],["MAT 6","KEJ 18-19"],["MAT 7","KEJ 20-22"],["MAT 8","KEJ 23-24"],["MAT 9:1-17","KEJ 25-26"],["MAT 9:18-38","KEJ 27-28"],["MAT 10:1-23","KEJ 29-30"],["MAT 10:24-42","KEJ 31-32"],["MAT 11","KEJ 33-35"],["MAT 12:1-21","KEJ 36-37"],["MAT 12:22-50","KEJ 38-40"],["MAT 13:1-35","KEJ 41"],["MAT 13:36-58","KEJ 42-43"],["MAT 14:1-21","KEJ 44-45"],["MAT 14:22-36","KEJ 46-48"],["MAT 15:1-20","KEJ 49-50"],["MAT 15:21-39","KEL 1-3"],["MAT 16","KEL 4-6"],["MAT 17","KEL 7-8"],["MAT 18:1-20","KEL 9-10"],["MAT 18:21-35","KEL 11-12"],["MAT 19:1-15","KEL 13-15"],["MAT 19:16-30","KEL 16-18"],["MAT 20:1-16","KEL 19-21"],["MAT 20:17-34","KEL 22-24"],["MAT 21:1-22","KEL 25-26"]],[["MAT 21:23-46","KEL 27-28"],["MAT 22:1-22","KEL 29-30"],["MAT 22:23-46","KEL 31-33"],["MAT 23:1-22","KEL 34-36"],["MAT 23:23-39","KEL 37-38"],["MAT 24:1-26","KEL 39-40"],["MAT 24:27-51","IM 1-3"],["MAT 25:1-30","IM 4-6"],["MAT 25:31-46","IM 7-9"],["MAT 26:1-25","IM 10-12"],["MAT 26:26-56","IM 13"],["MAT 26:57-75","IM 14"],["MAT 27:1-31","IM 15-17"],["MAT 27:32-66","IM 18-19"],["MAT 28:1-20","IM 20-21"],["MRK 1:1-20","IM 22-23"],["MRK 1:21-45","IM 24-25"],["MRK 2","IM 26-27"],["MRK 3:1-19","BIL 1-2"],["MRK 3:20-35","BIL 3-4"],["MRK 4:1-20","BIL 5-6"],["MRK 4:21-41","BIL 7"],["MRK 5:1-20","BIL 8-10"],["MRK 5:21-43","BIL 11-13"],["MRK 6:1-29","BIL 14-15"],["MRK 6:30-56","BIL 16-17"],["MRK 7:1-23","BIL 18-20"],["MRK 7:24-8:21","BIL 21-25"]],[["MRK 8:22-38","BIL 26-27"],["MRK 9:1-29","BIL 28-29"],["MRK 9:30-50","BIL 30-31"],["MRK 10:1-31","BIL 32-33"],["MRK 10:32-52","BIL 34-36"],["MRK 11:1-19","UL 1-2"],["MRK 11:20-33","UL 3-4"],["MRK 12:1-27","UL 5-7"],["MRK 12:28-44","UL 8-10"],["MRK 13:1-13","UL 11-13"],["MRK 13:14-37","UL 14-16"],["MRK 14:1-25","UL 17-19"],["MRK 14:26-52","UL 20-22"],["MRK 14:53-72","UL 23-25"],["MRK 15:1-32","UL 26-27"],["MRK 15:33-47","UL 28"],["MRK 16","UL 29-30"],["LUK 1:1-25","UL 31-32"],["LUK 1:26-56","UL 33-34"],["LUK 1:57-80","YOS 1-3"],["LUK 2:1-20","YOS 4-6"],["LUK 2:21-52","YOS 7-8"],["LUK 3","YOS 9-10"],["LUK 4:1-30","YOS 11-13"],["LUK 4:31-44","YOS 14-15"],["LUK 5:1-16","YOS 16-18"],["LUK 5:17-39","YOS 19-20"],["LUK 6:1-28","YOS 21-22"],["LUK 6:29-49","YOS 23-24"],["LUK 7:1-35","HAK 1-2"],["LUK 7:36-50","HAK 3-5"]],[["LUK 8:1-21","HAK 6-7"],["LUK 8:22-56","HAK 8-9"],["LUK 9:1-36","HAK 10-11"],["LUK 9:37-62","HAK 12-14"],["LUK 10:1-24","HAK 15-17"],["LUK 10:25-42","HAK 18-19"],["LUK 11:1-28","HAK 20-21"],["LUK 11:29-54","RUT 1-4"],["LUK 12:1-34","1SAM 1-3"],["LUK 12:35-59","1SAM 4-6"],["LUK 13:1-21","1SAM 7-9"],["LUK 13:22-35","1SAM 10-12"],["LUK 14:1-24","1SAM 13-14"],["LUK 14:25-35","1SAM 15-16"],["LUK 15:1-10","1SAM 17-18"],["LUK 15:11-32","1SAM 19-21"],["LUK 16:1-18","1SAM 22-24"],["LUK 16:19-31","1SAM 25-26"],["LUK 17:1-19","1SAM 27-29"],["LUK 17:20-37","1SAM 30-31"],["LUK 18:1-17","2SAM 1-3"],["LUK 18:18-43","2SAM 4-6"],["LUK 19:1-27","2SAM 7-9"],["LUK 19:28-48","2SAM 10-12"],["LUK 20:1-28","2SAM 13-14"],["LUK 20:29-47","2SAM 15-16"],["LUK 21:1-19","2SAM 17-18"],["LUK 21:20-38","2SAM 19-20"],["LUK 22:1-38","2SAM 21-22"],["LUK 22:39-53","2SAM 23-24"]],[["LUK 22:54-71","1RAJ 1-2"],["LUK 23:1-25","1RAJ 3-5"],["LUK 23:26-43","1RAJ 6-7"],["LUK 23:44-56","1RAJ 8-9"],["LUK 24:1-35","1RAJ 10-11"],["LUK 24:36-53","1RAJ 12-13"],["YOH 1:1-28","1RAJ 14-15"],["YOH 1:29-51","1RAJ 16-18"],["YOH 2","1RAJ 19-20"],["YOH 3:1-21","1RAJ 21-22"],["YOH 3:22-36","2RAJ 1-3"],["YOH 4:1-42","2RAJ 4-5"],["YOH 4:43-54","2RAJ 6-8"],["YOH 5:1-18","2RAJ 9-11"],["YOH 5:19-47","2RAJ 12-14"],["YOH 6:1-24","2RAJ 15-17"],["YOH 6:25-59","2RAJ 18-19"],["YOH 6:60-71","2RAJ 20-22"],["YOH 7:1-24","2RAJ 23-25"],["YOH 7:25-52","1TAW 1-2"],["YOH 8:1-20","1TAW 3-5"],["YOH 8:21-36","1TAW 6-7"],["YOH 8:37-59","1TAW 8-10"],["YOH 9:1-23","1TAW 11-13"],["YOH 9:24-41","1TAW 14-16"],["YOH 10:1-21","1TAW 17-19"],["YOH 10:22-42","1TAW 20-22"],["YOH 11:1-17","1TAW 23-25"],["YOH 11:18-46","1TAW 26-27"],["YOH 11:47-57","1TAW 28-29"],["YOH 12:1-19","2TAW 1-3"]],[["YOH 12:20-50","2TAW 4-6"],["YOH 13:1-20","2TAW 7-9"],["YOH 13:21-38","2TAW 10-12"],["YOH 14","2TAW 13-16"],["YOH 15","2TAW 17-19"],["YOH 16:1-15","2TAW 20-22"],["YOH 16:16-33","2TAW 23-25"],["YOH 17","2TAW 26-28"],["YOH 18:1-27","2TAW 29-31"],["YOH 18:28-40","2TAW 32-33"],["YOH 19:1-27","2TAW 34-36"],["YOH 19:28-42","EZR 1-2"],["YOH 20","EZR 3-5"],["YOH 21","EZR 6-8"],["KIS 1","EZR 9-10"],["KIS 2:1-13","NEH 1-3"],["KIS 2:14-47","NEH 4-6"],["KIS 3","NEH 7-8"],["KIS 4:1-22","NEH 9-11"],["KIS 4:23-37","NEH 12-13"],["KIS 5:1-16","EST 1-3"],["KIS 5:17-42","EST 4-6"],["KIS 6","EST 7-10"],["KIS 7:1-19","AYB 1-3"],["KIS 7:20-43","AYB 4-6"],["KIS 7:44-60","AYB 7-9"],["KIS 8:1-25","AYB 10-12"],["KIS 8:26-40","AYB 13-15"],["KIS 9:1-19a","AYB 16-18"],["KIS 9:19b-43","AYB 19-20"]],[["KIS 10:1-23","AYB 21-22"],["KIS 10:24-48","AYB 23-25"],["KIS 11","AYB 26-28"],["KIS 12","AYB 29-30"],["KIS 13:1-23","AYB 31-32"],["KIS 13:24-52","AYB 33-34"],["KIS 14","AYB 35-37"],["KIS 15:1-21","AYB 38-39"],["KIS 15:22-41","AYB 40-42"],["KIS 16:1-18","MZM 1-3"],["KIS 16:19-40","MZM 4-6"],["KIS 17:1-15","MZM 7-9"],["KIS 17:16-34","MZM 10-12"],["KIS 18","MZM 13-16"],["KIS 19:1-20","MZM 17-18"],["KIS 19:21-40","MZM 19-21"],["KIS 20:1-16","MZM 22-24"],["KIS 20:17-38","MZM 25-27"],["KIS 21:1-14","MZM 28-30"],["KIS 21:15-40","MZM 31-33"],["KIS 22","MZM 34-35"],["KIS 23:1-11","MZM 36-37"],["KIS 23:12-35","MZM 38-40"],["KIS 24","MZM 41-43"],["KIS 25","MZM 44-46"],["KIS 26","MZM 47-49"],["KIS 27:1-25","MZM 50-52"],["KIS 27:26-44","MZM 53-55"],["KIS 28:1-16","MZM 56-58"],["KIS 28:17-31","MZM 59-61"],["ROM 1","MZM 62-64"]],[["ROM 2","MZM 65-67"],["ROM 3","MZM 68-69"],["ROM 4","MZM 70-72"],["ROM 5","MZM 73-74"],["ROM 6","MZM 75-77"],["ROM 7","MZM 78"],["ROM 8:1-17","MZM 79-81"],["ROM 8:18-39","MZM 82-84"],["ROM 9","MZM 85-87"],["ROM 10","MZM 88-89"],["ROM 11:1-24","MZM 90-92"],["ROM 11:25-36","MZM 93-95"],["ROM 12","MZM 96-98"],["ROM 13","MZM 99-102"],["ROM 14","MZM 103-104"],["ROM 15:1-21","MZM 105-106"],["ROM 15:22-33","MZM 107-108"],["ROM 16","MZM 109-111"],["1KOR 1","MZM 112-115"],["1KOR 2","MZM 116-118"],["1KOR 3","MZM 119:1-48"],["1KOR 4","MZM 119:49-104"],["1KOR 5","MZM 119:105-176"],["1KOR 6","MZM 120-123"],["1KOR 7:1-24","MZM 124-127"],["1KOR 7:25-40","MZM 128-131"],["1KOR 8","MZM 132-135"],["1KOR 9","MZM 136-138"],["1KOR 10:1-13","MZM 139-141"],["1KOR 10:14-33","MZM 142-144"],["1KOR 11:1-16","MZM 145-147"]],[["1KOR 11:17-34","MZM 148-150"],["1KOR 12","AMS 1-2"],["1KOR 13","AMS 3-4"],["1KOR 14:1-25","AMS 5-6"],["1KOR 14:26-40","AMS 7-8"],["1KOR 15:1-34","AMS 9-10"],["1KOR 15:35-58","AMS 11-12"],["1KOR 16","AMS 13-14"],["2KOR 1","AMS 15-16"],["2KOR 2","AMS 17-18"],["2KOR 3","AMS 19-20"],["2KOR 4","AMS 21-22"],["2KOR 5","AMS 23-24"],["2KOR 6","AMS 25-27"],["2KOR 7","AMS 28-29"],["2KOR 8","AMS 30-31"],["2KOR 9","PKH 1-3"],["2KOR 10","PKH 4-6"],["2KOR 11:1-15","PKH 7-9"],["2KOR 11:16-33","PKH 10-12"],["2KOR 12","KID 1-3"],["2KOR 13","KID 4-5"],["GAL 1","KID 6-8"],["GAL 2","YES 1-3"],["GAL 3","YES 4-6"],["GAL 4","YES 7-9"],["GAL 5","YES 10-12"],["GAL 6","YES 13-15"],["EF 1","YES 16-18"],["EF 2","YES 19-21"]],[["EF 3","YES 22-23"],["EF 4","YES 24-26"],["EF 5","YES 27-28"],["EF 6","YES 29-30"],["FLP 1","YES 31-33"],["FLP 2","YES 34-36"],["FLP 3","YES 37-38"],["FLP 4","YES 39-40"],["KOL 1","YES 41-42"],["KOL 2","YES 43-44"],["KOL 3","YES 45-47"],["KOL 4","YES 48-49"],["1TES 1","YES 50-52"],["1TES 2","YES 53-55"],["1TES 3","YES 56-58"],["1TES 4","YES 59-61"],["1TES 5","YES 62-64"],["2TES 1","YES 65-66"],["2TES 2","YER 1-2"],["2TES 3","YER 3-4"],["1TIM 1","YER 5-6"],["1TIM 2","YER 7-8"],["1TIM 3","YER 9-10"],["1TIM 4","YER 11-13"],["1TIM 5","YER 14-16"],["1TIM 6","YER 17-19"],["2TIM 1","YER 20-22"],["2TIM 2","YER 23-24"],["2TIM 3","YER 25-26"],["2TIM 4","YER 27-28"],["TIT 1","YER 29-30"]],[["TIT 2","YER 31-32"],["TIT 3","YER 33-35"],["FLM 1","YER 36-37"],["IBR 1","YER 38-39"],["IBR 2","YER 40-42"],["IBR 3","YER 43-45"],["IBR 4","YER 46-48"],["IBR 5","YER 49-50"],["IBR 6","YER 51-52"],["IBR 7","RAT 1-2"],["IBR 8","RAT 3-5"],["IBR 9","YEH 1-3"],["IBR 10:1-18","YEH 4-6"],["IBR 10:19-39","YEH 7-9"],["IBR 11:1-19","YEH 10-12"],["IBR 11:20-40","YEH 13-15"],["IBR 12","YEH 16"],["IBR 13","YEH 17-19"],["YAK 1","YEH 20-21"],["YAK 2","YEH 22-23"],["YAK 3","YEH 24-26"],["YAK 4","YEH 27-28"],["YAK 5","YEH 29-31"],["1PET 1","YEH 32-33"],["1PET 2","YEH 34-35"],["1PET 3","YEH 36-37"],["1PET 4","YEH 38-39"],["1PET 5","YEH 40"],["2PET 1","YEH 41-42"],["2PET 2","YEH 43-44"]],[["2PET 3","YEH 45-46"],["1YOH 1","YEH 47-48"],["1YOH 2","DAN 1-2"],["1YOH 3","DAN 3-4"],["1YOH 4","DAN 5-6"],["1YOH 5","DAN 7-8"],["2YOH 1","DAN 9-10"],["3YOH 1","DAN 11-12"],["YUD 1","HOS 1-3"],["WHY 1","HOS 4-6"],["WHY 2","HOS 7-9"],["WHY 3","HOS 10-12"],["WHY 4","HOS 13-14"],["WHY 5","YL 1-3"],["WHY 6","AM 1-3"],["WHY 7","AM 4-6"],["WHY 8","AM 7-9"],["WHY 9","OB 1;YUN 1-2"],["WHY 10","YUN 3-4"],["WHY 11","MI 1-3"],["WHY 12","MI 4-5"],["WHY 13","MI 6-7"],["WHY 14","NAH 1-3"],["WHY 15","HAB 1-3"],["WHY 16","ZEF 1-3"],["WHY 17","HAG 1-2"],["WHY 18","ZA 1-4"],["WHY 19","ZA 5-8"],["WHY 20","ZA 9-11"],["WHY 21","ZA 12-14"],["WHY 22","MAL 1-4"]]];
+const BK={MAT:"Matius",MRK:"Markus",LUK:"Lukas",YOH:"Yohanes",KIS:"Kisah Para Rasul",ROM:"Roma","1KOR":"1 Korintus","2KOR":"2 Korintus",GAL:"Galatia",EF:"Efesus",FLP:"Filipi",KOL:"Kolose","1TES":"1 Tesalonika","2TES":"2 Tesalonika","1TIM":"1 Timotius","2TIM":"2 Timotius",TIT:"Titus",FLM:"Filemon",IBR:"Ibrani",YAK:"Yakobus","1PET":"1 Petrus","2PET":"2 Petrus","1YOH":"1 Yohanes","2YOH":"2 Yohanes","3YOH":"3 Yohanes",YUD:"Yudas",WHY:"Wahyu",KEJ:"Kejadian",KEL:"Keluaran",IM:"Imamat",BIL:"Bilangan",UL:"Ulangan",YOS:"Yosua",HAK:"Hakim-hakim",RUT:"Rut","1SAM":"1 Samuel","2SAM":"2 Samuel","1RAJ":"1 Raja-raja","2RAJ":"2 Raja-raja","1TAW":"1 Tawarikh","2TAW":"2 Tawarikh",EZR:"Ezra",NEH:"Nehemia",EST:"Ester",AYB:"Ayub",MZM:"Mazmur",AMS:"Amsal",PKH:"Pengkhotbah",KID:"Kidung Agung",YES:"Yesaya",YER:"Yeremia",RAT:"Ratapan",YEH:"Yehezkiel",DAN:"Daniel",HOS:"Hosea",YL:"Yoel",AM:"Amos",OB:"Obaja",YUN:"Yunus",MI:"Mikha",NAH:"Nahum",HAB:"Habakuk",ZEF:"Zefanya",HAG:"Hagai",ZA:"Zakharia",MAL:"Maleakhi"};
+const ref=s=>s.split(";").map(p=>{const i=p.indexOf(" ");return BK[p.slice(0,i)]+" "+p.slice(i+1).replace(/-/g,"–")}).join(" & ");
+const MON=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const MS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const WD=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const K=["pb","pl","mz","am"];
+const LBL={pb:"Perjanjian Baru",pl:"Perjanjian Lama",mz:"Mazmur",am:"Amsal"};
+const pad=n=>String(n).padStart(2,"0");
+const key=(m,d)=>pad(m+1)+pad(d);
+function reading(m,d){
+  const len=S[m].length,r=S[m][d-1];
+  let mz=null,am="Amsal "+d;
+  if(d<=30)mz="Mazmur "+(5*d-4)+"–"+(5*d);
+  if(m===1&&d===28){mz="Mazmur 136–150";am="Amsal 28–31"}
+  else if(len===30&&d===30)am="Amsal 30–31";
+  return{pb:ref(r[0]),pl:ref(r[1]),mz,am};
+}
+const items=(m,d)=>K.filter(k=>reading(m,d)[k]);
+let st={};
+try{st=JSON.parse(localStorage.getItem("alkitab2027")||"{}")||{}}catch(e){}
+const now=new Date();
+const inYear=now.getFullYear()===2027;
+const tM=inYear?now.getMonth():-1,tD=inYear?now.getDate():-1;
+let cur=inYear?tM:0;
+const status=(m,d)=>{const it=items(m,d),v=st[key(m,d)]||"";const n=it.filter(k=>v.includes(k)).length;return n===0?"":n===it.length?"f":"p"};
+const $=id=>document.getElementById(id);
+
+function drawYear(){
+  $("year").innerHTML=MON.map((_,m)=>`<div class="gm" data-m="${m}">${MS[m]}</div><div class="cells">`+Array.from({length:31},(_,i)=>{const d=i+1;if(d>S[m].length)return'<span class="c x"></span>';return`<button class="c ${status(m,d)}${m===tM&&d===tD?" t":""}" data-m="${m}" data-d="${d}" aria-label="${d} ${MON[m]}"></button>`}).join("")+"</div>").join("");
+}
+function stats(){
+  let full=0,tick=0,all=0;
+  S.forEach((md,m)=>md.forEach((_,i)=>{const d=i+1,it=items(m,d),v=st[key(m,d)]||"";all+=it.length;const n=it.filter(k=>v.includes(k)).length;tick+=n;if(n===it.length)full++}));
+  $("sDays").textContent=full;$("sPct").textContent=Math.round(tick/all*100)+"%";
+  let sm=inYear?tM:11,sd=inYear?tD:S[11].length,streak=0;
+  if(inYear&&status(sm,sd)!=="f"){sd--;if(sd<1){sm--;sd=sm>=0?S[sm].length:0}}
+  while(sm>=0&&status(sm,sd)==="f"){streak++;sd--;if(sd<1){sm--;if(sm>=0)sd=S[sm].length}}
+  if(!inYear&&now.getFullYear()<2027)streak=0;
+  $("sStreak").textContent=streak;
+}
+function drawTabs(){
+  $("tabs").innerHTML=MON.map((n,m)=>{let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});return`<button class="tab" role="tab" aria-selected="${m===cur}" data-m="${m}">${MS[m]}<small>${f}/${S[m].length}</small></button>`}).join("");
+}
+function drawDays(){
+  keep={};document.querySelectorAll(".frm textarea,.frm select,#nm").forEach(el=>{if(el.value)keep[el.id]=el.value});focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".frm")?document.activeElement.id:null;
+  const m=cur;$("mTitle").textContent=MON[m]+" 2027";
+  let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});
+  $("mInfo").textContent=f+" dari "+S[m].length+" hari tuntas";
+  $("days").innerHTML=S[m].map((_,i)=>{const d=i+1,r=reading(m,d),v=st[key(m,d)]||"",w=WD[new Date(2027,m,d).getDay()];
+    return`<div class="day ${status(m,d)==="f"?"done":""} ${m===tM&&d===tD?"today":""}" id="d${key(m,d)}"><div class="dn"><b>${d}</b><span>${w}</span></div><div class="items">`+
+    (K.map(k=>r[k]?`<button class="it ${v.includes(k)?"on":""}" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}"><i class="bx"></i><div><small>${LBL[k]}</small><span>${r[k]}</span></div></button>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>Tidak ada hari ini</span></div></div>`).join("")+`</div>`+bkHtml(m,d)+`</div>`)}).join("");
+  for(const id in keep){const el=$(id);if(el)el.value=keep[id]}
+  if(focusId&&$(focusId))$(focusId).focus();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let notes={},names={},nick={},me=null,owner=false,canW=false,shared=false;const open=new Set();
+function dayNotes(kk){const out=[];for(const u in notes)for(const nk in notes[u]){if(nk.startsWith(kk+"-")){const n=notes[u][nk];if(n&&typeof n.t==="string")out.push({u,nk,k:nk.split("-")[1],t:n.t,at:+n.at||0})}}return out.sort((a,b)=>a.at-b.at)}
+const who=u=>names[u]||nick[u]||"Seseorang";
+function bkHtml(m,d){
+  if(!shared)return"";
+  if(!me)return`<div class="bk"><button class="bkbtn" data-login>Berkat: masuk untuk melihat</button></div>`;
+  const kk=key(m,d),list=dayNotes(kk),r=reading(m,d);
+  let h=`<div class="bk"><button class="bkbtn" data-bk="${kk}" aria-expanded="${open.has(kk)}">Berkat (${list.length}) ${open.has(kk)?"▴":"▾"}</button>`;
+  if(!open.has(kk))return h+"</div>";
+  h+=`<div class="bkp">`+(list.length?list.map(n=>`<div class="note"><b>${esc(who(n.u))}${n.u===me?" (kamu)":""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">Hapus</button>`:""}</div>`).join(""):`<div class="empty">Belum ada berkat untuk hari ini. Jadilah yang pertama.</div>`);
+  if(canW)h+=`<div class="frm">${nick[me]||names[me]?"":`<input id="nm" placeholder="Nama kamu" maxlength="40">`}<select id="sel${kk}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="ta${kk}" placeholder="Berkat apa yang kamu terima dari pasal ini?" maxlength="2000"></textarea><button class="btn" data-send="${kk}">Kirim berkat</button></div>`;
+  else h+=`<div class="ro">Masuk dengan Google di bagian atas untuk membaca dan menulis berkat.</div>`;
+  return h+"</div></div>";
+}
+let keep={},focusId=null;
+function render(){drawYear();stats();drawTabs();drawDays()}
+let db=null,ref2=null,timer=null;
+function save(){
+  try{localStorage.setItem("alkitab2027",JSON.stringify(st))}catch(e){}
+  if(!ref2)return;clearTimeout(timer);$("sync").textContent="Menyimpan…";
+  timer=setTimeout(()=>{ref2.set({checks:st,at:Date.now()}).then(()=>{$("sync").textContent="Tersimpan"}).catch(()=>{$("sync").textContent="Tersimpan di perangkat ini"})},500);
+}
+function toggle(k,m,d){const kk=key(m,d);let v=st[kk]||"";v=v.includes(k)?v.replace(k,""):v+k;if(v)st[kk]=v;else delete st[kk];save();render()}
+function show(m,d){cur=m;render();const el=d?$("d"+key(m,d)):null;(el||$("mTitle")).scrollIntoView({block:d?"center":"start"})}
+document.addEventListener("click",e=>{
+  const it=e.target.closest(".it[data-k]");if(it){toggle(it.dataset.k,+it.dataset.m,+it.dataset.d);return}
+  const c=e.target.closest(".c[data-d]");if(c){show(+c.dataset.m,+c.dataset.d);return}
+  const t=e.target.closest(".tab,.gm");if(t){cur=+t.dataset.m;render();return}
+  const b=e.target.closest("[data-bk]");if(b){const k=b.dataset.bk;open.has(k)?open.delete(k):open.add(k);drawDays();return}
+  const s=e.target.closest("[data-send]");if(s){send(s.dataset.send,s);return}
+  const x=e.target.closest("[data-del]");if(x){const[u,nk]=x.dataset.del.split("|");if(x.dataset.ok){delNote(u,nk)}else{x.dataset.ok=1;x.textContent="Ketuk lagi untuk menghapus"}return}
+});
+function myNotes(u){return{...(notes[u]||{})}}
+async function writeUser(u,n){const body={notes:n};const nm=u===me?(nick[me]||""):undefined;if(nm)body.nama=nm;else if(u!==me&&nick[u])body.nama=nick[u];await db.doc("berkat/"+u).set(body)}
+async function send(kk,btn){
+  const ta=$("ta"+kk),txt=(ta.value||"").trim();if(!txt){ta.focus();return}
+  const nm=$("nm");if(nm){const v=nm.value.trim();if(!v){nm.focus();nm.placeholder="Isi nama dulu";return}nick[me]=v.slice(0,40)}
+  const k=$("sel"+kk).value,n=myNotes(me);n[kk+"-"+k+"-"+Date.now()]={t:txt.slice(0,2000),at:Date.now()};
+  btn.disabled=true;btn.textContent="Mengirim…";
+  try{await writeUser(me,n);notes[me]=n;ta.value="";delete keep["ta"+kk];drawDays()}catch(e){btn.disabled=false;btn.textContent="Gagal, coba lagi"}
+}
+async function delNote(u,nk){const n=myNotes(u);delete n[nk];try{await writeUser(u,n);notes[u]=n;drawDays()}catch(e){}}
+$("goToday").onclick=()=>inYear?show(tM,tD):show(0,1);
+if(!inYear)$("goToday").textContent=now.getFullYear()<2027?"Ke 1 Januari":"Ke awal";
+render();
+if(inYear)setTimeout(()=>{const el=$("d"+key(tM,tD));if(el)el.scrollIntoView({block:"center"})},50);
+/* ==== ISI DENGAN KONFIGURASI FIREBASE KAMU ==== */
+const firebaseConfig={apiKey:"AIzaSyD--jx1FproEdf83qWvgPBWrHaGtiJQRJo",authDomain:"bible-reading-schedule-59cd4.firebaseapp.com",projectId:"bible-reading-schedule-59cd4",storageBucket:"bible-reading-schedule-59cd4.firebasestorage.app",messagingSenderId:"173690573179",appId:"1:173690573179:web:c7472c17d11308a5a5adde"};
+/* =============================================== */
+const auth=(window.firebase&&firebaseConfig.apiKey)?(firebase.initializeApp(firebaseConfig),firebase.auth()):null;
+if(auth){db=firebase.firestore();shared=true}
+let unsub=null;
+function acct(u){
+  const a=$("acct");
+  if(!auth){a.textContent="Mode offline: centang tersimpan di HP ini saja.";$("sync").textContent="Tersimpan di perangkat ini";return}
+  if(u){a.innerHTML=`<span>Masuk sebagai <b></b></span><button class="btn alt" id="logout">Keluar</button>`;a.querySelector("b").textContent=u.displayName||u.email||"kamu";$("logout").onclick=()=>auth.signOut()}
+  else{a.innerHTML=`<button class="btn" id="login">Masuk dengan Google</button><span>supaya centang tersimpan dan bisa berbagi berkat</span>`;$("login").onclick=login}
+}
+function login(){const p=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(p).catch(e=>{if(e&&/popup|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p)})}
+document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login()});
+acct(null);
+if(auth)auth.onAuthStateChanged(async u=>{
+  acct(u);if(unsub){unsub();unsub=null}
+  if(!u){me=null;ref2=null;canW=false;notes={};drawDays();$("sync").textContent="Tersimpan di perangkat ini";return}
+  me=u.uid;canW=true;names[me]=u.displayName||"";
+  try{
+    ref2=db.collection("progress").doc(u.uid);
+    const snap=await ref2.get();const cloud=snap.exists?snap.data().checks:null;
+    if(cloud&&typeof cloud==="object"){const merged={...cloud};for(const k in st){const a=new Set([...(merged[k]||""),...st[k]].join("").match(/pb|pl|mz|am/g)||[]);merged[k]=[...a].join("")}st=merged;render();save()}
+    else if(Object.keys(st).length)save();
+    $("sync").textContent="Tersimpan di akun";
+  }catch(e){$("sync").textContent="Tersimpan di perangkat ini"}
+  if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);
+  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40)});notes=nn;drawDays();drawTabs()},()=>{});
+  drawDays();
+});
+}
+</script>
+
+</body></html>
