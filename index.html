@@ -240,6 +240,8 @@ if(auth)auth.onAuthStateChanged(async u=>{
   acct(u);if(unsub){unsub();unsub=null}
   if(!u){me=null;ref2=null;canW=false;notes={};drawDays();$("sync").textContent="Tersimpan di perangkat ini";return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
+  if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);drawDays();
+  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40)});notes=nn;drawDays();drawTabs()},e=>{$("sync").textContent="Database belum siap: "+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
     const snap=await ref2.get();const cloud=snap.exists?snap.data().checks:null;
@@ -247,9 +249,6 @@ if(auth)auth.onAuthStateChanged(async u=>{
     else if(Object.keys(st).length)save();
     $("sync").textContent="Tersimpan di akun";
   }catch(e){$("sync").textContent="Tersimpan di perangkat ini"}
-  if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);
-  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40)});notes=nn;drawDays();drawTabs()},()=>{});
-  drawDays();
 });
 }
 </script>
