@@ -2,6 +2,14 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Baca Alkitab 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fde9f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alkitab 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -223,7 +231,8 @@ function acct(u){
 }
 const AUTHERR={"auth/unauthorized-domain":"Login belum diizinkan untuk alamat ini. Pemilik perlu menambahkan domain ini di Firebase (Authentication, Settings, Authorized domains).","auth/operation-not-allowed":"Login Google belum diaktifkan di Firebase.","auth/network-request-failed":"Koneksi internet bermasalah. Coba lagi."};
 function authMsg(e){const c=(e&&e.code)||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;const s=document.createElement("span");s.style.color="var(--wine)";s.textContent=AUTHERR[c]||("Login gagal ("+(c||"error")+"). Coba lagi.");$("acct").appendChild(s)}
-function login(){const p=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p).catch(authMsg);else authMsg(e)})}
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function login(){const p=new firebase.auth.GoogleAuthProvider();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p).catch(authMsg);else authMsg(e)})}
 if(auth)auth.getRedirectResult().catch(authMsg);
 document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login()});
 acct(null);
@@ -245,4 +254,5 @@ if(auth)auth.onAuthStateChanged(async u=>{
 }
 </script>
 
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
