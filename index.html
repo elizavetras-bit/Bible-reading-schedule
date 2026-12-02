@@ -11,7 +11,7 @@
    COLOUR white page, deep wine leading, soft rose for partial, gold ribbon for today
    TYPE Literata display + Figtree text
    LAYOUT title and grid band on top, then today's card, month tabs, day list; phone stacks the same */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--band:light-dark(#f7eef0,#221719);--ink:light-dark(#1d1416,#f3ecea);--mute:light-dark(#6d5c60,#b4a5a7);--line:light-dark(#e6d9dc,#3a2b2e);--wine:light-dark(#8a1f3f,#e06b8b);--rose:light-dark(#efc3cf,#6b2c3d);--empty:light-dark(#efe7e9,#2c2124);--gold:light-dark(#b98a1e,#e2b54a);--card:light-dark(#ffffff,#1d1517)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--band:light-dark(#f7eef0,#221719);--ink:light-dark(#1d1416,#f3ecea);--mute:light-dark(#6d5c60,#b4a5a7);--line:light-dark(#e6d9dc,#3a2b2e);--wine:light-dark(#8a1f3f,#e06b8b);--rose:light-dark(#efc3cf,#6b2c3d);--empty:light-dark(#e4d3d8,#3a2c30);--gold:light-dark(#b98a1e,#e2b54a);--card:light-dark(#ffffff,#1d1517)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -221,7 +221,10 @@ function acct(u){
   if(u){a.innerHTML=`<span>Masuk sebagai <b></b></span><button class="btn alt" id="logout">Keluar</button>`;a.querySelector("b").textContent=u.displayName||u.email||"kamu";$("logout").onclick=()=>auth.signOut()}
   else{a.innerHTML=`<button class="btn" id="login">Masuk dengan Google</button><span>supaya centang tersimpan dan bisa berbagi berkat</span>`;$("login").onclick=login}
 }
-function login(){const p=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(p).catch(e=>{if(e&&/popup|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p)})}
+const AUTHERR={"auth/unauthorized-domain":"Login belum diizinkan untuk alamat ini. Pemilik perlu menambahkan domain ini di Firebase (Authentication, Settings, Authorized domains).","auth/operation-not-allowed":"Login Google belum diaktifkan di Firebase.","auth/network-request-failed":"Koneksi internet bermasalah. Coba lagi."};
+function authMsg(e){const c=(e&&e.code)||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;const s=document.createElement("span");s.style.color="var(--wine)";s.textContent=AUTHERR[c]||("Login gagal ("+(c||"error")+"). Coba lagi.");$("acct").appendChild(s)}
+function login(){const p=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p).catch(authMsg);else authMsg(e)})}
+if(auth)auth.getRedirectResult().catch(authMsg);
 document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login()});
 acct(null);
 if(auth)auth.onAuthStateChanged(async u=>{
