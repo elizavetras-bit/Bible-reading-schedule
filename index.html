@@ -396,7 +396,7 @@ function afterToggle(before,m,d){
 /* ---------- UI ---------- */
 function drawAch(){
   const a=achState(),n=a.months.size+a.books.size+a.miles.length;
-  $("ach").innerHTML=`<button class="abtn" id="openBadges"><span aria-hidden="true">🏅</span> ${X().badges} <small>${n}/81</small></button><button class="abtn" id="openStory"><span aria-hidden="true">📸</span> ${X().story}</button><button class="abtn" id="openCert"><span aria-hidden="true">📜</span> ${X().cert}</button>${me?`<button class="abtn" id="openSum"><span aria-hidden="true">📖</span> ${L==="id"?"Berkatku sebulan":"My month of blessings"}</button>`:""}`;
+  $("ach").innerHTML=`<button class="abtn" id="openBadges"><span aria-hidden="true">🏅</span> ${X().badges} <small>${n}/81</small></button><button class="abtn" id="openStory"><span aria-hidden="true">📸</span> ${X().story}</button><button class="abtn" id="openCert"><span aria-hidden="true">📜</span> ${X().cert}</button>${me?`<button class="abtn" id="openSum"><span aria-hidden="true">📖</span> ${L==="id"?"Berkat sebulan":"Blessings this month"}</button>`:""}`;
   if($("openSum"))$("openSum").onclick=()=>openSummary(inYear?tM:0);
   $("openBadges").onclick=openBadges;$("openStory").onclick=()=>openStory({t:"day"});$("openCert").onclick=openCert;
 }
@@ -721,14 +721,15 @@ function openAdmin(){const ids=Object.keys(REP).sort((a,b)=>repList(b).length-re
 }
 
 /* ==== Rangkuman berkat sebulan ==== */
-const SX={id:{t:"Berkatku sebulan",none:"Belum ada berkat yang kamu tulis di bulan ini.",n:c=>c+" berkat",copy:"Salin teks",copied:"Tersalin",card:"Bagikan sebagai kartu",dl:"Unduh teks",kick:"RANGKUMAN BERKAT",sub:c=>c+" berkat yang aku terima dari firman Tuhan bulan ini",more:c=>"+ "+c+" berkat lainnya"},
-en:{t:"My month of blessings",none:"You haven't written any blessings this month yet.",n:c=>c+" blessings",copy:"Copy text",copied:"Copied",card:"Share as a card",dl:"Download text",kick:"MONTHLY BLESSINGS",sub:c=>c+" blessings I received from God's word this month",more:c=>"+ "+c+" more"}};
-function myMonth(m){const mm=pad(m+1),out=[];const mine=notes[me]||{};for(const nk in mine){if(!nk.startsWith(mm))continue;const n=mine[nk];if(!n||typeof n.t!=="string")continue;const [kk,k]=nk.split("-");const d=+kk.slice(2);if(!d||d>S[m].length)continue;out.push({d,k,t:n.t,at:+n.at||0,ref:reading(m,d)[k]||LBL[k]||""})}return out.sort((a,b)=>a.d-b.d||a.at-b.at)}
-function sumText(m,l){return MON[m]+" 2027 · "+SX[L].n(l.length)+"\n\n"+l.map(x=>x.d+" "+MS[m]+" · "+x.ref+"\n"+x.t).join("\n\n")+"\n\n"+APPURL}
+const SX={id:{t:"Berkat sebulan",none:"Belum ada berkat yang ditulis di bulan ini.",n:c=>c+" berkat",copy:"Salin teks",copied:"Tersalin",card:"Bagikan sebagai kartu",dl:"Unduh teks",kick:"RANGKUMAN BERKAT",sub:(c,p)=>c+" berkat dari "+p+" orang yang membaca firman Tuhan bulan ini",ppl:p=>p+" orang",more:c=>"+ "+c+" berkat lainnya"},
+en:{t:"Blessings this month",none:"No blessings have been written this month yet.",n:c=>c+" blessings",copy:"Copy text",copied:"Copied",card:"Share as a card",dl:"Download text",kick:"MONTHLY BLESSINGS",sub:(c,p)=>c+" blessings from "+p+" people reading God's word this month",ppl:p=>p+" people",more:c=>"+ "+c+" more"}};
+function myMonth(m){const mm=pad(m+1),out=[];for(const u in notes){const ns=notes[u]||{};for(const nk in ns){if(!nk.startsWith(mm))continue;const n=ns[nk];if(!n||typeof n.t!=="string")continue;const [kk,k]=nk.split("-");const d=+kk.slice(2);if(!d||d>S[m].length)continue;const o={u,nk,d,k,t:n.t,at:+n.at||0,ref:reading(m,d)[k]||LBL[k]||""};if(isHidden(o))continue;o.nm=who(u);out.push(o)}}return out.sort((a,b)=>a.d-b.d||a.at-b.at)}
+const ppl=l=>new Set(l.map(n=>n.u)).size;
+function sumText(m,l){return MON[m]+" 2027 · "+SX[L].n(l.length)+" · "+SX[L].ppl(ppl(l))+"\n\n"+l.map(x=>x.d+" "+MS[m]+" · "+x.nm+" · "+x.ref+"\n"+x.t).join("\n\n")+"\n\n"+APPURL}
 function openSummary(m){
   const x=SX[L],l=myMonth(m);
   sheet(`<h3>📖 ${x.t}</h3><div class="chips" id="smPick">${MS.map((n,i)=>`<button class="chip" data-sm="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
-  <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}</p>`+(l.length?l.map(n=>`<div class="note"><b>${n.d} ${MS[m]}</b><small>${esc(n.ref)}</small><p>${esc(n.t)}</p></div>`).join("")+`<div class="shb" style="margin-top:12px"><button class="btn pri" id="smCard">${x.card}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div><div class="prev" id="smPrev" hidden><canvas id="smCv"></canvas></div><div class="shb" id="smShare" hidden><button class="btn pri" id="smS">${X().share}</button><button class="btn" id="smSv">${X().saveImg}</button></div>`:`<p class="empty">${x.none}</p>`));
+  <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}${l.length?" · "+x.ppl(ppl(l)):""}</p>`+(l.length?l.map(n=>`<div class="note"><b>${esc(n.nm)}${n.u===me?T.you:""}</b><small>${n.d} ${MS[m]} · ${esc(n.ref)}</small><p>${esc(n.t)}</p></div>`).join("")+`<div class="shb" style="margin-top:12px"><button class="btn pri" id="smCard">${x.card}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div><div class="prev" id="smPrev" hidden><canvas id="smCv"></canvas></div><div class="shb" id="smShare" hidden><button class="btn pri" id="smS">${X().share}</button><button class="btn" id="smSv">${X().saveImg}</button></div>`:`<p class="empty">${x.none}</p>`));
   $("smPick").onclick=e=>{const b=e.target.closest("[data-sm]");if(b)openSummary(+b.dataset.sm)};
   if(!l.length)return;
   $("smCopy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(sumText(m,l));b.textContent=x.copied}catch(_){}};
@@ -743,14 +744,14 @@ async function drawSumCard(cv,m,l){
   const X0=96,MW=W-2*X0;let y=250;
   g.fillStyle=c.b;g.font="700 36px Figtree, sans-serif";g.fillText(x.kick,X0,y);y+=40;g.fillStyle=c.a;g.fillRect(X0,y,120,8);y+=120;
   g.fillStyle=c.ink;g.font="700 112px Literata, Georgia, serif";y=wrapText(g,MON[m]+" 2027",X0,y,MW,124);y+=10;
-  g.fillStyle=c.mute;g.font="500 44px Figtree, sans-serif";y=wrapText(g,x.sub(l.length),X0,y,MW,60);y+=40;
+  g.fillStyle=c.mute;g.font="500 44px Figtree, sans-serif";y=wrapText(g,x.sub(l.length,ppl(l)),X0,y,MW,60);y+=40;
   let shown=0;
   for(const n of l.slice().sort((a,b)=>b.at-a.at)){
     g.font="italic 500 40px Literata, Georgia, serif";const ws=n.t.replace(/\s+/g," ").split(" ");const lines=[];let ln="";for(const w of ws){const t=ln?ln+" "+w:w;if(g.measureText(t).width>MW-70&&ln){lines.push(ln);ln=w;if(lines.length===3)break}else ln=t}if(lines.length<3&&ln)lines.push(ln);
     if(lines.length===3&&ws.join(" ").length>lines.join(" ").length)lines[2]=lines[2].replace(/\s*\S*$/,"")+"…";
     const bh=lines.length*54+100;if(y+bh>H-320)break;
     rr(g,X0,y,MW,bh,24);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();
-    g.fillStyle=c.b;g.font="700 30px Figtree, sans-serif";g.fillText(n.d+" "+MS[m]+" · "+n.ref,X0+34,y+50);
+    g.fillStyle=c.b;g.font="700 30px Figtree, sans-serif";{let h=n.nm+" · "+n.d+" "+MS[m]+" · "+n.ref;while(g.measureText(h).width>MW-68&&h.length>8)h=h.slice(0,-2);if(h!==n.nm+" · "+n.d+" "+MS[m]+" · "+n.ref)h+="…";g.fillText(h,X0+34,y+50)};
     g.fillStyle=c.ink;g.font="italic 500 40px Literata, Georgia, serif";lines.forEach((t,i)=>g.fillText(t,X0+34,y+102+i*54));y+=bh+24;shown++;
   }
   if(shown<l.length){g.fillStyle=c.mute;g.font="600 36px Figtree, sans-serif";g.fillText(x.more(l.length-shown),X0,y+30);y+=70}
