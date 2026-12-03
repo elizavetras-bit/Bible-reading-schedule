@@ -90,6 +90,9 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .lang button{border:0;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 12px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--wine);color:var(--bg)}
 .legend em{font-style:normal}
+.push{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-6px 0 16px;font-size:14px;color:var(--mute)}
+.push select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px}
+.push .btn.on{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
 .acct .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .acct .btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
@@ -97,12 +100,14 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 </head><body>
 
 <div class="top"><div class="wrap">
   <div class="hrow"><h1 id="tTitle">Baca Alkitab 2027</h1><div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div></div>
   <p class="sub" id="tSub">Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.</p>
   <div class="acct" id="acct"></div>
+  <div class="push" id="push" hidden></div>
   <div class="stats">
     <div class="stat"><b id="sDays">0</b><span id="tDays">hari tuntas dari 365</span></div>
     <div class="stat"><b id="sPct">0%</b><span id="tPct">bacaan dicentang</span></div>
@@ -134,13 +139,13 @@ const TX={
 id:{title:"Baca Alkitab 2027",sub:"Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.",days:"hari tuntas dari 365",pct:"bacaan dicentang",streak:"hari berturut-turut",ld:"Tuntas",lp:"Sebagian",ln:"Belum",lt:"Hari ini",goToday:"Ke hari ini",goJan:"Ke 1 Januari",goStart:"Ke awal",
 n1:"Mazmur dibaca 5 pasal sehari (tanggal 1: pasal 1–5, tanggal 30: 146–150). Tanggal 31 tidak ada Mazmur. Amsal mengikuti tanggal (tanggal 5 = Amsal 5). Di bulan 30 hari, Amsal 31 digabung ke tanggal 30.",
 n2:"2027 bukan tahun kabisat, jadi bacaan 29 Februari digabung ke 28 Februari. Hari itu juga menuntaskan Mazmur 136–150 dan Amsal 28–31.",
-minfo:(f,n)=>f+" dari "+n+" hari tuntas",none:"Tidak ada hari ini",someone:"Seseorang",bkLogin:"Berkat: masuk untuk melihat",bk:"Berkat",read:"Baca (TB) ›",you:" (kamu)",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",empty:"Belum ada berkat untuk hari ini. Jadilah yang pertama.",name:"Nama kamu",nameReq:"Isi nama dulu",ph:"Berkat apa yang kamu terima dari pasal ini?",send:"Kirim berkat",sending:"Mengirim…",fail:"Gagal, coba lagi",ro:"Masuk dengan Google di bagian atas untuk membaca dan menulis berkat.",saving:"Menyimpan…",saved:"Tersimpan",local:"Tersimpan di perangkat ini",acctSaved:"Tersimpan di akun",offline:"Mode offline: centang tersimpan di HP ini saja.",signed:"Masuk sebagai",logout:"Keluar",login:"Masuk dengan Google",why:"supaya centang tersimpan dan bisa berbagi berkat",dbErr:"Database belum siap: ",
+minfo:(f,n)=>f+" dari "+n+" hari tuntas",none:"Tidak ada hari ini",someone:"Seseorang",bkLogin:"Berkat: masuk untuk melihat",bk:"Berkat",pLbl:"Pengingat harian jam",pOn:"Aktifkan",pOff:"Matikan",pIsOn:"Aktif",pIos:"Di iPhone, pasang aplikasi ini ke Layar Utama dulu supaya bisa dapat pengingat.",pNo:"Browser ini belum mendukung notifikasi.",pDenied:"Izin notifikasi ditolak. Izinkan lewat pengaturan browser.",pFail:"Gagal mengaktifkan pengingat. Coba lagi.",read:"Baca (TB) ›",you:" (kamu)",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",empty:"Belum ada berkat untuk hari ini. Jadilah yang pertama.",name:"Nama kamu",nameReq:"Isi nama dulu",ph:"Berkat apa yang kamu terima dari pasal ini?",send:"Kirim berkat",sending:"Mengirim…",fail:"Gagal, coba lagi",ro:"Masuk dengan Google di bagian atas untuk membaca dan menulis berkat.",saving:"Menyimpan…",saved:"Tersimpan",local:"Tersimpan di perangkat ini",acctSaved:"Tersimpan di akun",offline:"Mode offline: centang tersimpan di HP ini saja.",signed:"Masuk sebagai",logout:"Keluar",login:"Masuk dengan Google",why:"supaya centang tersimpan dan bisa berbagi berkat",dbErr:"Database belum siap: ",
 eDomain:"Login belum diizinkan untuk alamat ini. Pemilik perlu menambahkan domain ini di Firebase (Authentication, Settings, Authorized domains).",eOff:"Login Google belum diaktifkan di Firebase.",eNet:"Koneksi internet bermasalah. Coba lagi.",eFail:c=>"Login gagal ("+c+"). Coba lagi.",
 mon:["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],ms:["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],wd:["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],lbl:{pb:"Perjanjian Baru",pl:"Perjanjian Lama",mz:"Mazmur",am:"Amsal"}},
 en:{title:"Bible Reading 2027",sub:"New Testament, Old Testament, Psalms and Proverbs every day. Tap a box to mark it, then share the blessing you received.",days:"days complete of 365",pct:"readings checked",streak:"day streak",ld:"Done",lp:"Partly",ln:"Not yet",lt:"Today",goToday:"Go to today",goJan:"Go to January 1",goStart:"Go to start",
 n1:"Psalms: 5 chapters a day (day 1: chapters 1–5, day 30: 146–150). No Psalms on the 31st. Proverbs follows the date (day 5 = Proverbs 5). In 30-day months, Proverbs 31 is added to the 30th.",
 n2:"2027 is not a leap year, so the February 29 reading is merged into February 28. That day also finishes Psalms 136–150 and Proverbs 28–31.",
-minfo:(f,n)=>f+" of "+n+" days complete",none:"None today",someone:"Someone",bkLogin:"Blessings: sign in to view",bk:"Blessings",read:"Read (NIV) ›",you:" (you)",del:"Delete",delOk:"Tap again to delete",empty:"No blessings for this day yet. Be the first.",name:"Your name",nameReq:"Enter your name first",ph:"What blessing did you receive from this passage?",send:"Share blessing",sending:"Sending…",fail:"Failed, try again",ro:"Sign in with Google at the top to read and write blessings.",saving:"Saving…",saved:"Saved",local:"Saved on this device",acctSaved:"Saved to your account",offline:"Offline mode: checks are saved on this device only.",signed:"Signed in as",logout:"Sign out",login:"Sign in with Google",why:"to save your progress and share blessings",dbErr:"Database not ready: ",
+minfo:(f,n)=>f+" of "+n+" days complete",none:"None today",someone:"Someone",bkLogin:"Blessings: sign in to view",bk:"Blessings",pLbl:"Daily reminder at",pOn:"Turn on",pOff:"Turn off",pIsOn:"On",pIos:"On iPhone, add this app to your Home Screen first to get reminders.",pNo:"This browser does not support notifications.",pDenied:"Notifications are blocked. Allow them in your browser settings.",pFail:"Could not turn on the reminder. Please try again.",read:"Read (NIV) ›",you:" (you)",del:"Delete",delOk:"Tap again to delete",empty:"No blessings for this day yet. Be the first.",name:"Your name",nameReq:"Enter your name first",ph:"What blessing did you receive from this passage?",send:"Share blessing",sending:"Sending…",fail:"Failed, try again",ro:"Sign in with Google at the top to read and write blessings.",saving:"Saving…",saved:"Saved",local:"Saved on this device",acctSaved:"Saved to your account",offline:"Offline mode: checks are saved on this device only.",signed:"Signed in as",logout:"Sign out",login:"Sign in with Google",why:"to save your progress and share blessings",dbErr:"Database not ready: ",
 eDomain:"Sign-in is not allowed on this address yet. The owner must add this domain in Firebase (Authentication, Settings, Authorized domains).",eOff:"Google sign-in is not enabled in Firebase.",eNet:"Network problem. Please try again.",eFail:c=>"Sign-in failed ("+c+"). Please try again.",
 mon:["January","February","March","April","May","June","July","August","September","October","November","December"],ms:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],lbl:{pb:"New Testament",pl:"Old Testament",mz:"Psalms",am:"Proverbs"}}};
 let T;
@@ -225,7 +230,7 @@ let db=null,ref2=null,timer=null;
 function save(){
   try{localStorage.setItem("alkitab2027",JSON.stringify(st))}catch(e){}
   if(!ref2)return;clearTimeout(timer);$("sync").textContent=T.saving;
-  timer=setTimeout(()=>{ref2.set({checks:st,at:Date.now()}).then(()=>{$("sync").textContent=T.saved}).catch(()=>{$("sync").textContent=T.local})},500);
+  timer=setTimeout(()=>{ref2.set({checks:st,at:Date.now()},{merge:true}).then(()=>{$("sync").textContent=T.saved}).catch(()=>{$("sync").textContent=T.local})},500);
 }
 function toggle(k,m,d){const kk=key(m,d);let v=st[kk]||"";v=v.includes(k)?v.replace(k,""):v+k;if(v)st[kk]=v;else delete st[kk];save();render()}
 function show(m,d){cur=m;render();const el=d?$("d"+key(m,d)):null;(el||$("mTitle")).scrollIntoView({block:d?"center":"start"})}
@@ -233,7 +238,7 @@ document.addEventListener("click",e=>{
   const it=e.target.closest(".chk[data-k]");if(it){toggle(it.dataset.k,+it.dataset.m,+it.dataset.d);return}
   const c=e.target.closest(".c[data-d]");if(c){show(+c.dataset.m,+c.dataset.d);return}
   const t=e.target.closest(".tab,.gm");if(t){cur=+t.dataset.m;render();return}
-  const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);try{localStorage.setItem("alkitabLang",L)}catch(_){ }goLbl();if(typeof acct==="function"&&auth!==undefined)acct(auth?auth.currentUser:null);render();return}
+  const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);try{localStorage.setItem("alkitabLang",L)}catch(_){ }goLbl();if(typeof acct==="function"&&auth!==undefined)acct(auth?auth.currentUser:null);if(pushCfg.on)setPush({lang:L});else drawPush();render();return}
   const b=e.target.closest("[data-bk]");if(b){const k=b.dataset.bk;open.has(k)?open.delete(k):open.add(k);drawDays();return}
   const s=e.target.closest("[data-send]");if(s){send(s.dataset.send,s);return}
   const x=e.target.closest("[data-del]");if(x){const[u,nk]=x.dataset.del.split("|");if(x.dataset.ok){delNote(u,nk)}else{x.dataset.ok=1;x.textContent=T.delOk}return}
@@ -258,6 +263,33 @@ const firebaseConfig={apiKey:"AIzaSyD--jx1FproEdf83qWvgPBWrHaGtiJQRJo",authDomai
 const auth=(window.firebase&&firebaseConfig.apiKey)?(firebase.initializeApp(firebaseConfig),firebase.auth()):null;
 if(auth){db=firebase.firestore();shared=true}
 let unsub=null;
+const VAPID="";
+let pushCfg={},pushMsg="";
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function drawPush(){
+  const el=$("push");if(!el)return;
+  if(!VAPID||!auth||!me){el.hidden=true;return}
+  el.hidden=false;
+  const ok="Notification" in window&&"serviceWorker" in navigator&&"PushManager" in window;
+  if(!ok){el.textContent=isIOS&&!standalone?T.pIos:T.pNo;return}
+  const h=pushCfg.hour!=null?+pushCfg.hour:6;
+  el.innerHTML=`<label for="pHour">${T.pLbl}</label><select id="pHour">${Array.from({length:19},(_,i)=>i+4).map(x=>`<option value="${x}"${x===h?" selected":""}>${String(x).padStart(2,"0")}.00</option>`).join("")}</select><button class="btn ${pushCfg.on?"on":"alt"}" id="pBtn">${pushCfg.on?T.pOff:T.pOn}</button>`;
+  if(pushMsg){const s=document.createElement("span");s.style.color="var(--wine)";s.textContent=pushMsg;el.appendChild(s)}
+  $("pBtn").onclick=()=>pushCfg.on?setPush({on:false}):enablePush();
+  $("pHour").onchange=e=>{pushCfg.hour=+e.target.value;if(pushCfg.on)setPush({hour:pushCfg.hour})};
+}
+async function setPush(o){Object.assign(pushCfg,o);pushMsg="";drawPush();if(ref2)try{await ref2.set({push:o},{merge:true})}catch(e){}}
+async function enablePush(){
+  pushMsg="";
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=="granted"){pushMsg=T.pDenied;drawPush();return}
+    const reg=await navigator.serviceWorker.ready;
+    const token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
+    if(!token)throw 0;
+    await setPush({on:true,token,hour:+($("pHour")?.value||6),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta",lang:L,last:""});
+  }catch(e){pushMsg=T.pFail;drawPush()}
+}
 function acct(u){
   const a=$("acct");
   if(!auth){a.textContent=T.offline;$("sync").textContent=T.local;return}
@@ -273,13 +305,14 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login(
 acct(null);
 if(auth)auth.onAuthStateChanged(async u=>{
   acct(u);if(unsub){unsub();unsub=null}
-  if(!u){me=null;ref2=null;canW=false;notes={};drawDays();$("sync").textContent=T.local;return}
+  if(!u){me=null;ref2=null;canW=false;notes={};pushCfg={};drawPush();drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
   if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);drawDays();
   unsub=db.collection("berkat").onSnapshot(snap=>{const nn={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40)});notes=nn;drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
     const snap=await ref2.get();const cloud=snap.exists?snap.data().checks:null;
+    pushCfg=(snap.exists&&snap.data().push)||{};drawPush();
     if(cloud&&typeof cloud==="object"){const merged={...cloud};for(const k in st){const a=new Set([...(merged[k]||""),...st[k]].join("").match(/pb|pl|mz|am/g)||[]);merged[k]=[...a].join("")}st=merged;render();save()}
     else if(Object.keys(st).length)save();
     $("sync").textContent=T.acctSaved;
