@@ -89,6 +89,10 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto;margin-top:6px;background:var(--card)}
 .lang button{border:0;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 12px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--wine);color:var(--bg)}
+.hctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.hctl .lang{margin-top:0}
+.mus{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Figtree,sans-serif;padding:8px 12px;min-height:40px;cursor:pointer}
+.mus[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
 .legend em{font-style:normal}
 .acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
 .acct .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
@@ -100,7 +104,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 </head><body>
 
 <div class="top"><div class="wrap">
-  <div class="hrow"><h1 id="tTitle">Baca Alkitab 2027</h1><div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div></div>
+  <div class="hrow"><h1 id="tTitle">Baca Alkitab 2027</h1><div class="hctl"><button class="mus" id="mus" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="musL">Musik</span></button><div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div></div></div>
   <p class="sub" id="tSub">Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.</p>
   <div class="acct" id="acct"></div>
   <div class="stats">
@@ -147,6 +151,7 @@ let T;
 function setLang(l){L=l;T=TX[L];BK=BKS[L];MON=T.mon;MS=T.ms;WD=T.wd;LBL=T.lbl;document.documentElement.lang=L;document.title=T.title;
   const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
   s("tTitle",T.title);s("tSub",T.sub);s("tDays",T.days);s("tPct",T.pct);s("tStreak",T.streak);s("tLd",T.ld);s("tLp",T.lp);s("tLn",T.ln);s("tLt",T.lt);s("tN1",T.n1);s("tN2",T.n2);
+  {const ml=document.getElementById("musL");if(ml)ml.textContent=L==="id"?"Musik":"Music";const mb=document.getElementById("mus");if(mb)mb.setAttribute("aria-label",L==="id"?"Musik latar nyala/mati":"Background music on/off")}
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));}
 setLang(L);
 const ref=s=>s.split(";").map(p=>{const i=p.indexOf(" ");return BK[p.slice(0,i)]+" "+p.slice(i+1).replace(/-/g,"–")}).join(" & ");
@@ -289,4 +294,43 @@ if(auth)auth.onAuthStateChanged(async u=>{
 </script>
 
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>
+/* Soft background music, generated live in the browser (original, no recording, no copyright). */
+(()=>{
+  const btn=document.getElementById("mus");if(!btn)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.hidden=true;return}
+  let ctx=null,master=null,timer=null,step=0,want=false;
+  try{want=localStorage.getItem("alkitabMusic")==="1"}catch(e){}
+  const hz=n=>440*Math.pow(2,(n-69)/12);
+  // gentle hymn-like progression in D major: D  A/C#  Bm  G  D/F#  G  Em  A
+  const CH=[[50,57,62,66],[49,57,61,64],[47,54,59,62],[43,55,59,62],[42,57,62,66],[43,55,59,64],[40,55,59,64],[45,57,61,64]];
+  const MEL=[74,73,71,69,69,67,66,64,  66,69,71,74,73,71,69,0];
+  function build(){
+    ctx=new AC();master=ctx.createGain();master.gain.value=0;
+    const ir=ctx.createBuffer(2,ctx.sampleRate*3,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+    const rev=ctx.createConvolver();rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.55;const dry=ctx.createGain();dry.gain.value=.6;
+    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;
+    master.connect(lp);lp.connect(dry);lp.connect(rev);rev.connect(wet);dry.connect(ctx.destination);wet.connect(ctx.destination);
+  }
+  function tone(f,t0,dur,vol,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;o.detune.value=(Math.random()-.5)*6;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+Math.min(1.2,dur*.3));g.gain.setTargetAtTime(0,t0+dur*.7,dur*.25);
+    o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+2)}
+  function bar(){
+    const t0=ctx.currentTime+.05,B=4.2,ch=CH[step%CH.length];
+    ch.forEach((n,i)=>tone(hz(n),t0,B+1,i===0?.05:.035,"sine"));
+    ch.slice(1).forEach((n,i)=>tone(hz(n+12),t0+.35+i*.55,1.8,.018,"triangle"));
+    const m1=MEL[(step*2)%MEL.length],m2=MEL[(step*2+1)%MEL.length];
+    if(m1)tone(hz(m1),t0+.1,2,.03,"sine");if(m2)tone(hz(m2),t0+B/2,2,.03,"sine");
+    step++;
+  }
+  function start(){if(!ctx)build();ctx.resume();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,1.2);if(!timer){bar();timer=setInterval(bar,4200)}}
+  function stop(){if(!ctx)return;master.gain.setTargetAtTime(0,ctx.currentTime,.4);clearInterval(timer);timer=null;setTimeout(()=>{if(!timer)ctx.suspend()},1500)}
+  function set(on){want=on;btn.setAttribute("aria-pressed",on);try{localStorage.setItem("alkitabMusic",on?"1":"0")}catch(e){}on?start():stop()}
+  btn.setAttribute("aria-pressed",want);
+  btn.addEventListener("click",()=>set(!want));
+  if(want){const first=()=>{removeEventListener("pointerdown",first,true);if(want&&!timer)start()};addEventListener("pointerdown",first,true)}
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(timer)stop()}else if(want&&ctx)start()});
+})();
+</script>
 </body></html>
