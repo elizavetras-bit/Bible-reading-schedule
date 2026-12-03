@@ -105,6 +105,42 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
 .acct .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .acct .btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.ach{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.abtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Figtree,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
+.abtn small{color:var(--mute);font-weight:500}
+.ov{position:fixed;inset:0;background:rgba(20,24,36,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sh{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px));position:relative}
+@media(min-width:700px){.ov{align-items:center}.sh{border-radius:18px}}
+.sh h3{font:700 24px/1.2 Literata,Georgia,serif;margin:0 40px 4px 0}
+.sh h4{font:600 15px Figtree,sans-serif;margin:18px 0 8px;color:var(--mute)}
+.shs{color:var(--mute);font-size:14px;margin:0 0 6px}
+.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.bdg{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bdg i{font-style:normal;font-size:20px;color:var(--empty);line-height:1}
+.bdg b{font-size:13px;line-height:1.2}
+.bdg small{font-size:12px;color:var(--mute)}
+.bdg.on{background:color-mix(in srgb,var(--gold) 16%,var(--card));border-color:var(--gold);cursor:pointer}
+.bdg.on i{color:var(--gold)}
+.pick{margin:12px 0}
+.pick>span{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Figtree,sans-serif;padding:7px 12px;min-height:38px;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--bg)}
+.prev{display:flex;justify-content:center;margin:10px 0}
+.prev canvas{width:min(62vw,270px);height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.prev.land canvas{width:100%}
+.prev.lock canvas{opacity:.5;filter:grayscale(.4)}
+.shb{display:flex;gap:8px;flex-wrap:wrap}
+.btn.pri{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--card);border:1px solid var(--gold);box-shadow:0 6px 24px rgba(0,0,0,.15);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 32px));flex-wrap:wrap}
+.toast[hidden]{display:none}
+.toast span{flex:1;font-weight:600}
+.toast .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.toast .tx{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;width:36px;height:36px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -123,6 +159,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
   </div>
   <div class="grid" id="year"></div>
   <div class="legend"><span><i style="background:var(--wine)"></i><em id="tLd">Tuntas</em></span><span><i style="background:var(--rose)"></i><em id="tLp">Sebagian</em></span><span><i style="background:var(--empty)"></i><em id="tLn">Belum</em></span><span><i style="outline:2px solid var(--gold);background:transparent"></i><em id="tLt">Hari ini</em></span><span class="sync" id="sync"></span></div>
+  <div class="ach" id="ach"></div>
 </div></div>
 
 <div class="tabs"><div class="wrap"><div class="tabrow" id="tabs" role="tablist"></div></div></div>
@@ -239,14 +276,14 @@ function vidUrl(raw){const p=raw.split(";")[0],i=p.indexOf(" "),b=p.slice(0,i),c
 function passUrl(raw){const parts=raw.split(";").map(p=>{const i=p.indexOf(" ");return{b:p.slice(0,i),r:p.slice(i+1).replace(/[ab]/g,"")}});
   if(L==="id")return"https://alkitab.sabda.org/passage.php?version=tb&passage="+encodeURIComponent(parts.map(x=>SAB[x.b]+" "+x.r).join(";"));
   return"https://www.biblegateway.com/passage/?version=NIV&search="+encodeURIComponent(parts.map(x=>BKS.en[x.b]+" "+x.r).join("; "));}
-function render(){drawYear();stats();drawTabs();drawDays()}
+function render(){drawYear();stats();drawTabs();drawDays();drawAch()}
 let db=null,ref2=null,timer=null;
 function save(){
   try{localStorage.setItem("alkitab2027",JSON.stringify(st))}catch(e){}
   if(!ref2)return;clearTimeout(timer);$("sync").textContent=T.saving;
   timer=setTimeout(()=>{ref2.set({checks:st,at:Date.now()}).then(()=>{$("sync").textContent=T.saved}).catch(()=>{$("sync").textContent=T.local})},500);
 }
-function toggle(k,m,d){const kk=key(m,d);let v=st[kk]||"";v=v.includes(k)?v.replace(k,""):v+k;if(v)st[kk]=v;else delete st[kk];save();render()}
+function toggle(k,m,d){const before={...achState(),dayFull:status(m,d)==="f"};const kk=key(m,d);let v=st[kk]||"";const add=!v.includes(k);v=add?v+k:v.replace(k,"");if(v)st[kk]=v;else delete st[kk];save();render();if(add)afterToggle(before,m,d)}
 function show(m,d){cur=m;render();const el=d?$("d"+key(m,d)):null;(el||$("mTitle")).scrollIntoView({block:d?"center":"start"})}
 document.addEventListener("click",e=>{
   const it=e.target.closest(".chk[data-k]");if(it){toggle(it.dataset.k,+it.dataset.m,+it.dataset.d);return}
@@ -267,6 +304,175 @@ async function send(kk,btn){
   try{await writeUser(me,n);notes[me]=n;ta.value="";delete keep["ta"+kk];drawDays()}catch(e){btn.disabled=false;btn.textContent=T.fail}
 }
 async function delNote(u,nk){const n=myNotes(u);delete n[nk];try{await writeUser(u,n);notes[u]=n;drawDays()}catch(e){}}
+/* ==== Lencana, perayaan, sertifikat, kartu story ==== */
+const APPURL="elizavetras-bit.github.io/Bible-reading-schedule";
+const XT={
+id:{badges:"Lencana",story:"Kartu story",bTitle:"Lencana kamu",bMonths:"Bulan tuntas",bBooks:"Kitab selesai",bMile:"Perayaan",m100:"100 hari",m100s:"Perayaan 100 hari baca Alkitab",mHalf:"Setengah tahun",mHalfs:"183 hari tuntas, sudah setengah jalan!",mAll:"Tamat Alkitab",mAlls:"Seluruh Alkitab selesai dibaca",times:n=>n+"× tuntas",close:"Tutup",share:"Bagikan",saveImg:"Simpan gambar",dayDone:x=>"Hari ke-"+x+" selesai!",dayDoneS:"Bacaan hari ini tuntas",newBadge:"Lencana baru!",bookDone:"Kitab selesai dibaca",monthDone:"Bulan tuntas",design:"Desain",content:"Isi kartu",cToday:"Hari ke-X",cInvite:"Ajak teman",cBadge:"Lencana terakhir",cMile:"Perayaan",cert:"Sertifikat",certT:"Sertifikat",certH:"Tamat Alkitab 2027",certTo:"diberikan kepada",certBody:"yang telah membaca seluruh Alkitab, 1.189 pasal, bersama Mazmur dan Amsal setiap hari, selama tahun 2027.",certLocked:(f)=>"Sertifikat terbuka setelah 365 hari tuntas. Sekarang: "+f+" hari.",certName:"Nama di sertifikat",preview:"Contoh",kicker:"BACA ALKITAB 2027",inviteBig:"Yuk baca Alkitab bareng di 2027!",inviteSub:"Gratis. Setiap hari Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal.",inviteFoot:"Buka link ini dan masuk dengan Google:",statLine:(f,s)=>f+" hari tuntas · "+s+" hari berturut-turut",noBadge:"Belum ada lencana. Tuntaskan satu bulan atau satu kitab dulu.",noMile:"Belum ada perayaan. Perayaan pertama di 100 hari tuntas.",shareTxt:"Baca Alkitab 2027, gratis:",saved:"Gambar tersimpan",ofDays:(f)=>f+" dari 365 hari",shareStory:"Bagikan ke story",later:"Nanti",dsg:{pink:"Pink",blue:"Biru",night:"Malam",paper:"Kertas"}},
+en:{badges:"Badges",story:"Story card",bTitle:"Your badges",bMonths:"Months complete",bBooks:"Books finished",bMile:"Celebrations",m100:"100 days",m100s:"Celebrating 100 days of Bible reading",mHalf:"Half a year",mHalfs:"183 days complete, halfway there!",mAll:"Whole Bible",mAlls:"The whole Bible, read",times:n=>n+"× complete",close:"Close",share:"Share",saveImg:"Save image",dayDone:x=>"Day "+x+" done!",dayDoneS:"Today's reading is complete",newBadge:"New badge!",bookDone:"Book finished",monthDone:"Month complete",design:"Design",content:"Card",cToday:"Day X",cInvite:"Invite friends",cBadge:"Latest badge",cMile:"Celebration",cert:"Certificate",certT:"Certificate",certH:"Whole Bible 2027",certTo:"presented to",certBody:"who read the whole Bible, all 1,189 chapters, with Psalms and Proverbs every day, during 2027.",certLocked:(f)=>"The certificate unlocks after 365 days complete. Now: "+f+" days.",certName:"Name on certificate",preview:"Preview",kicker:"BIBLE READING 2027",inviteBig:"Let's read the Bible together in 2027!",inviteSub:"Free. New Testament, Old Testament, Psalms and Proverbs every day.",inviteFoot:"Open this link and sign in with Google:",statLine:(f,s)=>f+" days complete · "+s+" day streak",noBadge:"No badges yet. Finish a month or a book first.",noMile:"No celebrations yet. The first one is at 100 days.",shareTxt:"Bible Reading 2027, free:",saved:"Image saved",ofDays:(f)=>f+" of 365 days",shareStory:"Share to story",later:"Later",dsg:{pink:"Pink",blue:"Blue",night:"Night",paper:"Paper"}}};
+const X=()=>XT[L];
+const OT=["KEJ","KEL","IM","BIL","UL","YOS","HAK","RUT","1SAM","2SAM","1RAJ","2RAJ","1TAW","2TAW","EZR","NEH","EST","AYB","MZM","AMS","PKH","KID","YES","YER","RAT","YEH","DAN","HOS","YL","AM","OB","YUN","MI","NAH","HAB","ZEF","HAG","ZA","MAL"];
+const NT=["MAT","MRK","LUK","YOH","KIS","ROM","1KOR","2KOR","GAL","EF","FLP","KOL","1TES","2TES","1TIM","2TIM","TIT","FLM","IBR","YAK","1PET","2PET","1YOH","2YOH","3YOH","YUD","WHY"];
+const BI={};
+S.forEach((md,m)=>md.forEach((r,i)=>{[["pb",r[0]],["pl",r[1]]].forEach(([k,raw])=>raw.split(";").forEach(p=>{const b=p.slice(0,p.indexOf(" "));(BI[b]=BI[b]||[]).push([m,i+1,k])}))}));
+const has=(m,d,k)=>(st[key(m,d)]||"").includes(k);
+const doy=(m,d)=>{let n=d;for(let i=0;i<m;i++)n+=S[i].length;return n};
+function monthsFor(k){let n=0;S.forEach((md,m)=>{if(md.every((_,i)=>i+1>30&&k==="mz"||has(m,i+1,k)))n++});return n}
+function bookProg(b){
+  if(b==="MZM"||b==="AMS"){const n=monthsFor(b==="MZM"?"mz":"am");return{done:n>0,n,label:n?X().times(n):"0/1"}}
+  const l=BI[b]||[];const c=l.filter(([m,d,k])=>has(m,d,k)).length;return{done:l.length>0&&c===l.length,n:c,label:c+"/"+l.length}
+}
+function achState(){
+  let full=0;const months=new Set(),books=new Set();
+  S.forEach((md,m)=>{let all=true;md.forEach((_,i)=>{if(status(m,i+1)==="f")full++;else all=false});if(all)months.add(m)});
+  [...OT,...NT].forEach(b=>{if(bookProg(b).done)books.add(b)});
+  const miles=[];if(full>=100)miles.push("100");if(full>=183)miles.push("half");if(full>=365)miles.push("all");
+  return{full,months,books,miles};
+}
+function streakNow(){return +($("sStreak").textContent||0)}
+let lastBadge=null;
+try{lastBadge=JSON.parse(localStorage.getItem("alkitabLastBadge")||"null")}catch(e){}
+function setLast(b){lastBadge=b;try{localStorage.setItem("alkitabLastBadge",JSON.stringify(b))}catch(e){}}
+function celSeen(id){try{const s=JSON.parse(localStorage.getItem("alkitabCel")||"[]");if(s.includes(id))return true;s.push(id);localStorage.setItem("alkitabCel",JSON.stringify(s))}catch(e){}return false}
+function afterToggle(before,m,d){
+  const a=achState();
+  const nm=a.miles.find(x=>!before.miles.includes(x));
+  if(nm&&!celSeen("mile-"+nm)){setLast({t:"mile",v:nm});confetti();if(nm==="all")openCert();else openStory({t:"mile",v:nm},X().newBadge);return}
+  const mo=[...a.months].find(x=>!before.months.has(x));
+  if(mo!==undefined){setLast({t:"month",v:mo});if(!celSeen("month-"+mo)){confetti();openStory({t:"month",v:mo},X().newBadge);return}}
+  const bk=[...a.books].find(x=>!before.books.has(x));
+  if(bk){setLast({t:"book",v:bk});if(!celSeen("book-"+bk)){confetti();openStory({t:"book",v:bk},X().newBadge);return}}
+  if(status(m,d)==="f"&&!before.dayFull)toast(X().dayDone(doy(m,d)),()=>openStory({t:"day",m,d}));
+}
+/* ---------- UI ---------- */
+function drawAch(){
+  const a=achState(),n=a.months.size+a.books.size+a.miles.length;
+  $("ach").innerHTML=`<button class="abtn" id="openBadges"><span aria-hidden="true">🏅</span> ${X().badges} <small>${n}/81</small></button><button class="abtn" id="openStory"><span aria-hidden="true">📸</span> ${X().story}</button><button class="abtn" id="openCert"><span aria-hidden="true">📜</span> ${X().cert}</button>`;
+  $("openBadges").onclick=openBadges;$("openStory").onclick=()=>openStory({t:"day"});$("openCert").onclick=openCert;
+}
+function sheet(html){const o=$("ov");o.innerHTML=`<div class="sh" role="dialog" aria-modal="true"><button class="shx" aria-label="${X().close}">×</button>${html}</div>`;o.hidden=false;document.body.style.overflow="hidden";o.querySelector(".shx").onclick=closeSheet;o.onclick=e=>{if(e.target===o)closeSheet()};}
+function closeSheet(){const o=$("ov");o.hidden=true;o.innerHTML="";document.body.style.overflow=""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeSheet()});
+function openBadges(){
+  const a=achState(),x=X();
+  const chip=(on,title,sub,click)=>`<div class="bdg ${on?"on":""}" ${click?`data-badge='${click}'`:""}><i aria-hidden="true">${on?"★":"☆"}</i><b>${esc(title)}</b><small>${esc(sub)}</small></div>`;
+  const mi=[["100",x.m100,"100"],["half",x.mHalf,"183"],["all",x.mAll,"365"]].map(([id,t,need])=>chip(a.miles.includes(id),t,a.miles.includes(id)?"✓":Math.min(a.full,+need)+"/"+need,a.miles.includes(id)?JSON.stringify({t:"mile",v:id}):""));
+  const mo=MON.map((nm,m)=>{let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});const on=a.months.has(m);return chip(on,nm,on?"✓":f+"/"+S[m].length,on?JSON.stringify({t:"month",v:m}):"")});
+  const bk=b=>{const p=bookProg(b);return chip(p.done,BK[b],p.done&&!(b==="MZM"||b==="AMS")?"✓":p.label,p.done?JSON.stringify({t:"book",v:b}):"")};
+  sheet(`<h3>${x.bTitle}</h3><p class="shs">${a.months.size+a.books.size+a.miles.length}/81</p>
+  <h4>${x.bMile}</h4><div class="bgrid">${mi.join("")}</div>
+  <h4>${x.bMonths}</h4><div class="bgrid">${mo.join("")}</div>
+  <h4>${x.bBooks} · ${L==="id"?"Perjanjian Lama":"Old Testament"}</h4><div class="bgrid">${OT.map(bk).join("")}</div>
+  <h4>${x.bBooks} · ${L==="id"?"Perjanjian Baru":"New Testament"}</h4><div class="bgrid">${NT.map(bk).join("")}</div>`);
+  $("ov").querySelectorAll("[data-badge]").forEach(el=>el.onclick=()=>openStory(JSON.parse(el.dataset.badge)));
+}
+function toast(msg,act){
+  let t=$("toast");t.innerHTML=`<span>🎉 ${esc(msg)}</span><button class="btn" id="tAct">${X().shareStory}</button><button class="tx" id="tX" aria-label="${X().close}">×</button>`;t.hidden=false;
+  clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},9000);
+  $("tAct").onclick=()=>{t.hidden=true;act()};$("tX").onclick=()=>{t.hidden=true};
+}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("canvas");c.className="conf";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext("2d");
+  const cols=["#f5bccf","#e07fa3","#4f7db5","#9cc0ec","#fde9f0","#f2c14e"];
+  const P=Array.from({length:140},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*7,h:4+Math.random()*5,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  (function f(t){g.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});
+    if(t-t0<3200)requestAnimationFrame(f);else c.remove()})(t0);
+}
+/* ---------- Gambar kartu (canvas) ---------- */
+const DS={pink:{bg:["#fde9f0","#f6f9fe"],ink:"#263042",mute:"#66708a",a:"#4f7db5",b:"#e07fa3",e:"#dde5f1",p:"#f5bccf"},
+  blue:{bg:["#dbe9fb","#fdf3f7"],ink:"#22304a",mute:"#5d6a85",a:"#e07fa3",b:"#4f7db5",e:"#cfdcef",p:"#f5bccf"},
+  night:{bg:["#1a1f2c","#2a1e28"],ink:"#eef1f8",mute:"#a9b1c4",a:"#9cc0ec",b:"#f2a7c3",e:"#2f3647",p:"#7a4a5e"},
+  paper:{bg:["#fbf6ee","#f4ebdd"],ink:"#3a2f2a",mute:"#7a6a5e",a:"#b5577c",b:"#5d7fa8",e:"#e8dccb",p:"#efc3d2"}};
+let design="pink";try{design=localStorage.getItem("alkitabDesign")||"pink"}catch(e){}if(!DS[design])design="pink";
+function wrapText(g,txt,x,y,maxW,lh,maxLines){const words=String(txt).split(" ");let line="",n=0;for(let i=0;i<words.length;i++){const t=line?line+" "+words[i]:words[i];if(g.measureText(t).width>maxW&&line){g.fillText(line,x,y);y+=lh;n++;line=words[i];if(maxLines&&n>=maxLines-1){/* last line */}}else line=t}if(line){g.fillText(line,x,y);y+=lh}return y}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function miniGrid(g,c,x,y,w){const cell=w/31;for(let m=0;m<12;m++)for(let d=1;d<=S[m].length;d++){const s=status(m,d);g.fillStyle=s==="f"?c.a:s==="p"?c.p:c.e;rr(g,x+(d-1)*cell+1,y+m*cell+1,cell-3,cell-3,3);g.fill()}return y+12*cell}
+function cardContent(sel){
+  const x=X(),a=achState();
+  if(sel.t==="invite")return{kick:x.kicker,big:x.inviteBig,sub:x.inviteSub,foot:x.inviteFoot,url:true};
+  if(sel.t==="mile"){const t={"100":[x.m100,x.m100s],half:[x.mHalf,x.mHalfs],all:[x.mAll,x.mAlls]}[sel.v];return{kick:x.newBadge.replace("!","").toUpperCase(),big:t[0],sub:t[1],medal:"★",grid:true,stat:x.statLine(a.full,streakNow())}}
+  if(sel.t==="month")return{kick:x.monthDone.toUpperCase(),big:MON[sel.v]+" 2027",sub:x.ofDays(a.full),medal:"★",grid:true,stat:x.statLine(a.full,streakNow())};
+  if(sel.t==="book")return{kick:x.bookDone.toUpperCase(),big:BK[sel.v],sub:x.statLine(a.full,streakNow()),medal:"★",grid:true};
+  let m=sel.m,d=sel.d;if(m===undefined){if(inYear){m=tM;d=tD}else{m=0;d=1;for(let mm=11;mm>=0&&m===0&&d===1;mm--)for(let dd=S[mm].length;dd>=1;dd--)if(status(mm,dd)==="f"){m=mm;d=dd;break}}}
+  const r=reading(m,d);
+  return{kick:x.kicker,big:x.dayDone(doy(m,d)),sub:WD[new Date(2027,m,d).getDay()]+", "+d+" "+MON[m]+" 2027",list:K.filter(k=>r[k]).map(k=>[LBL[k],r[k],has(m,d,k)]),grid:true,stat:x.statLine(a.full,streakNow())};
+}
+async function drawCard(cv,sel){
+  try{await Promise.all([document.fonts.load("700 80px Literata"),document.fonts.load("600 40px Figtree"),document.fonts.load("400 40px Figtree")])}catch(e){}
+  const c=DS[design],W=1080,H=1920;cv.width=W;cv.height=H;const g=cv.getContext("2d"),k=cardContent(sel);
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c.bg[0]);gr.addColorStop(1,c.bg[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.globalAlpha=.35;g.fillStyle=c.p;g.beginPath();g.arc(W-60,180,260,0,7);g.fill();g.fillStyle=c.e;g.beginPath();g.arc(80,H-120,220,0,7);g.fill();g.globalAlpha=1;
+  const X0=96,MW=W-2*X0;let y=250;
+  g.fillStyle=c.b;g.font="700 36px Figtree, sans-serif";g.textBaseline="alphabetic";g.fillText(k.kick,X0,y);y+=40;
+  g.fillStyle=c.a;g.fillRect(X0,y,120,8);y+=110;
+  if(k.medal){g.fillStyle=c.b;g.beginPath();g.arc(X0+90,y+40,90,0,7);g.fill();g.fillStyle="#fff";g.font="700 110px Literata, Georgia, serif";g.textAlign="center";g.fillText(k.medal,X0+90,y+78);g.textAlign="left";y+=230}
+  g.fillStyle=c.ink;g.font="700 112px Literata, Georgia, serif";y=wrapText(g,k.big,X0,y,MW,124);y+=10;
+  g.fillStyle=c.mute;g.font="500 46px Figtree, sans-serif";y=wrapText(g,k.sub,X0,y,MW,62);y+=40;
+  if(k.list){k.list.forEach(([lb,tx,on])=>{rr(g,X0,y,MW,128,24);g.fillStyle="rgba(255,255,255,.55)";if(design==="night")g.fillStyle="rgba(255,255,255,.06)";g.fill();
+      g.fillStyle=on?c.a:c.e;rr(g,X0+30,y+39,50,50,12);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(X0+42,y+64);g.lineTo(X0+53,y+76);g.lineTo(X0+70,y+52);g.stroke()}
+      g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.fillText(lb,X0+110,y+52);g.fillStyle=c.ink;g.font="700 44px Figtree, sans-serif";g.fillText(tx.length>34?tx.slice(0,33)+"…":tx,X0+110,y+102);y+=146});y+=20}
+  if(k.grid&&y<H-640){y=Math.max(y,H-700);y=miniGrid(g,c,X0,y,MW)+30}
+  if(k.stat){g.fillStyle=c.ink;g.font="600 40px Figtree, sans-serif";g.fillText(k.stat,X0,y+20);y+=60}
+  if(k.url){y=Math.max(y+40,H-520);g.fillStyle=c.ink;g.font="500 44px Figtree, sans-serif";y=wrapText(g,k.foot,X0,y,MW,60);rr(g,X0,y,MW,120,60);g.fillStyle=c.a;g.fill();g.fillStyle="#fff";g.font="700 38px Figtree, sans-serif";g.textAlign="center";g.fillText(APPURL,W/2,y+74);g.textAlign="left"}
+  g.fillStyle=c.mute;g.font="600 34px Figtree, sans-serif";g.textAlign="center";g.fillText(k.url?(L==="id"?"Gratis · Baca Alkitab 2027":"Free · Bible Reading 2027"):APPURL,W/2,H-110);g.textAlign="left";
+}
+async function shareCanvas(cv,name,btn){
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob)return;
+  const file=new File([blob],name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:X().shareTxt+" https://"+APPURL+"/"});return}catch(e){if(e&&e.name==="AbortError")return}}
+  saveCanvas(cv,name,btn);
+}
+function saveCanvas(cv,name,btn){cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn){const o=btn.textContent;btn.textContent=X().saved;setTimeout(()=>btn.textContent=o,2000)}},"image/png")}
+function openStory(sel,head){
+  const x=X(),a=achState();
+  const opts=[["day",x.cToday],["invite",x.cInvite]];
+  const lb=lastBadge&&lastBadge.t!=="mile"?lastBadge:null;if(lb||sel.t==="book"||sel.t==="month")opts.push(["badge",x.cBadge]);
+  if(a.miles.length||sel.t==="mile")opts.push(["mile",x.cMile]);
+  let cur=sel.t==="book"||sel.t==="month"?"badge":sel.t;
+  sheet(`${head?`<h3>🎉 ${esc(head)}</h3>`:`<h3>${x.story}</h3>`}
+  <div class="pick"><span>${x.content}</span><div class="chips" id="cPick">${opts.map(([v,l])=>`<button class="chip" data-c="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join("")}</div></div>
+  <div class="pick"><span>${x.design}</span><div class="chips" id="dPick">${Object.keys(DS).map(v=>`<button class="chip" data-d="${v}" aria-pressed="${v===design}"><i style="background:linear-gradient(${DS[v].bg[0]},${DS[v].b})"></i>${x.dsg[v]}</button>`).join("")}</div></div>
+  <div class="prev"><canvas id="card" aria-label="${x.preview}"></canvas></div>
+  <div class="shb"><button class="btn pri" id="cShare">${x.share}</button><button class="btn" id="cSave">${x.saveImg}</button></div>`);
+  const cv=$("card");
+  const selFor=v=>v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
+  const redraw=()=>drawCard(cv,selFor(cur));redraw();
+  $("cPick").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;$("cPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
+  $("dPick").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;design=b.dataset.d;try{localStorage.setItem("alkitabDesign",design)}catch(_){ }$("dPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
+  const fn=()=>"alkitab2027-"+cur+".png";
+  $("cShare").onclick=e=>shareCanvas(cv,fn(),e.currentTarget);$("cSave").onclick=e=>saveCanvas(cv,fn(),e.currentTarget);
+}
+/* ---------- Sertifikat ---------- */
+function certName(){try{return localStorage.getItem("alkitabCertName")||""}catch(e){return""}}
+async function drawCert(cv,name){
+  try{await Promise.all([document.fonts.load("700 80px Literata"),document.fonts.load("600 40px Figtree")])}catch(e){}
+  const x=X(),W=2000,H=1414;cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  g.fillStyle="#fffdf9";g.fillRect(0,0,W,H);
+  g.strokeStyle="#4f7db5";g.lineWidth=14;g.strokeRect(50,50,W-100,H-100);g.strokeStyle="#e07fa3";g.lineWidth=4;g.strokeRect(84,84,W-168,H-168);
+  g.fillStyle="#fde9f0";g.beginPath();g.arc(W/2,250,96,0,7);g.fill();g.fillStyle="#e07fa3";g.font="700 110px Literata, Georgia, serif";g.textAlign="center";g.fillText("✝",W/2,290);
+  g.fillStyle="#4f7db5";g.font="700 42px Figtree, sans-serif";g.fillText(x.certT.toUpperCase(),W/2,440);
+  g.fillStyle="#263042";g.font="700 110px Literata, Georgia, serif";g.fillText(x.certH,W/2,580);
+  g.fillStyle="#66708a";g.font="500 44px Figtree, sans-serif";g.fillText(x.certTo,W/2,690);
+  g.fillStyle="#263042";g.font="700 96px Literata, Georgia, serif";g.fillText(name||"…",W/2,820);
+  g.strokeStyle="#f5bccf";g.lineWidth=4;g.beginPath();g.moveTo(W/2-520,860);g.lineTo(W/2+520,860);g.stroke();
+  g.fillStyle="#45506a";g.font="500 44px Figtree, sans-serif";wrapText2(g,x.certBody,W/2,950,1400,62);
+  const dt=new Date();g.fillStyle="#66708a";g.font="600 36px Figtree, sans-serif";g.fillText(dt.getDate()+" "+MON[dt.getMonth()]+" "+dt.getFullYear()+"  ·  "+APPURL,W/2,H-170);
+  g.textAlign="left";
+}
+function wrapText2(g,txt,cx,y,maxW,lh){const words=txt.split(" ");let line="";for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,cx,y);y+=lh;line=w}else line=t}if(line)g.fillText(line,cx,y)}
+function openCert(){
+  const x=X(),a=achState(),ok=a.full>=365;
+  const def=certName()||nick[me]||names[me]||"";
+  sheet(`<h3>📜 ${x.cert}</h3>${ok?"":`<p class="shs">${x.certLocked(a.full)}</p>`}
+  <label class="frm"><span class="shs">${x.certName}</span><input id="certNm" maxlength="40" value="${esc(def)}"></label>
+  <div class="prev land ${ok?"":"lock"}"><canvas id="certCv" aria-label="${x.preview}"></canvas></div>
+  ${ok?`<div class="shb"><button class="btn pri" id="certShare">${x.share}</button><button class="btn" id="certSave">${x.saveImg}</button></div>`:""}`);
+  const cv=$("certCv"),inp=$("certNm");const re=()=>drawCert(cv,inp.value.trim());re();
+  inp.oninput=()=>{try{localStorage.setItem("alkitabCertName",inp.value.trim())}catch(e){}re()};
+  if(ok){$("certShare").onclick=e=>shareCanvas(cv,"sertifikat-alkitab-2027.png",e.currentTarget);$("certSave").onclick=e=>saveCanvas(cv,"sertifikat-alkitab-2027.png",e.currentTarget)}
+}
+
 function goLbl(){$("goToday").textContent=inYear?T.goToday:(now.getFullYear()<2027?T.goJan:T.goStart)}goLbl();
 $("goToday").onclick=()=>inYear?show(tM,tD):show(0,1);
 render();
@@ -307,6 +513,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
 }
 </script>
 
+<div class="ov" id="ov" hidden></div><div class="toast" id="toast" hidden role="status"></div>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* Background music: "Amazing Grace" (tune NEW BRITAIN, public domain), played softly by the browser itself. */
