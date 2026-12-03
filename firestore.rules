@@ -1,25 +1,41 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Pengelola app (ganti dengan email Google pengelola saat publish di Firebase console)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ADMIN_EMAIL'
+        && request.auth.token.email_verified == true;
+    }
     match /progress/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
     match /berkat/{uid} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && (request.auth.uid == uid || isAdmin());
     }
-    // Reaksi 🙏 dan balasan berkat: satu dokumen per (berkat, orang)
     match /resp/{id} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null
         && request.resource.data.u == request.auth.uid
         && id == request.resource.data.o + '__' + request.resource.data.nk + '__' + request.auth.uid;
-      allow delete: if request.auth != null && resource.data.u == request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
     }
-    // Hari yang sudah dibaca (hanya untuk menghitung jumlah pembaca)
     match /seen/{uid} {
       allow read: if request.auth != null;
       allow write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Laporan berkat: satu laporan per (berkat, pelapor)
+    match /report/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.u == request.auth.uid
+        && id == request.resource.data.o + '__' + request.resource.data.nk + '__' + request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
+    }
+    // Hanya untuk mengecek apakah yang login adalah pengelola
+    match /admin/{doc} {
+      allow read: if isAdmin();
     }
   }
 }
