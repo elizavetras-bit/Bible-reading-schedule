@@ -303,42 +303,51 @@ if(auth)auth.onAuthStateChanged(async u=>{
 
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
-/* Soft background music, generated live in the browser (original, no recording, no copyright). */
+/* Background music: "Amazing Grace" (tune NEW BRITAIN, public domain), played softly by the browser itself. */
 (()=>{
   const btn=document.getElementById("mus");if(!btn)return;
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.hidden=true;return}
-  let ctx=null,master=null,timer=null,step=0,want=false;
+  let ctx=null,out=null,loop=null,timer=null,want=false;
   try{want=localStorage.getItem("alkitabMusic")==="1"}catch(e){}
   const hz=n=>440*Math.pow(2,(n-69)/12);
-  // gentle hymn-like progression in D major: D  A/C#  Bm  G  D/F#  G  Em  A
-  const CH=[[50,57,62,66],[49,57,61,64],[47,54,59,62],[43,55,59,62],[42,57,62,66],[43,55,59,64],[40,55,59,64],[45,57,61,64]];
-  const MEL=[74,73,71,69,69,67,66,64,  66,69,71,74,73,71,69,0];
+  const BEAT=0.95;
+  // melody in G, 3/4: [midi, beats] (0 = rest)
+  const MEL=[[62,1],
+    [67,2],[71,.5],[67,.5],[71,2],[69,1],[67,2],[64,1],[62,2],[62,1],
+    [67,2],[71,.5],[67,.5],[71,2],[69,1],[74,3],[74,2],[71,1],
+    [74,2],[71,.5],[67,.5],[71,2],[69,1],[67,2],[64,1],[62,2],[62,1],
+    [67,2],[71,.5],[67,.5],[71,2],[69,1],[67,3],[67,2],[0,1]];
+  // one chord per bar (after the pickup)
+  const G=[43,55,59,62],C=[48,55,60,64],D=[50,57,62,66],D7=[50,57,60,66];
+  const BARS=[G,G,C,G,G,D,D,D7,G,G,C,G,G,D,G,G];
   function build(){
-    ctx=new AC();master=ctx.createGain();master.gain.value=0;
+    ctx=new AC();out=ctx.createGain();out.gain.value=.9;
     const ir=ctx.createBuffer(2,ctx.sampleRate*3,ctx.sampleRate);
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
-    const rev=ctx.createConvolver();rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.55;const dry=ctx.createGain();dry.gain.value=.6;
-    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;
-    master.connect(lp);lp.connect(dry);lp.connect(rev);rev.connect(wet);dry.connect(ctx.destination);wet.connect(ctx.destination);
+    const rev=ctx.createConvolver();rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.5;const dry=ctx.createGain();dry.gain.value=.65;
+    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;
+    out.connect(lp);lp.connect(dry);lp.connect(rev);rev.connect(wet);dry.connect(ctx.destination);wet.connect(ctx.destination);
   }
-  function tone(f,t0,dur,vol,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;o.detune.value=(Math.random()-.5)*6;
-    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+Math.min(1.2,dur*.3));g.gain.setTargetAtTime(0,t0+dur*.7,dur*.25);
-    o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+2)}
-  function bar(){
-    const t0=ctx.currentTime+.05,B=4.2,ch=CH[step%CH.length];
-    ch.forEach((n,i)=>tone(hz(n),t0,B+1,i===0?.05:.035,"sine"));
-    ch.slice(1).forEach((n,i)=>tone(hz(n+12),t0+.35+i*.55,1.8,.018,"triangle"));
-    const m1=MEL[(step*2)%MEL.length],m2=MEL[(step*2+1)%MEL.length];
-    if(m1)tone(hz(m1),t0+.1,2,.03,"sine");if(m2)tone(hz(m2),t0+B/2,2,.03,"sine");
-    step++;
+  function tone(dest,f,t0,dur,vol,type,att){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;o.detune.value=(Math.random()-.5)*5;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.setTargetAtTime(0,t0+Math.max(att,dur*.75),Math.max(.15,dur*.3));
+    o.connect(g);g.connect(dest);o.start(t0);o.stop(t0+dur+2.5)}
+  function playOnce(){
+    const lg=ctx.createGain();lg.gain.value=0;lg.connect(out);lg.gain.setTargetAtTime(1,ctx.currentTime,.8);
+    const t0=ctx.currentTime+.1;let t=t0;
+    MEL.forEach(([n,b])=>{const d=b*BEAT;if(n){tone(lg,hz(n),t,d,.06,"triangle",.04);tone(lg,hz(n+12),t,d,.012,"sine",.04)}t+=d});
+    const bar0=t0+BEAT;
+    BARS.forEach((ch,i)=>{const bt=bar0+i*3*BEAT;ch.forEach((n,j)=>tone(lg,hz(n),bt,3*BEAT+.4,j===0?.045:.022,"sine",.5));
+      [1,2].forEach(k=>tone(lg,hz(ch[1]+12),bt+k*BEAT,BEAT*.9,.01,"sine",.05))});
+    const len=t-t0+2*BEAT;
+    loop=lg;timer=setTimeout(()=>{timer=null;if(want&&!document.hidden)playOnce()},len*1000);
   }
-  function start(){if(!ctx)build();ctx.resume();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,1.2);if(!timer){bar();timer=setInterval(bar,4200)}}
-  function stop(){if(!ctx)return;master.gain.setTargetAtTime(0,ctx.currentTime,.4);clearInterval(timer);timer=null;setTimeout(()=>{if(!timer)ctx.suspend()},1500)}
+  function start(){if(!ctx)build();ctx.resume();if(!timer)playOnce()}
+  function stop(){if(timer){clearTimeout(timer);timer=null}if(loop&&ctx){const l=loop;l.gain.setTargetAtTime(0,ctx.currentTime,.3);setTimeout(()=>{try{l.disconnect()}catch(_){}},1500);loop=null}}
   function set(on){want=on;btn.setAttribute("aria-pressed",on);try{localStorage.setItem("alkitabMusic",on?"1":"0")}catch(e){}on?start():stop()}
   btn.setAttribute("aria-pressed",want);
   btn.addEventListener("click",()=>set(!want));
-  if(want){const first=()=>{removeEventListener("pointerdown",first,true);if(want&&!timer)start()};addEventListener("pointerdown",first,true)}
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(timer)stop()}else if(want&&ctx)start()});
+  if(want){const first=e=>{removeEventListener("pointerdown",first,true);if(e.target.closest&&e.target.closest("#mus"))return;if(want&&!timer)start()};addEventListener("pointerdown",first,true)}
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(want&&ctx)start()});
 })();
 </script>
 </body></html>
