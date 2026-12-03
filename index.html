@@ -692,9 +692,23 @@ function subReports(u){if(unsubP){unsubP();unsubP=null}REP={};owner=false;drawAd
   db.doc("admin/check").get().then(()=>{owner=true;drawDays();drawAdmin()}).catch(()=>{owner=false});
 }
 function drawAdmin(){let b=$("admBtn");const ids=Object.keys(REP);
-  if(!owner){if(b)b.remove();return}
+  if(!owner){if(b)b.remove();const k=$("bkpBtn");if(k)k.remove();return}
   if(!b){b=document.createElement("button");b.id="admBtn";b.className="btn alt";$("acct").appendChild(b);b.onclick=openAdmin}
-  b.textContent="⚑ "+T.adm(ids.length);}
+  b.textContent="⚑ "+T.adm(ids.length);
+  if(!$("bkpBtn")){const k=document.createElement("button");k.id="bkpBtn";k.className="btn alt";k.textContent="⬇ "+(L==="id"?"Backup data":"Back up data");$("acct").appendChild(k);k.onclick=()=>doBackup(false)}
+  autoBackup();}
+async function doBackup(auto){
+  const out={app:"Baca Alkitab 2027",url:"https://"+APPURL+"/",at:new Date().toISOString(),collections:{}};
+  for(const c of ["progress","berkat","resp","seen","report"]){try{const s=await db.collection(c).get();out.collections[c]={};s.docs.forEach(d=>out.collections[c][d.id]=d.data())}catch(e){out.collections[c]={error:(e&&e.code)||"error"}}}
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download="backup-alkitab-2027-"+out.at.slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  try{localStorage.setItem("alkitabBackupAt",String(Date.now()))}catch(e){}
+  const n=Object.values(out.collections).reduce((s,c)=>s+(c.error?0:Object.keys(c).length),0);
+  toastMsg((L==="id"?(auto?"Backup otomatis tersimpan":"Backup tersimpan"):(auto?"Automatic backup saved":"Backup saved"))+" ("+n+" "+(L==="id"?"dokumen":"documents")+")");
+}
+let autoDone=false;
+function autoBackup(){if(autoDone||!owner)return;autoDone=true;let last=0;try{last=+localStorage.getItem("alkitabBackupAt")||0}catch(e){}if(Date.now()-last>7*864e5)setTimeout(()=>{if(owner)doBackup(true)},6000)}
+function toastMsg(msg){const t=$("toast");t.innerHTML=`<span>✅ ${esc(msg)}</span><button class="tx" aria-label="OK">×</button>`;t.hidden=false;t.querySelector(".tx").onclick=()=>t.hidden=true;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,6000)}
 function noteText(id){const i=id.indexOf("__"),u=id.slice(0,i),nk=id.slice(i+2);return{u,nk,n:(notes[u]||{})[nk]}}
 function openAdmin(){const ids=Object.keys(REP).sort((a,b)=>repList(b).length-repList(a).length);
   sheet(`<h3>${T.admT}</h3>`+(ids.length?ids.map(id=>{const{u,nk,n}=noteText(id),l=repList(id),kk=nk.split("-")[0];const why=[...new Set(l.map(r=>T.rWhys[r.why]||""))].join(", ");
