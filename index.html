@@ -140,6 +140,17 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .toast span{flex:1;font-weight:600}
 .toast .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .toast .tx{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;width:36px;height:36px}
+.rx{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.pray,.rbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:600 13px Figtree,sans-serif;padding:4px 10px;min-height:32px;cursor:pointer}
+.pray[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 22%,var(--card));border-color:var(--gold)}
+.pnames{font-size:12px;color:var(--mute)}
+.reps{margin:6px 0 0 14px;border-left:2px solid var(--rose);padding-left:10px}
+.rep{padding:4px 0}.rep b{font-size:13px}.rep p{margin:1px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rfrm{display:flex;gap:6px;margin-top:6px}
+.rfrm input{flex:1;font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.rfrm .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.cnt{font-size:13px;color:var(--mute);margin-left:10px}
+#stR[hidden]{display:none}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -156,6 +167,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
     <div class="stat"><b id="sDays">0</b><span id="tDays">hari tuntas dari 365</span></div>
     <div class="stat"><b id="sPct">0%</b><span id="tPct">bacaan dicentang</span></div>
     <div class="stat"><b id="sStreak">0</b><span id="tStreak">hari berturut-turut</span></div>
+    <div class="stat" id="stR" hidden><b id="sRead">0</b><span id="tRead">pembaca hari ini</span></div>
   </div>
   <div class="grid" id="year"></div>
   <div class="legend"><span><i style="background:var(--wine)"></i><em id="tLd">Tuntas</em></span><span><i style="background:var(--rose)"></i><em id="tLp">Sebagian</em></span><span><i style="background:var(--empty)"></i><em id="tLn">Belum</em></span><span><i style="outline:2px solid var(--gold);background:transparent"></i><em id="tLt">Hari ini</em></span><span class="sync" id="sync"></span></div>
@@ -184,19 +196,19 @@ const TX={
 id:{title:"Baca Alkitab 2027",sub:"Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.",days:"hari tuntas dari 365",pct:"bacaan dicentang",streak:"hari berturut-turut",ld:"Tuntas",lp:"Sebagian",ln:"Belum",lt:"Hari ini",goToday:"Ke hari ini",goJan:"Ke 1 Januari",goStart:"Ke awal",
 n1:"Mazmur dibaca 5 pasal sehari (tanggal 1: pasal 1–5, tanggal 30: 146–150). Tanggal 31 tidak ada Mazmur. Amsal mengikuti tanggal (tanggal 5 = Amsal 5). Di bulan 30 hari, Amsal 31 digabung ke tanggal 30.",
 n2:"2027 bukan tahun kabisat, jadi bacaan 29 Februari digabung ke 28 Februari. Hari itu juga menuntaskan Mazmur 136–150 dan Amsal 28–31.",
-minfo:(f,n)=>f+" dari "+n+" hari tuntas",none:"Tidak ada hari ini",someone:"Seseorang",bkLogin:"Berkat: masuk untuk melihat",bk:"Berkat",tg:"Gabung grup Telegram",tgS:"Untuk pengingat baca Alkitab setiap hari",read:"Baca (TB) ›",you:" (kamu)",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",empty:"Belum ada berkat untuk hari ini. Jadilah yang pertama.",name:"Nama kamu",nameReq:"Isi nama dulu",ph:"Berkat apa yang kamu terima dari pasal ini?",send:"Kirim berkat",sending:"Mengirim…",fail:"Gagal, coba lagi",ro:"Masuk dengan Google di bagian atas untuk membaca dan menulis berkat.",saving:"Menyimpan…",saved:"Tersimpan",local:"Tersimpan di perangkat ini",acctSaved:"Tersimpan di akun",offline:"Mode offline: centang tersimpan di HP ini saja.",signed:"Masuk sebagai",logout:"Keluar",login:"Masuk dengan Google",why:"supaya centang tersimpan dan bisa berbagi berkat",dbErr:"Database belum siap: ",
+minfo:(f,n)=>f+" dari "+n+" hari tuntas",none:"Tidak ada hari ini",someone:"Seseorang",bkLogin:"Berkat: masuk untuk melihat",bk:"Berkat",tg:"Gabung grup Telegram",reply:"Balas",rph:"Tulis balasan…",rsend:"Kirim",readers:c=>"👥 "+c+" sudah baca",tRead:"pembaca hari ini",prayBy:"Didoakan oleh: ",prayL:"Doakan",tgS:"Untuk pengingat baca Alkitab setiap hari",read:"Baca (TB) ›",you:" (kamu)",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",empty:"Belum ada berkat untuk hari ini. Jadilah yang pertama.",name:"Nama kamu",nameReq:"Isi nama dulu",ph:"Berkat apa yang kamu terima dari pasal ini?",send:"Kirim berkat",sending:"Mengirim…",fail:"Gagal, coba lagi",ro:"Masuk dengan Google di bagian atas untuk membaca dan menulis berkat.",saving:"Menyimpan…",saved:"Tersimpan",local:"Tersimpan di perangkat ini",acctSaved:"Tersimpan di akun",offline:"Mode offline: centang tersimpan di HP ini saja.",signed:"Masuk sebagai",logout:"Keluar",login:"Masuk dengan Google",why:"supaya centang tersimpan dan bisa berbagi berkat",dbErr:"Database belum siap: ",
 eDomain:"Login belum diizinkan untuk alamat ini. Pemilik perlu menambahkan domain ini di Firebase (Authentication, Settings, Authorized domains).",eOff:"Login Google belum diaktifkan di Firebase.",eNet:"Koneksi internet bermasalah. Coba lagi.",eFail:c=>"Login gagal ("+c+"). Coba lagi.",
 mon:["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],ms:["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],wd:["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],lbl:{pb:"Perjanjian Baru",pl:"Perjanjian Lama",mz:"Mazmur",am:"Amsal"}},
 en:{title:"Bible Reading 2027",sub:"New Testament, Old Testament, Psalms and Proverbs every day. Tap a box to mark it, then share the blessing you received.",days:"days complete of 365",pct:"readings checked",streak:"day streak",ld:"Done",lp:"Partly",ln:"Not yet",lt:"Today",goToday:"Go to today",goJan:"Go to January 1",goStart:"Go to start",
 n1:"Psalms: 5 chapters a day (day 1: chapters 1–5, day 30: 146–150). No Psalms on the 31st. Proverbs follows the date (day 5 = Proverbs 5). In 30-day months, Proverbs 31 is added to the 30th.",
 n2:"2027 is not a leap year, so the February 29 reading is merged into February 28. That day also finishes Psalms 136–150 and Proverbs 28–31.",
-minfo:(f,n)=>f+" of "+n+" days complete",none:"None today",someone:"Someone",bkLogin:"Blessings: sign in to view",bk:"Blessings",tg:"Join our Telegram group",tgS:"For daily Bible reading reminders",read:"Read (NIV) ›",you:" (you)",del:"Delete",delOk:"Tap again to delete",empty:"No blessings for this day yet. Be the first.",name:"Your name",nameReq:"Enter your name first",ph:"What blessing did you receive from this passage?",send:"Share blessing",sending:"Sending…",fail:"Failed, try again",ro:"Sign in with Google at the top to read and write blessings.",saving:"Saving…",saved:"Saved",local:"Saved on this device",acctSaved:"Saved to your account",offline:"Offline mode: checks are saved on this device only.",signed:"Signed in as",logout:"Sign out",login:"Sign in with Google",why:"to save your progress and share blessings",dbErr:"Database not ready: ",
+minfo:(f,n)=>f+" of "+n+" days complete",none:"None today",someone:"Someone",bkLogin:"Blessings: sign in to view",bk:"Blessings",tg:"Join our Telegram group",reply:"Reply",rph:"Write a reply…",rsend:"Send",readers:c=>"👥 "+c+" read this",tRead:"readers today",prayBy:"Prayed by: ",prayL:"Pray",tgS:"For daily Bible reading reminders",read:"Read (NIV) ›",you:" (you)",del:"Delete",delOk:"Tap again to delete",empty:"No blessings for this day yet. Be the first.",name:"Your name",nameReq:"Enter your name first",ph:"What blessing did you receive from this passage?",send:"Share blessing",sending:"Sending…",fail:"Failed, try again",ro:"Sign in with Google at the top to read and write blessings.",saving:"Saving…",saved:"Saved",local:"Saved on this device",acctSaved:"Saved to your account",offline:"Offline mode: checks are saved on this device only.",signed:"Signed in as",logout:"Sign out",login:"Sign in with Google",why:"to save your progress and share blessings",dbErr:"Database not ready: ",
 eDomain:"Sign-in is not allowed on this address yet. The owner must add this domain in Firebase (Authentication, Settings, Authorized domains).",eOff:"Google sign-in is not enabled in Firebase.",eNet:"Network problem. Please try again.",eFail:c=>"Sign-in failed ("+c+"). Please try again.",
 mon:["January","February","March","April","May","June","July","August","September","October","November","December"],ms:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],lbl:{pb:"New Testament",pl:"Old Testament",mz:"Psalms",am:"Proverbs"}}};
 let T;
 function setLang(l){L=l;T=TX[L];BK=BKS[L];MON=T.mon;MS=T.ms;WD=T.wd;LBL=T.lbl;document.documentElement.lang=L;document.title=T.title;
   const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
-  s("tTitle",T.title);s("tTg",T.tg);s("tTgS",T.tgS);s("tSub",T.sub);s("tDays",T.days);s("tPct",T.pct);s("tStreak",T.streak);s("tLd",T.ld);s("tLp",T.lp);s("tLn",T.ln);s("tLt",T.lt);s("tN1",T.n1);s("tN2",T.n2);
+  s("tTitle",T.title);s("tTg",T.tg);s("tTgS",T.tgS);s("tSub",T.sub);s("tDays",T.days);s("tPct",T.pct);s("tStreak",T.streak);s("tRead",T.tRead);s("tLd",T.ld);s("tLp",T.lp);s("tLn",T.ln);s("tLt",T.lt);s("tN1",T.n1);s("tN2",T.n2);
   {const ml=document.getElementById("musL");if(ml)ml.textContent=L==="id"?"Musik":"Music";const mb=document.getElementById("mus");if(mb)mb.setAttribute("aria-label",L==="id"?"Musik latar nyala/mati":"Background music on/off")}
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));}
 setLang(L);
@@ -241,7 +253,7 @@ function drawTabs(){
   $("tabs").innerHTML=MON.map((n,m)=>{let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});return`<button class="tab" role="tab" aria-selected="${m===cur}" data-m="${m}">${MS[m]}<small>${f}/${S[m].length}</small></button>`}).join("");
 }
 function drawDays(){
-  keep={};document.querySelectorAll(".frm textarea,.frm select,#nm").forEach(el=>{if(el.value)keep[el.id]=el.value});focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".frm")?document.activeElement.id:null;
+  keep={};document.querySelectorAll(".frm textarea,.frm select,#nm,.rfrm input").forEach(el=>{if(el.value)keep[el.id]=el.value});focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".frm,.rfrm")?document.activeElement.id:null;
   const m=cur;$("mTitle").textContent=MON[m]+" 2027";
   let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});
   $("mInfo").textContent=T.minfo(f,S[m].length);
@@ -259,9 +271,9 @@ function bkHtml(m,d){
   if(!shared)return"";
   if(!me)return`<div class="bk"><button class="bkbtn" data-login>${T.bkLogin}</button></div>`;
   const kk=key(m,d),list=dayNotes(kk),r=reading(m,d);
-  let h=`<div class="bk"><button class="bkbtn" data-bk="${kk}" aria-expanded="${open.has(kk)}">${T.bk} (${list.length}) ${open.has(kk)?"▴":"▾"}</button>`;
+  const rc=readCount(kk);let h=`<div class="bk"><button class="bkbtn" data-bk="${kk}" aria-expanded="${open.has(kk)}">${T.bk} (${list.length}) ${open.has(kk)?"▴":"▾"}</button>${rc?`<span class="cnt">${T.readers(rc)}</span>`:""}`;
   if(!open.has(kk))return h+"</div>";
-  h+=`<div class="bkp">`+(list.length?list.map(n=>`<div class="note"><b>${esc(who(n.u))}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}</div>`).join(""):`<div class="empty">${T.empty}</div>`);
+  h+=`<div class="bkp">`+(list.length?list.map(n=>`<div class="note"><b>${esc(who(n.u))}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${respHtml(n)}</div>`).join(""):`<div class="empty">${T.empty}</div>`);
   if(canW)h+=`<div class="frm">${nick[me]||names[me]?"":`<input id="nm" placeholder="${T.name}" maxlength="40">`}<select id="sel${kk}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="ta${kk}" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn" data-send="${kk}">${T.send}</button></div>`;
   else h+=`<div class="ro">${T.ro}</div>`;
   return h+"</div></div>";
@@ -276,10 +288,11 @@ function vidUrl(raw){const p=raw.split(";")[0],i=p.indexOf(" "),b=p.slice(0,i),c
 function passUrl(raw){const parts=raw.split(";").map(p=>{const i=p.indexOf(" ");return{b:p.slice(0,i),r:p.slice(i+1).replace(/[ab]/g,"")}});
   if(L==="id")return"https://alkitab.sabda.org/passage.php?version=tb&passage="+encodeURIComponent(parts.map(x=>SAB[x.b]+" "+x.r).join(";"));
   return"https://www.biblegateway.com/passage/?version=NIV&search="+encodeURIComponent(parts.map(x=>BKS.en[x.b]+" "+x.r).join("; "));}
-function render(){drawYear();stats();drawTabs();drawDays();drawAch()}
+function render(){drawYear();stats();drawTabs();drawDays();drawAch();drawReaders()}
 let db=null,ref2=null,timer=null;
 function save(){
   try{localStorage.setItem("alkitab2027",JSON.stringify(st))}catch(e){}
+  if(typeof saveSeen==="function")saveSeen();
   if(!ref2)return;clearTimeout(timer);$("sync").textContent=T.saving;
   timer=setTimeout(()=>{ref2.set({checks:st,at:Date.now()}).then(()=>{$("sync").textContent=T.saved}).catch(()=>{$("sync").textContent=T.local})},500);
 }
@@ -473,6 +486,46 @@ function openCert(){
   if(ok){$("certShare").onclick=e=>shareCanvas(cv,"sertifikat-alkitab-2027.png",e.currentTarget);$("certSave").onclick=e=>saveCanvas(cv,"sertifikat-alkitab-2027.png",e.currentTarget)}
 }
 
+/* ==== Reaksi 🙏, balasan berkat, jumlah pembaca ==== */
+let RESP={},SEEN={},respOn=true,seenOn=true;const ropen=new Set();
+function respList(id){return RESP[id]||[]}
+function respHtml(n){
+  if(!me||!respOn)return"";
+  const id=n.u+"__"+n.nk,l=respList(id),pr=l.filter(x=>x.pray),mine=l.find(x=>x.u===me);
+  const reps=[];l.forEach(x=>{const r=x.r&&typeof x.r==="object"?x.r:{};for(const ts in r){const v=r[ts];if(v&&typeof v.t==="string")reps.push({u:x.u,ts,t:v.t,at:+v.at||0})}});reps.sort((a,b)=>a.at-b.at);
+  const pn=pr.map(x=>x.u===me?(L==="id"?"kamu":"you"):who(x.u));
+  let h=`<div class="rx"><button class="pray" data-pray="${esc(id)}" aria-pressed="${!!(mine&&mine.pray)}" aria-label="${T.prayL}" title="${pn.length?esc(T.prayBy+pn.join(", ")):T.prayL}">🙏${pr.length?" "+pr.length:""}</button><button class="rbtn" data-rep="${esc(id)}">${T.reply}${reps.length?" ("+reps.length+")":""}</button>${pn.length?`<span class="pnames">${esc(pn.slice(0,3).join(", ")+(pn.length>3?" +"+(pn.length-3):""))}</span>`:""}</div>`;
+  if(reps.length)h+=`<div class="reps">`+reps.map(r=>`<div class="rep"><b>${esc(who(r.u))}${r.u===me?T.you:""}</b><p>${esc(r.t)}</p>${r.u===me?`<button class="del" data-rdel="${esc(id)}|${esc(r.ts)}">${T.del}</button>`:""}</div>`).join("")+`</div>`;
+  if(ropen.has(id))h+=`<div class="rfrm"><input id="ri${esc(id)}" maxlength="1000" placeholder="${T.rph}"><button class="btn" data-rsend="${esc(id)}">${T.rsend}</button></div>`;
+  return h;
+}
+async function writeResp(id,fn){
+  const i=id.lastIndexOf("__"),o=id.slice(0,i),nk=id.slice(i+2);
+  const cur=respList(id).find(x=>x.u===me)||{o,nk,u:me,pray:false,r:{}};
+  const nx={o,nk,u:me,nama:nick[me]||names[me]||"",pray:!!cur.pray,r:{...(cur.r||{})}};fn(nx);
+  const l=respList(id).filter(x=>x.u!==me);l.push(nx);RESP[id]=l;drawDays();
+  try{if(!nx.pray&&!Object.keys(nx.r).length)await db.doc("resp/"+id+"__"+me).delete();else await db.doc("resp/"+id+"__"+me).set(nx)}catch(e){RESP[id]=l.filter(x=>x!==nx).concat(cur.u?[cur]:[]);drawDays()}
+}
+document.addEventListener("click",e=>{
+  const pb=e.target.closest("[data-pray]");if(pb&&me){writeResp(pb.dataset.pray,x=>{x.pray=!x.pray});return}
+  const rb=e.target.closest("[data-rep]");if(rb){const id=rb.dataset.rep;ropen.has(id)?ropen.delete(id):ropen.add(id);drawDays();const inp=document.getElementById("ri"+id);if(inp)inp.focus();return}
+  const rs=e.target.closest("[data-rsend]");if(rs&&me){const id=rs.dataset.rsend,inp=document.getElementById("ri"+id),t=(inp.value||"").trim();if(!t){inp.focus();return}inp.value="";delete keep["ri"+id];ropen.delete(id);writeResp(id,x=>{x.r[Date.now()]={t:t.slice(0,1000),at:Date.now()}});return}
+  const rd=e.target.closest("[data-rdel]");if(rd&&me){if(!rd.dataset.ok){rd.dataset.ok=1;rd.textContent=T.delOk;return}const[id,ts]=rd.dataset.rdel.split("|");writeResp(id,x=>{delete x.r[ts]});return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest&&e.target.closest(".rfrm input")){const b=e.target.parentNode.querySelector("[data-rsend]");if(b)b.click()}});
+function readCount(kk){if(!me||!seenOn)return 0;let c=0;for(const u in SEEN)if(SEEN[u]&&SEEN[u][kk])c++;return c}
+function drawReaders(){const el=$("stR");if(!el)return;if(!me||!seenOn||!inYear){el.hidden=true;return}el.hidden=false;$("sRead").textContent=readCount(key(tM,tD))}
+let seenT=null;
+function saveSeen(){if(!me||!db||!seenOn)return;clearTimeout(seenT);const u=me;seenT=setTimeout(()=>{const d={};for(const k in st)if(st[k])d[k]=1;SEEN[u]=d;drawReaders();db.doc("seen/"+u).set({d,at:Date.now()}).catch(()=>{})},800)}
+let unsubR=null,unsubS=null;
+function subSocial(u){
+  if(unsubR){unsubR();unsubR=null}if(unsubS){unsubS();unsubS=null}
+  RESP={};SEEN={};if(!u){drawReaders();return}
+  respOn=true;seenOn=true;
+  unsubR=db.collection("resp").onSnapshot(s=>{const R={};s.docs.forEach(d=>{const x=d.data()||{};if(typeof x.o!=="string"||typeof x.nk!=="string"||typeof x.u!=="string")return;if(typeof x.nama==="string"&&x.nama&&!nick[x.u])nick[x.u]=x.nama.slice(0,40);(R[x.o+"__"+x.nk]=R[x.o+"__"+x.nk]||[]).push(x)});RESP=R;drawDays()},()=>{respOn=false;drawDays()});
+  unsubS=db.collection("seen").onSnapshot(s=>{const S2={};s.docs.forEach(d=>{const x=d.data()||{};if(x.d&&typeof x.d==="object")S2[d.id]=x.d});SEEN=S2;drawReaders();drawDays()},()=>{seenOn=false;drawReaders();drawDays()});
+}
+
 function goLbl(){$("goToday").textContent=inYear?T.goToday:(now.getFullYear()<2027?T.goJan:T.goStart)}goLbl();
 $("goToday").onclick=()=>inYear?show(tM,tD):show(0,1);
 render();
@@ -498,9 +551,9 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login(
 acct(null);
 if(auth)auth.onAuthStateChanged(async u=>{
   acct(u);if(unsub){unsub();unsub=null}
-  if(!u){me=null;ref2=null;canW=false;notes={};drawDays();$("sync").textContent=T.local;return}
+  if(!u){me=null;ref2=null;canW=false;notes={};subSocial(null);drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
-  if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);drawDays();
+  if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);subSocial(u);drawDays();
   unsub=db.collection("berkat").onSnapshot(snap=>{const nn={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40)});notes=nn;drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
