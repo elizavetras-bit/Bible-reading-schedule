@@ -151,6 +151,30 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .rfrm .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .cnt{font-size:13px;color:var(--mute);margin-left:10px}
 #stR[hidden]{display:none}
+.wk{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin:18px 0 0}
+.wkh{display:flex;align-items:center;gap:10px}
+.wkh>div{flex:1;text-align:center}.wkh b{display:block;font:700 18px Literata,Georgia,serif}.wkh small{color:var(--mute);font-size:13px}
+.wnav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.wnav:disabled{opacity:.3;cursor:default}
+.wkb{display:grid;gap:12px;margin-top:10px}
+@media(min-width:700px){.wkb{grid-template-columns:2fr 1fr;align-items:end}}
+.wkb small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.wref{display:block;font:700 22px/1.2 Literata,Georgia,serif;color:var(--wine);text-decoration:none;margin-top:2px}
+.wv p{margin:4px 0 6px}
+.lk2{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center}
+.lk2 a{font-size:14px;font-weight:600;color:var(--wine)}
+.hf{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer;min-height:36px;padding:0}
+.hf .bx{width:20px;height:20px;border:2px solid var(--mute);border-radius:5px;display:grid;place-items:center}
+.hf[aria-pressed=true] .bx{background:var(--wine);border-color:var(--wine)}
+.hf[aria-pressed=true] .bx::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.wq .btn{margin-top:6px;width:100%}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--card)}
+.q legend{font-weight:600;padding:0 4px}
+.q.ok{border-color:var(--wine)}.q.no{border-color:var(--gold)}
+.opt{display:flex;gap:10px;align-items:center;padding:8px 4px;min-height:40px;cursor:pointer;border-radius:8px}
+.opt input{width:20px;height:20px;accent-color:var(--wine);flex:0 0 auto}
+.q.ok .opt.right,.q.no .opt.right{background:color-mix(in srgb,var(--wine) 12%,transparent);font-weight:600}
+.qres{font-weight:700;font-size:17px;min-height:1.4em;margin:6px 0 10px}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -177,6 +201,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 <div class="tabs"><div class="wrap"><div class="tabrow" id="tabs" role="tablist"></div></div></div>
 
 <main class="wrap">
+  <section class="wk" id="wk" aria-label="Minggu ini"></section>
   <div class="mhead"><h2 id="mTitle">Januari 2027</h2><span id="mInfo"></span><button class="btn" id="goToday">Ke hari ini</button></div>
   <div id="days"></div>
   <div class="notes">
@@ -288,7 +313,7 @@ function vidUrl(raw){const p=raw.split(";")[0],i=p.indexOf(" "),b=p.slice(0,i),c
 function passUrl(raw){const parts=raw.split(";").map(p=>{const i=p.indexOf(" ");return{b:p.slice(0,i),r:p.slice(i+1).replace(/[ab]/g,"")}});
   if(L==="id")return"https://alkitab.sabda.org/passage.php?version=tb&passage="+encodeURIComponent(parts.map(x=>SAB[x.b]+" "+x.r).join(";"));
   return"https://www.biblegateway.com/passage/?version=NIV&search="+encodeURIComponent(parts.map(x=>BKS.en[x.b]+" "+x.r).join("; "));}
-function render(){drawYear();stats();drawTabs();drawDays();drawAch();drawReaders()}
+function render(){drawYear();stats();drawTabs();drawDays();drawAch();drawReaders();drawWeek()}
 let db=null,ref2=null,timer=null;
 function save(){
   try{localStorage.setItem("alkitab2027",JSON.stringify(st))}catch(e){}
@@ -525,6 +550,251 @@ function subSocial(u){
   unsubR=db.collection("resp").onSnapshot(s=>{const R={};s.docs.forEach(d=>{const x=d.data()||{};if(typeof x.o!=="string"||typeof x.nk!=="string"||typeof x.u!=="string")return;if(typeof x.nama==="string"&&x.nama&&!nick[x.u])nick[x.u]=x.nama.slice(0,40);(R[x.o+"__"+x.nk]=R[x.o+"__"+x.nk]||[]).push(x)});RESP=R;drawDays()},()=>{respOn=false;drawDays()});
   unsubS=db.collection("seen").onSnapshot(s=>{const S2={};s.docs.forEach(d=>{const x=d.data()||{};if(x.d&&typeof x.d==="object")S2[d.id]=x.d});SEEN=S2;drawReaders();drawDays()},()=>{seenOn=false;drawReaders();drawDays()});
 }
+/* ==== Ayat hafalan & kuis mingguan ====
+   Ayat: hanya referensi + ringkasan tema (bukan kutipan TB/NIV); teks dibuka lewat link.
+   Kuis: pertanyaan ditulis sendiri dari bacaan minggu itu. Opsi pertama = jawaban benar (diacak saat tampil). */
+const WK=[
+["MAT 6:33",0,"Utamakan Kerajaan Allah, maka yang lain akan ditambahkan","Put God's kingdom first, and the rest will be added",[
+ ["Pada hari ke berapa Allah beristirahat setelah mencipta?","On which day did God rest after creation?",["Hari ketujuh","Hari keenam","Hari ketiga"],["The seventh day","The sixth day","The third day"]],
+ ["Siapa yang disuruh Allah membuat bahtera?","Who did God tell to build an ark?",["Nuh","Abraham","Lot"],["Noah","Abraham","Lot"]],
+ ["Di kota mana Yesus dilahirkan?","In which town was Jesus born?",["Betlehem","Nazaret","Yerusalem"],["Bethlehem","Nazareth","Jerusalem"]]]],
+["MAT 11:28",0,"Datanglah kepada Yesus, Ia memberi kelegaan","Come to Jesus, and he gives rest",[
+ ["Orang yang bijak membangun rumahnya di atas…","The wise man built his house on…",["Batu","Pasir","Bukit"],["The rock","The sand","A hill"]],
+ ["Nama baru yang Allah berikan kepada Yakub adalah…","What new name did God give Jacob?",["Israel","Esau","Ishak"],["Israel","Esau","Isaac"]],
+ ["Siapa istri Ishak?","Who was Isaac's wife?",["Ribka","Rahel","Lea"],["Rebekah","Rachel","Leah"]]]],
+["KEJ 50:20",0,"Allah sanggup mengubah yang jahat menjadi kebaikan","God can turn evil into good",[
+ ["Mimpi Firaun yang diartikan Yusuf tentang…","Pharaoh's dreams that Joseph explained were about…",["Tujuh lembu gemuk dan tujuh lembu kurus","Bintang-bintang yang sujud","Tangga ke langit"],["Seven fat cows and seven thin cows","Stars bowing down","A stairway to heaven"]],
+ ["Dalam perumpamaan penabur, benih di tanah yang baik…","In the parable of the sower, the seed on good soil…",["Berbuah 30, 60 dan 100 kali lipat","Layu karena panas","Dimakan burung"],["Produced 30, 60 and 100 times","Withered in the sun","Was eaten by birds"]],
+ ["Anak Yakub yang diberi jubah istimewa adalah…","Which son of Jacob received a special robe?",["Yusuf","Benyamin","Yehuda"],["Joseph","Benjamin","Judah"]]]],
+["KEL 14:14",0,"TUHAN berperang untukmu, kamu cukup diam dan percaya","The LORD fights for you; be still and trust",[
+ ["Siapa yang menemukan bayi Musa di sungai Nil?","Who found baby Moses in the Nile?",["Putri Firaun","Miryam","Zipora"],["Pharaoh's daughter","Miriam","Zipporah"]],
+ ["Berapa tulah yang menimpa Mesir?","How many plagues struck Egypt?",["10","7","12"],["10","7","12"]],
+ ["Petrus berkata Yesus adalah…","Peter said Jesus is…",["Mesias, Anak Allah yang hidup","Elia yang datang kembali","Seorang nabi biasa"],["The Messiah, the Son of the living God","Elijah come back","Just a prophet"]]]],
+["MAT 22:37",0,"Kasihi Tuhan dengan segenap hati, jiwa dan akal budi","Love God with all your heart, soul and mind",[
+ ["Berapa perintah yang Allah berikan di gunung Sinai?","How many commandments did God give at Mount Sinai?",["10","12","7"],["10","12","7"]],
+ ["Apa yang dibuat bangsa Israel saat Musa di atas gunung?","What did Israel make while Moses was on the mountain?",["Anak lembu emas","Ular tembaga","Menara tinggi"],["A golden calf","A bronze snake","A tall tower"]],
+ ["Yesus masuk ke Yerusalem dengan menunggang…","Jesus rode into Jerusalem on…",["Keledai","Kuda","Unta"],["A donkey","A horse","A camel"]]]],
+["MAT 25:40",0,"Melayani orang yang paling kecil sama dengan melayani Yesus","Serving the least of these is serving Jesus",[
+ ["Dalam perumpamaan sepuluh gadis, apa yang dibawa gadis yang bijaksana?","In the parable of the ten virgins, what did the wise ones bring?",["Minyak cadangan","Roti","Air"],["Extra oil","Bread","Water"]],
+ ["Berapa keping perak yang diterima Yudas?","How many pieces of silver did Judas receive?",["30","20","40"],["30","20","40"]],
+ ["Di mana Yesus berdoa sebelum ditangkap?","Where did Jesus pray before he was arrested?",["Getsemani","Betania","Kana"],["Gethsemane","Bethany","Cana"]]]],
+["IM 19:18",0,"Kasihi sesamamu seperti dirimu sendiri","Love your neighbour as yourself",[
+ ["Berapa kali Petrus menyangkal Yesus?","How many times did Peter deny Jesus?",["3 kali","2 kali","7 kali"],["3 times","2 times","7 times"]],
+ ["Tahun Yobel dirayakan setiap…","The Year of Jubilee came every…",["50 tahun","7 tahun","40 tahun"],["50 years","7 years","40 years"]],
+ ["Teman-teman orang lumpuh menurunkannya kepada Yesus melalui…","The paralysed man's friends lowered him to Jesus through…",["Atap","Jendela","Pintu belakang"],["The roof","A window","The back door"]]]],
+["MRK 5:36",0,"Jangan takut, percaya saja","Don't be afraid; just believe",[
+ ["Yesus menenangkan… ","Jesus calmed…",["Badai di danau","Kebakaran","Gempa bumi"],["A storm on the lake","A fire","An earthquake"]],
+ ["Berapa pengintai yang diutus ke Kanaan?","How many spies were sent into Canaan?",["12","10","7"],["12","10","7"]],
+ ["Dua pengintai yang membawa kabar baik adalah…","The two spies who brought a good report were…",["Yosua dan Kaleb","Musa dan Harun","Nadab dan Abihu"],["Joshua and Caleb","Moses and Aaron","Nadab and Abihu"]]]],
+["MRK 9:23",0,"Tidak ada yang mustahil bagi orang yang percaya","Everything is possible for one who believes",[
+ ["Yesus memberi makan 5.000 orang dengan…","Jesus fed 5,000 people with…",["5 roti dan 2 ikan","7 roti dan beberapa ikan","12 roti"],["5 loaves and 2 fish","7 loaves and a few fish","12 loaves"]],
+ ["Keledai siapa yang berbicara?","Whose donkey spoke?",["Bileam","Balak","Korah"],["Balaam","Balak","Korah"]],
+ ["Musa membuat patung … dari tembaga supaya orang yang dipagut bisa sembuh","Moses made a bronze … so that bitten people could live",["Ular","Lembu","Burung"],["Snake","Bull","Bird"]]]],
+["MRK 10:45",0,"Yesus datang untuk melayani dan memberikan nyawa-Nya","Jesus came to serve and give his life",[
+ ["Siapa nama orang buta di Yerikho yang disembuhkan Yesus?","What was the name of the blind man Jesus healed at Jericho?",["Bartimeus","Zakheus","Lazarus"],["Bartimaeus","Zacchaeus","Lazarus"]],
+ ["Janda miskin di Bait Allah memberi…","The poor widow at the temple gave…",["Dua peser","Seekor domba","Sekantong emas"],["Two small coins","A lamb","A bag of gold"]],
+ ["Manusia hidup bukan dari … saja, tetapi dari firman TUHAN","People do not live on … alone, but on every word from the LORD",["Roti","Air","Pekerjaan"],["Bread","Water","Work"]]]],
+["UL 31:6",0,"Kuatkan hatimu, Tuhan tidak akan meninggalkanmu","Be strong; God will never leave you",[
+ ["Para perempuan mendapati kubur Yesus dalam keadaan…","The women found Jesus' tomb…",["Batunya sudah terguling","Masih tersegel","Dijaga tentara"],["With the stone rolled away","Still sealed","Guarded by soldiers"]],
+ ["Siapa yang dipaksa memikul salib Yesus?","Who was made to carry Jesus' cross?",["Simon dari Kirene","Yusuf dari Arimatea","Petrus"],["Simon of Cyrene","Joseph of Arimathea","Peter"]],
+ ["Anak Zakharia dan Elisabet bernama…","Zechariah and Elizabeth's son was named…",["Yohanes","Yakobus","Andreas"],["John","James","Andrew"]]]],
+["YOS 1:9",0,"Jangan takut dan tawar hati, Tuhan menyertaimu","Don't be afraid; God is with you",[
+ ["Siapa yang memimpin Israel setelah Musa?","Who led Israel after Moses?",["Yosua","Kaleb","Harun"],["Joshua","Caleb","Aaron"]],
+ ["Tembok kota mana yang runtuh?","Which city's walls fell down?",["Yerikho","Ai","Gibeon"],["Jericho","Ai","Gibeon"]],
+ ["Bayi Yesus dibaringkan di…","Baby Jesus was laid in…",["Palungan","Keranjang","Perahu"],["A manger","A basket","A boat"]]]],
+["LUK 6:31",0,"Perlakukan orang lain seperti kamu ingin diperlakukan","Treat others as you want to be treated",[
+ ["Pasukan Gideon dikurangi menjadi berapa orang?","Gideon's army was reduced to how many men?",["300","1.000","30"],["300","1,000","30"]],
+ ["Hakim perempuan yang memimpin Israel adalah…","The woman who judged Israel was…",["Debora","Rut","Hana"],["Deborah","Ruth","Hannah"]],
+ ["Yesus membangkitkan anak seorang janda di kota…","Jesus raised a widow's son in the town of…",["Nain","Kana","Kapernaum"],["Nain","Cana","Capernaum"]]]],
+["RUT 1:16",0,"Kesetiaan Rut: ke mana pun kamu pergi, aku ikut","Ruth's loyalty: where you go, I will go",[
+ ["Kekuatan Simson berhubungan dengan…","Samson's strength was linked to his…",["Rambutnya","Pedangnya","Makanannya"],["Hair","Sword","Food"]],
+ ["Rut menikah dengan…","Ruth married…",["Boas","Obed","Elimelekh"],["Boaz","Obed","Elimelech"]],
+ ["Siapa yang menolong orang yang dirampok di jalan?","Who helped the man attacked by robbers?",["Orang Samaria","Seorang imam","Seorang Lewi"],["A Samaritan","A priest","A Levite"]]]],
+["1SAM 16:7",0,"Manusia melihat rupa, Tuhan melihat hati","People look at appearance; God looks at the heart",[
+ ["Anak yang lahir dari doa Hana bernama…","Hannah's son, born after her prayer, was…",["Samuel","Saul","Eli"],["Samuel","Saul","Eli"]],
+ ["Daud mengalahkan Goliat dengan…","David defeated Goliath with…",["Umban dan batu","Pedang dan perisai","Busur dan panah"],["A sling and a stone","A sword and shield","A bow and arrow"]],
+ ["Dalam perumpamaan domba yang hilang, gembala itu punya berapa domba?","In the parable of the lost sheep, how many sheep did the shepherd have?",["100","50","1.000"],["100","50","1,000"]]]],
+["LUK 18:27",0,"Yang mustahil bagi manusia, mungkin bagi Allah","What is impossible for people is possible with God",[
+ ["Anak yang hilang akhirnya bekerja menjaga…","The lost son ended up feeding…",["Babi","Domba","Unta"],["Pigs","Sheep","Camels"]],
+ ["Sahabat dekat Daud adalah…","David's close friend was…",["Yonatan","Absalom","Yoab"],["Jonathan","Absalom","Joab"]],
+ ["Dari 10 orang kusta yang disembuhkan, berapa yang kembali berterima kasih?","Of the 10 lepers healed, how many came back to thank Jesus?",["1","3","10"],["1","3","10"]]]],
+["LUK 19:10",0,"Yesus datang mencari dan menyelamatkan yang hilang","Jesus came to seek and save the lost",[
+ ["Zakheus memanjat pohon…","Zacchaeus climbed a…",["Ara","Zaitun","Kurma"],["Sycamore-fig tree","Olive tree","Palm tree"]],
+ ["Daud berdosa dengan…","David sinned with…",["Batsyeba","Abigail","Mikhal"],["Bathsheba","Abigail","Michal"]],
+ ["Nabi yang menegur Daud adalah…","The prophet who confronted David was…",["Natan","Samuel","Elia"],["Nathan","Samuel","Elijah"]]]],
+["LUK 22:42",0,"Bukan kehendakku, tetapi kehendak-Mu yang jadi","Not my will, but yours be done",[
+ ["Salomo meminta kepada Allah…","Solomon asked God for…",["Hikmat","Kekayaan","Umur panjang"],["Wisdom","Riches","A long life"]],
+ ["Dua murid bertemu Yesus yang bangkit di jalan menuju…","Two disciples met the risen Jesus on the road to…",["Emaus","Damsyik","Yerikho"],["Emmaus","Damascus","Jericho"]],
+ ["Siapa yang membangun Bait Allah di Yerusalem?","Who built the temple in Jerusalem?",["Salomo","Daud","Saul"],["Solomon","David","Saul"]]]],
+["YOH 3:16",0,"Begitu besar kasih Allah akan dunia","God so loved the world",[
+ ["Mujizat pertama Yesus (air menjadi anggur) terjadi di…","Jesus' first miracle (water into wine) was at…",["Kana","Nazaret","Betania"],["Cana","Nazareth","Bethany"]],
+ ["Elia diberi makan oleh burung…","Elijah was fed by…",["Gagak","Merpati","Elang"],["Ravens","Doves","Eagles"]],
+ ["Elia diangkat ke surga dalam…","Elijah was taken up to heaven in…",["Angin badai","Awan","Mimpi"],["A whirlwind","A cloud","A dream"]]]],
+["YOH 6:35",0,"Yesus adalah roti hidup","Jesus is the bread of life",[
+ ["Orang di kolam Betesda sudah sakit berapa lama?","How long had the man at the pool of Bethesda been ill?",["38 tahun","12 tahun","40 tahun"],["38 years","12 years","40 years"]],
+ ["Yesus berjalan di atas…","Jesus walked on…",["Air","Api","Awan"],["Water","Fire","Clouds"]],
+ ["Kitab Taurat ditemukan di Bait Allah pada masa raja…","The Book of the Law was found in the temple in the reign of…",["Yosia","Ahab","Yehu"],["Josiah","Ahab","Jehu"]]]],
+["YOH 8:12",0,"Yesus adalah terang dunia","Jesus is the light of the world",[
+ ["Orang yang buta sejak lahir disuruh membasuh diri di kolam…","The man born blind was told to wash in the pool of…",["Siloam","Betesda","Yordan"],["Siloam","Bethesda","Jordan"]],
+ ["\"Akulah gembala yang …\"","\"I am the … shepherd\"",["Baik","Kuat","Setia"],["Good","Strong","Faithful"]],
+ ["Siapa yang menyiapkan bahan Bait Allah walau tidak boleh membangunnya?","Who prepared materials for the temple but was not allowed to build it?",["Daud","Salomo","Samuel"],["David","Solomon","Samuel"]]]],
+["YOH 13:34",0,"Saling mengasihi seperti Yesus mengasihi kita","Love one another as Jesus loved us",[
+ ["Lazarus sudah berapa hari di kubur sebelum dibangkitkan?","How many days had Lazarus been in the tomb?",["4 hari","3 hari","7 hari"],["4 days","3 days","7 days"]],
+ ["Yesus membasuh … murid-murid-Nya","Jesus washed his disciples'…",["Kaki","Tangan","Kepala"],["Feet","Hands","Heads"]],
+ ["Ratu yang datang menguji hikmat Salomo adalah ratu…","The queen who came to test Solomon's wisdom was the queen of…",["Syeba","Mesir","Persia"],["Sheba","Egypt","Persia"]]]],
+["YOH 14:6",0,"Yesus adalah jalan, kebenaran dan hidup","Jesus is the way, the truth and the life",[
+ ["\"Akulah pokok anggur, kamulah …\"","\"I am the vine; you are the …\"",["Ranting-rantingnya","Buahnya","Akarnya"],["Branches","Fruit","Roots"]],
+ ["Siapa yang memotong telinga hamba imam besar?","Who cut off the high priest's servant's ear?",["Petrus","Yohanes","Yudas"],["Peter","John","Judas"]],
+ ["Raja Yehuda yang sangat jahat tetapi bertobat saat dibawa ke Babel adalah…","Which very wicked king of Judah repented after being taken to Babylon?",["Manasye","Ahas","Rehabeam"],["Manasseh","Ahaz","Rehoboam"]]]],
+["KIS 1:8",0,"Roh Kudus memberi kuasa untuk menjadi saksi","The Holy Spirit gives power to be witnesses",[
+ ["Murid yang ragu sampai melihat bekas luka Yesus adalah…","Which disciple doubted until he saw Jesus' wounds?",["Tomas","Filipus","Matius"],["Thomas","Philip","Matthew"]],
+ ["Roh Kudus turun pada hari…","The Holy Spirit came on the day of…",["Pentakosta","Paskah","Sabat"],["Pentecost","Passover","Sabbath"]],
+ ["Nehemia memimpin pembangunan kembali…","Nehemiah led the rebuilding of…",["Tembok Yerusalem","Bait Allah","Istana raja"],["Jerusalem's walls","The temple","The king's palace"]]]],
+["KIS 4:12",0,"Keselamatan hanya ada di dalam Yesus","Salvation is found in Jesus alone",[
+ ["Ester menjadi ratu raja…","Esther became queen to King…",["Ahasyweros","Darius","Koresh"],["Xerxes","Darius","Cyrus"]],
+ ["Ananias dan Safira berbohong tentang…","Ananias and Sapphira lied about…",["Uang hasil jual tanah","Mujizat","Nama mereka"],["Money from selling land","A miracle","Their names"]],
+ ["Ayub tinggal di tanah…","Job lived in the land of…",["Us","Kanaan","Moab"],["Uz","Canaan","Moab"]]]],
+["AYB 19:25",0,"Aku tahu Penebusku hidup","I know that my Redeemer lives",[
+ ["Martir pertama yang dilempari batu adalah…","The first martyr, who was stoned, was…",["Stefanus","Yakobus","Barnabas"],["Stephen","James","Barnabas"]],
+ ["Saulus bertemu Yesus dalam perjalanan ke…","Saul met Jesus on the road to…",["Damsyik","Yerusalem","Roma"],["Damascus","Jerusalem","Rome"]],
+ ["Filipus menjelaskan Kitab Suci kepada pejabat dari…","Philip explained the Scriptures to an official from…",["Etiopia","Mesir","Roma"],["Ethiopia","Egypt","Rome"]]]],
+["KIS 10:34",0,"Allah tidak membeda-bedakan orang","God does not show favouritism",[
+ ["Perwira Romawi yang dikunjungi Petrus bernama…","The Roman centurion Peter visited was…",["Kornelius","Yulius","Lisias"],["Cornelius","Julius","Lysias"]],
+ ["Siapa yang dibebaskan dari penjara oleh malaikat dalam Kisah 12?","Who was freed from prison by an angel in Acts 12?",["Petrus","Paulus","Silas"],["Peter","Paul","Silas"]],
+ ["Murid-murid pertama kali disebut Kristen di…","The disciples were first called Christians in…",["Antiokhia","Yerusalem","Efesus"],["Antioch","Jerusalem","Ephesus"]]]],
+["MZM 1:1-2",0,"Berbahagialah orang yang suka merenungkan firman Tuhan","Blessed is the one who delights in God's word",[
+ ["Paulus dan Silas bernyanyi di penjara kota…","Paul and Silas sang in prison in…",["Filipi","Korintus","Atena"],["Philippi","Corinth","Athens"]],
+ ["Di akhir kisahnya, Allah memberi Ayub … dari miliknya semula","At the end, God gave Job … what he had before",["Dua kali lipat","Setengah","Sama persis"],["Twice","Half","Exactly"]],
+ ["Lidia adalah penjual…","Lydia was a dealer in…",["Kain ungu","Rempah-rempah","Tembikar"],["Purple cloth","Spices","Pottery"]]]],
+["MZM 23:1",0,"Tuhan gembalaku, aku tidak kekurangan","The LORD is my shepherd; I lack nothing",[
+ ["Pemuda yang jatuh dari jendela saat Paulus berkhotbah bernama…","The young man who fell from a window while Paul preached was…",["Eutikhus","Timotius","Titus"],["Eutychus","Timothy","Titus"]],
+ ["Mazmur 23: TUHAN adalah …ku","Psalm 23: The LORD is my…",["Gembala","Raja","Benteng"],["Shepherd","King","Fortress"]],
+ ["Kerusuhan di Efesus terjadi karena dewi…","The riot in Ephesus was about the goddess…",["Artemis","Athena","Afrodit"],["Artemis","Athena","Venus"]]]],
+["MZM 46:2","MZM 46:1","Allah tempat perlindungan dan kekuatan kita","God is our refuge and strength",[
+ ["Paulus terdampar di pulau…","Paul was shipwrecked on the island of…",["Malta","Kreta","Siprus"],["Malta","Crete","Cyprus"]],
+ ["Paulus naik banding kepada…","Paul appealed to…",["Kaisar","Raja Agripa","Mahkamah Agama"],["Caesar","King Agrippa","The Sanhedrin"]],
+ ["Mazmur 51 adalah doa Daud tentang…","Psalm 51 is David's prayer of…",["Pertobatan","Kemenangan perang","Pernikahan"],["Repentance","Victory in battle","A wedding"]]]],
+["ROM 5:8",0,"Kristus mati untuk kita ketika kita masih berdosa","Christ died for us while we were still sinners",[
+ ["Semua orang telah berdosa dan kehilangan … Allah","All have sinned and fall short of the … of God",["Kemuliaan","Kekayaan","Kerajaan"],["Glory","Riches","Kingdom"]],
+ ["Abraham dibenarkan karena ia…","Abraham was counted righteous because he…",["Percaya kepada Allah","Melakukan banyak kebaikan","Memberi persembahan"],["Believed God","Did many good deeds","Gave offerings"]],
+ ["Upah dosa ialah…","The wages of sin is…",["Maut","Kemiskinan","Penyakit"],["Death","Poverty","Sickness"]]]],
+["ROM 8:28",0,"Allah turut bekerja dalam segala sesuatu untuk kebaikan","God works in all things for the good",[
+ ["Tidak ada … bagi mereka yang ada di dalam Kristus","There is no … for those in Christ",["Penghukuman","Pencobaan","Kesedihan"],["Condemnation","Temptation","Sadness"]],
+ ["Tidak ada yang dapat memisahkan kita dari … Allah","Nothing can separate us from the … of God",["Kasih","Hukum","Bait"],["Love","Law","Temple"]],
+ ["Mazmur 90 adalah doa…","Psalm 90 is a prayer of…",["Musa","Daud","Salomo"],["Moses","David","Solomon"]]]],
+["ROM 12:2",0,"Jangan serupa dunia, biarlah budimu diperbarui","Don't conform to the world; be renewed in your mind",[
+ ["Persembahkan tubuhmu sebagai persembahan yang…","Offer your bodies as a … sacrifice",["Hidup","Bakaran","Sempurna dari emas"],["Living","Burnt","Golden"]],
+ ["Mazmur 100: masuklah pintu gerbang-Nya dengan…","Psalm 100: enter his gates with…",["Nyanyian syukur","Diam","Tangisan"],["Thanksgiving","Silence","Weeping"]],
+ ["Sejauh timur dari barat, sejauh itu Ia menjauhkan…","As far as the east is from the west, so far he has removed…",["Pelanggaran kita","Musuh kita","Kesedihan kita"],["Our sins","Our enemies","Our sorrows"]]]],
+["1KOR 6:19",0,"Tubuhmu adalah bait Roh Kudus","Your body is a temple of the Holy Spirit",[
+ ["Mazmur 119, mazmur terpanjang, terutama membahas…","Psalm 119, the longest psalm, is mostly about…",["Firman Tuhan","Perang Daud","Penciptaan"],["God's word","David's wars","Creation"]],
+ ["Paulus menanam, Apolos…","Paul planted, Apollos…",["Menyiram","Menuai","Membajak"],["Watered","Harvested","Ploughed"]],
+ ["Firman-Mu adalah pelita bagi … ku","Your word is a lamp for my…",["Kaki","Mata","Rumah"],["Feet","Eyes","House"]]]],
+["1KOR 10:13",0,"Tuhan setia, Ia memberi jalan keluar dalam pencobaan","God is faithful and provides a way out of temptation",[
+ ["Dalam 1 Korintus 12, jemaat digambarkan seperti…","In 1 Corinthians 12, the church is pictured as…",["Satu tubuh","Satu bangunan","Satu kebun"],["One body","One building","One garden"]],
+ ["Mazmur 150: biarlah segala yang … memuji TUHAN","Psalm 150: let everything that has … praise the LORD",["Bernafas","Bersayap","Bersuara"],["Breath","Wings","A voice"]],
+ ["Takut akan TUHAN adalah permulaan…","The fear of the LORD is the beginning of…",["Pengetahuan","Kekayaan","Kekuatan"],["Knowledge","Wealth","Strength"]]]],
+["AMS 3:5-6",0,"Percayalah kepada Tuhan dengan segenap hati","Trust in the LORD with all your heart",[
+ ["Iman, pengharapan dan kasih: yang terbesar adalah…","Faith, hope and love: the greatest is…",["Kasih","Iman","Pengharapan"],["Love","Faith","Hope"]],
+ ["Yesus yang bangkit menampakkan diri kepada lebih dari … orang sekaligus","The risen Jesus appeared to more than … people at once",["500","100","5.000"],["500","100","5,000"]],
+ ["Hai pemalas, pergilah kepada…","Go to the …, you sluggard",["Semut","Lebah","Burung"],["Ant","Bee","Bird"]]]],
+["2KOR 5:17",0,"Siapa di dalam Kristus adalah ciptaan baru","Anyone in Christ is a new creation",[
+ ["Kita memiliki harta ini dalam bejana…","We have this treasure in jars of…",["Tanah liat","Emas","Kaca"],["Clay","Gold","Glass"]],
+ ["Amsal 31 menggambarkan…","Proverbs 31 describes…",["Istri yang cakap","Raja yang bijak","Anak yang hilang"],["A wife of noble character","A wise king","A lost son"]],
+ ["Kita adalah utusan-utusan…","We are Christ's…",["Kristus","Kaisar","Para nabi"],["Ambassadors","Soldiers","Judges"]]]],
+["2KOR 12:9",0,"Kasih karunia Tuhan cukup, kuasa-Nya sempurna dalam kelemahan","God's grace is enough; his power shows in weakness",[
+ ["Allah mengasihi orang yang memberi dengan…","God loves a … giver",["Sukacita","Banyak harta","Diam-diam"],["Cheerful","Wealthy","Secret"]],
+ ["Kuasa Tuhan menjadi sempurna dalam…","God's power is made perfect in…",["Kelemahan","Kekayaan","Kemenangan"],["Weakness","Wealth","Victory"]],
+ ["Pengkhotbah 3: untuk segala sesuatu ada…","Ecclesiastes 3: there is a … for everything",["Waktunya","Hukumnya","Harganya"],["Time","Law","Price"]]]],
+["GAL 5:22-23",0,"Buah Roh: kasih, sukacita, damai sejahtera dan lainnya","The fruit of the Spirit: love, joy, peace and more",[
+ ["Buah Roh yang pertama disebut adalah…","The first fruit of the Spirit listed is…",["Kasih","Kesabaran","Iman"],["Love","Patience","Faith"]],
+ ["Para serafim dalam penglihatan Yesaya berseru…","The seraphim in Isaiah's vision called out…",["Kudus, kudus, kuduslah TUHAN","Haleluya, amin","Hosana"],["Holy, holy, holy is the LORD","Hallelujah, amen","Hosanna"]],
+ ["Kita diselamatkan oleh kasih karunia melalui…","We are saved by grace through…",["Iman","Perbuatan baik","Persembahan"],["Faith","Good works","Offerings"]]]],
+["FLP 1:6",0,"Ia yang memulai pekerjaan baik akan menyelesaikannya","He who began a good work will finish it",[
+ ["Kenakanlah seluruh … Allah","Put on the full … of God",["Perlengkapan senjata","Jubah","Mahkota"],["Armour","Robe","Crown"]],
+ ["Raja yang berdoa dan diberi tambahan umur 15 tahun adalah…","Which king prayed and was given 15 more years?",["Hizkia","Yosia","Uzia"],["Hezekiah","Josiah","Uzziah"]],
+ ["Segala lidah mengaku: Yesus Kristus adalah…","Every tongue will confess that Jesus Christ is…",["Tuhan","Nabi","Guru"],["Lord","A prophet","A teacher"]]]],
+["YES 40:31",0,"Yang menanti-nantikan Tuhan mendapat kekuatan baru","Those who hope in the LORD renew their strength",[
+ ["Paulus berkata ia dapat menanggung segala perkara di dalam…","Paul says he can do all things through…",["Dia yang memberi kekuatan","Dirinya sendiri","Teman-temannya"],["Him who gives strength","Himself","His friends"]],
+ ["Mereka seumpama … yang terbang dengan kekuatan sayapnya","They will soar on wings like…",["Rajawali","Merpati","Burung pipit"],["Eagles","Doves","Sparrows"]],
+ ["Yesaya 53: oleh bilur-bilurnya kita menjadi…","Isaiah 53: by his wounds we are…",["Sembuh","Kaya","Kuat"],["Healed","Rich","Strong"]]]],
+["1TES 5:16-18",0,"Bersukacita, berdoa dan bersyukur senantiasa","Rejoice, pray and give thanks always",[
+ ["Tetaplah…","Pray…",["Berdoa","Berpuasa","Bekerja"],["Continually","Once a day","Only on Sunday"]],
+ ["Saat dipanggil, Yeremia berkata ia masih terlalu…","When called, Jeremiah said he was too…",["Muda","Tua","Sibuk"],["Young","Old","Busy"]],
+ ["Tuhan akan turun dari surga dengan bunyi…","The Lord will come down from heaven with…",["Sangkakala Allah","Guntur","Lonceng"],["The trumpet call of God","Thunder","Bells"]]]],
+["1TIM 4:12",0,"Jangan minder karena muda, jadilah teladan","Don't let anyone look down on you for being young",[
+ ["Akar segala kejahatan ialah cinta…","The love of … is a root of all kinds of evil",["Uang","Kuasa","Makanan"],["Money","Power","Food"]],
+ ["Dalam Yeremia 18, Allah digambarkan seperti…","In Jeremiah 18, God is pictured as a…",["Tukang periuk","Petani","Gembala"],["Potter","Farmer","Shepherd"]],
+ ["Nenek Timotius yang beriman bernama…","Timothy's faithful grandmother was…",["Lois","Eunike","Priskila"],["Lois","Eunice","Priscilla"]]]],
+["YER 29:11",0,"Rancangan Tuhan adalah damai sejahtera dan masa depan","God's plans give peace, hope and a future",[
+ ["Segala tulisan diilhamkan…","All Scripture is … by God",["Allah","Para raja","Para imam"],["Breathed out","Written","Kept"]],
+ ["Surat Filemon membahas budak yang melarikan diri bernama…","Philemon is about a runaway slave named…",["Onesimus","Onesiforus","Tikhikus"],["Onesimus","Onesiphorus","Tychicus"]],
+ ["Yeremia pernah dimasukkan ke dalam…","Jeremiah was once lowered into a…",["Perigi berlumpur","Gua singa","Perapian"],["Muddy cistern","Lions' den","Furnace"]]]],
+["RAT 3:22-23",0,"Kasih setia Tuhan baru setiap pagi","God's mercies are new every morning",[
+ ["Rahmat Tuhan selalu baru setiap…","God's compassions are new every…",["Pagi","Bulan","Tahun"],["Morning","Month","Year"]],
+ ["Firman Allah lebih tajam dari…","The word of God is sharper than any…",["Pedang bermata dua","Pisau","Tombak"],["Double-edged sword","Knife","Spear"]],
+ ["Yesus adalah Imam Besar menurut peraturan…","Jesus is High Priest in the order of…",["Melkisedek","Harun","Lewi"],["Melchizedek","Aaron","Levi"]]]],
+["IBR 11:1",0,"Iman adalah dasar dari yang kita harapkan","Faith is confidence in what we hope for",[
+ ["Iman adalah dasar dari segala sesuatu yang kita…","Faith is confidence in what we…",["Harapkan","Lihat","Miliki"],["Hope for","See","Own"]],
+ ["Yehezkiel disuruh memakan…","Ezekiel was told to eat…",["Gulungan kitab","Roti dari surga","Madu hutan"],["A scroll","Bread from heaven","Wild honey"]],
+ ["Berlomba dengan mata tertuju kepada…","Run the race with eyes fixed on…",["Yesus","Hadiah","Garis akhir"],["Jesus","The prize","The finish line"]]]],
+["YAK 1:22",0,"Jadilah pelaku firman, bukan hanya pendengar","Do what the word says, don't just listen",[
+ ["Iman tanpa perbuatan adalah…","Faith without deeds is…",["Mati","Kuat","Cukup"],["Dead","Strong","Enough"]],
+ ["Yakobus membandingkan lidah dengan…","James compares the tongue to a…",["Api kecil","Batu","Pohon"],["Small spark","Stone","Tree"]],
+ ["Dalam Yehezkiel 34, Allah berjanji akan menjadi … bagi umat-Nya","In Ezekiel 34, God promises to be his people's…",["Gembala","Hakim","Raja asing"],["Shepherd","Judge","Foreign king"]]]],
+["1PET 5:7",0,"Serahkan segala kekuatiranmu kepada Tuhan","Cast all your anxiety on God",[
+ ["Yehezkiel melihat lembah penuh…","Ezekiel saw a valley full of…",["Tulang-tulang kering","Domba","Bunga"],["Dry bones","Sheep","Flowers"]],
+ ["Iblis berjalan keliling seperti … yang mengaum","The devil prowls like a roaring…",["Singa","Beruang","Serigala"],["Lion","Bear","Wolf"]],
+ ["Allah berjanji memberi … yang baru","God promised to give a new…",["Hati","Rumah","Nama"],["Heart","House","Name"]]]],
+["1YOH 4:19",0,"Kita mengasihi karena Allah lebih dahulu mengasihi","We love because God first loved us",[
+ ["Daniel dilemparkan ke dalam…","Daniel was thrown into…",["Gua singa","Perapian","Laut"],["The lions' den","A furnace","The sea"]],
+ ["Tiga sahabat Daniel dilemparkan ke dalam…","Daniel's three friends were thrown into…",["Perapian yang menyala","Penjara","Sumur"],["A blazing furnace","A prison","A well"]],
+ ["Allah adalah…","God is…",["Kasih","Jauh","Diam"],["Love","Far away","Silent"]]]],
+["WHY 3:20",0,"Yesus mengetuk pintu hati, bukalah","Jesus knocks; open the door",[
+ ["\"Aku adalah Alfa dan …\"","\"I am the Alpha and the …\"",["Omega","Akhir zaman","Raja"],["Omega","End times","King"]],
+ ["Wahyu 2–3 berisi surat untuk berapa jemaat?","Revelation 2–3 has letters to how many churches?",["7","12","3"],["7","12","3"]],
+ ["Yoel 2: Allah akan mencurahkan … ke atas semua manusia","Joel 2: God will pour out his … on all people",["Roh-Nya","Emas","Hujan api"],["Spirit","Gold","Fire"]]]],
+["MI 6:8",0,"Berlaku adil, mencintai kesetiaan, hidup rendah hati","Act justly, love mercy, walk humbly with God",[
+ ["Yunus ditelan oleh…","Jonah was swallowed by a…",["Ikan besar","Ular laut","Buaya"],["Huge fish","Sea snake","Shark"]],
+ ["Yunus diutus ke kota…","Jonah was sent to the city of…",["Niniwe","Babel","Tirus"],["Nineveh","Babylon","Tyre"]],
+ ["Mikha menubuatkan Mesias lahir di…","Micah foretold the Messiah would be born in…",["Betlehem","Yerusalem","Nazaret"],["Bethlehem","Jerusalem","Nazareth"]]]],
+["WHY 21:4",0,"Allah akan menghapus segala air mata","God will wipe away every tear",[
+ ["Wahyu 21: langit yang baru dan … yang baru","Revelation 21: a new heaven and a new…",["Bumi","Bait","Bulan"],["Earth","Temple","Moon"]],
+ ["Allah akan menghapus segala … dari mata mereka","God will wipe every … from their eyes",["Air mata","Debu","Dosa"],["Tear","Speck of dust","Sin"]],
+ ["Maleakhi 3: bawalah seluruh … ke rumah perbendaharaan","Malachi 3: bring the whole … into the storehouse",["Persepuluhan","Gandum","Domba"],["Tithe","Grain","Flock"]]]]
+];
+const WX={id:{wkTitle:n=>"Minggu ke-"+n,verse:"Ayat hafalan",readV:"Baca ayat (TB) ›",hafal:"Sudah hafal",quiz:"Kuis minggu ini",quizBtn:n=>n==null?"Mulai kuis (3 soal)":"Nilai: "+n+"/3 · ulangi",check:"Lihat hasil",score:n=>"Kamu benar "+n+" dari 3",great:"Hebat! 🎉",again:"Coba lagi",prev:"Minggu sebelumnya",next:"Minggu berikutnya",note:"Kuis dari bacaan minggu ini. Teks ayat dibuka lewat link karena TB dilindungi hak cipta.",pick:"Pilih satu jawaban untuk setiap soal"},
+en:{wkTitle:n=>"Week "+n,verse:"Memory verse",readV:"Read verse (NIV) ›",hafal:"Memorised",quiz:"This week's quiz",quizBtn:n=>n==null?"Start quiz (3 questions)":"Score: "+n+"/3 · retry",check:"Check answers",score:n=>"You got "+n+" of 3 right",great:"Well done! 🎉",again:"Try again",prev:"Previous week",next:"Next week",note:"Quiz from this week's reading. Verse text opens via the link because NIV is copyrighted.",pick:"Choose one answer for each question"}};
+const WXT=()=>WX[L];
+const weekNow=()=>inYear?Math.min(52,Math.floor((doy(tM,tD)-1)/7)+1):1;
+let wkSel=weekNow();
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function shuf(n,seed){const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function drawWeek(){
+  const el=$("wk");if(!el)return;const w=wkSel,d=WK[w-1],x=WXT(),hf=lsGet("alkitabHafal",{}),qz=lsGet("alkitabQuiz",{});
+  const ref=L==="en"&&d[1]?d[1]:d[0];
+  const startDoy=(w-1)*7+1;let m=0,dd=startDoy;while(dd>S[m].length){dd-=S[m].length;m++}
+  const endDoy=w===52?365:w*7;let m2=0,d2=endDoy;while(d2>S[m2].length){d2-=S[m2].length;m2++}
+  el.innerHTML=`<div class="wkh"><button class="wnav" data-wk="-1" aria-label="${x.prev}" ${w<=1?"disabled":""}>‹</button><div><b>${x.wkTitle(w)}</b><small>${dd} ${MS[m]} – ${d2} ${MS[m2]}</small></div><button class="wnav" data-wk="1" aria-label="${x.next}" ${w>=52?"disabled":""}>›</button></div>
+  <div class="wkb"><div class="wv"><small>${x.verse}</small><a href="${passUrl(ref)}" target="_blank" rel="noopener" class="wref">${esc(ref.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–"))}</a><p>${esc(L==="id"?d[2]:d[3])}</p><div class="lk2"><a href="${passUrl(ref)}" target="_blank" rel="noopener">${x.readV}</a><button class="hf" data-hafal="${w}" aria-pressed="${!!hf[w]}"><i class="bx"></i>${x.hafal}</button></div></div>
+  <div class="wq"><small>${x.quiz}</small><button class="btn pri" data-quiz="${w}">${x.quizBtn(qz[w])}</button></div></div>`;
+}
+function openQuiz(w){
+  const d=WK[w-1],x=WXT(),qs=d[4];
+  sheet(`<h3>${x.quiz}</h3><p class="shs">${x.wkTitle(w)} · ${x.pick}</p><div id="qz">`+qs.map((q,i)=>{const o=shuf(3,w*7+i);return`<fieldset class="q"><legend>${i+1}. ${esc(L==="id"?q[0]:q[1])}</legend>`+o.map(j=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${esc((L==="id"?q[2]:q[3])[j])}</span></label>`).join("")+`</fieldset>`}).join("")+`</div><p class="qres" id="qres" role="status"></p><div class="shb"><button class="btn pri" id="qCheck">${x.check}</button></div><p class="shs">${x.note}</p>`);
+  $("qCheck").onclick=()=>{
+    let n=0,all=true;qs.forEach((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`);const fs=document.querySelectorAll(".q")[i];fs.classList.remove("ok","no");if(!s){all=false;return}const ok=s.value==="0";if(ok)n++;fs.classList.add(ok?"ok":"no");fs.querySelectorAll(".opt").forEach(lb=>{lb.classList.toggle("right",lb.querySelector("input").value==="0")})});
+    if(!all){$("qres").textContent=x.pick;return}
+    $("qres").textContent=x.score(n)+(n===3?" "+x.great:"");const qz=lsGet("alkitabQuiz",{});qz[w]=Math.max(n,qz[w]||0);lsSet("alkitabQuiz",qz);if(n===3)confetti();
+    $("qCheck").textContent=x.again;$("qCheck").onclick=()=>openQuiz(w);drawWeek();
+  };
+}
+document.addEventListener("click",e=>{
+  const nv=e.target.closest("[data-wk]");if(nv){wkSel=Math.max(1,Math.min(52,wkSel+ +nv.dataset.wk));drawWeek();return}
+  const hb=e.target.closest("[data-hafal]");if(hb){const hf=lsGet("alkitabHafal",{}),w=hb.dataset.hafal;if(hf[w])delete hf[w];else hf[w]=1;lsSet("alkitabHafal",hf);drawWeek();return}
+  const qb=e.target.closest("[data-quiz]");if(qb){openQuiz(+qb.dataset.quiz);return}
+});
 
 function goLbl(){$("goToday").textContent=inYear?T.goToday:(now.getFullYear()<2027?T.goJan:T.goStart)}goLbl();
 $("goToday").onclick=()=>inYear?show(tM,tD):show(0,1);
