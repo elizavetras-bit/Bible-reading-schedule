@@ -446,6 +446,57 @@ function cardContent(sel){
   const r=reading(m,d);
   return{kick:x.kicker,big:x.dayDone(doy(m,d)),sub:WD[new Date(2027,m,d).getDay()]+", "+d+" "+MON[m]+" 2027",list:K.filter(k=>r[k]).map(k=>[LBL[k],r[k],has(m,d,k)]),grid:true,stat:x.statLine(a.full,streakNow())};
 }
+/* Kata-kata motivasi untuk kartu story: kalimat sendiri yang berdasar ayat (bukan kutipan), dengan referensi. */
+const MOT=[
+["Tuhan menyertaimu ke mana pun kamu melangkah hari ini.","The Lord goes with you wherever you go today.","YOS 1:9"],
+["Firman-Nya menerangi jalanmu, selangkah demi selangkah.","His word lights your path, one step at a time.","MZM 119:105"],
+["Kasih setia Tuhan baru setiap pagi. Mulai lagi bersama-Nya.","His mercies are new this morning. Start again with Him.","RAT 3:22-23"],
+["Dia yang memulai pekerjaan baik dalam hidupmu akan menyelesaikannya.","He who began a good work in you will finish it.","FLP 1:6"],
+["Serahkan kekuatiranmu kepada-Nya, karena Ia peduli padamu.","Give Him your worries, because He cares for you.","1PET 5:7"],
+["Yang menanti-nantikan Tuhan mendapat kekuatan baru. Terus melangkah!","Those who wait on the Lord get new strength. Keep going!","YES 40:31"],
+["Satu pasal sehari, satu langkah lebih dekat dengan Tuhan.","One chapter a day, one step closer to God.","MZM 1:2"],
+["Jangan hanya mendengar firman, lakukanlah juga.","Don't just hear the word, live it out.","YAK 1:22"],
+["Utamakan Kerajaan Allah, yang lain akan Ia cukupkan.","Put God's kingdom first; He will provide the rest.","MAT 6:33"],
+["Kita hidup bukan dari roti saja, tetapi dari setiap firman Tuhan.","We live not on bread alone but on every word of God.","MAT 4:4"],
+["Simpan firman-Nya di hatimu, supaya langkahmu terjaga.","Hide His word in your heart to keep your steps steady.","MZM 119:11"],
+["Tuhan gembalamu. Kamu tidak akan kekurangan.","The Lord is your shepherd. You will lack nothing.","MZM 23:1"],
+["Saat kamu lemah, kuasa Tuhan bekerja paling nyata.","When you are weak, God's power shows most.","2KOR 12:9"],
+["Tidak ada yang mustahil bagi Allah.","Nothing is impossible with God.","LUK 1:37"],
+["Allah turut bekerja dalam segala hal untuk kebaikanmu.","God is working in all things for your good.","ROM 8:28"],
+["Rancangan Tuhan bagimu penuh damai dan pengharapan.","God's plans for you are full of peace and hope.","YER 29:11"],
+["Bersukacita, berdoa dan bersyukur, apa pun keadaannya.","Rejoice, pray and give thanks, whatever comes.","1TES 5:16-18"],
+["Percayakan hatimu kepada Tuhan; Ia akan meluruskan jalanmu.","Trust the Lord with all your heart; He will make your path straight.","AMS 3:5-6"],
+["Rumput layu, bunga gugur, tetapi firman Tuhan tetap selamanya.","Grass withers, flowers fade, but God's word stands forever.","YES 40:8"],
+["Seluruh Kitab Suci diilhamkan Allah dan baik untuk hidupmu.","All Scripture is God-breathed and good for your life.","2TIM 3:16"],
+["Terus berlari dengan mata tertuju kepada Yesus.","Keep running with your eyes fixed on Jesus.","IBR 12:1-2"],
+["Jangan jemu berbuat baik; pada waktunya kita akan menuai.","Don't grow tired of doing good; the harvest will come.","GAL 6:9"],
+["Damai sejahtera Allah menjaga hati dan pikiranmu.","God's peace guards your heart and mind.","FLP 4:7"],
+["Di dalam Dia yang menguatkanmu, kamu sanggup.","Through Him who gives you strength, you can.","FLP 4:13"],
+["Tidak ada yang dapat memisahkanmu dari kasih Allah.","Nothing can separate you from God's love.","ROM 8:38-39"],
+["Biarlah firman Kristus tinggal dengan limpah di hatimu.","Let the message of Christ dwell richly in you.","KOL 3:16"],
+["Firman Allah hidup dan berkuasa mengubah hati.","God's word is alive and powerful to change hearts.","IBR 4:12"],
+["Mendekatlah kepada Allah, dan Ia akan mendekat kepadamu.","Come near to God and He will come near to you.","YAK 4:8"],
+["Baca, renungkan, lakukan: hidupmu akan berbuah.","Read it, think on it, do it: your life will bear fruit.","YOS 1:8"],
+["Berbahagialah yang mendengar firman Tuhan dan menyimpannya.","Blessed are those who hear God's word and keep it.","LUK 11:28"],
+["Tinggallah di dalam Yesus, maka hidupmu berbuah banyak.","Remain in Jesus and your life will bear much fruit.","YOH 15:5"],
+["Tuhan memberi kekuatan kepada yang lelah.","The Lord gives strength to the weary.","YES 40:29"],
+["Jangan takut, Tuhan memegang tangan kananmu.","Do not fear; the Lord holds your right hand.","YES 41:13"],
+["Hari ini dijadikan Tuhan. Bersukacitalah!","This is the day the Lord has made. Rejoice!","MZM 118:24"],
+["Selidiki Kitab Suci setiap hari, seperti orang Berea.","Search the Scriptures every day, like the Bereans.","KIS 17:11"],
+["Kasih itu sabar dan murah hati. Bawa kasih itu hari ini.","Love is patient and kind. Carry that love today.","1KOR 13:4"],
+["Yesus roti hidup. Datang kepada-Nya setiap hari.","Jesus is the bread of life. Come to Him every day.","YOH 6:35"],
+["Yesus terang dunia. Ikuti Dia, jangan berjalan dalam gelap.","Jesus is the light of the world. Follow Him out of the dark.","YOH 8:12"],
+["Hikmat dimulai dari takut akan Tuhan.","Wisdom begins with the fear of the Lord.","AMS 9:10"],
+["Setia dalam hal kecil, seperti membaca tiap hari, itu berharga.","Being faithful in little things, like daily reading, matters.","LUK 16:10"],
+["Tuhan tidak akan membiarkan atau meninggalkanmu.","The Lord will never leave you nor forsake you.","UL 31:6"],
+["Kita hidup karena percaya, bukan karena melihat.","We live by faith, not by sight.","2KOR 5:7"],
+["Di dalam Kristus kamu ciptaan baru. Yang lama sudah berlalu.","In Christ you are a new creation. The old has gone.","2KOR 5:17"],
+["Tuhan itu baik; kasih setia-Nya untuk selamanya.","The Lord is good; His love endures forever.","MZM 136:1"],
+["Bertekunlah dalam doa sambil mengucap syukur.","Keep praying, with a thankful heart.","KOL 4:2"]
+];
+let motIdx=-1;
+function nextMot(){let last=-1;try{last=+localStorage.getItem("alkitabMot")}catch(e){}let i;do{i=Math.floor(Math.random()*MOT.length)}while(MOT.length>1&&(i===last||i===motIdx));motIdx=i;try{localStorage.setItem("alkitabMot",i)}catch(e){}return i}
+function motText(){const m=MOT[motIdx<0?nextMot():motIdx];return[L==="id"?m[0]:m[1],m[2].replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–")]}
 async function drawCard(cv,sel){
   try{await Promise.all([document.fonts.load("700 80px Literata"),document.fonts.load("600 40px Figtree"),document.fonts.load("400 40px Figtree")])}catch(e){}
   const c=DS[design],W=1080,H=1920;cv.width=W;cv.height=H;const g=cv.getContext("2d"),k=cardContent(sel);
@@ -460,7 +511,10 @@ async function drawCard(cv,sel){
   if(k.list){k.list.forEach(([lb,tx,on])=>{rr(g,X0,y,MW,128,24);g.fillStyle="rgba(255,255,255,.55)";if(design==="night")g.fillStyle="rgba(255,255,255,.06)";g.fill();
       g.fillStyle=on?c.a:c.e;rr(g,X0+30,y+39,50,50,12);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(X0+42,y+64);g.lineTo(X0+53,y+76);g.lineTo(X0+70,y+52);g.stroke()}
       g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.fillText(lb,X0+110,y+52);g.fillStyle=c.ink;g.font="700 44px Figtree, sans-serif";g.fillText(tx.length>34?tx.slice(0,33)+"…":tx,X0+110,y+102);y+=146});y+=20}
-  if(k.grid&&y<H-640){y=Math.max(y,H-700);y=miniGrid(g,c,X0,y,MW)+30}
+  {const [mt,mr]=motText();g.font="italic 600 46px Literata, Georgia, serif";const lines=[];{const ws=mt.split(" ");let ln="";for(const w of ws){const t=ln?ln+" "+w:w;if(g.measureText(t).width>MW-80&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln)}
+    const bh=lines.length*62+110;if(k.url)y=Math.max(y,640);rr(g,X0,y,MW,bh,28);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.fillStyle=c.b;g.fillRect(X0,y+24,8,bh-48);
+    g.fillStyle=c.ink;g.font="italic 600 46px Literata, Georgia, serif";lines.forEach((l,i)=>g.fillText(l,X0+44,y+70+i*62));g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText("— "+mr,X0+44,y+70+lines.length*62+8);y+=bh+40}
+  if(k.grid){const room=(H-200-(k.stat?70:0))-y;const gw=Math.min(MW,room/12*31);if(gw>=420){y=Math.max(y,H-200-(k.stat?70:0)-gw/31*12);y=miniGrid(g,c,X0+(MW-gw)/2,y,gw)+30}}
   if(k.stat){g.fillStyle=c.ink;g.font="600 40px Figtree, sans-serif";g.fillText(k.stat,X0,y+20);y+=60}
   if(k.url){y=Math.max(y+40,H-520);g.fillStyle=c.ink;g.font="500 44px Figtree, sans-serif";y=wrapText(g,k.foot,X0,y,MW,60);rr(g,X0,y,MW,120,60);g.fillStyle=c.a;g.fill();g.fillStyle="#fff";g.font="700 38px Figtree, sans-serif";g.textAlign="center";g.fillText(APPURL,W/2,y+74);g.textAlign="left"}
   g.fillStyle=c.mute;g.font="600 34px Figtree, sans-serif";g.textAlign="center";g.fillText(k.url?(L==="id"?"Gratis · Baca Alkitab 2027":"Free · Bible Reading 2027"):APPURL,W/2,H-110);g.textAlign="left";
@@ -482,12 +536,13 @@ function openStory(sel,head){
   <div class="pick"><span>${x.content}</span><div class="chips" id="cPick">${opts.map(([v,l])=>`<button class="chip" data-c="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join("")}</div></div>
   <div class="pick"><span>${x.design}</span><div class="chips" id="dPick">${Object.keys(DS).map(v=>`<button class="chip" data-d="${v}" aria-pressed="${v===design}"><i style="background:linear-gradient(${DS[v].bg[0]},${DS[v].b})"></i>${x.dsg[v]}</button>`).join("")}</div></div>
   <div class="prev"><canvas id="card" aria-label="${x.preview}"></canvas></div>
-  <div class="shb"><button class="btn pri" id="cShare">${x.share}</button><button class="btn" id="cSave">${x.saveImg}</button></div>`);
-  const cv=$("card");
+  <div class="shb"><button class="btn pri" id="cShare">${x.share}</button><button class="btn" id="cSave">${x.saveImg}</button><button class="btn" id="cMot">🔄 ${L==="id"?"Kata-kata lain":"Another quote"}</button></div>`);
+  const cv=$("card");nextMot();
   const selFor=v=>v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
   const redraw=()=>drawCard(cv,selFor(cur));redraw();
   $("cPick").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;$("cPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
   $("dPick").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;design=b.dataset.d;try{localStorage.setItem("alkitabDesign",design)}catch(_){ }$("dPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
+  $("cMot").onclick=()=>{nextMot();redraw()};
   const fn=()=>"alkitab2027-"+cur+".png";
   $("cShare").onclick=e=>shareCanvas(cv,fn(),e.currentTarget);$("cSave").onclick=e=>saveCanvas(cv,fn(),e.currentTarget);
 }
