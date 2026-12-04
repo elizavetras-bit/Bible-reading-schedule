@@ -305,7 +305,7 @@ function drawYear(){
 function stats(){
   let full=0,tick=0,all=0;
   S.forEach((md,m)=>md.forEach((_,i)=>{const d=i+1,it=items(m,d),v=st[key(m,d)]||"";all+=it.length;const n=it.filter(k=>v.includes(k)).length;tick+=n;if(n===it.length)full++}));
-  $("sDays").textContent=full;TREEN=full;if(typeof drawTree==="function")drawTree(full);$("sPct").textContent=Math.round(tick/all*100)+"%";
+  $("sDays").textContent=full;if(typeof drawTree==="function")drawTree();$("sPct").textContent=Math.round(tick/all*100)+"%";
   let sm=inYear?tM:11,sd=inYear?tD:S[11].length,streak=0;
   if(inYear&&status(sm,sd)!=="f"){sd--;if(sd<1){sm--;sd=sm>=0?S[sm].length:0}}
   while(sm>=0&&status(sm,sd)==="f"){streak++;sd--;if(sd<1){sm--;if(sm>=0)sd=S[sm].length}}
@@ -329,15 +329,15 @@ function drawDays(){
   if(typeof fillRfl==="function"){drawTools();fillRfl();loadPJ()}
 }
 /* Pohon yang tumbuh: 1 hari tuntas = tumbuh sedikit. Tidak pernah mati, hanya layu bila 3+ hari terlewat. */
-function treeSvg(n,wilt,uid){
+function treeSvg(n,wilt,uid){const dead=wilt==="dead";
   n=Math.max(0,Math.min(365,n|0));uid=uid||"t";
   const hs=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%10000)/10000};
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),F=v=>Math.round(v*10)/10;
-  const P=wilt?{d:"#8fa36a",m:"#aebd7f",l:"#cdd6a0",h:"#e4e8c4"}:{d:"#3f9a7c",m:"#5fbb95",l:"#8fd6b0",h:"#c4efd6"};
+  const P=dead?{d:"#9a8467",m:"#b39b78",l:"#c9b48f",h:"#e0d2b4"}:wilt?{d:"#8fa36a",m:"#aebd7f",l:"#cdd6a0",h:"#e4e8c4"}:{d:"#3f9a7c",m:"#5fbb95",l:"#8fd6b0",h:"#c4efd6"};
   const id=k=>uid+k;
-  let defs=`<radialGradient id="${id("sky")}" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eaf3fd"/><stop offset="1" stop-color="#fbe3ec"/></radialGradient>
-<linearGradient id="${id("gr")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wilt?"#c9cf9a":"#a6dcbc"}"/><stop offset="1" stop-color="${wilt?"#a9ae7a":"#74c19c"}"/></linearGradient>
-<linearGradient id="${id("tr")}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5446"/><stop offset=".45" stop-color="#a77a64"/><stop offset="1" stop-color="#6b4a3e"/></linearGradient>
+  let defs=`<radialGradient id="${id("sky")}" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="${dead?"#eceef2":"#eaf3fd"}"/><stop offset="1" stop-color="${dead?"#efe6ea":"#fbe3ec"}"/></radialGradient>
+<linearGradient id="${id("gr")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dead?"#d8cfb4":wilt?"#c9cf9a":"#a6dcbc"}"/><stop offset="1" stop-color="${dead?"#b9ad8c":wilt?"#a9ae7a":"#74c19c"}"/></linearGradient>
+<linearGradient id="${id("tr")}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dead?"#6e625c":"#7a5446"}"/><stop offset=".45" stop-color="${dead?"#958980":"#a77a64"}"/><stop offset="1" stop-color="${dead?"#5e544f":"#6b4a3e"}"/></linearGradient>
 <radialGradient id="${id("lf")}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${P.h}"/><stop offset=".45" stop-color="${P.l}"/><stop offset="1" stop-color="${P.m}"/></radialGradient>
 <radialGradient id="${id("lb")}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${P.m}"/><stop offset="1" stop-color="${P.d}"/></radialGradient>
 <radialGradient id="${id("fr")}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd0de"/><stop offset=".5" stop-color="#f27aa0"/><stop offset="1" stop-color="#c94f7a"/></radialGradient>
@@ -345,11 +345,12 @@ function treeSvg(n,wilt,uid){
   let bg=`<circle cx="100" cy="100" r="98" fill="url(#${id("sky")})"/>`;
   if(n>=365)bg+=[[40,52],[160,46],[150,96],[48,104],[100,22]].map(([x,y],i)=>`<path class="tsp" style="animation-delay:${i*.5}s" d="M${x} ${y-5}Q${x} ${y} ${x+5} ${y}Q${x} ${y} ${x} ${y+5}Q${x} ${y} ${x-5} ${y}Q${x} ${y} ${x} ${y-5}Z" fill="#f7c35f" opacity=".85"/>`).join("");
   const tuft=(x,y,k)=>`<path d="M${x} ${y}q-2-6-4-8M${x} ${y}q0-7 1-10M${x} ${y}q2-5 5-7" stroke="${P.d}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="${k}"/>`;
-  const ground=`<ellipse cx="100" cy="192" rx="120" ry="26" fill="url(#${id("gr")})"/><ellipse cx="100" cy="176" rx="${F(16+n/365*28)}" ry="4" fill="#000" opacity=".08"/>`+tuft(48,182,.5)+tuft(150,180,.55)+tuft(64,190,.4)+tuft(136,192,.4)+(n>=30?`<circle cx="58" cy="183" r="2.2" fill="#fbd3e0"/><circle cx="58" cy="183" r=".9" fill="#f2c15a"/><circle cx="142" cy="186" r="2" fill="#cfe2fb"/><circle cx="142" cy="186" r=".8" fill="#f2c15a"/>`:"");
+  const ground=`<ellipse cx="100" cy="192" rx="120" ry="26" fill="url(#${id("gr")})"/><ellipse cx="100" cy="176" rx="${F(16+n/365*28)}" ry="4" fill="#000" opacity=".08"/>`+tuft(48,182,.5)+tuft(150,180,.55)+tuft(64,190,.4)+tuft(136,192,.4)+(n>=30&&!dead?`<circle cx="58" cy="183" r="2.2" fill="#fbd3e0"/><circle cx="58" cy="183" r=".9" fill="#f2c15a"/><circle cx="142" cy="186" r="2" fill="#cfe2fb"/><circle cx="142" cy="186" r=".8" fill="#f2c15a"/>`:"");
   let body="";
   const leaf=(x,y,a,s,fill)=>`<path d="M0 0C${F(s*.25)} ${F(-s*.32)} ${F(s*.75)} ${F(-s*.32)} ${F(s)} 0C${F(s*.75)} ${F(s*.32)} ${F(s*.25)} ${F(s*.32)} 0 0Z" fill="${fill}" transform="translate(${F(x)} ${F(y)}) rotate(${F(a)})"/><path d="M${F(x)} ${F(y)}l${F(Math.cos(a*Math.PI/180)*s*.8)} ${F(Math.sin(a*Math.PI/180)*s*.8)}" stroke="${P.d}" stroke-width=".6" opacity=".5"/>`;
   if(n===0){
     body=`<path d="M86 176q14-9 28 0" stroke="#8a5a44" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/><ellipse cx="100" cy="172" rx="7" ry="5" fill="url(#${id("sd")})" transform="rotate(-18 100 172)"/><path d="M97 169q3 1 5 4" stroke="#fff" stroke-width="1" opacity=".5" fill="none" stroke-linecap="round"/>`;
+  }else if(n<7&&dead){const h=10+n*3;body=`<ellipse cx="100" cy="176" rx="6" ry="3" fill="#8a5a44" opacity=".45"/><path d="M100 176C100 ${176-h} 104 ${174-h} 110 ${168-h*.4}" stroke="#9a8467" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+leaf(110,168-h*.4,70,8,"#b39b78")+leaf(96,178,170,7,"#c9b48f");
   }else if(n<7){
     const k=n/6,h=8+k*20;
     body=`<ellipse cx="100" cy="176" rx="6" ry="3" fill="#8a5a44" opacity=".45"/><path d="M100 176C99 ${F(176-h*.5)} 101 ${F(176-h*.8)} 100 ${F(176-h)}" stroke="${P.d}" stroke-width="${F(1.6+k)}" fill="none" stroke-linecap="round"/>`+
@@ -383,6 +384,9 @@ function treeSvg(n,wilt,uid){
         mid+=`<circle cx="${F(x-rr*.06)}" cy="${F(y-rr*.1)}" r="${F(rr*.9)}" fill="url(#${id("lf")})"/>`;
         if(i===0&&rr>3)hi+=`<ellipse cx="${F(x-rr*.3)}" cy="${F(y-rr*.38)}" rx="${F(rr*.32)}" ry="${F(rr*.2)}" fill="#fff" opacity=".28" transform="rotate(-25 ${F(x-rr*.3)} ${F(y-rr*.38)})"/>`;
       }});
+    if(dead){let tw="";br.filter(b=>b.d>=2).forEach(b=>{const a=Math.atan2(b.y2-b.my,b.x2-b.mx),l=b.w*1.6+3;tw+=`<path d="M${F(b.x2)} ${F(b.y2)}l${F(Math.cos(a-.5)*l)} ${F(Math.sin(a-.5)*l)}M${F(b.x2)} ${F(b.y2)}l${F(Math.cos(a+.6)*l*.8)} ${F(Math.sin(a+.6)*l*.8)}" stroke="#6e625c" stroke-width=".9" stroke-linecap="round"/>`});
+      let lv="";for(let i=0;i<9;i++){const x=55+hs("dl"+i)*90,y=179+hs("dm"+i)*12;lv+=`<ellipse cx="${F(x)}" cy="${F(y)}" rx="3.4" ry="1.5" fill="${["#c9a26e","#b98a5a","#d8b98a"][i%3]}" transform="rotate(${F(hs("dr"+i)*60-30)} ${F(x)} ${F(y)})"/>`}
+      body=`<g transform="translate(100 176) scale(${F(sc*100)/100}) translate(-100 -176)">${root}${trunk}${tw}</g>${lv}`;return`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img"><defs>${defs}<clipPath id="${id("cp")}"><circle cx="100" cy="100" r="98"/></clipPath></defs><g clip-path="url(#${id("cp")})">${bg}${ground}${body}</g></svg>`}
     let deco="";
     const pts=cls.filter(c=>c.d>=2&&c.r>3).sort((a,b)=>hs(a.p+"o")-hs(b.p+"o"));
     const nFl=n<90?0:Math.round(cl((n-90)/180,0,1)*pts.length),nFr=n<240?0:Math.round(cl((n-240)/125,0,1)*Math.min(14,pts.length));
@@ -398,14 +402,24 @@ function treeSvg(n,wilt,uid){
 let TRN=-1;
 function treeInfo(n){const id=L==="id";const S7=[[0,id?"Benih":"Seed"],[1,id?"Tunas":"Sprout"],[7,id?"Pohon muda":"Young tree"],[30,id?"Pohon rindang":"Leafy tree"],[100,id?"Mulai berbunga":"In bloom"],[240,id?"Mulai berbuah":"Bearing fruit"],[365,id?"Berbuah lebat":"Full of fruit"]];
   let i=0;S7.forEach((s,k)=>{if(n>=s[0])i=k});const nx=S7[i+1];return{stage:S7[i][1],next:nx?(id?`${nx[0]-n} hari lagi: ${nx[1]}`:`${nx[0]-n} more days: ${nx[1]}`):(id?"Satu Alkitab penuh! 🎉":"The whole Bible! 🎉")}}
-function treeWilt(n){if(!inYear||n===0)return false;let m=tM,d=tD,gap=0;if(status(m,d)==="f")return false;for(let k=0;k<4;k++){d--;if(d<1){m--;if(m<0)return false;d=S[m].length}if(status(m,d)==="f")return false;gap++}return gap>=3}
-function drawTree(n){const el=$("tree");if(!el)return;const w=treeWilt(n),inf=treeInfo(n),id=L==="id";
-  el.innerHTML=`<div class="tsv">${treeSvg(n,w,"tm")}</div><div><b>🌳 ${id?"Pohonku":"My tree"}</b><div class="tn">${n} ${id?"hari":n===1?"day":"days"}</div><small>${inf.stage}${w?(id?" · agak layu, baca lagi ya 💧":" · a bit wilted, read again 💧"):""}</small><small>${inf.next}</small><div class="tsh">📤 ${id?"Bagikan":"Share"}</div></div>`;
-  el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",(id?"Pohonku, ":"My tree, ")+n);
-  if(TRN>=0&&n>TRN){el.classList.remove("tgrow");void el.offsetWidth;el.classList.add("tgrow")}TRN=n}
-function openTree(){const n=TREEN,inf=treeInfo(n),id=L==="id";
-  sheet(`<h3>🌳 ${id?"Pohonku":"My tree"}</h3><div class="trbig">${treeSvg(n,treeWilt(n),"tb")}</div><p style="text-align:center;margin:0"><b>${n} ${id?"hari tuntas":"days complete"}</b> · ${inf.stage}</p><p class="shs" style="text-align:center">${inf.next}</p><p class="shs">${id?"Setiap hari yang kamu tuntaskan membuat pohon ini tumbuh: benih, tunas, pohon muda, rindang, berbunga, lalu berbuah. Pohonnya tidak pernah mati. Kalau terlewat beberapa hari, ia hanya sedikit layu dan segar lagi saat kamu membaca.":"Every day you complete makes this tree grow: seed, sprout, young tree, leafy, blooming, then fruit. It never dies. If you miss a few days it just wilts a little and perks up when you read again."} <a href="${passUrl("MZM 1:3")}" target="_blank" rel="noopener">${id?"Mzm 1:3":"Ps 1:3"}</a></p><div class="shb"><button class="btn pri" id="trSh">📤 ${id?"Bagikan ke story":"Share to story"}</button></div>`);
-  $("trSh").onclick=()=>openStory({t:"tree"})}
+function treeState(){let n=0,gap=0,prev=0;if(!inYear&&now.getFullYear()<2027)return{n:0,gap:0,prev:0};
+  const em=inYear?tM:11,ed=inYear?tD:S[11].length;
+  for(let m=0;m<=em;m++)for(let d=1;d<=(m===em?ed:S[m].length);d++){const today=m===em&&d===ed&&inYear;
+    if(status(m,d)==="f"){if(gap>=7&&n>0){prev=n;n=0}n++;gap=0}else if(!today)gap++}
+  if(gap>=7&&n>0){prev=n;return{n:0,gap,prev,dead:true}}return{n,gap,prev}}
+function treeMode(t){return t.dead?"dead":t.n>0&&t.gap>=3}
+let TRS={n:0,gap:0,prev:0};
+const trArt=(t,u)=>t.dead?treeSvg(t.prev,"dead",u):treeSvg(t.n,treeMode(t),u);
+function trLines(t){const id=L==="id",inf=treeInfo(t.n);
+  if(t.dead)return{big:id?"Pohonmu mati 🥀":"Your tree died 🥀",a:id?`${t.gap} hari tidak membaca`:`${t.gap} days without reading`,b:id?"Baca hari ini untuk menanam benih baru 🌱":"Read today to plant a new seed 🌱"};
+  return{big:`${t.n} ${id?"hari":t.n===1?"day":"days"}`,a:inf.stage+(treeMode(t)?(id?` · layu, ${7-t.gap} hari lagi bisa mati 💧`:` · wilting, could die in ${7-t.gap} days 💧`):""),b:inf.next}}
+function drawTree(){const el=$("tree");if(!el)return;const t=treeState(),id=L==="id",x=trLines(t);TRS=t;TREEN=t.n;
+  el.innerHTML=`<div class="tsv">${trArt(t,"tm")}</div><div><b>🌳 ${id?"Pohonku":"My tree"}</b><div class="tn">${x.big}</div><small>${x.a}</small><small>${x.b}</small><div class="tsh">${t.dead?"🌱 "+(id?"Lihat":"View"):"📤 "+(id?"Bagikan":"Share")}</div></div>`;
+  el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",(id?"Pohonku, ":"My tree, ")+x.big);
+  const n=t.n;if(TRN>=0&&n>TRN){el.classList.remove("tgrow");void el.offsetWidth;el.classList.add("tgrow")}TRN=n}
+function openTree(){const t=TRS,x=trLines(t),id=L==="id";
+  sheet(`<h3>🌳 ${id?"Pohonku":"My tree"}</h3><div class="trbig">${trArt(t,"tb")}</div><p style="text-align:center;margin:0"><b>${x.big}</b> · ${x.a}</p><p class="shs" style="text-align:center">${x.b}</p><p class="shs">${id?"Setiap hari yang kamu tuntaskan membuat pohon ini tumbuh: benih, tunas, pohon muda, rindang, berbunga, lalu berbuah. Kalau 3 hari tidak membaca, pohonnya layu. Kalau 7 hari, pohonnya mati, dan kamu mulai lagi dari benih saat membaca lagi. Centang bacaanmu tidak hilang.":"Every day you complete makes this tree grow: seed, sprout, young tree, leafy, blooming, then fruit. Miss 3 days and it wilts. Miss 7 and it dies, and you start again from a seed when you read again. Your checkmarks are not lost."} <a href="${passUrl("MZM 1:3")}" target="_blank" rel="noopener">${id?"Mzm 1:3":"Ps 1:3"}</a></p>${t.dead?"":`<div class="shb"><button class="btn pri" id="trSh">📤 ${id?"Bagikan ke story":"Share to story"}</button></div>`}`);
+  if($("trSh"))$("trSh").onclick=()=>openStory({t:"tree"})}
 let TREEN=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notes={},names={},nick={},me=null,owner=false,canW=false,shared=false;const open=new Set();
@@ -620,7 +634,7 @@ async function drawCard(cv,sel){
   if(k.medal){g.fillStyle=c.b;g.beginPath();g.arc(X0+90,y+40,90,0,7);g.fill();g.fillStyle="#fff";g.font="700 110px Literata, Georgia, serif";g.textAlign="center";g.fillText(k.medal,X0+90,y+78);g.textAlign="left";y+=230}
   g.fillStyle=c.ink;g.font="700 112px Literata, Georgia, serif";y=wrapText(g,k.big,X0,y,MW,124);y+=10;
   g.fillStyle=c.mute;g.font="500 46px Figtree, sans-serif";y=wrapText(g,k.sub,X0,y,MW,62);y+=40;
-  if(k.tree){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(treeSvg(TREEN,treeWilt(TREEN),"cv"))});const sz=Math.max(380,Math.min(680,H-y-560));try{g.drawImage(im,(W-sz)/2,y,sz,sz)}catch(_){}y+=sz+30}
+  if(k.tree){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(trArt(TRS,"cv"))});const sz=Math.max(380,Math.min(680,H-y-560));try{g.drawImage(im,(W-sz)/2,y,sz,sz)}catch(_){}y+=sz+30}
   if(k.list){k.list.forEach(([lb,tx,on])=>{rr(g,X0,y,MW,128,24);g.fillStyle="rgba(255,255,255,.55)";if(design==="night")g.fillStyle="rgba(255,255,255,.06)";g.fill();
       g.fillStyle=on?c.a:c.e;rr(g,X0+30,y+39,50,50,12);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(X0+42,y+64);g.lineTo(X0+53,y+76);g.lineTo(X0+70,y+52);g.stroke()}
       g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.fillText(lb,X0+110,y+52);g.fillStyle=c.ink;g.font="700 44px Figtree, sans-serif";g.fillText(tx.length>34?tx.slice(0,33)+"…":tx,X0+110,y+102);y+=146});y+=20}
