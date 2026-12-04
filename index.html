@@ -642,7 +642,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 /* QZ = skor kuis 20 soal (quiz20). QO = skor lama kuis 10 soal (quiz), hanya dibaca, tidak diubah. */
 let QZ=lsGet("alkitabQuiz20",{}),QO=lsGet("alkitabQuiz10",{}),HF=lsGet("alkitabHafal",{});
 /* Setor hafalan: disimpan di berkat/{uid}.setor = {minggu:{u,t,nm,v}} supaya bisa dilihat semua anggota yang masuk. v=1: video diunggah di app (Cloudinary). */
-const CLD={cloud:"",preset:""};const canUp=()=>!!(CLD.cloud&&CLD.preset);
+const CLD={cloud:"ou8708mc",preset:"acykinij"};const canUp=()=>!!(CLD.cloud&&CLD.preset);
 let SV={},SALL={};
 const okUrl=v=>{try{const u=new URL(v);return u.protocol==="https:"&&v.length<=500}catch(e){return false}};
 const cleanSetor=sv=>{const nv={};if(sv&&typeof sv==="object")for(const w in sv){const e=sv[w];if(e&&typeof e.u==="string"&&okUrl(e.u)&&+w>=1&&+w<=52)nv[w]=e}return nv};
