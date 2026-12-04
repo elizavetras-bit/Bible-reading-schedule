@@ -1115,7 +1115,7 @@ function mergeQuizCloud(d){if(!d)return;const o=d.quiz&&typeof d.quiz==="object"
 function quizTotal(){let s=0,n=0;for(const w in QZ){s+=+QZ[w]||0;n++}return[s,n]}
 function shuf(n,seed){const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function weekRead(w){const a=(w-1)*7+1,b=w===52?365:w*7;let n=0;for(let y=a;y<=b;y++){let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}if(status(m,d)==="f")n++}return[n,b-a+1]}
-function quizOpen(w){const[n,t]=weekRead(w);return n>=t||QZ[w]!=null||QO[w]!=null}
+function quizOpen(w){const[n,t]=weekRead(w);return n>=t}
 function drawWeek(){
   const el=$("wk");if(!el)return;const w=wkSel,x=WXT();
   const vs=[0,1].map(k=>{const i=(w-1)*2+k,d=WK[i],ref=L==="en"&&d[1]?d[1]:d[0];
