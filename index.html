@@ -76,7 +76,17 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .notes p{margin:0 0 8px}
 .sync{font-size:13px;color:var(--mute)}
 .bk{grid-column:2}
-.day>.scn,.day>.items{grid-column:2}.scn{min-width:0;margin-bottom:2px}
+.day>.scn,.day>.items,.day>.rfl{grid-column:2}
+.rfl{display:grid;gap:4px;margin-top:4px;font-size:13.5px;line-height:1.45}.rfl p{margin:0;color:var(--ink)}.rfl p b{color:var(--wine);font-weight:700}.rff{color:var(--mute)!important}
+.rfcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.rfc{border:1px solid var(--line);background:var(--card);color:var(--wine);border-radius:999px;font:600 12.5px Figtree,sans-serif;padding:5px 10px;min-height:32px;cursor:pointer;text-align:left}
+.tools{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 0 0}.tools small{display:block;font-size:13px;color:var(--mute);font-weight:600}.tlr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media(min-width:620px){.tlr{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tlb{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 4px;font:600 12.5px Figtree,sans-serif;cursor:pointer;min-height:64px}.tlb span{font-size:22px}
+.kml{margin-top:8px}.kmi{padding:10px 0;border-bottom:1px solid var(--line)}.kmi p{margin:4px 0 0;font-size:14.5px}
+.kbi{border-bottom:1px solid var(--line);padding:10px 0}.kbi summary{font:700 15px Figtree,sans-serif;cursor:pointer}.kbi p{margin:8px 0;font-size:14.5px;line-height:1.5}.kbi a{color:var(--wine);font-weight:700;font-size:14px}
+.ssl{margin:4px 0 8px;padding-left:28px}.ssl li{padding:3px 0;font-size:14.5px}.ssl li span{display:block;font-size:13px;color:var(--mute)}.ssl li.key b{color:var(--wine)}.ssl li.jesus b{font-size:17px}
+.nbi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.nbi.on{border-color:var(--wine);background:color-mix(in srgb,var(--wine) 8%,var(--card))}.nbr{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px;font-size:14px}.nbr a{color:var(--wine);font-weight:700}
+.fvn{margin:4px 0 0;font-size:14.5px;white-space:pre-wrap}.sti.doa.ok{border-color:color-mix(in srgb,var(--wine) 50%,var(--line))}.doab{margin-top:8px}
+.chk.pop{animation:pop .45s ease}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}.day.flash{animation:flash 1.2s ease}@keyframes flash{0%,100%{background-color:transparent}30%{background-color:color-mix(in srgb,var(--gold) 22%,transparent)}}@media(prefers-reduced-motion:reduce){.chk.pop,.day.flash{animation:none}}.scn{min-width:0;margin-bottom:2px}
 .scb{position:relative;min-height:80px;border-radius:12px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px 64px 10px 12px;overflow:hidden;color:#fff}
 .scx{min-width:0}.scx small{display:block;font:600 11px Figtree,sans-serif;opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.6)}.scx b{display:block;font:700 15px/1.25 Figtree,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.6);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .scb.ht{padding-top:34px}.sce{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:38px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
@@ -229,6 +239,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 
 <main class="wrap">
   <section class="wk" id="wk" aria-label="Minggu ini"></section>
+  <section class="tools" id="tools" aria-label="Pelajari"></section>
   <div class="mhead"><h2 id="mTitle">Januari 2027</h2><span id="mInfo"></span><button class="btn" id="goToday">Ke hari ini</button></div>
   <div id="days"></div>
   <div class="notes">
@@ -311,10 +322,11 @@ function drawDays(){
   $("mInfo").textContent=T.minfo(f,S[m].length);
   $("days").innerHTML=S[m].map((_,i)=>{const d=i+1,r=reading(m,d),v=st[key(m,d)]||"",w=WD[new Date(2027,m,d).getDay()];
     return`<div class="day ${status(m,d)==="f"?"done":""} ${m===tM&&d===tD?"today":""}" id="d${key(m,d)}"><div class="dn"><b>${d}</b><span>${w}</span></div><div class="scn" id="s${key(m,d)}" hidden></div><div class="items">`+
-    (K.map(k=>r[k]?`<div class="it ${v.includes(k)?"on":""}"><button class="chk" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}" aria-label="${LBL[k]}"><i class="bx"></i></button><div class="rd"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener"><small>${LBL[k]}</small><span>${r[k]}</span></a><div class="lk"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${T.read}</a><a href="${vidUrl(r.raw[k])}" target="_blank" rel="noopener">Video ›</a></div></div></div>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>${T.none}</span></div></div>`).join("")+`</div>`+bkHtml(m,d)+`</div>`)}).join("");
+    (K.map(k=>r[k]?`<div class="it ${v.includes(k)?"on":""}"><button class="chk" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}" aria-label="${LBL[k]}"><i class="bx"></i></button><div class="rd"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener"><small>${LBL[k]}</small><span>${r[k]}</span></a><div class="lk"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${T.read}</a><a href="${vidUrl(r.raw[k])}" target="_blank" rel="noopener">Video ›</a></div></div></div>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>${T.none}</span></div></div>`).join("")+`</div><div class="rfl" id="r${key(m,d)}" hidden></div>`+bkHtml(m,d)+`</div>`)}).join("");
   for(const id in keep){const el=$(id);if(el)el.value=keep[id]}
   if(focusId&&$(focusId))$(focusId).focus();
   if(typeof fillScn==="function"){drawBgBtn();fillScn();loadCerita()}
+  if(typeof fillRfl==="function"){drawTools();fillRfl();loadPJ()}
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notes={},names={},nick={},me=null,owner=false,canW=false,shared=false;const open=new Set();
@@ -349,7 +361,7 @@ function save(){
   if(!ref2)return;clearTimeout(timer);$("sync").textContent=T.saving;
   timer=setTimeout(()=>{ref2.set({checks:st,at:Date.now()},{mergeFields:["checks","at"]}).then(()=>{$("sync").textContent=T.saved}).catch(()=>{$("sync").textContent=T.local})},500);
 }
-function toggle(k,m,d){const before={...achState(),dayFull:status(m,d)==="f"};const kk=key(m,d);let v=st[kk]||"";const add=!v.includes(k);v=add?v+k:v.replace(k,"");if(v)st[kk]=v;else delete st[kk];save();render();if(add)afterToggle(before,m,d)}
+function toggle(k,m,d){const before={...achState(),dayFull:status(m,d)==="f"};const kk=key(m,d);let v=st[kk]||"";const add=!v.includes(k);v=add?v+k:v.replace(k,"");if(v)st[kk]=v;else delete st[kk];save();render();if(add){const cb=document.querySelector(`.chk[data-k="${k}"][data-m="${m}"][data-d="${d}"]`);if(cb){cb.classList.add("pop");if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}}if(status(m,d)==="f"&&!before.dayFull){const dc=$("d"+kk);if(dc)dc.classList.add("flash")}afterToggle(before,m,d)}}
 function show(m,d){cur=m;render();const el=d?$("d"+key(m,d)):null;(el||$("mTitle")).scrollIntoView({block:d?"center":"start"})}
 document.addEventListener("click",e=>{
   const it=e.target.closest(".chk[data-k]");if(it){toggle(it.dataset.k,+it.dataset.m,+it.dataset.d);return}
@@ -407,7 +419,7 @@ function afterToggle(before,m,d){
   if(mo!==undefined){setLast({t:"month",v:mo});if(!celSeen("month-"+mo)){confetti();openStory({t:"month",v:mo},X().newBadge);return}}
   const bk=[...a.books].find(x=>!before.books.has(x));
   if(bk){setLast({t:"book",v:bk});if(!celSeen("book-"+bk)){confetti();openStory({t:"book",v:bk},X().newBadge);return}}
-  if(status(m,d)==="f"&&!before.dayFull)toast(X().dayDone(doy(m,d)),()=>openStory({t:"day",m,d}));
+  if(status(m,d)==="f"&&!before.dayFull){confetti();toast(X().dayDone(doy(m,d)),()=>openStory({t:"day",m,d}))}
 }
 /* ---------- UI ---------- */
 function drawAch(){
@@ -457,6 +469,7 @@ function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);
 function miniGrid(g,c,x,y,w){const cell=w/31;for(let m=0;m<12;m++)for(let d=1;d<=S[m].length;d++){const s=status(m,d);g.fillStyle=s==="f"?c.a:s==="p"?c.p:c.e;rr(g,x+(d-1)*cell+1,y+m*cell+1,cell-3,cell-3,3);g.fill()}return y+12*cell}
 function cardContent(sel){
   const x=X(),a=achState();
+  if(sel.t==="quiz"){const wx=WXT();return{kick:(L==="id"?"KUIS ":"QUIZ ")+wx.wkTitle(sel.w).toUpperCase(),big:sel.n+"/"+sel.tot,sub:wx.msg(sel.n)+" "+(L==="id"?"Kuis dari bacaan Alkitab minggu ini.":"A quiz on this week's Bible reading."),medal:sel.n===sel.tot?"★":"✓",grid:false,stat:x.statLine(a.full,streakNow())}}
   if(sel.t==="invite")return{kick:x.kicker,big:x.inviteBig,sub:x.inviteSub,foot:x.inviteFoot,url:true};
   if(sel.t==="mile"){const t={"100":[x.m100,x.m100s],half:[x.mHalf,x.mHalfs],all:[x.mAll,x.mAlls]}[sel.v];return{kick:x.newBadge.replace("!","").toUpperCase(),big:t[0],sub:t[1],medal:"★",grid:true,stat:x.statLine(a.full,streakNow())}}
   if(sel.t==="month")return{kick:x.monthDone.toUpperCase(),big:MON[sel.v]+" 2027",sub:x.ofDays(a.full),medal:"★",grid:true,stat:x.statLine(a.full,streakNow())};
@@ -547,7 +560,7 @@ async function shareCanvas(cv,name,btn){
 function saveCanvas(cv,name,btn){cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn){const o=btn.textContent;btn.textContent=X().saved;setTimeout(()=>btn.textContent=o,2000)}},"image/png")}
 function openStory(sel,head,fromBadge){
   const x=X(),a=achState();
-  const opts=[["day",x.cToday],["invite",x.cInvite]];
+  const opts=[["day",x.cToday],["invite",x.cInvite]];if(sel.t==="quiz")opts.unshift(["quiz",L==="id"?"Hasil kuis":"Quiz result"]);
   const lb=lastBadge&&lastBadge.t!=="mile"?lastBadge:null;if(lb||sel.t==="book"||sel.t==="month")opts.push(["badge",x.cBadge]);
   if(a.miles.length||sel.t==="mile")opts.push(["mile",x.cMile]);
   let cur=sel.t==="book"||sel.t==="month"?"badge":sel.t;
@@ -555,9 +568,9 @@ function openStory(sel,head,fromBadge){
   <div class="pick"><span>${x.content}</span><div class="chips" id="cPick">${opts.map(([v,l])=>`<button class="chip" data-c="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join("")}</div></div>
   <div class="pick"><span>${x.design}</span><div class="chips" id="dPick">${Object.keys(DS).map(v=>`<button class="chip" data-d="${v}" aria-pressed="${v===design}"><i style="background:linear-gradient(${DS[v].bg[0]},${DS[v].b})"></i>${x.dsg[v]}</button>`).join("")}</div></div>
   <div class="prev"><canvas id="card" aria-label="${x.preview}"></canvas></div>
-  <div class="shb"><button class="btn pri" id="cShare">${head||fromBadge?"📤 "+x.shareStory:x.share}</button><button class="btn" id="cSave">${x.saveImg}</button><button class="btn" id="cMot">🔄 ${L==="id"?"Kata-kata lain":"Another quote"}</button></div>`);
+  <div class="shb"><button class="btn pri" id="cShare">${head||fromBadge||sel.t==="quiz"?"📤 "+x.shareStory:x.share}</button><button class="btn" id="cSave">${x.saveImg}</button><button class="btn" id="cMot">🔄 ${L==="id"?"Kata-kata lain":"Another quote"}</button></div>`);
   const cv=$("card");nextMot();
-  const selFor=v=>v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
+  const selFor=v=>v==="quiz"?sel:v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
   const redraw=()=>drawCard(cv,selFor(cur));redraw();
   $("cPick").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;$("cPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
   $("dPick").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;design=b.dataset.d;try{localStorage.setItem("alkitabDesign",design)}catch(_){ }$("dPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
@@ -733,6 +746,72 @@ function drawBgBtn(){const b=$("bgBtn");if(!b)return;b.setAttribute("aria-presse
 document.addEventListener("click",e=>{const p=e.target.closest("[data-scn]");if(p){const[id,i]=p.dataset.scn.split("|");scnSel[id]=+i;const el=$("s"+id);if(el&&CR){const m=+id.slice(0,2)-1,d=+id.slice(2);el.innerHTML=scnHtml(m,d);const nb=el.querySelector(`[data-scn="${id}|${i}"]`);if(nb)nb.focus({preventScroll:true})}return}
   const bb=e.target.closest("#bgBtn");if(bb){BGON=!BGON;try{localStorage.setItem("alkitabBg",BGON?"1":"0")}catch(er){}drawBgBtn();if(BGON&&!CR)loadCerita();fillScn()}});
 
+/* ==== Pelajari: renungan, fakta, kamus, pengantar kitab, silsilah, nubuat, ayat favorit, jurnal doa ==== */
+let PJ=null,pjLoading=null;
+function loadPJ(){if(PJ)return Promise.resolve(PJ);if(!pjLoading)pjLoading=fetch("pelajari-2027.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rf){PJ=j;fillRfl()}return PJ}).catch(()=>null).finally(()=>{if(!PJ)pjLoading=null});return pjLoading}
+const PX={id:{tools:"Pelajari",kamus:"Kamus",kitab:"Pengantar kitab",silsilah:"Silsilah",nubuat:"Nubuat",fav:"Ayat favorit",doa:"Jurnal doa",rf:"Renungan",fact:"Tahukah kamu?",intro:b=>"Mulai kitab "+b,ful:"Nubuat digenapi",save:"⭐ Simpan ayat",search:"Cari kata…",none:"Tidak ditemukan.",kamusT:"Kamus kata sulit",kitabT:"Pengantar kitab",ot:"Perjanjian Lama",nt:"Perjanjian Baru",ssT:"Silsilah Adam sampai Yesus",ssNote:"Daftar ini mengikuti Kejadian 5, 11 dan Matius 1 (garis Yusuf). Lukas 3 mencatat silsilah lain lewat Natan, anak Daud. Matius juga melewati beberapa nama raja.",nbT:"Nubuat PL dan penggenapannya di PB",nbSub:"Ketuk referensi untuk membaca ayatnya.",favT:"Ayat favorit",favSub:"Hanya kamu yang bisa melihat daftar ini.",favCh:"Pasal",favV:"Ayat (contoh: 16 atau 1-3)",favN:"Catatan (boleh kosong)",favAdd:"Simpan",favNone:"Belum ada ayat favorit. Simpan dari kartu bacaan harian.",favBad:"Isi nomor ayat dulu.",doaT:"Jurnal doa",doaSub:"Pribadi, hanya kamu yang bisa melihat.",doaPh:"Tulis pokok doamu…",doaAdd:"Tambah",doaOpen:"Masih didoakan",doaDone:"Sudah dijawab 🙌",doaMark:"Tandai sudah dijawab",doaUn:"Belum dijawab",doaNone:"Belum ada pokok doa.",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",since:"sejak",answered:"dijawab",local:"Tersimpan di HP ini. Masuk dengan Google supaya tersimpan di akun.",read:"Baca"},
+en:{tools:"Study",kamus:"Glossary",kitab:"Book intros",silsilah:"Genealogy",nubuat:"Prophecy",fav:"Favorite verses",doa:"Prayer journal",rf:"Reflect",fact:"Did you know?",intro:b=>"Starting "+b,ful:"Prophecy fulfilled",save:"⭐ Save verse",search:"Search a word…",none:"Nothing found.",kamusT:"Glossary of hard words",kitabT:"Book introductions",ot:"Old Testament",nt:"New Testament",ssT:"Genealogy from Adam to Jesus",ssNote:"This follows Genesis 5, 11 and Matthew 1 (Joseph's line). Luke 3 gives another line through Nathan, David's son. Matthew also skips some kings.",nbT:"OT prophecies fulfilled in the NT",nbSub:"Tap a reference to read it.",favT:"Favorite verses",favSub:"Only you can see this list.",favCh:"Chapter",favV:"Verse (e.g. 16 or 1-3)",favN:"Note (optional)",favAdd:"Save",favNone:"No favorite verses yet. Save one from a daily reading card.",favBad:"Enter a verse number first.",doaT:"Prayer journal",doaSub:"Private, only you can see it.",doaPh:"Write your prayer request…",doaAdd:"Add",doaOpen:"Still praying",doaDone:"Answered 🙌",doaMark:"Mark as answered",doaUn:"Not answered yet",doaNone:"No prayer requests yet.",del:"Delete",delOk:"Tap again to delete",since:"since",answered:"answered",local:"Saved on this phone. Sign in with Google to save to your account.",read:"Read"}};
+const PT=()=>PX[L];
+const fmtD=t=>new Date(+t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",year:"numeric"});
+const NTB=new Set(["MAT","MRK","LUK","YOH","KIS","ROM","1KOR","2KOR","GAL","EF","FLP","KOL","1TES","2TES","1TIM","2TIM","TIT","FLM","IBR","YAK","1PET","2PET","1YOH","2YOH","3YOH","YUD","WHY"]);
+const refLbl=r=>{const i=r.indexOf(" ");return(BK[r.slice(0,i)]||r.slice(0,i))+" "+r.slice(i+1).replace(/-/g,"–")};
+const refLink=r=>`<a href="${passUrl(r)}" target="_blank" rel="noopener">${esc(refLbl(r))}</a>`;
+/* Data pribadi: progress/{uid}.fav & .doa (hanya pemilik dan pengelola backup) */
+const lsArr=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}};let FAV=lsArr("alkitabFav"),DOA=lsArr("alkitabDoa");
+const nid2=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function saveStudy(f){lsSet("alkitabFav",FAV);lsSet("alkitabDoa",DOA);if(ref2){const o={};o[f]=f==="fav"?FAV:DOA;ref2.set(o,{mergeFields:[f]}).catch(()=>{})}}
+function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Array.isArray(cl)?cl:[]).filter(ok).forEach(e=>m.set(e.id,e));let add=false;loc.forEach(e=>{if(!m.has(e.id)){m.set(e.id,e);add=true}});return[[...m.values()].sort((a,b)=>b.t-a.t),add]};
+  const okF=e=>e&&typeof e.id==="string"&&typeof e.b==="string"&&+e.c>0,okD=e=>e&&typeof e.id==="string"&&typeof e.x==="string";
+  let a1,a2;[FAV,a1]=mg(FAV,d.fav,okF);[DOA,a2]=mg(DOA,d.doa,okD);lsSet("alkitabFav",FAV);lsSet("alkitabDoa",DOA);if(a1)saveStudy("fav");if(a2)saveStudy("doa")}
+function rflHtml(m,d){if(!PJ)return"";const x=PT(),id=key(m,d),r=PJ.rf[id];let h="";
+  const ch=dayChapters(m,d),starts=[...new Set(ch.filter(([b,c])=>c===1&&PJ.kb[b]&&(m===0||(b!=="MZM"&&b!=="AMS"))).map(([b])=>b))];
+  if(r)h+=`<p class="rfq"><b>💭 ${x.rf}</b> ${esc(L==="id"?r[0]:r[1])}</p><p class="rff"><b>💡 ${x.fact}</b> ${esc(L==="id"?r[2]:r[3])}</p>`;
+  const chips=[];starts.forEach(b=>chips.push(`<button class="rfc" data-kitab="${b}" title="${esc(x.intro(BK[b]))}">📚 ${esc(BK[b])}</button>`));
+  const nts=new Set(ch.filter(([b])=>NTB.has(b)).map(([b,c])=>b+" "+c));
+  PJ.nb.forEach((n,i)=>{const nt=n[1],b=nt.split(" ")[0],c=parseInt(nt.split(" ")[1],10);if(nts.has(b+" "+c))chips.push(`<button class="rfc" data-nubuat="${i}" title="${esc(x.ful)}">📜 ${esc(shortBk(n[0].split(" ")[0])+" "+n[0].split(" ")[1])} → ${esc(shortBk(b)+" "+nt.split(" ")[1])}</button>`)});
+  chips.push(`<button class="rfc" data-favday="${id}">${x.save}</button>`);
+  return h+`<div class="rfcs">${chips.join("")}</div>`}
+function fillRfl(){document.querySelectorAll(".rfl").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=PJ?rflHtml(m,d):"";el.innerHTML=h;el.hidden=!h})}
+function drawTools(){const el=$("tools");if(!el)return;const x=PT();el.innerHTML=`<small>${x.tools}</small><div class="tlr">${[["kamus","📖"],["kitab","📚"],["silsilah","🌳"],["nubuat","📜"],["fav","⭐"],["doa","🙏"]].map(([k,e])=>`<button class="tlb" data-tool="${k}"><span aria-hidden="true">${e}</span>${x[k]}</button>`).join("")}</div>`}
+async function needPJ(title){if(PJ)return true;sheet(`<h3>${esc(title)}</h3><p class="shs">…</p>`);await loadPJ();if(!PJ){sheet(`<h3>${esc(title)}</h3><p class="shs">${T.fail}</p>`);return false}return true}
+async function openKamus(q){const x=PT();if(!await needPJ(x.kamusT))return;
+  sheet(`<h3>${x.kamusT}</h3><div class="frm"><input id="kmQ" type="search" placeholder="${x.search}" value="${esc(q||"")}"></div><div id="kmL" class="kml"></div>`);
+  const draw=()=>{const s=($("kmQ").value||"").trim().toLowerCase();const l=PJ.km.filter(r=>!s||(r[0]+" "+r[1]+" "+r[2]+" "+r[3]).toLowerCase().includes(s));
+    $("kmL").innerHTML=l.length?l.map(r=>`<div class="kmi"><b>${esc(L==="id"?r[0]:r[1])}</b>${L==="id"&&r[1]!==r[0]?` <span class="shs">(${esc(r[1])})</span>`:""}<p>${esc(L==="id"?r[2]:r[3])}</p></div>`).join(""):`<p class="shs">${x.none}</p>`};
+  draw();$("kmQ").oninput=draw}
+async function openKitab(sel){const x=PT();if(!await needPJ(x.kitabT))return;const codes=Object.keys(BKS.id),ot=codes.filter(b=>!NTB.has(b)&&PJ.kb[b]),nt=codes.filter(b=>NTB.has(b)&&PJ.kb[b]);
+  const order=["KEJ","KEL","IM","BIL","UL","YOS","HAK","RUT","1SAM","2SAM","1RAJ","2RAJ","1TAW","2TAW","EZR","NEH","EST","AYB","MZM","AMS","PKH","KID","YES","YER","RAT","YEH","DAN","HOS","YL","AM","OB","YUN","MI","NAH","HAB","ZEF","HAG","ZA","MAL"];
+  const item=b=>`<details class="kbi" id="kb_${b}"${b===sel?" open":""}><summary>${esc(BK[b])}</summary><p>${esc(L==="id"?PJ.kb[b][0]:PJ.kb[b][1])}</p><a href="${passUrl(b+" 1")}" target="_blank" rel="noopener">${x.read} ${esc(BK[b])} 1 ›</a></details>`;
+  sheet(`<h3>${x.kitabT}</h3><h4 class="sta">${x.ot}</h4>${order.filter(b=>PJ.kb[b]).map(item).join("")}<h4 class="sta">${x.nt}</h4>${nt.map(item).join("")}`);
+  if(sel){const e=$("kb_"+sel);if(e)setTimeout(()=>e.scrollIntoView({block:"center"}),60)}}
+async function openSilsilah(){const x=PT();if(!await needPJ(x.ssT))return;let n=0;
+  sheet(`<h3>${x.ssT}</h3><p class="shs">${x.ssNote}</p>`+PJ.ss.map(g=>`<h4 class="sta">${esc(L==="id"?g.h[0]:g.h[1])}</h4><ol class="ssl" start="${n+1}">${g.p.map(p=>{n++;const nt=L==="id"?p[2]:p[3];return`<li class="${nt?"key":""}${p[0]==="Yesus"?" jesus":""}"><b>${esc(L==="id"?p[0]:p[1])}</b>${nt?`<span>${esc(nt)}</span>`:""}</li>`}).join("")}</ol>`).join(""))}
+async function openNubuat(sel){const x=PT();if(!await needPJ(x.nbT))return;
+  sheet(`<h3>${x.nbT}</h3><p class="shs">${x.nbSub}</p>`+PJ.nb.map((n,i)=>`<div class="nbi${i===sel?" on":""}" id="nb_${i}"><b>${esc(L==="id"?n[2]:n[3])}</b><div class="nbr"><span>📜 ${refLink(n[0])}</span><span aria-hidden="true">→</span><span>✝️ ${refLink(n[1])}</span></div></div>`).join(""));
+  if(sel!=null){const e=$("nb_"+sel);if(e)setTimeout(()=>e.scrollIntoView({block:"center"}),60)}}
+function openFav(dayId){const x=PT();let form="";
+  if(dayId){const m=+dayId.slice(0,2)-1,d=+dayId.slice(2),ch=dayChapters(m,d);
+    form=`<div class="frm"><label class="shs" for="fvC">${x.favCh}</label><select id="fvC">${ch.map(([b,c])=>`<option value="${b}|${c}">${esc(BK[b])} ${c}</option>`).join("")}</select><input id="fvV" inputmode="numeric" maxlength="12" placeholder="${x.favV}"><textarea id="fvN" maxlength="300" placeholder="${x.favN}"></textarea><p class="sterr" id="fvE" hidden></p><button class="btn" id="fvS">${x.favAdd}</button></div>`}
+  const list=FAV.length?FAV.map(f=>{const r=f.b+" "+f.c+(f.v?":"+f.v:"");return`<div class="sti"><div class="sth"><b>⭐ ${refLink(r)}</b><span class="shs">${fmtD(f.t)}</span><button class="tx2" data-favdel="${esc(f.id)}">${x.del}</button></div>${f.n?`<p class="fvn">${esc(f.n)}</p>`:""}</div>`}).join(""):`<p class="shs">${x.favNone}</p>`;
+  sheet(`<h3>${x.favT}</h3><p class="shs">🔒 ${x.favSub}${me?"":" "+x.local}</p>${form}<div id="fvL">${list}</div>`);
+  if(dayId)$("fvS").onclick=()=>{const v=$("fvV").value.trim().replace(/[–—]/g,"-");if(!/^\d{1,3}(-\d{1,3})?$/.test(v)){const e=$("fvE");e.textContent=x.favBad;e.hidden=false;return}const[b,c]=$("fvC").value.split("|");
+    FAV.unshift({id:nid2(),t:Date.now(),b,c:+c,v,n:$("fvN").value.trim().slice(0,300)});saveStudy("fav");openFav(null)}}
+function openDoa(){const x=PT(),open=DOA.filter(e=>!e.a),done=DOA.filter(e=>e.a);
+  const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
+  sheet(`<h3>${x.doaT}</h3><p class="shs">🔒 ${x.doaSub}${me?"":" "+x.local}</p><div class="frm"><textarea id="dyX" maxlength="500" placeholder="${x.doaPh}"></textarea><button class="btn" id="dyA">${x.doaAdd}</button></div>`+
+    (DOA.length?`<h4 class="sta">${x.doaOpen} (${open.length})</h4>${open.map(it).join("")}<h4 class="sta">${x.doaDone} (${done.length})</h4>${done.map(it).join("")}`:`<p class="shs">${x.doaNone}</p>`));
+  $("dyA").onclick=()=>{const v=$("dyX").value.trim();if(!v)return;DOA.unshift({id:nid2(),t:Date.now(),x:v.slice(0,500),a:0});saveStudy("doa");openDoa()}}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tool]");if(t){({kamus:()=>openKamus(),kitab:()=>openKitab(),silsilah:openSilsilah,nubuat:()=>openNubuat(),fav:()=>openFav(null),doa:openDoa})[t.dataset.tool]();return}
+  const kb=e.target.closest("[data-kitab]");if(kb){openKitab(kb.dataset.kitab);return}
+  const nb=e.target.closest("[data-nubuat]");if(nb){openNubuat(+nb.dataset.nubuat);return}
+  const fd=e.target.closest("[data-favday]");if(fd){openFav(fd.dataset.favday);return}
+  const two=(b,fn)=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent=PT().delOk;return}fn()};
+  const fx=e.target.closest("[data-favdel]");if(fx){two(fx,()=>{FAV=FAV.filter(f=>f.id!==fx.dataset.favdel);saveStudy("fav");openFav(null)});return}
+  const dx=e.target.closest("[data-doadel]");if(dx){two(dx,()=>{DOA=DOA.filter(f=>f.id!==dx.dataset.doadel);saveStudy("doa");openDoa()});return}
+  const dk=e.target.closest("[data-doaok]");if(dk){const en=DOA.find(f=>f.id===dk.dataset.doaok);if(en){en.a=en.a?0:Date.now();saveStudy("doa");if(en.a)confetti();openDoa()}return}
+});
+
 /* ==== Ayat hafalan & kuis mingguan ====
    Teks ayat: TB dari SABDA (© LAI 1974, dikutip sesuai kebijakan LAI untuk penggunaan non-komersial, maks. 1.000 ayat)
    dan NIV dari BibleGateway (© Biblica, maks. 500 ayat dengan pemberitahuan hak cipta). 104 ayat (PL + PB tiap minggu) × 2 versi.
@@ -768,6 +847,7 @@ function mergeQuizCloud(d){if(!d)return;const o=d.quiz&&typeof d.quiz==="object"
   for(const w in h)if(h[w]&&!HF[w]){HF[w]=1;ch=true}for(const w in HF)if(!h[w])ch=true;
   lsSet("alkitabQuiz20",QZ);lsSet("alkitabHafal",HF);if(ch)saveQuizCloud();
   const old=cleanSetor(d.setor);if(Object.keys(old).length&&me&&ref2){db.doc("berkat/"+me).set({setor:old},{merge:true}).then(()=>ref2.set({setor:{}},{mergeFields:["setor"]})).catch(()=>{})}
+  if(typeof mergeStudy==="function")mergeStudy(d);
   drawWeek()}
 function quizTotal(){let s=0,n=0;for(const w in QZ){s+=+QZ[w]||0;n++}return[s,n]}
 function shuf(n,seed){const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -814,6 +894,7 @@ async function openQuiz(w){
     let n=0;qs.forEach((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`),fs=document.querySelectorAll(".q")[i],ok=s.value==="0";if(ok)n++;fs.classList.add(ok?"ok":"no");fs.querySelectorAll(".opt").forEach(lb=>{lb.classList.toggle("right",lb.querySelector("input").value==="0")});fs.querySelectorAll("input").forEach(inp=>inp.disabled=true)});
     const prev=QZ[w];const nb=prev==null||n>prev;if(nb){QZ[w]=n;saveQuizCloud()}
     $("qres").innerHTML=`<div class="qscore"><b>${n}/${qs.length}</b><span>${x.score(n)}<br>${x.msg(n)}${nb&&prev!=null?" "+x.newBest:""}</span></div>`;
+    $("qres").insertAdjacentHTML("beforeend",`<button class="btn alt" id="qShare">📤 ${L==="id"?"Bagikan hasil ke story":"Share result to story"}</button>`);$("qShare").onclick=()=>openStory({t:"quiz",w,n,tot:qs.length});
     if(n===qs.length)confetti();$("qres").scrollIntoView({block:"center",behavior:"smooth"});
     $("qCheck").textContent=x.again;$("qCheck").onclick=()=>openQuiz(w);drawWeek();
   };
