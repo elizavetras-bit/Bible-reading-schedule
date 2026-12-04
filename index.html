@@ -79,7 +79,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .day>.scn,.day>.items,.day>.rfl{grid-column:2}
 .rfl{display:grid;gap:4px;margin-top:4px;font-size:13.5px;line-height:1.45}.rfl p{margin:0;color:var(--ink)}.rfl p b{color:var(--wine);font-weight:700}.rff{color:var(--mute)!important}
 .rfcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.rfc{border:1px solid var(--line);background:var(--card);color:var(--wine);border-radius:999px;font:600 12.5px Figtree,sans-serif;padding:5px 10px;min-height:32px;cursor:pointer;text-align:left}
-.tools{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 0 0}.tools small{display:block;font-size:13px;color:var(--mute);font-weight:600}.tlr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media(min-width:620px){.tlr{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.wside{display:flex;flex-direction:column;gap:14px;min-width:0}.tools{border-top:1px solid var(--line);padding-top:12px}@media(min-width:700px){.wside{flex-direction:column-reverse;justify-content:space-between;align-self:stretch}.wside .tools{border-top:0;padding-top:0}.wside .tlr{grid-template-columns:repeat(3,minmax(0,1fr))!important}}.tools small{display:block;font-size:13px;color:var(--mute);font-weight:600}.tlr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media(min-width:620px){.tlr{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .tlb{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 4px;font:600 12.5px Figtree,sans-serif;cursor:pointer;min-height:64px}.tlb span{font-size:22px}
 .kml{margin-top:8px}.kmi{padding:10px 0;border-bottom:1px solid var(--line)}.kmi p{margin:4px 0 0;font-size:14.5px}
 .kbi{border-bottom:1px solid var(--line);padding:10px 0}.kbi summary{font:700 15px Figtree,sans-serif;cursor:pointer}.kbi p{margin:8px 0;font-size:14.5px;line-height:1.5}.kbi a{color:var(--wine);font-weight:700;font-size:14px}
@@ -239,7 +239,6 @@ button.bdg{font:inherit;color:inherit;width:100%}
 
 <main class="wrap">
   <section class="wk" id="wk" aria-label="Minggu ini"></section>
-  <section class="tools" id="tools" aria-label="Pelajari"></section>
   <div class="mhead"><h2 id="mTitle">Januari 2027</h2><span id="mInfo"></span><button class="btn" id="goToday">Ke hari ini</button></div>
   <div id="days"></div>
   <div class="notes">
@@ -861,7 +860,7 @@ function drawWeek(){
   const best=QZ[w],[tot,done]=quizTotal();
   el.innerHTML=`<div class="wkh"><button class="wnav" data-wk="-1" aria-label="${x.prev}" ${w<=1?"disabled":""}>‹</button><div><b>${x.wkTitle(w)}</b><small>${dd} ${MS[m]} – ${d2} ${MS[m2]}</small></div><button class="wnav" data-wk="1" aria-label="${x.next}" ${w>=52?"disabled":""}>›</button></div>
   <div class="wkb"><div class="wv"><small>${x.verse}</small>${vs}<p class="vcp">${esc(x.copy)}</p><div class="lk2"><button class="hf" data-hafal="${w}" aria-pressed="${!!HF[w]}"><i class="bx"></i>${x.hafal}</button><button class="st${me&&SV[w]?" on":""}" data-setor="${w}">${me&&SV[w]?x.stDone:x.stBtn}</button></div>${me&&weekSetor(w).length?`<button class="stc" data-setor="${w}">${x.stCount(weekSetor(w).length)}</button>`:""}</div>
-  <div class="wq"><small>${x.quiz}</small>${best!=null?`<div class="qbest"><b>${best}/20</b><span>${x.best(best)}</span></div>`:QO[w]!=null?`<p class="qtot">${x.old(QO[w])}</p>`:""}<button class="btn pri" data-quiz="${w}">${best!=null?x.retry:x.start}</button>${done?`<p class="qtot">${x.total(tot,done)}</p>`:""}</div></div>`;
+  <div class="wside"><div class="wq"><small>${x.quiz}</small>${best!=null?`<div class="qbest"><b>${best}/20</b><span>${x.best(best)}</span></div>`:QO[w]!=null?`<p class="qtot">${x.old(QO[w])}</p>`:""}<button class="btn pri" data-quiz="${w}">${best!=null?x.retry:x.start}</button>${done?`<p class="qtot">${x.total(tot,done)}</p>`:""}</div><div class="tools" id="tools" aria-label="${PT().tools}"></div></div></div>`;if(typeof drawTools==="function")drawTools();
 }
 function setorItem(r,x,admin){const del=r.o===me||owner?`<button class="tx2" data-stdel="${esc(r.o)}|${r.w}">${T.del}</button>`:"";
   const when=r.t?" · "+new Date(+r.t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"}):"";
