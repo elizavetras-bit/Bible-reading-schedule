@@ -765,7 +765,7 @@ function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Ar
 function rflHtml(m,d){if(!PJ)return"";const x=PT(),id=key(m,d),r=PJ.rf[id];let h="";
   if(r)h+=`<p class="rfq"><b>💭 ${x.rf}</b> ${esc(L==="id"?r[0]:r[1])}</p><p class="rff"><b>💡 ${x.fact}</b> ${esc(L==="id"?r[2]:r[3])}</p>`;
   const chips=[];
-  chips.push(`<button class="rfc" data-favday="${id}">${x.save}</button>`);chips.push(`<button class="rfc" data-tool="fav">⭐ ${x.fav}</button>`,`<button class="rfc" data-tool="doa">🙏 ${x.doa}</button>`);
+  chips.push(`<button class="rfc" data-favday="${id}">⭐ ${x.fav}</button>`,`<button class="rfc" data-tool="doa">🙏 ${x.doa}</button>`);
   return h+`<div class="rfcs">${chips.join("")}</div>`}
 function fillRfl(){document.querySelectorAll(".rfl").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=PJ?rflHtml(m,d):"";el.innerHTML=h;el.hidden=!h})}
 function drawTools(){const el=$("tools");if(!el)return;const x=PT();el.innerHTML=`<small>${x.tools}</small><div class="tlr">${[["fav","⭐"],["doa","🙏"]].map(([k,e])=>`<button class="tlb" data-tool="${k}"><span aria-hidden="true">${e}</span>${x[k]}</button>`).join("")}</div>`}
