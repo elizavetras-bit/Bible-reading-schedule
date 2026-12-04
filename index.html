@@ -79,7 +79,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .day>.scn,.day>.items,.day>.rfl{grid-column:2}
 .rfl{display:grid;gap:4px;margin-top:4px;font-size:13.5px;line-height:1.45}.rfl p{margin:0;color:var(--ink)}.rfl p b{color:var(--wine);font-weight:700}.rff{color:var(--mute)!important}
 .rfcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.rfc{border:1px solid var(--line);background:var(--card);color:var(--wine);border-radius:999px;font:600 12.5px Figtree,sans-serif;padding:5px 10px;min-height:32px;cursor:pointer;text-align:left}
-.wside{display:flex;flex-direction:column;gap:14px;min-width:0}.tools{border-top:1px solid var(--line);padding-top:12px}@media(min-width:700px){.wside{flex-direction:column-reverse;justify-content:space-between;align-self:stretch}.wside .tools{border-top:0;padding-top:0}.wside .tlr{grid-template-columns:repeat(3,minmax(0,1fr))!important}}.tools small{display:block;font-size:13px;color:var(--mute);font-weight:600}.tlr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media(min-width:620px){.tlr{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.wside{display:flex;flex-direction:column;gap:14px;min-width:0}.tools{border-top:1px solid var(--line);padding-top:12px}@media(min-width:700px){.wside{flex-direction:column-reverse;justify-content:space-between;align-self:stretch}.wside .tools{border-top:0;padding-top:0}.wside .tlr{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.tools small{display:block;font-size:13px;color:var(--mute);font-weight:600}.tlr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .tlb{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 4px;font:600 12.5px Figtree,sans-serif;cursor:pointer;min-height:64px}.tlb span{font-size:22px}
 .kml{margin-top:8px}.kmi{padding:10px 0;border-bottom:1px solid var(--line)}.kmi p{margin:4px 0 0;font-size:14.5px}
 .kbi{border-bottom:1px solid var(--line);padding:10px 0}.kbi summary{font:700 15px Figtree,sans-serif;cursor:pointer}.kbi p{margin:8px 0;font-size:14.5px;line-height:1.5}.kbi a{color:var(--wine);font-weight:700;font-size:14px}
@@ -763,15 +763,12 @@ function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Ar
   const okF=e=>e&&typeof e.id==="string"&&typeof e.b==="string"&&+e.c>0,okD=e=>e&&typeof e.id==="string"&&typeof e.x==="string";
   let a1,a2;[FAV,a1]=mg(FAV,d.fav,okF);[DOA,a2]=mg(DOA,d.doa,okD);lsSet("alkitabFav",FAV);lsSet("alkitabDoa",DOA);if(a1)saveStudy("fav");if(a2)saveStudy("doa")}
 function rflHtml(m,d){if(!PJ)return"";const x=PT(),id=key(m,d),r=PJ.rf[id];let h="";
-  const ch=dayChapters(m,d),starts=[...new Set(ch.filter(([b,c])=>c===1&&PJ.kb[b]&&(m===0||(b!=="MZM"&&b!=="AMS"))).map(([b])=>b))];
   if(r)h+=`<p class="rfq"><b>💭 ${x.rf}</b> ${esc(L==="id"?r[0]:r[1])}</p><p class="rff"><b>💡 ${x.fact}</b> ${esc(L==="id"?r[2]:r[3])}</p>`;
-  const chips=[];starts.forEach(b=>chips.push(`<button class="rfc" data-kitab="${b}" title="${esc(x.intro(BK[b]))}">📚 ${esc(BK[b])}</button>`));
-  const nts=new Set(ch.filter(([b])=>NTB.has(b)).map(([b,c])=>b+" "+c));
-  PJ.nb.forEach((n,i)=>{const nt=n[1],b=nt.split(" ")[0],c=parseInt(nt.split(" ")[1],10);if(nts.has(b+" "+c))chips.push(`<button class="rfc" data-nubuat="${i}" title="${esc(x.ful)}">📜 ${esc(shortBk(n[0].split(" ")[0])+" "+n[0].split(" ")[1])} → ${esc(shortBk(b)+" "+nt.split(" ")[1])}</button>`)});
+  const chips=[];
   chips.push(`<button class="rfc" data-favday="${id}">${x.save}</button>`);
   return h+`<div class="rfcs">${chips.join("")}</div>`}
 function fillRfl(){document.querySelectorAll(".rfl").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=PJ?rflHtml(m,d):"";el.innerHTML=h;el.hidden=!h})}
-function drawTools(){const el=$("tools");if(!el)return;const x=PT();el.innerHTML=`<small>${x.tools}</small><div class="tlr">${[["kamus","📖"],["kitab","📚"],["silsilah","🌳"],["nubuat","📜"],["fav","⭐"],["doa","🙏"]].map(([k,e])=>`<button class="tlb" data-tool="${k}"><span aria-hidden="true">${e}</span>${x[k]}</button>`).join("")}</div>`}
+function drawTools(){const el=$("tools");if(!el)return;const x=PT();el.innerHTML=`<small>${x.tools}</small><div class="tlr">${[["fav","⭐"],["doa","🙏"]].map(([k,e])=>`<button class="tlb" data-tool="${k}"><span aria-hidden="true">${e}</span>${x[k]}</button>`).join("")}</div>`}
 async function needPJ(title){if(PJ)return true;sheet(`<h3>${esc(title)}</h3><p class="shs">…</p>`);await loadPJ();if(!PJ){sheet(`<h3>${esc(title)}</h3><p class="shs">${T.fail}</p>`);return false}return true}
 async function openKamus(q){const x=PT();if(!await needPJ(x.kamusT))return;
   sheet(`<h3>${x.kamusT}</h3><div class="frm"><input id="kmQ" type="search" placeholder="${x.search}" value="${esc(q||"")}"></div><div id="kmL" class="kml"></div>`);
