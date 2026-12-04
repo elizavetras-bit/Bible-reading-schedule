@@ -76,6 +76,16 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .notes p{margin:0 0 8px}
 .sync{font-size:13px;color:var(--mute)}
 .bk{grid-column:2}
+.day>.scn,.day>.items{grid-column:2}.scn{min-width:0;margin-bottom:2px}
+.scb{position:relative;min-height:80px;border-radius:12px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px 64px 10px 12px;overflow:hidden;color:#fff}
+.scx{min-width:0}.scx small{display:block;font:600 11px Figtree,sans-serif;opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.6)}.scx b{display:block;font:700 15px/1.25 Figtree,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.6);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.scb.ht{padding-top:34px}.sce{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:38px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.sct{position:absolute;top:8px;left:10px;font:700 10.5px Figtree,sans-serif;color:#fff;padding:2px 8px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.scc{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}.scc::-webkit-scrollbar{display:none}
+.scp{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 12px Figtree,sans-serif;padding:4px 10px;min-height:32px;cursor:pointer;white-space:nowrap}
+.scp.on{border-color:var(--wine);background:color-mix(in srgb,var(--wine) 14%,var(--card));color:var(--wine)}
+.top.sea{background:linear-gradient(160deg,color-mix(in srgb,var(--sea1) 28%,var(--band)),color-mix(in srgb,var(--sea2) 30%,var(--band)))}
+.seat{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;background:var(--sea1);color:#fff;font:700 12.5px Figtree,sans-serif}
 .bkbtn{background:none;border:0;color:var(--wine);font:600 14px Figtree,sans-serif;padding:8px 0 0;cursor:pointer;min-height:36px}
 .bkp{border:1px solid var(--line);border-radius:10px;padding:4px 12px 12px;background:var(--card);margin-top:6px}
 .note{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -200,7 +210,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 </head><body>
 
 <div class="top"><div class="wrap">
-  <div class="hrow"><h1 id="tTitle">Baca Alkitab 2027</h1><div class="hctl"><button class="mus" id="mus" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="musL">Musik</span></button><div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div></div></div>
+  <div class="hrow"><h1 id="tTitle">Baca Alkitab 2027</h1><div class="hctl"><button class="mus" id="mus" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="musL">Musik</span></button><button class="mus" id="bgBtn" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/></svg><span>Latar</span></button><div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div></div></div>
   <p class="sub" id="tSub">Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.</p>
   <div class="acct" id="acct"></div>
   <a class="tg" href="https://t.me/+hLKDgMfQBU43NmNl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.8z" fill="#fff"/></svg><span class="tgt"><b id="tTg">Gabung grup Telegram</b><small id="tTgS">Untuk pengingat baca Alkitab setiap hari</small></span><span class="tga" aria-hidden="true">›</span></a>
@@ -300,10 +310,11 @@ function drawDays(){
   let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});
   $("mInfo").textContent=T.minfo(f,S[m].length);
   $("days").innerHTML=S[m].map((_,i)=>{const d=i+1,r=reading(m,d),v=st[key(m,d)]||"",w=WD[new Date(2027,m,d).getDay()];
-    return`<div class="day ${status(m,d)==="f"?"done":""} ${m===tM&&d===tD?"today":""}" id="d${key(m,d)}"><div class="dn"><b>${d}</b><span>${w}</span></div><div class="items">`+
+    return`<div class="day ${status(m,d)==="f"?"done":""} ${m===tM&&d===tD?"today":""}" id="d${key(m,d)}"><div class="dn"><b>${d}</b><span>${w}</span></div><div class="scn" id="s${key(m,d)}" hidden></div><div class="items">`+
     (K.map(k=>r[k]?`<div class="it ${v.includes(k)?"on":""}"><button class="chk" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}" aria-label="${LBL[k]}"><i class="bx"></i></button><div class="rd"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener"><small>${LBL[k]}</small><span>${r[k]}</span></a><div class="lk"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${T.read}</a><a href="${vidUrl(r.raw[k])}" target="_blank" rel="noopener">Video ›</a></div></div></div>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>${T.none}</span></div></div>`).join("")+`</div>`+bkHtml(m,d)+`</div>`)}).join("");
   for(const id in keep){const el=$(id);if(el)el.value=keep[id]}
   if(focusId&&$(focusId))$(focusId).focus();
+  if(typeof fillScn==="function"){drawBgBtn();fillScn();loadCerita()}
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notes={},names={},nick={},me=null,owner=false,canW=false,shared=false;const open=new Set();
@@ -623,6 +634,105 @@ function subSocial(u){
   unsubR=db.collection("resp").onSnapshot(s=>{const R={};s.docs.forEach(d=>{const x=d.data()||{};if(typeof x.o!=="string"||typeof x.nk!=="string"||typeof x.u!=="string")return;if(typeof x.nama==="string"&&x.nama&&!nick[x.u])nick[x.u]=x.nama.slice(0,40);(R[x.o+"__"+x.nk]=R[x.o+"__"+x.nk]||[]).push(x)});RESP=R;drawDays()},()=>{respOn=false;drawDays()});
   unsubS=db.collection("seen").onSnapshot(s=>{const S2={};s.docs.forEach(d=>{const x=d.data()||{};if(x.d&&typeof x.d==="object")S2[d.id]=x.d});SEEN=S2;drawReaders();drawDays()},()=>{seenOn=false;drawReaders();drawDays()});
 }
+/* ==== Latar cerita tiap pasal & latar musiman ==== */
+let BGON=true;try{BGON=localStorage.getItem("alkitabBg")!=="0"}catch(e){}
+let CR=null,crLoading=false;const scnSel={};
+const SKYC={da:["#f7c6c0","#fde8dc","#ffb3a1"],dy:["#8ec2ee","#e2f0fb","#fff4b8"],du:["#4d3f7e","#f0a07e","#ffc27a"],ni:["#0f1733","#33437a","#f4f1d6"],st:["#3f4855","#97a3b4",""],gl:["#f6d784","#fff7e0","#fffbe9"],dk:["#2e1820","#7a3a3a","#c26a4f"]};
+const GRC={da:["#e2a39d","#c4868c","#7fb0d8"],dy:["#93bb9d","#5f8f75","#4f8fc9"],du:["#6a4b6c","#3d2c4d","#5b6ea3"],ni:["#27325c","#141a36","#22305e"],st:["#5a636f","#353c47","#4d5d70"],gl:["#e6c376","#c79d4c","#d8b866"],dk:["#59303a","#2c181f","#4a2e3a"]};
+function skySvg(k){const c=SKYC[k];let s=`<defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="100" fill="url(#g${k})"/>`;
+  if(k==="ni"){for(let i=0;i<26;i++){const x=(i*73)%400,y=(i*37)%60+4;s+=`<circle cx="${x}" cy="${y}" r="${i%5?0.8:1.4}" fill="#fff" opacity=".85"/>`}s+=`<circle cx="330" cy="22" r="11" fill="${c[2]}"/><circle cx="335" cy="19" r="10" fill="${c[0]}"/>`}
+  else if(k==="st")s+=`<g fill="#2c333d" opacity=".55"><ellipse cx="90" cy="20" rx="80" ry="16"/><ellipse cx="200" cy="12" rx="90" ry="15"/><ellipse cx="330" cy="22" rx="85" ry="17"/></g><path d="M250 18l-10 22h9l-7 20 18-27h-9l8-15z" fill="#ffe27a" opacity=".9"/>`;
+  else if(k==="gl")s+=`<g fill="#fff" opacity=".45">${[...Array(9)].map((_,i)=>`<path d="M200 -10L${i*50-10} 110L${i*50+10} 110z"/>`).join("")}</g><circle cx="200" cy="10" r="22" fill="${c[2]}"/>`;
+  else if(k==="dk")s+=`<circle cx="300" cy="30" r="14" fill="${c[2]}" opacity=".7"/>`;
+  else s+=`<circle cx="${k==="du"?110:310}" cy="${k==="du"?62:24}" r="${k==="du"?20:13}" fill="${c[2]}" opacity=".9"/>`;
+  if(k==="dy"||k==="da")s+=`<g fill="#fff" opacity=".7"><ellipse cx="80" cy="22" rx="26" ry="7"/><ellipse cx="98" cy="17" rx="16" ry="7"/><ellipse cx="220" cy="30" rx="22" ry="5"/></g>`;
+  return s}
+const hill=(y,a,col,o)=>`<path d="M0 ${y} Q 60 ${y-a} 120 ${y} T 240 ${y} T 360 ${y} T 480 ${y} V100 H0z" fill="${col}"${o?` opacity="${o}"`:""}/>`;
+function laySvg(l,k){const [a,b,w]=GRC[k],lt=k==="ni"||k==="dk"||k==="st"||k==="du"?"#ffffff22":"#ffffff66";
+  switch(l){
+  case"sea":return`<path d="M0 62 Q25 56 50 62 T100 62 T150 62 T200 62 T250 62 T300 62 T350 62 T400 62 V100H0z" fill="${w}" opacity=".7"/><path d="M0 74 Q30 66 60 74 T120 74 T180 74 T240 74 T300 74 T360 74 T420 74 V100H0z" fill="${w}"/><path d="M0 86 Q20 80 40 86 T80 86 T120 86 T160 86 T200 86 T240 86 T280 86 T320 86 T360 86 T400 86 V100H0z" fill="${b}" opacity=".6"/>`;
+  case"lake":return hill(66,14,a)+`<rect y="72" width="400" height="28" fill="${w}"/><path d="M0 80h400M30 88h340" stroke="${lt}" stroke-width="1.5"/><path d="M150 72h40l-6 7h-28z" fill="${b}"/><path d="M169 72V52l14 18z" fill="${b}"/>`;
+  case"river":return hill(62,18,a)+hill(78,12,b)+`<path d="M180 100 C 200 88 260 86 300 78 S 380 70 400 70 V76 C 360 80 320 86 300 90 S 230 96 220 100z" fill="${w}"/><g stroke="${b}" stroke-width="2">${[20,28,36,360,368].map(x=>`<path d="M${x} 100 V82"/>`).join("")}</g>`;
+  case"desert":{const q={da:["#f0c9a6","#dcaa84"],dy:["#ecd29a","#d7b276"],du:["#a86d5e","#6e4552"],ni:["#3a3f63","#232742"],st:["#7d7468","#59524a"],gl:["#f1d58a","#d9b660"],dk:["#6b3a35","#3a201f"]}[k];return`<path d="M0 70 Q100 50 200 70 T400 66 V100H0z" fill="${q[0]}"/><path d="M0 86 Q80 70 170 84 T400 80 V100H0z" fill="${q[1]}"/>`}
+  case"hills":return hill(64,18,a,".8")+hill(80,14,b);
+  case"mount":return`<path d="M40 100 L170 22 L230 60 L270 40 L380 100z" fill="${a}"/><path d="M150 34 L170 22 L190 34 L178 32 L170 38 L162 32z" fill="#fff" opacity=".7"/>`+hill(88,8,b);
+  case"city":return hill(78,8,a)+`<g fill="${b}"><rect x="40" y="58" width="320" height="42"/>${[...Array(16)].map((_,i)=>`<rect x="${40+i*20}" y="52" width="10" height="8"/>`).join("")}<rect x="90" y="36" width="28" height="64"/><rect x="250" y="40" width="26" height="60"/><rect x="180" y="44" width="40" height="56"/><path d="M180 44 L200 30 L220 44z"/></g><rect x="194" y="76" width="12" height="24" rx="6" fill="${lt}"/>`;
+  case"palace":return`<rect y="88" width="400" height="12" fill="${b}"/><g fill="${a}"><path d="M110 44 L200 22 L290 44z"/><rect x="110" y="44" width="180" height="6"/>${[...Array(7)].map((_,i)=>`<rect x="${118+i*26}" y="50" width="10" height="38"/>`).join("")}<rect x="104" y="84" width="192" height="6"/></g>`;
+  case"temple":return hill(84,8,b)+`<g fill="${a}"><rect x="150" y="40" width="100" height="44"/><path d="M144 40 L200 20 L256 40z"/><rect x="138" y="84" width="124" height="5"/><rect x="132" y="89" width="136" height="5"/></g><rect x="190" y="58" width="20" height="26" fill="${lt}"/><rect x="120" y="50" width="12" height="34" fill="${a}"/><rect x="268" y="50" width="12" height="34" fill="${a}"/>`;
+  case"garden":return hill(80,10,b)+`<g fill="${a}">${[40,110,170,250,320,370].map((x,i)=>`<rect x="${x-2}" y="${62+i%2*4}" width="4" height="20" fill="${b}"/><circle cx="${x}" cy="${56+i%2*4}" r="${14+i%3*3}"/>`).join("")}</g>`;
+  case"field":return hill(70,6,a)+`<rect y="78" width="400" height="22" fill="${b}"/><g stroke="${a}" stroke-width="2">${[...Array(40)].map((_,i)=>`<path d="M${i*10+4} 100 V${80+i%3*2}"/>`).join("")}</g>`;
+  case"vine":return hill(70,10,a)+`<rect y="80" width="400" height="20" fill="${b}"/><g fill="${a}">${[...Array(4)].map((_,r)=>[...Array(14)].map((_,i)=>`<circle cx="${i*30+(r%2)*15}" cy="${78+r*6}" r="4"/>`).join("")).join("")}</g>`;
+  case"pasture":return hill(66,14,a)+hill(82,10,b)+`<g fill="#fff">${[[80,80],[110,84],[260,78],[300,86],[330,80]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="5"/><circle cx="${x+8}" cy="${y-2}" r="3"/>`).join("")}</g>`;
+  case"wild":return hill(74,10,a)+`<g fill="${b}"><path d="M0 100 L30 74 L60 82 L90 66 L130 100z"/><path d="M260 100 L300 70 L330 80 L360 62 L400 76 V100z"/><circle cx="190" cy="92" r="9"/><circle cx="210" cy="94" r="6"/></g>`;
+  case"tents":return hill(84,6,b)+`<g fill="${a}">${[[60,30],[130,24],[210,34],[300,26],[360,22]].map(([x,s])=>`<path d="M${x-s} 86 L${x} ${86-s*1.1} L${x+s} 86z"/>`).join("")}</g><g fill="${lt}">${[60,210,300].map(x=>`<path d="M${x-4} 86 L${x} 74 L${x+4} 86z"/>`).join("")}</g>`;
+  case"road":return hill(66,14,a)+hill(80,8,b)+`<path d="M170 100 C190 90 230 86 250 80 S300 70 320 66 L326 66 C310 72 280 80 262 86 S220 96 214 100z" fill="${lt}"/>`;
+  case"fire":return hill(90,4,b)+`<g fill="#ff8a3d" opacity=".9">${[60,120,200,280,340].map((x,i)=>`<path d="M${x} 92 C${x-18} 74 ${x-6} 62 ${x} ${40+i%2*10} C${x+6} 62 ${x+18} 74 ${x} 92z"/>`).join("")}</g><g fill="#ffd166">${[60,120,200,280,340].map(x=>`<path d="M${x} 92 C${x-8} 82 ${x-3} 74 ${x} 64 C${x+3} 74 ${x+8} 82 ${x} 92z"/>`).join("")}</g>`;
+  case"heaven":return`<g fill="#fff" opacity=".85"><ellipse cx="70" cy="86" rx="80" ry="18"/><ellipse cx="200" cy="92" rx="100" ry="18"/><ellipse cx="340" cy="86" rx="80" ry="20"/><ellipse cx="140" cy="78" rx="40" ry="12"/><ellipse cx="270" cy="76" rx="44" ry="13"/></g>`;
+  case"cross":return`<path d="M0 100 Q200 46 400 100z" fill="${b}"/><g fill="${b}"><rect x="196" y="30" width="8" height="46"/><rect x="182" y="42" width="36" height="7"/><rect x="146" y="50" width="6" height="34"/><rect x="136" y="58" width="26" height="5"/><rect x="248" y="50" width="6" height="34"/><rect x="238" y="58" width="26" height="5"/></g>`;
+  case"tomb":return hill(84,8,b)+`<path d="M140 100 C140 50 180 36 230 40 C280 44 300 70 300 100z" fill="${a}"/><path d="M196 100 V80 a16 16 0 0 1 32 0 V100z" fill="#000" opacity=".45"/><circle cx="262" cy="86" r="16" fill="${b}"/>`;
+  case"prison":return`<rect y="30" width="400" height="70" fill="${a}"/><g stroke="${b}" stroke-width="1">${[...Array(6)].map((_,r)=>`<path d="M0 ${36+r*11}h400"/>`).join("")}</g><rect x="170" y="44" width="60" height="34" fill="${SKYC[k][0]}"/><g fill="${b}">${[0,1,2,3,4].map(i=>`<rect x="${174+i*12}" y="44" width="4" height="34"/>`).join("")}</g>`;
+  case"ruins":return hill(86,6,b)+`<g fill="${a}"><rect x="60" y="50" width="12" height="40"/><rect x="100" y="64" width="12" height="26"/><path d="M150 90 V56 h40 v10 h-14 v24z"/><rect x="250" y="44" width="12" height="46"/><path d="M290 90 V70 l20 -6 v26z"/><rect x="40" y="86" width="320" height="6"/></g>`;
+  case"letter":return`<g transform="rotate(-3 200 70)"><rect x="70" y="52" width="260" height="56" fill="#f7ecd2"/><rect x="62" y="48" width="14" height="64" rx="7" fill="#d9c49a"/><rect x="324" y="48" width="14" height="64" rx="7" fill="#d9c49a"/><g stroke="#b9a172" stroke-width="2">${[0,1,2,3].map(i=>`<path d="M92 ${64+i*9}h${200-i*30}"/>`).join("")}</g></g>`;
+  case"throne":return`<rect y="88" width="400" height="12" fill="${b}"/><g fill="${a}"><path d="M170 88 V40 a30 30 0 0 1 60 0 V88z"/><rect x="160" y="64" width="80" height="10"/><rect x="164" y="74" width="72" height="14"/></g>`;
+  default:return""}}
+const SCC={};
+function sceneUrl(li,si){const k=li+"_"+si;if(SCC[k])return SCC[k];const l=CR.lay[li],s=CR.sky[si];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" preserveAspectRatio="xMidYMid slice">${skySvg(s)}${laySvg(l,s)}</svg>`;
+  return SCC[k]=`url('data:image/svg+xml,${encodeURIComponent(svg)}')`}
+const sceneOf=(lay,sky)=>sceneUrl(CR.lay.indexOf(lay),CR.sky.indexOf(sky));
+/* Kalender gereja: berlaku untuk tahun berapa pun */
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+const SEAS={
+ adven:{id:"Masa Adven",en:"Advent",e:"🕯️",c:["#6b5ca5","#a99bd6"]},
+ malamnatal:{id:"Malam Natal",en:"Christmas Eve",e:"🕯️",c:["#1d2b5c","#e8c56d"],f:["city","ni"]},
+ natal:{id:"Selamat Natal",en:"Merry Christmas",e:"⭐",c:["#b8860b","#f6e3a1"],f:["pasture","ni"]},
+ mnatal:{id:"Masa Natal",en:"Christmas season",e:"⭐",c:["#b8860b","#f6e3a1"]},
+ epifani:{id:"Epifani",en:"Epiphany",e:"🌟",c:["#c79a2e","#f4dc8f"],f:["desert","ni"]},
+ rabuabu:{id:"Rabu Abu",en:"Ash Wednesday",e:"✝️",c:["#5b5466","#b1a9bd"],f:["none","du"]},
+ prapaskah:{id:"Masa Prapaskah",en:"Lent",e:"🌿",c:["#5e3f86","#b7a1d6"]},
+ palma:{id:"Minggu Palma",en:"Palm Sunday",e:"🌿",c:["#3f7d4f","#bfe0b4"],f:["city","gl"]},
+ pekansuci:{id:"Pekan Suci",en:"Holy Week",e:"✝️",c:["#7a1f2b","#d99aa2"]},
+ kamisputih:{id:"Kamis Putih",en:"Maundy Thursday",e:"🍷",c:["#7a1f2b","#d99aa2"],f:["city","ni"]},
+ jumatagung:{id:"Jumat Agung",en:"Good Friday",e:"✝️",c:["#3a1f2b","#a35b62"],f:["cross","dk"]},
+ sabtusunyi:{id:"Sabtu Sunyi",en:"Holy Saturday",e:"🪨",c:["#2e3446","#8f97ad"],f:["tomb","ni"]},
+ paskah:{id:"Selamat Paskah",en:"Happy Easter",e:"🌅",c:["#d4a017","#fff1c1"],f:["tomb","da"]},
+ mpaskah:{id:"Masa Paskah",en:"Easter season",e:"🌸",c:["#d4a017","#fff1c1"]},
+ kenaikan:{id:"Kenaikan Tuhan Yesus",en:"Ascension Day",e:"☁️",c:["#4f7db5","#cfe2f7"],f:["heaven","gl"]},
+ pentakosta:{id:"Pentakosta",en:"Pentecost",e:"🔥",c:["#c0392b","#f5b7a8"],f:["fire","gl"]}};
+const SEAC={};
+function seasonOf(dt){const y=dt.getFullYear(),k=y*1000+dt.getMonth()*40+dt.getDate();if(k in SEAC)return SEAC[k];
+  const D=(m,d)=>new Date(y,m,d),day=864e5,t=D(dt.getMonth(),dt.getDate()),diff=(a)=>Math.round((t-a)/day);let r=null;
+  const E=easter(y),x=diff(E),xmas=D(11,25),adv=new Date(xmas-((xmas.getDay()||7)+21)*day);
+  if(t.getMonth()===11&&t.getDate()===24)r="malamnatal";else if(t.getMonth()===11&&t.getDate()===25)r="natal";
+  else if((t.getMonth()===11&&t.getDate()>25)||(t.getMonth()===0&&t.getDate()<=5))r="mnatal";
+  else if(t.getMonth()===0&&t.getDate()===6)r="epifani";
+  else if(t>=adv&&t<D(11,24))r="adven";
+  else if(x===-46)r="rabuabu";else if(x>-46&&x<-7)r="prapaskah";else if(x===-7)r="palma";else if(x>-7&&x<-3)r="pekansuci";
+  else if(x===-3)r="kamisputih";else if(x===-2)r="jumatagung";else if(x===-1)r="sabtusunyi";else if(x===0)r="paskah";
+  else if(x===39)r="kenaikan";else if(x===49)r="pentakosta";else if(x>0&&x<49)r="mpaskah";
+  return SEAC[k]=r}
+const SBX={id:{bg:"Latar",bgOn:"Latar gambar nyala/mati",story:"Cerita hari ini"},en:{bg:"Scenes",bgOn:"Background scenes on/off",story:"Today's story"}};
+function chaptersOf(raw){const out=[];if(!raw)return out;raw.split(";").forEach(q=>{const i=q.indexOf(" "),b=q.slice(0,i),r=q.slice(i+1);let a,z,m;
+  if(m=r.match(/^(\d+):[\dab]+-(\d+):/)){a=+m[1];z=+m[2]}else if(m=r.match(/^(\d+):/)){a=z=+m[1]}else if(m=r.match(/^(\d+)-(\d+)$/)){a=+m[1];z=+m[2]}else{a=z=+r}
+  for(let c=a;c<=z;c++)out.push([b,c])});return out}
+const shortBk=b=>{const n=BK[b]||b;return n.replace(/^(\d )?(\S{3})\S*.*$/,"$1$2")};
+function dayChapters(m,d){const r=reading(m,d).raw;let l=[];["pb","pl","mz","am"].forEach(k=>{l=l.concat(chaptersOf(r[k]).map(x=>[...x,k]))});return l}
+function loadCerita(){if(CR||crLoading||!BGON)return;crLoading=true;fetch("cerita-2027.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.b){CR=j;fillScn()}}).catch(()=>{}).finally(()=>{crLoading=false})}
+function scnHtml(m,d){const ch=dayChapters(m,d).filter(([b,c])=>CR.b[b]&&CR.b[b][c-1]);if(!ch.length)return"";const id=key(m,d);
+  let sel=scnSel[id];if(sel==null){sel=ch.findIndex(x=>x[2]==="pl");if(sel<0)sel=0}if(sel>=ch.length)sel=0;
+  const [b,c]=ch[sel],e=CR.b[b][c-1],li=Math.floor(e[0]/10),si=e[0]%10,se=seasonOf(new Date(2027,m,d)),S2=se&&SEAS[se];
+  const bg=S2&&S2.f?sceneOf(S2.f[0],S2.f[1]):sceneUrl(li,si);
+  return`<div class="scb${S2?" ht":""}" style="background-image:linear-gradient(90deg,rgba(12,16,30,.55),rgba(12,16,30,.18) 60%,rgba(12,16,30,0)),${bg}">${S2?`<span class="sct" style="background:${S2.c[0]}">${S2.e} ${esc(S2[L])}</span>`:""}<div class="scx"><small>${esc(BK[b])} ${c}</small><b>${esc(L==="id"?e[2]:e[3])}</b></div><span class="sce" aria-hidden="true">${e[1]}</span></div>`+
+   (ch.length>1?`<div class="scc" role="tablist">${ch.map(([b2,c2],i)=>{const e2=CR.b[b2][c2-1];return`<button class="scp${i===sel?" on":""}" role="tab" aria-selected="${i===sel}" data-scn="${id}|${i}" title="${esc(L==="id"?e2[2]:e2[3])}">${e2[1]} ${esc(shortBk(b2))} ${c2}</button>`}).join("")}</div>`:"")}
+function fillScn(){document.querySelectorAll(".scn").forEach(el=>{if(!BGON||!CR){el.innerHTML="";el.hidden=true;return}const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=scnHtml(m,d);el.innerHTML=h;el.hidden=!h});drawSeason()}
+function drawSeason(){const top=document.querySelector(".top");if(!top)return;let tag=$("seaTag");const se=BGON?seasonOf(new Date()):null,S2=se&&SEAS[se];
+  if(!S2){top.style.removeProperty("--sea1");top.style.removeProperty("--sea2");top.classList.remove("sea");if(tag)tag.remove();return}
+  top.classList.add("sea");top.style.setProperty("--sea1",S2.c[0]);top.style.setProperty("--sea2",S2.c[1]);
+  if(!tag){tag=document.createElement("p");tag.id="seaTag";tag.className="seat";const h=document.querySelector(".top .hrow");h.after(tag)}tag.textContent=S2.e+" "+S2[L]}
+function drawBgBtn(){const b=$("bgBtn");if(!b)return;b.setAttribute("aria-pressed",BGON);b.setAttribute("aria-label",SBX[L].bgOn);b.querySelector("span").textContent=SBX[L].bg}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-scn]");if(p){const[id,i]=p.dataset.scn.split("|");scnSel[id]=+i;const el=$("s"+id);if(el&&CR){const m=+id.slice(0,2)-1,d=+id.slice(2);el.innerHTML=scnHtml(m,d);const nb=el.querySelector(`[data-scn="${id}|${i}"]`);if(nb)nb.focus({preventScroll:true})}return}
+  const bb=e.target.closest("#bgBtn");if(bb){BGON=!BGON;try{localStorage.setItem("alkitabBg",BGON?"1":"0")}catch(er){}drawBgBtn();if(BGON&&!CR)loadCerita();fillScn()}});
+
 /* ==== Ayat hafalan & kuis mingguan ====
    Teks ayat: TB dari SABDA (© LAI 1974, dikutip sesuai kebijakan LAI untuk penggunaan non-komersial, maks. 1.000 ayat)
    dan NIV dari BibleGateway (© Biblica, maks. 500 ayat dengan pemberitahuan hak cipta). 104 ayat (PL + PB tiap minggu) × 2 versi.
