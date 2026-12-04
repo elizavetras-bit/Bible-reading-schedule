@@ -544,7 +544,7 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-kebun]");i
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notes={},names={},nick={},me=null,owner=false,canW=false,shared=false;const open=new Set();
 function dayNotes(kk){const out=[];for(const u in notes)for(const nk in notes[u]){if(nk.startsWith(kk+"-")){const n=notes[u][nk];if(n&&typeof n.t==="string")out.push({u,nk,k:nk.split("-")[1],t:n.t,at:+n.at||0})}}return out.sort((a,b)=>a.at-b.at)}
-const who=u=>names[u]||nick[u]||T.someone;
+const who=u=>nick[u]||names[u]||T.someone;
 function bkHtml(m,d){
   if(!shared)return"";
   if(!me)return`<div class="bk"><button class="bkbtn" data-login>${T.bkLogin}</button></div>`;
@@ -1217,10 +1217,19 @@ let unsub=null;
 function acct(u){
   const a=$("acct");
   if(!auth){a.textContent=T.offline;$("sync").textContent=T.local;return}
-  if(u){a.innerHTML=`<span>${T.signed} <b></b></span><button class="btn alt" id="logout">${T.logout}</button>`;a.querySelector("b").textContent=u.displayName||u.email||"";$("logout").onclick=()=>auth.signOut()}
+  if(u){a.innerHTML=`<span>${T.signed} <b id="myNm"></b></span><button class="btn alt" id="editNm">✏️ ${L==="id"?"Ganti nama":"Change name"}</button><button class="btn alt" id="logout">${T.logout}</button>`;$("myNm").textContent=nick[u.uid]||u.displayName||u.email||"";$("logout").onclick=()=>auth.signOut();$("editNm").onclick=openName}
   else{a.innerHTML=`<button class="btn" id="login">${T.login}</button><span>${T.why}</span>`;$("login").onclick=login}
 }
 const AUTHERR=()=>({"auth/unauthorized-domain":T.eDomain,"auth/operation-not-allowed":T.eOff,"auth/network-request-failed":T.eNet});
+function openName(){if(!me)return;const id=L==="id",cur=nick[me]||names[me]||"";
+  sheet(`<h3>✏️ ${id?"Ganti nama":"Change name"}</h3><p class="shs">${id?"Nama ini yang dilihat anggota lain di berkat, balasan, setoran hafalan dan kebun komsel. Hanya kamu yang bisa mengubahnya.":"This is the name other members see on blessings, replies, memory videos and the garden. Only you can change it."}</p><div class="frm"><input id="nmNew" maxlength="40" value="${esc(cur)}" placeholder="${T.name}"><p class="sterr" id="nmE" hidden></p><button class="btn pri" id="nmSave">${id?"Simpan":"Save"}</button></div>`);
+  const inp=$("nmNew");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")$("nmSave").click()};
+  $("nmSave").onclick=async()=>{const v=inp.value.replace(/\s+/g," ").trim().slice(0,40),er=$("nmE");if(v.length<2){er.textContent=id?"Nama minimal 2 huruf.":"Name needs at least 2 letters.";er.hidden=false;return}
+    const b=$("nmSave");b.disabled=true;b.textContent=id?"Menyimpan…":"Saving…";
+    try{await db.doc("berkat/"+me).set({nama:v},{merge:true});nick[me]=v;
+      try{const q=await db.collection("resp").where("u","==",me).get();await Promise.all(q.docs.map(d=>d.ref.set({nama:v},{merge:true}).catch(()=>{})))}catch(_){}
+      if($("myNm"))$("myNm").textContent=v;closeSheet();render();toastMsg(id?"Nama disimpan":"Name saved")}
+    catch(e){b.disabled=false;b.textContent=id?"Simpan":"Save";er.textContent=T.fail;er.hidden=false}}}
 function authMsg(e){const c=(e&&e.code)||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;const s=document.createElement("span");s.style.color="var(--wine)";s.textContent=AUTHERR()[c]||T.eFail(c||"error");$("acct").appendChild(s)}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function login(){const p=new firebase.auth.GoogleAuthProvider();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p).catch(authMsg);else authMsg(e)})}
@@ -1234,7 +1243,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
   if(!u){me=null;ref2=null;canW=false;notes={};SV={};SALL={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
   if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);subSocial(u);subReports(u);drawDays();drawAch();
-  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah)});notes=nn;SALL=SA;if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
+  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah)});notes=nn;SALL=SA;if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
     const snap=await ref2.get();const cloud=snap.exists?snap.data().checks:null;if(snap.exists&&typeof mergeQuizCloud==="function")mergeQuizCloud(snap.data());else if(typeof saveQuizCloud==="function"&&(Object.keys(QZ).length||Object.keys(HF).length))saveQuizCloud();
