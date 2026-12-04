@@ -982,7 +982,7 @@ function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Ar
 function rflHtml(m,d){if(!PJ)return"";const x=PT(),id=key(m,d),r=PJ.rf[id];let h="";
   if(!me)return`<div class="rnlog">🔒 ${x.rnLog}<button data-login>${T.login}</button></div>`;
   const n=PJ.rn&&PJ.rn[id],I=L==="id";
-  if(n&&status(m,d)==="f"){const nw=RNNEW.has(id);RNNEW.delete(id);h+=`<div class="rnb${nw?" rnnew":""}"><p class="rnh">✨ ${x.rnT}</p><p><b>📖 ${x.rnV}</b> ${refLink(n[0])}</p><p><b>💭 ${x.rf}</b> ${esc(I?n[1]:n[4])}</p>${r?`<p><b>❓ ${x.rnQ}</b> ${esc(I?r[0]:r[1])}</p>`:""}<p><b>👣 ${x.rnS}</b> ${esc(I?n[2]:n[5])}</p><p class="rnd"><b>🙏 ${x.rnD}</b> <i>${esc(I?n[3]:n[6])}</i></p></div>`}
+  if(n&&status(m,d)==="f"){const nw=RNNEW.has(id);RNNEW.delete(id);h+=`<div class="rnb${nw?" rnnew":""}"><p class="rnh">✨ ${x.rnT}</p><p><b>📖 ${x.rnV}</b> ${refLink(n[0])}</p><p><b>💭 ${x.rf}</b> ${esc(I?n[1]:n[4])}</p>${(n[7]||r)?`<p><b>❓ ${x.rnQ}</b> ${esc(n[7]?(I?n[7]:n[8]):(I?r[0]:r[1]))}</p>`:""}<p><b>👣 ${x.rnS}</b> ${esc(I?n[2]:n[5])}</p><p class="rnd"><b>🙏 ${x.rnD}</b> <i>${esc(I?n[3]:n[6])}</i></p></div>`}
   else if(n)h+=`<p class="rnl">🔒 ${x.rnL}</p>`;
   if(r)h+=`<p class="rff"><b>💡 ${x.fact}</b> ${esc(I?r[2]:r[3])}</p>`;
   const chips=[];
