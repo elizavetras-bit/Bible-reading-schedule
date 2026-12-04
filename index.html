@@ -426,7 +426,7 @@ function drawTree(){const el=$("tree");if(!el)return;const t=treeState(),id=L===
   el.innerHTML=`<div class="tsv">${trArt(t,"tm")}</div><div><b>🌳 ${id?"Pohonku":"My tree"}</b><div class="tn">${x.big}</div><small>${x.a}</small><small>${x.b}</small><small class="trm">“${x.m.t}” <i>${x.m.l}</i></small><small class="trr">${id?"Baca tiap hari supaya pohonnya tumbuh. 3 hari tidak membaca, pohonnya layu. 7 hari, pohonnya mati dan mulai lagi dari benih.":"Read every day to make it grow. Miss 3 days and it wilts. Miss 7 and it dies and starts again from a seed."}</small><div class="tsh">${t.dead?"🌱 "+(id?"Lihat":"View"):"📤 "+(id?"Bagikan":"Share")} <span class="tkb" data-kebun>🏡 ${id?"Kebun komsel":"Group garden"}</span></div></div>`;
   el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",(id?"Pohonku, ":"My tree, ")+x.big);
   if(typeof kbPublish==="function")setTimeout(kbPublish,0);const n=t.n;if(TRN>=0&&n>TRN){el.classList.remove("tgrow");void el.offsetWidth;el.classList.add("tgrow")}TRN=n}
-function openTree(){const t=TRS,x=trLines(t),id=L==="id";
+function openTree(){if(!me){askLogin();return}const t=TRS,x=trLines(t),id=L==="id";
   sheet(`<h3>🌳 ${id?"Pohonku":"My tree"}</h3><div class="trbig">${trArt(t,"tb")}</div><p style="text-align:center;margin:0"><b>${x.big}</b> · ${x.a}</p><p class="shs" style="text-align:center">${x.b}</p><p class="trq">“${x.m.t}” <a href="${passUrl(x.m.r)}" target="_blank" rel="noopener">${x.m.l}</a></p>${x.full?`<p class="shs">${id?"Ada orang yang duduk berteduh di bawah pohonmu dan menikmati buahnya. Artinya, firman yang kamu baca setahun ini tidak berhenti di dirimu sendiri. Hidupmu menjadi tempat berteduh dan berkat bagi keluarga, teman, dan orang di sekitarmu, seperti pohon di tepi aliran air yang berbuah pada musimnya.":"Someone is resting in your tree's shade and enjoying its fruit. The word you read this year does not stop with you. Your life becomes shade and blessing for your family, friends and those around you, like a tree by streams of water that bears fruit in season."} <a href="${passUrl("YOH 15:8")}" target="_blank" rel="noopener">${id?"Yoh 15:8":"John 15:8"}</a></p>`:""}<p class="shs">${id?"Setiap hari yang kamu tuntaskan membuat pohon ini tumbuh: benih, tunas, pohon muda, rindang, berbunga, lalu berbuah. Kalau 3 hari tidak membaca, pohonnya layu. Kalau 7 hari, pohonnya mati, dan kamu mulai lagi dari benih saat membaca lagi. Centang bacaanmu tidak hilang.":"Every day you complete makes this tree grow: seed, sprout, young tree, leafy, blooming, then fruit. Miss 3 days and it wilts. Miss 7 and it dies, and you start again from a seed when you read again. Your checkmarks are not lost."} <a href="${passUrl("MZM 1:3")}" target="_blank" rel="noopener">${id?"Mzm 1:3":"Ps 1:3"}</a></p><div class="shb"><button class="btn" data-kebun>🏡 ${id?"Kebun komsel":"Group garden"}</button></div>${t.dead?"":`<div class="shb"><button class="btn pri" id="trSh">📤 ${id?"Bagikan ke story":"Share to story"}</button></div>`}`);
   if($("trSh"))$("trSh").onclick=()=>openStory({t:"tree"})}
 let TREEN=0;
@@ -517,7 +517,7 @@ function gardenSvg(M){const W=1200,H=700,id=L==="id",now=new Date(),hr=now.getHo
   if(me)h+=`<g transform="translate(600 112)" filter="url(#gsh)"><rect x="-120" y="-18" width="240" height="36" rx="18" fill="#fff"/><text x="0" y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#4f7db5">${flow?(id?"💧 Sungai mengalir!":"💧 The river flows!"):(id?`💧 ${D}/${A} tuntas hari ini`:`💧 ${D}/${A} done today`)}</text></g>`;
   if(night)h+=Array.from({length:14},(_,i)=>`<circle class="gtw" style="animation-delay:${i*.35}s" cx="${(i*263)%W}" cy="${400+(i*71)%280}" r="3" fill="#fff3a8"/>`).join("");
   return`<svg viewBox="0 80 ${W} ${H-80}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${id?"Kebun komsel":"Group garden"}">${h}</svg>`}
-function openKebun(){const id=L==="id",M=kbMembers(),today=TODN();
+function openKebun(){if(!me){askLogin();return}const id=L==="id",M=kbMembers(),today=TODN();
   const myT=treeState(),canPick=me&&!myT.dead&&myT.n>=7&&!(BUAHA[me]||[]).some(e=>e.a===today);
   const rows=M.slice(1).map(m=>{const st=m.dead?(id?"🥀 mati":"🥀 died"):m.g>=3?(id?"💧 layu":"💧 wilting"):m.td?(id?"✅ tuntas hari ini":"✅ done today"):"🌿";const pr=kbPrayers(m.u),iPr=pr.includes(me);
     return`<div class="kbr"><div><b>${esc(kbName(m.u))}</b> <span class="shs">${m.dead?0:m.n} ${id?"hari":"days"} · ${st}${pr.length?` · 🙏 ${pr.length}`:""}</span></div><div class="kbb">${(m.dead||m.g>=3)?`<button class="btn alt" data-kbdoa="${esc(m.u)}" ${iPr?"disabled":""}>${iPr?(id?"🙏 Sudah didoakan":"🙏 Prayed"):(id?"🙏 Doakan":"🙏 Pray")}</button>`:""}${canPick?`<button class="btn alt" data-kbbuah="${esc(m.u)}">🍎 ${id?"Kirim buah":"Send fruit"}</button>`:""}</div></div>`}).join("");
@@ -645,7 +645,7 @@ function drawAch(){
 function sheet(html){const o=$("ov");o.innerHTML=`<div class="sh" role="dialog" aria-modal="true"><button class="shx" aria-label="${X().close}">×</button>${html}</div>`;o.hidden=false;document.body.style.overflow="hidden";o.querySelector(".shx").onclick=closeSheet;o.onclick=e=>{if(e.target===o)closeSheet()};}
 function closeSheet(){const o=$("ov");o.hidden=true;o.innerHTML="";document.body.style.overflow=""}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeSheet()});
-function openBadges(){
+function openBadges(){if(!me){askLogin();return}
   const a=achState(),x=X();
   const chip=(on,title,sub,click)=>click?`<button type="button" class="bdg on" data-badge='${click}' aria-label="${esc(title)}: ${x.shareStory}"><i aria-hidden="true">★</i><b>${esc(title)}</b><small>${esc(sub)}</small><span class="bsh">📤 ${x.bShare}</span></button>`:`<div class="bdg ${on?"on":""}"><i aria-hidden="true">${on?"★":"☆"}</i><b>${esc(title)}</b><small>${esc(sub)}</small></div>`;
   const mi=[["100",x.m100,"100"],["half",x.mHalf,"183"],["all",x.mAll,"365"]].map(([id,t,need])=>chip(a.miles.includes(id),t,a.miles.includes(id)?"✓":Math.min(a.full,+need)+"/"+need,a.miles.includes(id)?JSON.stringify({t:"mile",v:id}):""));
@@ -659,7 +659,7 @@ function openBadges(){
   $("ov").querySelectorAll("[data-badge]").forEach(el=>el.onclick=()=>openStory(JSON.parse(el.dataset.badge),null,true));
 }
 function toast(msg,act){
-  let t=$("toast");t.innerHTML=`<span>🎉 ${esc(msg)}</span><button class="btn" id="tAct">${X().shareStory}</button><button class="tx" id="tX" aria-label="${X().close}">×</button>`;t.hidden=false;
+  let t=$("toast");t.innerHTML=`<span>🎉 ${esc(msg)}</span><button class="btn" id="tAct">${X().shareStory}${me?"":" 🔒"}</button><button class="tx" id="tX" aria-label="${X().close}">×</button>`;t.hidden=false;
   clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},9000);
   $("tAct").onclick=()=>{t.hidden=true;act()};$("tX").onclick=()=>{t.hidden=true};
 }
@@ -774,7 +774,7 @@ async function shareCanvas(cv,name,btn){
   saveCanvas(cv,name,btn);
 }
 function saveCanvas(cv,name,btn){cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn){const o=btn.textContent;btn.textContent=X().saved;setTimeout(()=>btn.textContent=o,2000)}},"image/png")}
-function openStory(sel,head,fromBadge){
+function openStory(sel,head,fromBadge){if(!me){askLogin();return}
   const x=X(),a=achState();
   const opts=[["day",x.cToday],["invite",x.cInvite]];if(sel.t==="quiz")opts.unshift(["quiz",L==="id"?"Hasil kuis":"Quiz result"]);if(sel.t==="tree")opts.unshift(["tree",L==="id"?"Pohonku":"My tree"]);
   const lb=lastBadge&&lastBadge.t!=="mile"?lastBadge:null;if(lb||sel.t==="book"||sel.t==="month")opts.push(["badge",x.cBadge]);
@@ -812,7 +812,7 @@ async function drawCert(cv,name){
   g.textAlign="left";
 }
 function wrapText2(g,txt,cx,y,maxW,lh){const words=txt.split(" ");let line="";for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,cx,y);y+=lh;line=w}else line=t}if(line)g.fillText(line,cx,y)}
-function openCert(){
+function openCert(){if(!me){askLogin();return}
   const x=X(),a=achState(),ok=a.full>=365;
   const def=certName()||nick[me]||names[me]||"";
   sheet(`<h3>📜 ${x.cert}</h3>${ok?"":`<p class="shs">${x.certLocked(a.full)}</p>`}
@@ -992,29 +992,29 @@ const RNNEW=new Set();let RNSEEN=null;function rnTrack(){const now=new Set();Obj
 function fillRfl(){rnTrack();document.querySelectorAll(".rfl").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=PJ?rflHtml(m,d):"";el.innerHTML=h;el.hidden=!h})}
 function drawTools(){const el=$("tools");if(!el)return;const x=PT();el.innerHTML=`<small>${x.tools}</small><div class="tlr">${[["fav","⭐"],["doa","🙏"]].map(([k,e])=>`<button class="tlb" data-tool="${k}"><span aria-hidden="true">${e}</span>${x[k]}</button>`).join("")}</div>`}
 async function needPJ(title){if(PJ)return true;sheet(`<h3>${esc(title)}</h3><p class="shs">…</p>`);await loadPJ();if(!PJ){sheet(`<h3>${esc(title)}</h3><p class="shs">${T.fail}</p>`);return false}return true}
-async function openKamus(q){const x=PT();if(!await needPJ(x.kamusT))return;
+async function openKamus(q){if(!me){askLogin();return}const x=PT();if(!await needPJ(x.kamusT))return;
   sheet(`<h3>${x.kamusT}</h3><div class="frm"><input id="kmQ" type="search" placeholder="${x.search}" value="${esc(q||"")}"></div><div id="kmL" class="kml"></div>`);
   const draw=()=>{const s=($("kmQ").value||"").trim().toLowerCase();const l=PJ.km.filter(r=>!s||(r[0]+" "+r[1]+" "+r[2]+" "+r[3]).toLowerCase().includes(s));
     $("kmL").innerHTML=l.length?l.map(r=>`<div class="kmi"><b>${esc(L==="id"?r[0]:r[1])}</b>${L==="id"&&r[1]!==r[0]?` <span class="shs">(${esc(r[1])})</span>`:""}<p>${esc(L==="id"?r[2]:r[3])}</p></div>`).join(""):`<p class="shs">${x.none}</p>`};
   draw();$("kmQ").oninput=draw}
-async function openKitab(sel){const x=PT();if(!await needPJ(x.kitabT))return;const codes=Object.keys(BKS.id),ot=codes.filter(b=>!NTB.has(b)&&PJ.kb[b]),nt=codes.filter(b=>NTB.has(b)&&PJ.kb[b]);
+async function openKitab(sel){if(!me){askLogin();return}const x=PT();if(!await needPJ(x.kitabT))return;const codes=Object.keys(BKS.id),ot=codes.filter(b=>!NTB.has(b)&&PJ.kb[b]),nt=codes.filter(b=>NTB.has(b)&&PJ.kb[b]);
   const order=["KEJ","KEL","IM","BIL","UL","YOS","HAK","RUT","1SAM","2SAM","1RAJ","2RAJ","1TAW","2TAW","EZR","NEH","EST","AYB","MZM","AMS","PKH","KID","YES","YER","RAT","YEH","DAN","HOS","YL","AM","OB","YUN","MI","NAH","HAB","ZEF","HAG","ZA","MAL"];
   const item=b=>`<details class="kbi" id="kb_${b}"${b===sel?" open":""}><summary>${esc(BK[b])}</summary><p>${esc(L==="id"?PJ.kb[b][0]:PJ.kb[b][1])}</p><a href="${passUrl(b+" 1")}" target="_blank" rel="noopener">${x.read} ${esc(BK[b])} 1 ›</a></details>`;
   sheet(`<h3>${x.kitabT}</h3><h4 class="sta">${x.ot}</h4>${order.filter(b=>PJ.kb[b]).map(item).join("")}<h4 class="sta">${x.nt}</h4>${nt.map(item).join("")}`);
   if(sel){const e=$("kb_"+sel);if(e)setTimeout(()=>e.scrollIntoView({block:"center"}),60)}}
-async function openSilsilah(){const x=PT();if(!await needPJ(x.ssT))return;let n=0;
+async function openSilsilah(){if(!me){askLogin();return}const x=PT();if(!await needPJ(x.ssT))return;let n=0;
   sheet(`<h3>${x.ssT}</h3><p class="shs">${x.ssNote}</p>`+PJ.ss.map(g=>`<h4 class="sta">${esc(L==="id"?g.h[0]:g.h[1])}</h4><ol class="ssl" start="${n+1}">${g.p.map(p=>{n++;const nt=L==="id"?p[2]:p[3];return`<li class="${nt?"key":""}${p[0]==="Yesus"?" jesus":""}"><b>${esc(L==="id"?p[0]:p[1])}</b>${nt?`<span>${esc(nt)}</span>`:""}</li>`}).join("")}</ol>`).join(""))}
-async function openNubuat(sel){const x=PT();if(!await needPJ(x.nbT))return;
+async function openNubuat(sel){if(!me){askLogin();return}const x=PT();if(!await needPJ(x.nbT))return;
   sheet(`<h3>${x.nbT}</h3><p class="shs">${x.nbSub}</p>`+PJ.nb.map((n,i)=>`<div class="nbi${i===sel?" on":""}" id="nb_${i}"><b>${esc(L==="id"?n[2]:n[3])}</b><div class="nbr"><span>📜 ${refLink(n[0])}</span><span aria-hidden="true">→</span><span>✝️ ${refLink(n[1])}</span></div></div>`).join(""));
   if(sel!=null){const e=$("nb_"+sel);if(e)setTimeout(()=>e.scrollIntoView({block:"center"}),60)}}
-function openFav(dayId){const x=PT();let form="";
+function openFav(dayId){if(!me){askLogin();return}const x=PT();let form="";
   if(dayId){const m=+dayId.slice(0,2)-1,d=+dayId.slice(2),ch=dayChapters(m,d);
     form=`<div class="frm"><label class="shs" for="fvC">${x.favCh}</label><select id="fvC">${ch.map(([b,c])=>`<option value="${b}|${c}">${esc(BK[b])} ${c}</option>`).join("")}</select><input id="fvV" inputmode="numeric" maxlength="12" placeholder="${x.favV}"><textarea id="fvN" maxlength="300" placeholder="${x.favN}"></textarea><p class="sterr" id="fvE" hidden></p><button class="btn" id="fvS">${x.favAdd}</button></div>`}
   const list=FAV.length?FAV.map(f=>{const r=f.b+" "+f.c+(f.v?":"+f.v:"");return`<div class="sti"><div class="sth"><b>⭐ ${refLink(r)}</b><span class="shs">${fmtD(f.t)}</span><button class="tx2" data-favdel="${esc(f.id)}">${x.del}</button></div>${f.n?`<p class="fvn">${esc(f.n)}</p>`:""}</div>`}).join(""):`<p class="shs">${x.favNone}</p>`;
   sheet(`<h3>${x.favT}</h3><p class="shs">🔒 ${x.favSub}${me?"":" "+x.local}</p>${form}<div id="fvL">${list}</div>`);
   if(dayId)$("fvS").onclick=()=>{const v=$("fvV").value.trim().replace(/[–—]/g,"-");if(!/^\d{1,3}(-\d{1,3})?$/.test(v)){const e=$("fvE");e.textContent=x.favBad;e.hidden=false;return}const[b,c]=$("fvC").value.split("|");
     FAV.unshift({id:nid2(),t:Date.now(),b,c:+c,v,n:$("fvN").value.trim().slice(0,300)});saveStudy("fav");openFav(null)}}
-function openDoa(){const x=PT(),open=DOA.filter(e=>!e.a),done=DOA.filter(e=>e.a);
+function openDoa(){if(!me){askLogin();return}const x=PT(),open=DOA.filter(e=>!e.a),done=DOA.filter(e=>e.a);
   const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
   sheet(`<h3>${x.doaT}</h3><p class="shs">🔒 ${x.doaSub}${me?"":" "+x.local}</p><div class="frm"><textarea id="dyX" maxlength="500" placeholder="${x.doaPh}"></textarea><button class="btn" id="dyA">${x.doaAdd}</button></div>`+
     (DOA.length?`<h4 class="sta">${x.doaOpen} (${open.length})</h4>${open.map(it).join("")}<h4 class="sta">${x.doaDone} (${done.length})</h4>${done.map(it).join("")}`:`<p class="shs">${x.doaNone}</p>`));
@@ -1085,7 +1085,7 @@ function setorItem(r,x,admin){const del=r.o===me||owner?`<button class="tx2" dat
   const when=r.t?" · "+new Date(+r.t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"}):"";
   const media=isCld(r.u)?`<video class="stv" controls playsinline preload="none" poster="${esc(cldPoster(r.u))}" src="${esc(cldPlay(r.u))}"></video>`:`<a href="${esc(r.u)}" target="_blank" rel="noopener">${x.stOpen}</a>`;
   return`<div class="sti"><div class="sth"><b>${esc(r.nm)}${r.o===me?T.you:""}</b><span class="shs">${admin?x.wkTitle(r.w):""}${when}</span>${del}</div>${media}</div>`}
-function openSetor(w){const x=WXT(),e=me&&SV[w];
+function openSetor(w){if(!me){askLogin();return}const x=WXT(),e=me&&SV[w];
   if(!me){sheet(`<h3>${x.stT}</h3><p class="shs">${x.wkTitle(w)}</p><p>${x.stIntro}</p><p class="shs">${x.stLogin}</p>`);return}
   const up=canUp(),list=weekSetor(w);
   const form=`<div class="frm">${up?`<label class="btn" id="stPickL">${x.stPick}<input id="stFile" type="file" accept="video/*" hidden></label><p class="shs" id="stProg" hidden></p><span class="shs">${x.stOr}</span>`:""}<input id="stUrl" type="url" inputmode="url" maxlength="500" placeholder="${x.stPh}" value="${e&&!isCld(e.u)?esc(e.u):""}"><p class="sterr" id="stErr" hidden></p><button class="btn" id="stSend">${e?x.stUpd:x.stSend}</button></div>`;
@@ -1102,7 +1102,7 @@ function openSetorAdmin(){const x=WXT(),rows=[];for(const u in SALL)for(const w 
   sheet(`<h3>${x.stAdmT}</h3>`+(rows.length?rows.map(r=>setorItem(r,x,true)).join(""):`<p class="shs">${x.stAdmNone}</p>`))}
 let QDATA=null;
 async function loadQuiz(){if(QDATA)return QDATA;const r=await fetch("quiz-2027.json");if(!r||!r.ok)throw new Error("load");QDATA=await r.json();return QDATA}
-async function openQuiz(w){
+async function openQuiz(w){if(!me){askLogin();return}
   const x=WXT();sheet(`<h3>${x.quiz}</h3><p class="shs">${x.loading}</p>`);
   let qs;try{qs=(await loadQuiz())[w-1]}catch(e){sheet(`<h3>${x.quiz}</h3><p class="shs">${x.loadErr}</p>`);return}
   sheet(`<h3>${x.quiz}</h3><p class="shs">${x.wkTitle(w)} · ${x.note}${QZ[w]!=null?" · "+x.best(QZ[w]):""}</p><div id="qz">`+qs.map((q,i)=>{const o=shuf(4,w*31+i*7+1);return`<fieldset class="q"><legend>${i+1}. ${esc(L==="id"?q[0]:q[1])}</legend>`+o.map(j=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${esc((L==="id"?q[2]:q[3])[j])}</span></label>`).join("")+`</fieldset>`}).join("")+`</div><div class="qsum" id="qres" role="status"></div><div class="shb"><button class="btn pri" id="qCheck">${x.check}</button></div>`);
@@ -1177,7 +1177,7 @@ en:{t:"Blessings this month",none:"No blessings have been written this month yet
 function myMonth(m){const mm=pad(m+1),out=[];for(const u in notes){const ns=notes[u]||{};for(const nk in ns){if(!nk.startsWith(mm))continue;const n=ns[nk];if(!n||typeof n.t!=="string")continue;const [kk,k]=nk.split("-");const d=+kk.slice(2);if(!d||d>S[m].length)continue;const o={u,nk,d,k,t:n.t,at:+n.at||0,ref:reading(m,d)[k]||LBL[k]||""};if(isHidden(o))continue;o.nm=who(u);out.push(o)}}return out.sort((a,b)=>a.d-b.d||a.at-b.at)}
 const ppl=l=>new Set(l.map(n=>n.u)).size;
 function sumText(m,l){return MON[m]+" 2027 · "+SX[L].n(l.length)+" · "+SX[L].ppl(ppl(l))+"\n\n"+l.map(x=>x.d+" "+MS[m]+" · "+x.nm+" · "+x.ref+"\n"+x.t).join("\n\n")+"\n\n"+APPURL}
-function openSummary(m){
+function openSummary(m){if(!me){askLogin();return}
   const x=SX[L],l=myMonth(m);
   sheet(`<h3>📖 ${x.t}</h3><div class="chips" id="smPick">${MS.map((n,i)=>`<button class="chip" data-sm="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
   <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}${l.length?" · "+x.ppl(ppl(l)):""}</p>`+(l.length?l.map(n=>`<div class="note"><b>${esc(n.nm)}${n.u===me?T.you:""}</b><small>${n.d} ${MS[m]} · ${esc(n.ref)}</small><p>${esc(n.t)}</p></div>`).join("")+`<div class="shb" style="margin-top:12px"><button class="btn pri" id="smCard">${x.card}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div><div class="prev" id="smPrev" hidden><canvas id="smCv"></canvas></div><div class="shb" id="smShare" hidden><button class="btn pri" id="smS">${X().share}</button><button class="btn" id="smSv">${X().saveImg}</button></div>`:`<p class="empty">${x.none}</p>`));
