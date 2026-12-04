@@ -213,6 +213,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .hid{font-size:13px;color:var(--gold);margin:4px 0 0}.rpd{font-size:13px;color:var(--mute);margin-left:10px}.rpb{margin-left:10px}
 #admBtn{border-color:var(--gold)}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:30}
+.yrow{display:flex;flex-direction:column;gap:14px}.ycol{min-width:0}.tree{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}.tree .tsv{flex:0 0 104px;width:104px;height:104px}.tree svg{width:100%;height:100%;display:block}.tree b{display:block;font-size:15px}.tree .tn{font-size:24px;font-weight:700;color:var(--wine);line-height:1.15}.tree small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}.tree .tsh{margin-top:8px;font-size:13px;font-weight:600;color:var(--wine)}@media(min-width:700px){.yrow{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}.yrow .grid{max-width:600px}.tree{flex-direction:column;text-align:center;padding:16px}.tree .tsv{flex:none;width:180px;height:180px}}.tsw{transform-box:fill-box;transform-origin:50% 100%;animation:tsw 7s ease-in-out infinite}@keyframes tsw{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}.tsp{animation:tsp 2.4s ease-in-out infinite}@keyframes tsp{0%,100%{opacity:.2}50%{opacity:1}}.tgrow .tsw{animation:tgr 1.1s cubic-bezier(.3,1.5,.5,1),tsw 7s ease-in-out 1.1s infinite}@keyframes tgr{0%{transform:scale(.9)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.tsw,.tsp,.tgrow .tsw{animation:none}}.trbig{width:min(320px,80vw);margin:4px auto 10px;display:block}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -230,8 +231,8 @@ button.bdg{font:inherit;color:inherit;width:100%}
     <div class="stat"><b id="sStreak">0</b><span id="tStreak">hari berturut-turut</span></div>
     <div class="stat" id="stR" hidden><b id="sRead">0</b><span id="tRead">pembaca hari ini</span></div>
   </div>
-  <div class="grid" id="year"></div>
-  <div class="legend"><span><i style="background:var(--wine)"></i><em id="tLd">Tuntas</em></span><span><i style="background:var(--rose)"></i><em id="tLp">Sebagian</em></span><span><i style="background:var(--empty)"></i><em id="tLn">Belum</em></span><span><i style="outline:2px solid var(--gold);background:transparent"></i><em id="tLt">Hari ini</em></span><span class="sync" id="sync"></span></div>
+  <div class="yrow"><div class="ycol"><div class="grid" id="year"></div>
+  <div class="legend"><span><i style="background:var(--wine)"></i><em id="tLd">Tuntas</em></span><span><i style="background:var(--rose)"></i><em id="tLp">Sebagian</em></span><span><i style="background:var(--empty)"></i><em id="tLn">Belum</em></span><span><i style="outline:2px solid var(--gold);background:transparent"></i><em id="tLt">Hari ini</em></span><span class="sync" id="sync"></span></div></div><div class="tree" id="tree"></div></div>
   <div class="ach" id="ach"></div>
 </div></div>
 
@@ -304,7 +305,7 @@ function drawYear(){
 function stats(){
   let full=0,tick=0,all=0;
   S.forEach((md,m)=>md.forEach((_,i)=>{const d=i+1,it=items(m,d),v=st[key(m,d)]||"";all+=it.length;const n=it.filter(k=>v.includes(k)).length;tick+=n;if(n===it.length)full++}));
-  $("sDays").textContent=full;$("sPct").textContent=Math.round(tick/all*100)+"%";
+  $("sDays").textContent=full;TREEN=full;if(typeof drawTree==="function")drawTree(full);$("sPct").textContent=Math.round(tick/all*100)+"%";
   let sm=inYear?tM:11,sd=inYear?tD:S[11].length,streak=0;
   if(inYear&&status(sm,sd)!=="f"){sd--;if(sd<1){sm--;sd=sm>=0?S[sm].length:0}}
   while(sm>=0&&status(sm,sd)==="f"){streak++;sd--;if(sd<1){sm--;if(sm>=0)sd=S[sm].length}}
@@ -327,6 +328,85 @@ function drawDays(){
   if(typeof fillScn==="function"){drawBgBtn();fillScn();loadCerita()}
   if(typeof fillRfl==="function"){drawTools();fillRfl();loadPJ()}
 }
+/* Pohon yang tumbuh: 1 hari tuntas = tumbuh sedikit. Tidak pernah mati, hanya layu bila 3+ hari terlewat. */
+function treeSvg(n,wilt,uid){
+  n=Math.max(0,Math.min(365,n|0));uid=uid||"t";
+  const hs=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%10000)/10000};
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),F=v=>Math.round(v*10)/10;
+  const P=wilt?{d:"#8fa36a",m:"#aebd7f",l:"#cdd6a0",h:"#e4e8c4"}:{d:"#3f9a7c",m:"#5fbb95",l:"#8fd6b0",h:"#c4efd6"};
+  const id=k=>uid+k;
+  let defs=`<radialGradient id="${id("sky")}" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eaf3fd"/><stop offset="1" stop-color="#fbe3ec"/></radialGradient>
+<linearGradient id="${id("gr")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wilt?"#c9cf9a":"#a6dcbc"}"/><stop offset="1" stop-color="${wilt?"#a9ae7a":"#74c19c"}"/></linearGradient>
+<linearGradient id="${id("tr")}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5446"/><stop offset=".45" stop-color="#a77a64"/><stop offset="1" stop-color="#6b4a3e"/></linearGradient>
+<radialGradient id="${id("lf")}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${P.h}"/><stop offset=".45" stop-color="${P.l}"/><stop offset="1" stop-color="${P.m}"/></radialGradient>
+<radialGradient id="${id("lb")}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${P.m}"/><stop offset="1" stop-color="${P.d}"/></radialGradient>
+<radialGradient id="${id("fr")}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd0de"/><stop offset=".5" stop-color="#f27aa0"/><stop offset="1" stop-color="#c94f7a"/></radialGradient>
+<radialGradient id="${id("sd")}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#d9a98c"/><stop offset="1" stop-color="#8a5a44"/></radialGradient>`;
+  let bg=`<circle cx="100" cy="100" r="98" fill="url(#${id("sky")})"/>`;
+  if(n>=365)bg+=[[40,52],[160,46],[150,96],[48,104],[100,22]].map(([x,y],i)=>`<path class="tsp" style="animation-delay:${i*.5}s" d="M${x} ${y-5}Q${x} ${y} ${x+5} ${y}Q${x} ${y} ${x} ${y+5}Q${x} ${y} ${x-5} ${y}Q${x} ${y} ${x} ${y-5}Z" fill="#f7c35f" opacity=".85"/>`).join("");
+  const tuft=(x,y,k)=>`<path d="M${x} ${y}q-2-6-4-8M${x} ${y}q0-7 1-10M${x} ${y}q2-5 5-7" stroke="${P.d}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="${k}"/>`;
+  const ground=`<ellipse cx="100" cy="192" rx="120" ry="26" fill="url(#${id("gr")})"/><ellipse cx="100" cy="176" rx="${F(16+n/365*28)}" ry="4" fill="#000" opacity=".08"/>`+tuft(48,182,.5)+tuft(150,180,.55)+tuft(64,190,.4)+tuft(136,192,.4)+(n>=30?`<circle cx="58" cy="183" r="2.2" fill="#fbd3e0"/><circle cx="58" cy="183" r=".9" fill="#f2c15a"/><circle cx="142" cy="186" r="2" fill="#cfe2fb"/><circle cx="142" cy="186" r=".8" fill="#f2c15a"/>`:"");
+  let body="";
+  const leaf=(x,y,a,s,fill)=>`<path d="M0 0C${F(s*.25)} ${F(-s*.32)} ${F(s*.75)} ${F(-s*.32)} ${F(s)} 0C${F(s*.75)} ${F(s*.32)} ${F(s*.25)} ${F(s*.32)} 0 0Z" fill="${fill}" transform="translate(${F(x)} ${F(y)}) rotate(${F(a)})"/><path d="M${F(x)} ${F(y)}l${F(Math.cos(a*Math.PI/180)*s*.8)} ${F(Math.sin(a*Math.PI/180)*s*.8)}" stroke="${P.d}" stroke-width=".6" opacity=".5"/>`;
+  if(n===0){
+    body=`<path d="M86 176q14-9 28 0" stroke="#8a5a44" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/><ellipse cx="100" cy="172" rx="7" ry="5" fill="url(#${id("sd")})" transform="rotate(-18 100 172)"/><path d="M97 169q3 1 5 4" stroke="#fff" stroke-width="1" opacity=".5" fill="none" stroke-linecap="round"/>`;
+  }else if(n<7){
+    const k=n/6,h=8+k*20;
+    body=`<ellipse cx="100" cy="176" rx="6" ry="3" fill="#8a5a44" opacity=".45"/><path d="M100 176C99 ${F(176-h*.5)} 101 ${F(176-h*.8)} 100 ${F(176-h)}" stroke="${P.d}" stroke-width="${F(1.6+k)}" fill="none" stroke-linecap="round"/>`+
+      leaf(100,176-h,-150,7+k*9,`url(#${id("lf")})`)+leaf(100,176-h,-30,7+k*9,`url(#${id("lf")})`)+(n>=4?leaf(100,176-h*.55,-160+0,4+k*5,`url(#${id("lb")})`):"");
+  }else{
+    const e=(n-7)/358,s=.9+4.1*Math.pow(e,.6),sc=.5+.36*Math.pow(e,.7);
+    const br=[],cls=[];
+    const grow=(x,y,a,len,w,d,path)=>{
+      const f=d===0?cl(s,0,1):cl(s-d,0,1);if(f<=0)return;
+      const L=len*f,rad=a*Math.PI/180,x2=x+Math.cos(rad)*L,y2=y+Math.sin(rad)*L;
+      const bend=(hs(path+"b")-.5)*L*.35,mx=(x+x2)/2+Math.cos(rad+Math.PI/2)*bend,my=(y+y2)/2+Math.sin(rad+Math.PI/2)*bend;
+      br.push({x,y,mx,my,x2,y2,w:w*(.55+.45*f),d});
+      if(d>=1||s<1.6)cls.push({x:x2,y:y2,r:(d===0?13:d===1?16:20-d*2.6)*Math.pow(f,.6),p:path,d});
+      if(d>=4)return;
+      const kids=d===0?3:2+(hs(path+"k")>.55?1:0);
+      for(let i=0;i<kids;i++){
+        const spread=kids===3?[-34,4,38][i]:[-30,30][i];
+        const na=a+spread+(hs(path+i+"a")-.5)*18;
+        grow(x2,y2,na,len*(.68+hs(path+i+"l")*.12),w*.62,d+1,path+i);
+      }
+    };
+    grow(100,176,-90+(hs("lean")-.5)*6,50,13,0,"r");
+    let trunk="";
+    br.forEach(b=>{trunk+=`<path d="M${F(b.x)} ${F(b.y)}Q${F(b.mx)} ${F(b.my)} ${F(b.x2)} ${F(b.y2)}" stroke="url(#${id("tr")})" stroke-width="${F(b.w)}" fill="none" stroke-linecap="round"/>`});
+    const root=`<path d="M${F(100-9*.9)} 177Q100 170 ${F(100+9*.9)} 177" fill="#6b4a3e"/>`;
+    let back="",mid="",hi="";
+    cls.forEach(c=>{if(c.r<.6)return;const nb=c.d>=3?2:3;
+      for(let i=0;i<nb;i++){const ang=hs(c.p+"c"+i)*Math.PI*2,dist=c.r*.55*hs(c.p+"d"+i),rr=c.r*(.62+.38*hs(c.p+"r"+i));
+        const x=c.x+Math.cos(ang)*dist,y=c.y+Math.sin(ang)*dist*.8;
+        back+=`<circle cx="${F(x+rr*.05)}" cy="${F(y+rr*.12)}" r="${F(rr)}" fill="url(#${id("lb")})"/>`;
+        mid+=`<circle cx="${F(x-rr*.06)}" cy="${F(y-rr*.1)}" r="${F(rr*.9)}" fill="url(#${id("lf")})"/>`;
+        if(i===0&&rr>3)hi+=`<ellipse cx="${F(x-rr*.3)}" cy="${F(y-rr*.38)}" rx="${F(rr*.32)}" ry="${F(rr*.2)}" fill="#fff" opacity=".28" transform="rotate(-25 ${F(x-rr*.3)} ${F(y-rr*.38)})"/>`;
+      }});
+    let deco="";
+    const pts=cls.filter(c=>c.d>=2&&c.r>3).sort((a,b)=>hs(a.p+"o")-hs(b.p+"o"));
+    const nFl=n<90?0:Math.round(cl((n-90)/180,0,1)*pts.length),nFr=n<240?0:Math.round(cl((n-240)/125,0,1)*Math.min(14,pts.length));
+    pts.slice(0,nFl).forEach((c,i)=>{const isFr=i<nFr,ang=hs(c.p+"f")*Math.PI*2,x=c.x+Math.cos(ang)*c.r*.45,y=c.y+Math.sin(ang)*c.r*.4;
+      if(isFr){const r=3.2+hs(c.p+"z")*1.2;deco+=`<path d="M${F(x)} ${F(y-r)}q1-2 3-2.4" stroke="#6b4a3e" stroke-width=".8" fill="none"/><circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" fill="url(#${id("fr")})"/><circle cx="${F(x-r*.35)}" cy="${F(y-r*.35)}" r="${F(r*.28)}" fill="#fff" opacity=".7"/>`}
+      else{const r=2.4+hs(c.p+"z")*1.3,col=wilt?"#e9c3cf":(hs(c.p+"q")>.5?"#f7b6cb":"#fbd3e0");let pt="";for(let k=0;k<5;k++){const a=k*72+hs(c.p+"w")*72,px=x+Math.cos(a*Math.PI/180)*r*.62,py=y+Math.sin(a*Math.PI/180)*r*.62;pt+=`<circle cx="${F(px)}" cy="${F(py)}" r="${F(r*.55)}" fill="${col}"/>`}deco+=pt+`<circle cx="${F(x)}" cy="${F(y)}" r="${F(r*.35)}" fill="#f2c15a"/>`}});
+    let fallen="";
+    if(n>=240)for(let i=0;i<Math.min(5,Math.floor((n-240)/25));i++){const x=70+hs("g"+i)*60,y=178+hs("h"+i)*8;fallen+=`<circle cx="${F(x)}" cy="${F(y)}" r="3" fill="url(#${id("fr")})"/>`}
+    body=`<g class="tsw"><g transform="translate(100 176) scale(${F(sc*100)/100}) translate(-100 -176)">${root}${trunk}${back}${mid}${hi}${deco}</g></g>${fallen}`;
+  }
+  return`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img"><defs>${defs}<clipPath id="${id("cp")}"><circle cx="100" cy="100" r="98"/></clipPath></defs><g clip-path="url(#${id("cp")})">${bg}${ground}${body}</g></svg>`;
+}
+let TRN=-1;
+function treeInfo(n){const id=L==="id";const S7=[[0,id?"Benih":"Seed"],[1,id?"Tunas":"Sprout"],[7,id?"Pohon muda":"Young tree"],[30,id?"Pohon rindang":"Leafy tree"],[100,id?"Mulai berbunga":"In bloom"],[240,id?"Mulai berbuah":"Bearing fruit"],[365,id?"Berbuah lebat":"Full of fruit"]];
+  let i=0;S7.forEach((s,k)=>{if(n>=s[0])i=k});const nx=S7[i+1];return{stage:S7[i][1],next:nx?(id?`${nx[0]-n} hari lagi: ${nx[1]}`:`${nx[0]-n} more days: ${nx[1]}`):(id?"Satu Alkitab penuh! 🎉":"The whole Bible! 🎉")}}
+function treeWilt(n){if(!inYear||n===0)return false;let m=tM,d=tD,gap=0;if(status(m,d)==="f")return false;for(let k=0;k<4;k++){d--;if(d<1){m--;if(m<0)return false;d=S[m].length}if(status(m,d)==="f")return false;gap++}return gap>=3}
+function drawTree(n){const el=$("tree");if(!el)return;const w=treeWilt(n),inf=treeInfo(n),id=L==="id";
+  el.innerHTML=`<div class="tsv">${treeSvg(n,w,"tm")}</div><div><b>🌳 ${id?"Pohonku":"My tree"}</b><div class="tn">${n} ${id?"hari":n===1?"day":"days"}</div><small>${inf.stage}${w?(id?" · agak layu, baca lagi ya 💧":" · a bit wilted, read again 💧"):""}</small><small>${inf.next}</small><div class="tsh">📤 ${id?"Bagikan":"Share"}</div></div>`;
+  el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",(id?"Pohonku, ":"My tree, ")+n);
+  if(TRN>=0&&n>TRN){el.classList.remove("tgrow");void el.offsetWidth;el.classList.add("tgrow")}TRN=n}
+function openTree(){const n=TREEN,inf=treeInfo(n),id=L==="id";
+  sheet(`<h3>🌳 ${id?"Pohonku":"My tree"}</h3><div class="trbig">${treeSvg(n,treeWilt(n),"tb")}</div><p style="text-align:center;margin:0"><b>${n} ${id?"hari tuntas":"days complete"}</b> · ${inf.stage}</p><p class="shs" style="text-align:center">${inf.next}</p><p class="shs">${id?"Setiap hari yang kamu tuntaskan membuat pohon ini tumbuh: benih, tunas, pohon muda, rindang, berbunga, lalu berbuah. Pohonnya tidak pernah mati. Kalau terlewat beberapa hari, ia hanya sedikit layu dan segar lagi saat kamu membaca.":"Every day you complete makes this tree grow: seed, sprout, young tree, leafy, blooming, then fruit. It never dies. If you miss a few days it just wilts a little and perks up when you read again."} <a href="${passUrl("MZM 1:3")}" target="_blank" rel="noopener">${id?"Mzm 1:3":"Ps 1:3"}</a></p><div class="shb"><button class="btn pri" id="trSh">📤 ${id?"Bagikan ke story":"Share to story"}</button></div>`);
+  $("trSh").onclick=()=>openStory({t:"tree"})}
+let TREEN=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notes={},names={},nick={},me=null,owner=false,canW=false,shared=false;const open=new Set();
 function dayNotes(kk){const out=[];for(const u in notes)for(const nk in notes[u]){if(nk.startsWith(kk+"-")){const n=notes[u][nk];if(n&&typeof n.t==="string")out.push({u,nk,k:nk.split("-")[1],t:n.t,at:+n.at||0})}}return out.sort((a,b)=>a.at-b.at)}
@@ -469,6 +549,7 @@ function miniGrid(g,c,x,y,w){const cell=w/31;for(let m=0;m<12;m++)for(let d=1;d<
 function cardContent(sel){
   const x=X(),a=achState();
   if(sel.t==="quiz"){const wx=WXT();return{kick:(L==="id"?"KUIS ":"QUIZ ")+wx.wkTitle(sel.w).toUpperCase(),big:sel.n+"/"+sel.tot,sub:wx.msg(sel.n)+" "+(L==="id"?"Kuis dari bacaan Alkitab minggu ini.":"A quiz on this week's Bible reading."),medal:sel.n===sel.tot?"★":"✓",grid:false,stat:x.statLine(a.full,streakNow())}}
+  if(sel.t==="tree"){const inf=treeInfo(TREEN);return{kick:(L==="id"?"POHONKU":"MY TREE"),big:L==="id"?`Pohonku sudah ${TREEN} hari`:`My tree is ${TREEN} days old`,sub:inf.stage+" · "+(L==="id"?"Tumbuh dari membaca Alkitab setiap hari.":"Growing from daily Bible reading."),tree:true,grid:false,stat:x.statLine(a.full,streakNow())}}
   if(sel.t==="invite")return{kick:x.kicker,big:x.inviteBig,sub:x.inviteSub,foot:x.inviteFoot,url:true};
   if(sel.t==="mile"){const t={"100":[x.m100,x.m100s],half:[x.mHalf,x.mHalfs],all:[x.mAll,x.mAlls]}[sel.v];return{kick:x.newBadge.replace("!","").toUpperCase(),big:t[0],sub:t[1],medal:"★",grid:true,stat:x.statLine(a.full,streakNow())}}
   if(sel.t==="month")return{kick:x.monthDone.toUpperCase(),big:MON[sel.v]+" 2027",sub:x.ofDays(a.full),medal:"★",grid:true,stat:x.statLine(a.full,streakNow())};
@@ -539,6 +620,7 @@ async function drawCard(cv,sel){
   if(k.medal){g.fillStyle=c.b;g.beginPath();g.arc(X0+90,y+40,90,0,7);g.fill();g.fillStyle="#fff";g.font="700 110px Literata, Georgia, serif";g.textAlign="center";g.fillText(k.medal,X0+90,y+78);g.textAlign="left";y+=230}
   g.fillStyle=c.ink;g.font="700 112px Literata, Georgia, serif";y=wrapText(g,k.big,X0,y,MW,124);y+=10;
   g.fillStyle=c.mute;g.font="500 46px Figtree, sans-serif";y=wrapText(g,k.sub,X0,y,MW,62);y+=40;
+  if(k.tree){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(treeSvg(TREEN,treeWilt(TREEN),"cv"))});const sz=Math.max(380,Math.min(680,H-y-560));try{g.drawImage(im,(W-sz)/2,y,sz,sz)}catch(_){}y+=sz+30}
   if(k.list){k.list.forEach(([lb,tx,on])=>{rr(g,X0,y,MW,128,24);g.fillStyle="rgba(255,255,255,.55)";if(design==="night")g.fillStyle="rgba(255,255,255,.06)";g.fill();
       g.fillStyle=on?c.a:c.e;rr(g,X0+30,y+39,50,50,12);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(X0+42,y+64);g.lineTo(X0+53,y+76);g.lineTo(X0+70,y+52);g.stroke()}
       g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.fillText(lb,X0+110,y+52);g.fillStyle=c.ink;g.font="700 44px Figtree, sans-serif";g.fillText(tx.length>34?tx.slice(0,33)+"…":tx,X0+110,y+102);y+=146});y+=20}
@@ -559,7 +641,7 @@ async function shareCanvas(cv,name,btn){
 function saveCanvas(cv,name,btn){cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn){const o=btn.textContent;btn.textContent=X().saved;setTimeout(()=>btn.textContent=o,2000)}},"image/png")}
 function openStory(sel,head,fromBadge){
   const x=X(),a=achState();
-  const opts=[["day",x.cToday],["invite",x.cInvite]];if(sel.t==="quiz")opts.unshift(["quiz",L==="id"?"Hasil kuis":"Quiz result"]);
+  const opts=[["day",x.cToday],["invite",x.cInvite]];if(sel.t==="quiz")opts.unshift(["quiz",L==="id"?"Hasil kuis":"Quiz result"]);if(sel.t==="tree")opts.unshift(["tree",L==="id"?"Pohonku":"My tree"]);
   const lb=lastBadge&&lastBadge.t!=="mile"?lastBadge:null;if(lb||sel.t==="book"||sel.t==="month")opts.push(["badge",x.cBadge]);
   if(a.miles.length||sel.t==="mile")opts.push(["mile",x.cMile]);
   let cur=sel.t==="book"||sel.t==="month"?"badge":sel.t;
@@ -567,9 +649,9 @@ function openStory(sel,head,fromBadge){
   <div class="pick"><span>${x.content}</span><div class="chips" id="cPick">${opts.map(([v,l])=>`<button class="chip" data-c="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join("")}</div></div>
   <div class="pick"><span>${x.design}</span><div class="chips" id="dPick">${Object.keys(DS).map(v=>`<button class="chip" data-d="${v}" aria-pressed="${v===design}"><i style="background:linear-gradient(${DS[v].bg[0]},${DS[v].b})"></i>${x.dsg[v]}</button>`).join("")}</div></div>
   <div class="prev"><canvas id="card" aria-label="${x.preview}"></canvas></div>
-  <div class="shb"><button class="btn pri" id="cShare">${head||fromBadge||sel.t==="quiz"?"📤 "+x.shareStory:x.share}</button><button class="btn" id="cSave">${x.saveImg}</button><button class="btn" id="cMot">🔄 ${L==="id"?"Kata-kata lain":"Another quote"}</button></div>`);
+  <div class="shb"><button class="btn pri" id="cShare">${head||fromBadge||sel.t==="quiz"||sel.t==="tree"?"📤 "+x.shareStory:x.share}</button><button class="btn" id="cSave">${x.saveImg}</button><button class="btn" id="cMot">🔄 ${L==="id"?"Kata-kata lain":"Another quote"}</button></div>`);
   const cv=$("card");nextMot();
-  const selFor=v=>v==="quiz"?sel:v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
+  const selFor=v=>v==="quiz"||v==="tree"?sel:v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
   const redraw=()=>drawCard(cv,selFor(cur));redraw();
   $("cPick").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;$("cPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
   $("dPick").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;design=b.dataset.d;try{localStorage.setItem("alkitabDesign",design)}catch(_){ }$("dPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
@@ -1010,6 +1092,8 @@ const standalone=matchMedia("(display-mode: standalone)").matches||navigator.sta
 function login(){const p=new firebase.auth.GoogleAuthProvider();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p).catch(authMsg);else authMsg(e)})}
 if(auth)auth.getRedirectResult().catch(authMsg);
 document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login()});
+document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
 acct(null);
 if(auth)auth.onAuthStateChanged(async u=>{
   acct(u);if(unsub){unsub();unsub=null}
