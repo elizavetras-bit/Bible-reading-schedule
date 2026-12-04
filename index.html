@@ -765,7 +765,7 @@ function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Ar
 function rflHtml(m,d){if(!PJ)return"";const x=PT(),id=key(m,d),r=PJ.rf[id];let h="";
   if(r)h+=`<p class="rfq"><b>💭 ${x.rf}</b> ${esc(L==="id"?r[0]:r[1])}</p><p class="rff"><b>💡 ${x.fact}</b> ${esc(L==="id"?r[2]:r[3])}</p>`;
   const chips=[];
-  chips.push(`<button class="rfc" data-favday="${id}">${x.save}</button>`);
+  chips.push(`<button class="rfc" data-favday="${id}">${x.save}</button>`);chips.push(`<button class="rfc" data-tool="fav">⭐ ${x.fav}</button>`,`<button class="rfc" data-tool="doa">🙏 ${x.doa}</button>`);
   return h+`<div class="rfcs">${chips.join("")}</div>`}
 function fillRfl(){document.querySelectorAll(".rfl").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=PJ?rflHtml(m,d):"";el.innerHTML=h;el.hidden=!h})}
 function drawTools(){const el=$("tools");if(!el)return;const x=PT();el.innerHTML=`<small>${x.tools}</small><div class="tlr">${[["fav","⭐"],["doa","🙏"]].map(([k,e])=>`<button class="tlb" data-tool="${k}"><span aria-hidden="true">${e}</span>${x[k]}</button>`).join("")}</div>`}
@@ -857,7 +857,7 @@ function drawWeek(){
   const best=QZ[w],[tot,done]=quizTotal();
   el.innerHTML=`<div class="wkh"><button class="wnav" data-wk="-1" aria-label="${x.prev}" ${w<=1?"disabled":""}>‹</button><div><b>${x.wkTitle(w)}</b><small>${dd} ${MS[m]} – ${d2} ${MS[m2]}</small></div><button class="wnav" data-wk="1" aria-label="${x.next}" ${w>=52?"disabled":""}>›</button></div>
   <div class="wkb"><div class="wv"><small>${x.verse}</small>${vs}<p class="vcp">${esc(x.copy)}</p><div class="lk2"><button class="hf" data-hafal="${w}" aria-pressed="${!!HF[w]}"><i class="bx"></i>${x.hafal}</button><button class="st${me&&SV[w]?" on":""}" data-setor="${w}">${me&&SV[w]?x.stDone:x.stBtn}</button></div>${me&&weekSetor(w).length?`<button class="stc" data-setor="${w}">${x.stCount(weekSetor(w).length)}</button>`:""}</div>
-  <div class="wside"><div class="wq"><small>${x.quiz}</small>${best!=null?`<div class="qbest"><b>${best}/20</b><span>${x.best(best)}</span></div>`:QO[w]!=null?`<p class="qtot">${x.old(QO[w])}</p>`:""}<button class="btn pri" data-quiz="${w}">${best!=null?x.retry:x.start}</button>${done?`<p class="qtot">${x.total(tot,done)}</p>`:""}</div><div class="tools" id="tools" aria-label="${PT().tools}"></div></div></div>`;if(typeof drawTools==="function")drawTools();
+  <div class="wside"><div class="wq"><small>${x.quiz}</small>${best!=null?`<div class="qbest"><b>${best}/20</b><span>${x.best(best)}</span></div>`:QO[w]!=null?`<p class="qtot">${x.old(QO[w])}</p>`:""}<button class="btn pri" data-quiz="${w}">${best!=null?x.retry:x.start}</button>${done?`<p class="qtot">${x.total(tot,done)}</p>`:""}</div></div></div>`;
 }
 function setorItem(r,x,admin){const del=r.o===me||owner?`<button class="tx2" data-stdel="${esc(r.o)}|${r.w}">${T.del}</button>`:"";
   const when=r.t?" · "+new Date(+r.t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"}):"";
