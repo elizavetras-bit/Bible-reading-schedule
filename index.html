@@ -234,6 +234,11 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .wpe{font-size:14px;line-height:1.5;color:var(--mute);margin:8px 0 2px}
 .dpt{display:flex;gap:6px;margin:2px 0}.dpt button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 10px;font:600 13.5px Figtree,sans-serif;cursor:pointer;min-height:36px}.dpt button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--bg)}
 .dpc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.wpmini{display:none}
+@media(max-width:699px){.wside .wpr{display:none}.wpmini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:linear-gradient(165deg,var(--band),var(--bg) 80%);color:var(--ink);cursor:pointer;font:inherit;order:-1}
+.wpav{display:flex}.wpav .wpa{width:30px;height:30px;flex:0 0 30px;border:2px solid var(--bg)}.wpav .wpa+.wpa{margin-left:-10px}
+.wpmt{flex:1;min-width:0;display:grid;gap:2px}.wpmt b{font:700 14px Figtree,sans-serif;display:flex;align-items:center;gap:6px}.wpmt>span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpch{font-size:22px;color:var(--wine);line-height:1}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1004,7 +1009,9 @@ function wallList(){const out=[],old=Date.now()-60*864e5;for(const u in DPA){if(
 function wallItem(e,x){const nm=(nick[e.o]||names[e.o]||T.someone).slice(0,40),k=e.o+"~"+e.id,on=!!(DIDA[me]||{})[k],n=prayN(e.o,e.id);
   return`<div class="wpi${e.a?" ok":""}"><div class="wpm"><span class="wpa" aria-hidden="true">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</span><b>${esc(nm)}</b><span class="wpd">${fmtD(e.t)}</span></div><p>${esc(e.x)}</p><div class="wpf">${e.a?`<span class="wpok">${x.wAns}</span>`:`<button class="wpb${on?" on":""}" data-pray="${esc(k)}" aria-pressed="${on}">🙏 ${on?x.wPrayed:x.wPray}</button>`}${n?`<span class="wpc">${x.dPrayN(n)}</span>`:""}</div></div>`}
 function wallHtml(){if(!me)return"";const x=PT(),l=wallList(),open=l.filter(e=>!e.a).length;
-  return`<div class="wpr"><div class="wprh"><small>🙏 ${x.wT}</small>${open?`<span class="wprn">${open}</span>`:""}</div>${l.length?l.slice(0,2).map(e=>wallItem(e,x)).join("")+`<button class="wpall" data-wall="1">${x.wAll(l.length)}</button>`:`<p class="wpe">${x.wNone}</p><button class="wpall" data-tool="doa">${x.wMine}</button>`}</div>`}
+  const av=[...new Set(l.filter(e=>!e.a).map(e=>e.o))].slice(0,3).map(u=>`<span class="wpa">${esc(((nick[u]||names[u]||"?").trim().charAt(0)||"?").toUpperCase())}</span>`).join(""),f=l.find(e=>!e.a)||l[0];
+  const mini=`<button class="wpmini" data-wall="1"><span class="wpav">${av||'<span class="wpa">🙏</span>'}</span><span class="wpmt"><b>🙏 ${x.wT}${open?` <span class="wprn">${open}</span>`:""}</b><span>${f?esc((nick[f.o]||names[f.o]||T.someone).slice(0,20)+": "+f.x):x.wNone}</span></span><span class="wpch" aria-hidden="true">›</span></button>`;
+  return mini+`<div class="wpr"><div class="wprh"><small>🙏 ${x.wT}</small>${open?`<span class="wprn">${open}</span>`:""}</div>${l.length?l.slice(0,2).map(e=>wallItem(e,x)).join("")+`<button class="wpall" data-wall="1">${x.wAll(l.length)}</button>`:`<p class="wpe">${x.wNone}</p><button class="wpall" data-tool="doa">${x.wMine}</button>`}</div>`}
 function openWall(){if(!me){askLogin();return}const x=PT(),l=wallList();WALLOPEN=true;
   sheet(`<h3>🙏 ${x.wT}</h3><p class="shs">${x.wSub}</p><div class="wps">${l.length?l.map(e=>wallItem(e,x)).join(""):`<p class="wpe">${x.wNone}</p>`}</div><button class="wpall" data-tool="doa">${x.wMine}</button>`)}
 let WALLOPEN=false;
