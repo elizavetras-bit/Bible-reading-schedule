@@ -235,6 +235,11 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .dpt{display:flex;gap:6px;margin:2px 0}.dpt button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 10px;font:600 13.5px Figtree,sans-serif;cursor:pointer;min-height:36px}.dpt button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--bg)}
 .dpc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 .wq .btn:disabled{opacity:.45;cursor:not-allowed}
+.ur{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}.urh{margin:0 0 4px;font:700 17px Fraunces,Georgia,serif;color:var(--wine)}
+.url{display:grid;gap:8px;margin:10px 0}.urc{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:500 14.5px/1.4 Figtree,sans-serif;cursor:pointer;min-height:46px}
+.urc.on{border-color:var(--wine);background:var(--band)}.urn{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--line);font:700 14px Figtree,sans-serif;color:var(--wine)}
+.urc.on .urn{background:var(--wine);border:0;color:var(--bg)}.urc.ok{border-color:#3f9a6b}.urc.ok .urn{background:#3f9a6b}.urc.no{border-color:#d0566b}.urc.no .urn{background:#d0566b}.urc:disabled{cursor:default}
+.urr{min-height:1em;font-weight:600;margin:4px 0 8px}#urCheck:disabled{opacity:.45}
 .wpmini{display:none}
 @media(max-width:699px){.wside .wpr{display:none}.wpmini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:linear-gradient(165deg,var(--band),var(--bg) 80%);color:var(--ink);cursor:pointer;font:inherit;order:-1}
 .wpav{display:flex}.wpav .wpa{width:30px;height:30px;flex:0 0 30px;border:2px solid var(--bg)}.wpav .wpa+.wpa{margin-left:-10px}
@@ -1148,11 +1153,21 @@ async function delSetor(u,w){const sv={...(SALL[u]||{})};delete sv[w];await seto
 function openSetorAdmin(){const x=WXT(),rows=[];for(const u in SALL)for(const w in SALL[u])rows.push({...SALL[u][w],o:u,w:+w,nm:who(u)});rows.sort((a,b)=>b.w-a.w||(+b.t||0)-(+a.t||0));
   sheet(`<h3>${x.stAdmT}</h3>`+(rows.length?rows.map(r=>setorItem(r,x,true)).join(""):`<p class="shs">${x.stAdmNone}</p>`))}
 let QDATA=null;
+let UDATA=null,UR=[],UW=0;
+async function drawUrut(w){const el=$("ur");if(!el)return;const id=L==="id";
+  try{if(!UDATA){const r=await fetch("urut-2027.json");if(!r.ok)throw 0;UDATA=await r.json()}}catch(e){el.remove();return}
+  const it=UDATA[w-1];if(!it)return;if(UW!==w){UW=w;UR=[]}let o,k=0;do{o=shuf(it.length,w*17+3+k++)}while(o.filter((v,i)=>v===i).length>0&&k<50);
+  el.innerHTML=`<h4 class="urh">🧩 ${id?"Bonus: Urutkan peristiwa":"Bonus: Put it in order"}</h4><p class="shs">${id?"Tekan kartu sesuai urutannya di bacaan minggu ini. Tekan lagi untuk membatalkan.":"Tap the cards in the order they appear in this week's reading. Tap again to undo."}</p><div class="url">`+o.map(i=>{const n=UR.indexOf(i);return`<button class="urc${n>=0?" on":""}" data-ur="${i}"><span class="urn">${n>=0?n+1:""}</span><span>${esc(it[i][id?0:1])}</span></button>`}).join("")+`</div><p class="urr" id="urr" role="status"></p><button class="btn pri" id="urCheck" ${UR.length<it.length?"disabled":""}>${id?"Periksa urutan":"Check order"}</button>`;
+  el.querySelectorAll("[data-ur]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ur,k=UR.indexOf(i);if(k>=0)UR.splice(k,1);else UR.push(i);drawUrut(w)});
+  $("urCheck").onclick=()=>{let ok=0;el.querySelectorAll("[data-ur]").forEach(b=>{const i=+b.dataset.ur,good=UR.indexOf(i)===i;if(good)ok++;b.classList.add(good?"ok":"no");b.disabled=true});
+    const all=ok===it.length;$("urr").textContent=all?(id?"🎉 Benar semua! Urutannya tepat.":"🎉 All correct!"):(id?`${ok}/${it.length} tepat. Coba lagi ya.`:`${ok}/${it.length} in the right place. Try again.`);
+    if(all){confetti();const d=lsGet("alkitabUrut",{});d[w]=1;lsSet("alkitabUrut",d)}
+    $("urCheck").textContent=all?(id?"Main lagi":"Play again"):(id?"Coba lagi":"Try again");$("urCheck").onclick=()=>{UR=[];drawUrut(w)}}}
 async function loadQuiz(){if(QDATA)return QDATA;const r=await fetch("quiz-2027.json");if(!r||!r.ok)throw new Error("load");QDATA=await r.json();return QDATA}
 async function openQuiz(w){if(!me){askLogin();return}if(!quizOpen(w))return;
   const x=WXT();sheet(`<h3>${x.quiz}</h3><p class="shs">${x.loading}</p>`);
   let qs;try{qs=(await loadQuiz())[w-1]}catch(e){sheet(`<h3>${x.quiz}</h3><p class="shs">${x.loadErr}</p>`);return}
-  sheet(`<h3>${x.quiz}</h3><p class="shs">${x.wkTitle(w)} · ${x.note}${QZ[w]!=null?" · "+x.best(QZ[w]):""}</p><div id="qz">`+qs.map((q,i)=>{const o=shuf(4,w*31+i*7+1);return`<fieldset class="q"><legend>${i+1}. ${esc(L==="id"?q[0]:q[1])}</legend>`+o.map(j=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${esc((L==="id"?q[2]:q[3])[j])}</span></label>`).join("")+`</fieldset>`}).join("")+`</div><div class="qsum" id="qres" role="status"></div><div class="shb"><button class="btn pri" id="qCheck">${x.check}</button></div>`);
+  sheet(`<h3>${x.quiz}</h3><p class="shs">${x.wkTitle(w)} · ${x.note}${QZ[w]!=null?" · "+x.best(QZ[w]):""}</p><div id="qz">`+qs.map((q,i)=>{const o=shuf(4,w*31+i*7+1);return`<fieldset class="q"><legend>${i+1}. ${esc(L==="id"?q[0]:q[1])}</legend>`+o.map(j=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${esc((L==="id"?q[2]:q[3])[j])}</span></label>`).join("")+`</fieldset>`}).join("")+`</div><div class="qsum" id="qres" role="status"></div><div class="shb"><button class="btn pri" id="qCheck">${x.check}</button></div><div class="ur" id="ur"></div>`);drawUrut(w);
   $("qCheck").onclick=()=>{
     const miss=qs.filter((q,i)=>!document.querySelector(`input[name=q${i}]:checked`)).length;
     if(miss){$("qres").innerHTML=`<p class="qwarn">${x.pick} (${x.unans(miss)})</p>`;const f=[...document.querySelectorAll(".q")].find((fs,i)=>!document.querySelector(`input[name=q${i}]:checked`));if(f)f.scrollIntoView({block:"center",behavior:"smooth"});return}
