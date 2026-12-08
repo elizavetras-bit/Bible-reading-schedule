@@ -364,7 +364,7 @@ function treeSvg(n,wilt,uid,o){const dead=wilt==="dead";o=o||{};
   n=Math.max(0,Math.min(365,n|0));uid=uid||"t";
   const hs=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%10000)/10000};
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),F=v=>Math.round(v*10)/10;
-  const P=dead?{d:"#9a8467",m:"#b39b78",l:"#c9b48f",h:"#e0d2b4"}:wilt?{d:"#8fa36a",m:"#aebd7f",l:"#cdd6a0",h:"#e4e8c4"}:{d:"#3f9a7c",m:"#5fbb95",l:"#8fd6b0",h:"#c4efd6"};
+  const P=dead?{d:"#9a8467",m:"#b39b78",l:"#c9b48f",h:"#e0d2b4"}:wilt?{d:"#8fa36a",m:"#aebd7f",l:"#cdd6a0",h:"#e4e8c4"}:{d:"#1d6447",m:"#2c8459",l:"#45a26f",h:"#86cc9c"};
   const id=k=>uid+k;
   let defs=`<radialGradient id="${id("sky")}" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="${dead?"#eceef2":"#eaf3fd"}"/><stop offset="1" stop-color="${dead?"#efe6ea":"#fbe3ec"}"/></radialGradient>
 <linearGradient id="${id("gr")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dead?"#d8cfb4":wilt?"#c9cf9a":"#a6dcbc"}"/><stop offset="1" stop-color="${dead?"#b9ad8c":wilt?"#a9ae7a":"#74c19c"}"/></linearGradient>
@@ -538,7 +538,7 @@ function kbLayout(M){
   const RV=[[340,680,800],[420,690,810],[480,700,885],[550,680,840],[620,760,870],[700,790,965]];
   const riv=y=>{let a=RV[0],b=RV[RV.length-1];for(let i=0;i<RV.length-1;i++)if(y>=RV[i][0]&&y<=RV[i+1][0]){a=RV[i];b=RV[i+1];break}const t=b[0]===a[0]?0:Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0])));return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
   /* ukuran gambar pohon per tahap (bagian dari kotak 200x200): lebar, puncak */
-  const fp=n=>n>=365?[.8,.16]:n>=240?[.62,.29]:n>=100?[.58,.47]:n>=30?[.58,.61]:n>=7?[.58,.72]:[.58,.78];
+  const fp=n=>n>=240?[.82,.14]:n>=100?[.64,.27]:n>=30?[.6,.46]:n>=7?[.6,.6]:n>=1?[.6,.72]:[.6,.78];
   const boxes=(x,y,z,n)=>{const[w,t]=fp(n);return[[x-z*w/2,y-z*.88+z*t,x+z*w/2,y+z*.08],[x-80,y,x+80,y+34]]};
   const hit=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
   const OB=[[968,150,1125,358],[0,0,1200,192]];
