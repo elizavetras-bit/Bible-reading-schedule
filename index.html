@@ -805,7 +805,7 @@ function miniGrid(g,c,x,y,w){const cell=w/31;for(let m=0;m<12;m++)for(let d=1;d<
 function cardContent(sel){
   const x=X(),a=achState();
   if(sel.t==="quiz"){const wx=WXT();return{kick:(L==="id"?"KUIS ":"QUIZ ")+wx.wkTitle(sel.w).toUpperCase(),big:sel.n+"/"+sel.tot,sub:wx.msg(sel.n)+" "+(L==="id"?"Kuis dari bacaan Alkitab minggu ini.":"A quiz on this week's Bible reading."),medal:sel.n===sel.tot?"★":"✓",grid:false,stat:x.statLine(a.full,streakNow())}}
-  if(sel.t==="tree"){const inf=treeInfo(TREEN);return{kick:(L==="id"?"POHONKU":"MY TREE"),big:L==="id"?`Pohonku sudah ${TREEN} hari`:`My tree is ${TREEN} days old`,sub:inf.stage+" · “"+inf.m.t+"” "+inf.m.l,tree:true,grid:false,stat:x.statLine(a.full,streakNow())}}
+  if(sel.t==="tree"){const inf=treeInfo(TREEN),id=L==="id";return{kick:(id?"POHONKU":"MY TREE")+(TNAME?" · "+TNAME.toUpperCase():""),big:id?`${TREEN} hari`:`${TREEN} days`,sub:(id?"setia membaca · ":"of faithful reading · ")+inf.stage+(treeAch(TRS).length<3?" · “"+inf.m.t+"” "+inf.m.l:""),tree:true,ach:treeAch(TRS),grid:false,stat:x.statLine(a.full,streakNow())}}
   if(sel.t==="invite")return{kick:x.kicker,big:x.inviteBig,sub:x.inviteSub,foot:x.inviteFoot,url:true};
   if(sel.t==="mile"){const t={"100":[x.m100,x.m100s],half:[x.mHalf,x.mHalfs],all:[x.mAll,x.mAlls]}[sel.v];return{kick:x.newBadge.replace("!","").toUpperCase(),big:t[0],sub:t[1],medal:"★",grid:true,stat:x.statLine(a.full,streakNow())}}
   if(sel.t==="month")return{kick:x.monthDone.toUpperCase(),big:MON[sel.v]+" 2027",sub:x.ofDays(a.full),medal:"★",grid:true,stat:x.statLine(a.full,streakNow())};
@@ -814,6 +814,17 @@ function cardContent(sel){
   const r=reading(m,d);
   return{kick:x.kicker,big:x.dayDone(doy(m,d)),sub:WD[new Date(2027,m,d).getDay()]+", "+d+" "+MON[m]+" 2027",list:K.filter(k=>r[k]).map(k=>[LBL[k],r[k],has(m,d,k)]),grid:true,stat:x.statLine(a.full,streakNow())};
 }
+/* Pencapaian yang membuat pohon terlihat seperti sekarang (untuk story pohon) */
+function treeAch(t){const id=L==="id",o=myOpts(t),n=t.n,out=[];if(t.dead||n<1)return out;const inf=treeInfo(n);
+  out.push(["📖",id?`${n} hari bacaan dituntaskan`:`${n} days of reading completed`,id?`Pohon tumbuh menjadi ${inf.stage.toLowerCase()}`:`The tree grew into a ${inf.stage.toLowerCase()}`]);
+  if(o.roh>0)out.push(["🍇",id?`${o.roh} buah Roh: ${ROH.slice(0,o.roh).map(r=>r[0]).join(", ")}`:`${o.roh} fruit of the Spirit: ${ROH.slice(0,o.roh).map(r=>r[1]).join(", ")}`,id?"Satu buah tumbuh setiap 40 hari setia":"One fruit grows every 40 faithful days"]);
+  if(o.fl>0)out.push(["🌸",id?`${o.fl} ayat sudah dihafal`:`${o.fl} verses memorised`,id?`${o.fl} bunga mekar di sekitar pohon`:`${o.fl} flowers bloom around the tree`]);
+  if(o.fi>0){const nf=Math.min(8,Math.max(1,Math.floor(o.fi/3)));out.push(["🐟",id?`${o.fi} doa ditulis di jurnal doa`+(o.fg?`, ${o.fg} sudah dijawab`:""):`${o.fi} prayers in the journal`+(o.fg?`, ${o.fg} answered`:""),id?`Kolam doa dengan ${nf} ikan`:`A prayer pond with ${nf} fish`])}
+  if(o.sh>0)out.push(["🐑",id?`Mazmur 23 dituntaskan ${o.sh}×`:`Psalm 23 completed ${o.sh}×`,id?`${o.sh} domba datang ke kebun`:`${o.sh} sheep came to the garden`]);
+  if(o.lush)out.push(["🧪",id?"Nilai kuis minggu ini 20/20":"This week's quiz: 20/20",id?"Daun pohon lebih lebat minggu ini":"Fuller leaves this week"]);
+  if(o.ff)out.push(["✨",id?"Membaca di malam hari":"Read at night",id?"Kunang-kunang menemani pohonmu":"Fireflies keep your tree company"]);
+  if(n>=50)out.push(["🐦",id?"Lebih dari 50 hari setia":"More than 50 faithful days",id?"Burung datang bersarang":"A bird built its nest"]);
+  return out.slice(0,6)}
 /* Kata-kata motivasi untuk kartu story: kalimat sendiri yang berdasar ayat (bukan kutipan), dengan referensi. */
 const MOT=[
 ["Tuhan menyertaimu ke mana pun kamu melangkah hari ini.","The Lord goes with you wherever you go today.","YOS 1:9"],
@@ -876,11 +887,15 @@ async function drawCard(cv,sel){
   if(k.medal){g.fillStyle=c.b;g.beginPath();g.arc(X0+90,y+40,90,0,7);g.fill();g.fillStyle="#fff";g.font="700 110px Literata, Georgia, serif";g.textAlign="center";g.fillText(k.medal,X0+90,y+78);g.textAlign="left";y+=230}
   g.fillStyle=c.ink;g.font="700 112px Literata, Georgia, serif";y=wrapText(g,k.big,X0,y,MW,124);y+=10;
   g.fillStyle=c.mute;g.font="500 46px Figtree, sans-serif";y=wrapText(g,k.sub,X0,y,MW,62);y+=40;
-  if(k.tree){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(trArt(TRS,"cv"))});const sz=Math.max(380,Math.min(680,H-y-560));try{g.drawImage(im,(W-sz)/2,y,sz,sz)}catch(_){}y+=sz+30}
+  if(k.tree){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(trArt(TRS,"cv"))});const na=(k.ach||[]).length,sz=Math.max(300,Math.min(620,H-250-y-(na?na*96+80:0)-(na>=3?0:250)));try{g.drawImage(im,(W-sz)/2,y,sz,sz)}catch(_){}y+=sz+30;
+    if(na){g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText(L==="id"?"KENAPA POHONKU SEPERTI INI":"WHY MY TREE LOOKS LIKE THIS",X0,y+30);y+=58;
+      k.ach.forEach(([ic,a1,a2])=>{rr(g,X0,y,MW,86,22);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.font="40px sans-serif";g.fillStyle=c.ink;g.fillText(ic,X0+24,y+58);
+        const fit=(t,f,w)=>{g.font=f;if(g.measureText(t).width<=w)return t;while(t.length>4&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
+        g.fillStyle=c.ink;g.fillText(fit(a1,"700 34px Figtree, sans-serif",MW-120),X0+92,y+39);g.fillStyle=c.mute;g.fillText(fit("→ "+a2,"500 28px Figtree, sans-serif",MW-120),X0+92,y+73);y+=96});y+=34}}
   if(k.list){k.list.forEach(([lb,tx,on])=>{rr(g,X0,y,MW,128,24);g.fillStyle="rgba(255,255,255,.55)";if(design==="night")g.fillStyle="rgba(255,255,255,.06)";g.fill();
       g.fillStyle=on?c.a:c.e;rr(g,X0+30,y+39,50,50,12);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(X0+42,y+64);g.lineTo(X0+53,y+76);g.lineTo(X0+70,y+52);g.stroke()}
       g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.fillText(lb,X0+110,y+52);g.fillStyle=c.ink;g.font="700 44px Figtree, sans-serif";g.fillText(tx.length>34?tx.slice(0,33)+"…":tx,X0+110,y+102);y+=146});y+=20}
-  {const [mt,mr]=motText();g.font="italic 600 46px Literata, Georgia, serif";const lines=[];{const ws=mt.split(" ");let ln="";for(const w of ws){const t=ln?ln+" "+w:w;if(g.measureText(t).width>MW-80&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln)}
+  if(!(k.ach&&k.ach.length>=3)){const [mt,mr]=motText();g.font="italic 600 46px Literata, Georgia, serif";const lines=[];{const ws=mt.split(" ");let ln="";for(const w of ws){const t=ln?ln+" "+w:w;if(g.measureText(t).width>MW-80&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln)}
     const bh=lines.length*62+110;if(k.url)y=Math.max(y,640);rr(g,X0,y,MW,bh,28);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.fillStyle=c.b;g.fillRect(X0,y+24,8,bh-48);
     g.fillStyle=c.ink;g.font="italic 600 46px Literata, Georgia, serif";lines.forEach((l,i)=>g.fillText(l,X0+44,y+70+i*62));g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText("— "+mr,X0+44,y+70+lines.length*62+8);y+=bh+40}
   if(k.grid){const room=(H-200-(k.stat?70:0))-y;const gw=Math.min(MW,room/12*31);if(gw>=420){y=Math.max(y,H-200-(k.stat?70:0)-gw/31*12);y=miniGrid(g,c,X0+(MW-gw)/2,y,gw)+30}}
