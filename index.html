@@ -817,22 +817,37 @@ function cardContent(sel){
 }
 /* Rekap satu bulan untuk kartu story */
 function recapMonth(){if(inYear)return tM;for(let m=11;m>=0;m--)for(let d=1;d<=S[m].length;d++)if(status(m,d)==="f")return m;return 0}
-function recapData(m){const id=L==="id";let full=0,ch=0,run=0,best=0;const days=S[m].length,last=inYear&&m===tM?tD:days;
-  for(let d=1;d<=days;d++){if(status(m,d)==="f"){full++;run++;best=Math.max(best,run)}else if(d<=last)run=0;dayChapters(m,d).forEach(c=>{if(has(m,d,c[c.length-1]))ch++})}
-  const t0=m===0?{n:0,dead:false,gap:0,prev:0}:treeAt(m-1,S[m-1].length),t1=inYear&&m===tM?treeState():treeAt(m,days);
+function recapData(m){const id=L==="id";let full=0,ch=0,run=0,best=0,rn=0;const days=S[m].length,last=inYear&&m===tM?tD:days;
+  for(let d=1;d<=days;d++){if(status(m,d)==="f"){full++;run++;best=Math.max(best,run);if(inYear&&(m<tM||(m===tM&&d<=tD)))rn++}else if(d<=last)run=0;dayChapters(m,d).forEach(c=>{if(has(m,d,c[c.length-1]))ch++})}
+  const inM=ts=>{const dt=new Date(+ts);return dt.getFullYear()===2027&&dt.getMonth()===m};
   const a=doy(m,1),b=doy(m,days),wks=[];for(let w=1;w<=52;w++){const ws=(w-1)*7+1;if(ws>=a&&ws<=b)wks.push(w)}
-  let hf=0,qz=[],dw=0,da=0,bk=0;try{wks.forEach(w=>{if(HF[w])hf+=2;if(QZ[w]!=null)qz.push(+QZ[w])})}catch(e){}
-  try{DOA.forEach(e=>{const dt=new Date(e.t);if(dt.getFullYear()===2027&&dt.getMonth()===m)dw++;if(e.a){const d2=new Date(e.a);if(d2.getFullYear()===2027&&d2.getMonth()===m)da++}})}catch(e){}
+  let hf=0,sv=0,qz=[],ur=0,dw=0,da=0,dt=0,bk=0,fv=0,bh=0;
+  try{wks.forEach(w=>{if(HF[w])hf+=2;if(QZ[w]!=null)qz.push(+QZ[w])})}catch(e){}
+  try{wks.forEach(w=>{if(SV&&SV[w])sv++})}catch(e){}
+  try{const u=JSON.parse(localStorage.getItem("alkitabUrut")||"{}")||{};wks.forEach(w=>{if(u[w])ur++})}catch(e){}
+  try{DOA.forEach(e=>{if(inM(e.t))dw++;if(e.a&&inM(e.a))da++})}catch(e){}
+  try{FAV.forEach(e=>{if(inM(e.t))fv++})}catch(e){}
+  try{const o=DIDA[me]||{};for(const k in o)if(inM(o[k]))dt++}catch(e){}
   try{const mm=String(m+1).padStart(2,"0");for(const k in (notes[me]||{}))if(k.startsWith(mm))bk++}catch(e){}
-  const rows=[];
-  rows.push(["🔥",id?`${best} hari berturut-turut`:`${best}-day streak`,id?"Rangkaian terpanjang bulan ini":"Longest streak this month"]);
-  const g1=t1.dead?0:t1.n,g0=t0.dead?0:t0.n;rows.push(["🌳",id?`Pohon ${g0} → ${g1} hari`:`Tree ${g0} → ${g1} days`,t1.dead?(id?"Pohon mati, mulai lagi dari benih":"The tree died, starting again from a seed"):(id?`Sekarang: ${treeInfo(g1).stage.toLowerCase()}`:`Now: ${treeInfo(g1).stage.toLowerCase()}`)]);
-  const r0=Math.min(9,Math.floor(g0/40)),r1=Math.min(9,Math.floor(g1/40));if(r1>r0)rows.push(["🍇",id?`Buah Roh baru: ${ROH.slice(r0,r1).map(r=>r[0]).join(", ")}`:`New fruit of the Spirit: ${ROH.slice(r0,r1).map(r=>r[1]).join(", ")}`,id?"Tumbuh setiap 40 hari setia":"Grows every 40 faithful days"]);
-  if(hf)rows.push(["🌸",id?`${hf} ayat dihafal`:`${hf} verses memorised`,id?`${hf} bunga baru di sekitar pohon`:`${hf} new flowers around the tree`]);
-  if(qz.length){const sum=qz.reduce((x,y)=>x+y,0);rows.push(["🧪",id?`${qz.length} kuis · rata-rata ${Math.round(sum/qz.length)}/20`:`${qz.length} quizzes · average ${Math.round(sum/qz.length)}/20`,qz.includes(20)?(id?`${qz.filter(v=>v===20).length}× nilai sempurna 20/20`:`${qz.filter(v=>v===20).length}× perfect 20/20`):(id?"Kuis dari bacaan setiap minggu":"Quizzes on each week's reading")])}
-  if(dw||da)rows.push(["🙏",id?`${dw} doa ditulis`+(da?`, ${da} dijawab`:""):`${dw} prayers written`+(da?`, ${da} answered`:""),id?"Di jurnal doa":"In the prayer journal"]);
-  if(bk)rows.push(["✍️",id?`${bk} berkat dibagikan`:`${bk} blessings shared`,id?"Untuk teman-teman komsel":"With your small group"]);
-  return{m,full,days,ch,best,t0,t1,rows:rows.slice(0,6)}}
+  try{(BUAHA[me]||[]).forEach(e=>{if(inM(e.a*864e5+43200e3))bh++})}catch(e){}
+  const bdg=[];if(full===days)bdg.push(id?"Bulan "+MON[m]:MON[m]);
+  try{const lastM={};for(let mm=0;mm<12;mm++)for(let d=1;d<=S[mm].length;d++)dayChapters(mm,d).forEach(c=>{lastM[c[0]]=mm});for(const bkk in lastM)if(lastM[bkk]===m&&bookProg(bkk).done)bdg.push(BK[bkk])}catch(e){}
+  const t1=inYear&&m===tM?treeState():treeAt(m,days),tn=t1.dead?0:t1.n;
+  const T=[];
+  if(bdg.length)T.push(["🏅",bdg.length+" "+(id?"lencana":"badges"),bdg.join(", "),1]);
+  T.push(["🔥",best+"",id?"hari berturut-turut":"day streak"]);
+  if(rn)T.push(["💭",rn+"",id?"renungan harian terbuka":"daily devotions opened"]);
+  if(hf)T.push(["🧠",hf+"",id?"ayat hafalan":"verses memorised"]);
+  if(sv)T.push(["🎥",sv+"",id?"setoran hafalan":"memory videos"]);
+  if(qz.length){const avg=Math.round(qz.reduce((x,y)=>x+y,0)/qz.length);T.push(["🧪",qz.length+"",id?`kuis · rata-rata ${avg}/20`:`quizzes · avg ${avg}/20`])}
+  if(ur)T.push(["🧩",ur+"",id?"urutkan peristiwa":"story order puzzles"]);
+  if(dw)T.push(["🙏",dw+"",id?"doa ditulis"+(da?` · ${da} dijawab`:""):"prayers written"+(da?` · ${da} answered`:"")]);
+  if(dt)T.push(["🤝",dt+"",id?"kali mendoakan teman":"times prayed for friends"]);
+  if(bk)T.push(["✍️",bk+"",id?"berkat dibagikan":"blessings shared"]);
+  if(fv)T.push(["⭐",fv+"",id?"ayat favorit disimpan":"favourite verses saved"]);
+  if(bh)T.push(["🍎",bh+"",id?"buah dikirim ke teman":"fruit sent to friends"]);
+  T.push(["🌳",tn+"",(id?"hari pohonku · ":"tree days · ")+treeInfo(tn).stage.toLowerCase(),1]);
+  return{m,full,days,ch,best,tiles:T.slice(0,12),rows:[]}}
 /* Pencapaian yang membuat pohon terlihat seperti sekarang (untuk story pohon) */
 function treeAch(t){const id=L==="id",o=myOpts(t),n=t.n,out=[];if(t.dead||n<1)return out;const inf=treeInfo(n);
   out.push(["📖",id?`${n} hari bacaan dituntaskan`:`${n} days of reading completed`,id?`Pohon tumbuh menjadi ${inf.stage.toLowerCase()}`:`The tree grew into a ${inf.stage.toLowerCase()}`]);
@@ -911,20 +926,20 @@ async function drawCard(cv,sel){
       k.ach.forEach(([ic,a1,a2])=>{rr(g,X0,y,MW,86,22);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.font="40px sans-serif";g.fillStyle=c.ink;g.fillText(ic,X0+24,y+58);
         const fit=(t,f,w)=>{g.font=f;if(g.measureText(t).width<=w)return t;while(t.length>4&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
         g.fillStyle=c.ink;g.fillText(fit(a1,"700 34px Figtree, sans-serif",MW-120),X0+92,y+39);g.fillStyle=c.mute;g.fillText(fit("→ "+a2,"500 28px Figtree, sans-serif",MW-120),X0+92,y+73);y+=96});y+=34}}
-  if(k.recap){const r=k.recap,id=L==="id",ld=s=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)});
-    const sv=(t,u)=>{const o={nm:TNAME,roh:t.dead?0:Math.min(9,Math.floor(t.n/40))};return t.dead?treeSvg(t.prev,"dead",u,o):treeSvg(t.n,t.n>0&&t.gap>=3,u,o)};
-    const [i0,i1]=await Promise.all([ld(sv(r.t0,"r0")),ld(sv(r.t1,"r1"))]);const sz=300,gx=(W-2*sz-120)/2;
-    try{if(i0)g.drawImage(i0,gx,y,sz,sz);if(i1)g.drawImage(i1,gx+sz+120,y,sz,sz)}catch(_){}
-    g.fillStyle=c.b;g.font="700 70px Figtree, sans-serif";g.textAlign="center";g.fillText("→",W/2,y+sz/2+24);g.fillStyle=c.mute;g.font="600 30px Figtree, sans-serif";
-    g.fillText(id?"Awal "+MON[r.m]:"Start of "+MON[r.m],gx+sz/2,y+sz+44);g.fillText(inYear&&r.m===tM?(id?"Hari ini":"Today"):(id?"Akhir "+MON[r.m]:"End of "+MON[r.m]),gx+sz*1.5+120,y+sz+44);g.textAlign="left";y+=sz+90;
-    {const sw=MW/r.days*1,cw=Math.min(26,sw-4);for(let d=1;d<=r.days;d++){const f=status(r.m,d);g.fillStyle=f==="f"?c.a:f==="p"?c.p:c.e;rr(g,X0+(d-1)*sw,y,cw,cw,6);g.fill()}y+=60}
-    r.rows.forEach(([ic,a1,a2])=>{rr(g,X0,y,MW,86,22);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.font="40px sans-serif";g.fillStyle=c.ink;g.fillText(ic,X0+24,y+58);
-      const fit=(t,f,w)=>{g.font=f;if(g.measureText(t).width<=w)return t;while(t.length>4&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
-      g.fillStyle=c.ink;g.fillText(fit(a1,"700 34px Figtree, sans-serif",MW-120),X0+92,y+39);g.fillStyle=c.mute;g.fillText(fit(a2,"500 28px Figtree, sans-serif",MW-120),X0+92,y+73);y+=96});y+=34}
+  if(k.recap){const r=k.recap,id=L==="id";
+    {const sw=MW/r.days,cw=Math.min(26,sw-4);for(let d=1;d<=r.days;d++){const f=status(r.m,d);g.fillStyle=f==="f"?c.a:f==="p"?c.p:c.e;rr(g,X0+(d-1)*sw,y,cw,cw,6);g.fill()}y+=70}
+    g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText(id?"SEMUA YANG DICAPAI BULAN INI":"EVERYTHING ACHIEVED THIS MONTH",X0,y+10);y+=40;
+    const gap=18,tw=(MW-gap)/2,L2=[];let col=0,row=0;r.tiles.forEach((t,i)=>{let full=t[3]||(i===r.tiles.length-1&&col===0&&false);if(full&&col===1){row++;col=0}L2.push({t,row,col,full});if(full){row++;col=0}else{col++;if(col>1){col=0;row++}}});const rows=row+(col?1:0);
+    const th=Math.max(118,Math.min(150,(H-260-y-rows*gap)/rows));
+    const fit=(t,f,w)=>{g.font=f;if(g.measureText(t).width<=w)return t;while(t.length>4&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
+    L2.forEach(({t:[ic,v,lb],row:ri,col:ci,full})=>{const cx=X0+ci*(tw+gap),cy=y+ri*(th+gap),w=full?MW:tw;rr(g,cx,cy,w,th,24);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.65)";g.fill();
+      g.font="44px sans-serif";g.fillStyle=c.ink;g.fillText(ic,cx+22,cy+th/2-6);g.fillStyle=c.a;g.font="700 52px Literata, Georgia, serif";g.fillText(v,cx+88,cy+th/2-4);
+      g.fillStyle=c.mute;g.fillText(fit(lb,"600 26px Figtree, sans-serif",w-110),cx+88,cy+th/2+36)});
+    y+=rows*(th+gap)+20}
   if(k.list){k.list.forEach(([lb,tx,on])=>{rr(g,X0,y,MW,128,24);g.fillStyle="rgba(255,255,255,.55)";if(design==="night")g.fillStyle="rgba(255,255,255,.06)";g.fill();
       g.fillStyle=on?c.a:c.e;rr(g,X0+30,y+39,50,50,12);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(X0+42,y+64);g.lineTo(X0+53,y+76);g.lineTo(X0+70,y+52);g.stroke()}
       g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.fillText(lb,X0+110,y+52);g.fillStyle=c.ink;g.font="700 44px Figtree, sans-serif";g.fillText(tx.length>34?tx.slice(0,33)+"…":tx,X0+110,y+102);y+=146});y+=20}
-  if(!(k.ach&&k.ach.length>=3)&&!(k.recap&&k.recap.rows.length>=3)){const [mt,mr]=motText();g.font="italic 600 46px Literata, Georgia, serif";const lines=[];{const ws=mt.split(" ");let ln="";for(const w of ws){const t=ln?ln+" "+w:w;if(g.measureText(t).width>MW-80&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln)}
+  if(!(k.ach&&k.ach.length>=3)&&!(k.recap&&k.recap.tiles.length>=7)){const [mt,mr]=motText();g.font="italic 600 46px Literata, Georgia, serif";const lines=[];{const ws=mt.split(" ");let ln="";for(const w of ws){const t=ln?ln+" "+w:w;if(g.measureText(t).width>MW-80&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln)}
     const bh=lines.length*62+110;if(k.url)y=Math.max(y,640);rr(g,X0,y,MW,bh,28);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.fillStyle=c.b;g.fillRect(X0,y+24,8,bh-48);
     g.fillStyle=c.ink;g.font="italic 600 46px Literata, Georgia, serif";lines.forEach((l,i)=>g.fillText(l,X0+44,y+70+i*62));g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText("— "+mr,X0+44,y+70+lines.length*62+8);y+=bh+40}
   if(k.grid){const room=(H-200-(k.stat?70:0))-y;const gw=Math.min(MW,room/12*31);if(gw>=420){y=Math.max(y,H-200-(k.stat?70:0)-gw/31*12);y=miniGrid(g,c,X0+(MW-gw)/2,y,gw)+30}}
