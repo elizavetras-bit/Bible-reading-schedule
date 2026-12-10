@@ -779,6 +779,18 @@ body.dsh.dsig .dsib{display:none!important}
 }
 @media (max-width:430px){.dsh .dtb .dan{display:none}.dsh .dtb .dacc:not(.out){padding:0 10px 0 6px}}
 @media (max-width:400px){.dsh .dtb .dlogo b{display:none}}
+/* v83 stronger active menu item */
+.dsh .dnv.on{font-weight:700;box-shadow:0 4px 14px color-mix(in srgb,var(--wine) 35%,transparent);position:relative}
+.dsh .dnv.on::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--wine)}
+.dsh .dnv:not(.on){color:var(--mute)}.dsh .dnv:not(.on):hover{color:var(--ink)}
+@media (max-width:767px){
+ .dsh .dbn button{position:relative}
+ .dsh .dbn button span{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .2s}
+ .dsh .dbn button.on{color:var(--wine);font-weight:800}
+ .dsh .dbn button.on span{background:color-mix(in srgb,var(--wine) 20%,var(--card))}
+ .dsh .dbn button.on::before{content:"";position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--wine)}
+ .dsh .dbn button:not(.on) span{filter:grayscale(.55);opacity:.8}
+}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2344,7 +2356,7 @@ $("dAll").onclick=()=>{$("dMo").classList.toggle("all");drawDash()};
 dk.onclick=()=>{THM.m=isDark()?"light":"dark";lsSet("alkitabTheme",THM);applyTheme();drawDash()};
 window.drawDash=drawDash;
 function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
- $("dSb").innerHTML=logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER;
+ $("dSb").innerHTML=logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER;
  const mp=$("mus").getAttribute("aria-pressed")==="true";
  $("dTb").innerHTML=logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`;
  bn.innerHTML=BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&view==="kuis")?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join("");
