@@ -1,7 +1,7 @@
-const C="alkitab2027-v89";
+const C="alkitab2027-v90";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim()});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="alkitab-rem").map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET")return;
@@ -11,3 +11,14 @@ self.addEventListener("fetch",e=>{
     e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(e.request,cp));return res})));
   }
 });
+/* v90 daily reminder: tap opens the app; best-effort background check on installed Android (periodic sync); push handler ready for a future server */
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(ws=>{for(const w of ws){if("focus" in w)return w.focus()}return clients.openWindow("./")}))});
+async function remCheck(){try{const c=await caches.open("alkitab-rem"),r=await c.match("./rem-state.json");if(!r)return;const s=await r.json();if(!s||!s.on)return;
+ const n=new Date(),p=v=>String(v).padStart(2,"0"),ds=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate()),day=s.days&&s.days[ds];if(!day)return;
+ const mins=t=>{const q=String(t).split(":");return(+q[0]||0)*60+(+q[1]||0)},nm=n.getHours()*60+n.getMinutes();
+ const slots=[["a",s.t,!s.only||!day.r]];if(s.eve&&mins(s.t)<mins("20:00"))slots.push(["e","20:00",!day.r]);
+ const sent=(await (await c.match("./rem-sent.json"))?.json().catch(()=>({})))||{};
+ for(const [k,t,want] of slots){const a=mins(t);if(nm>=a&&nm<a+180&&sent[k]!==ds){sent[k]=ds;if(want)await self.registration.showNotification(s.title||"Bible Reading 2027",{body:day.b,tag:"alkitab-"+ds+"-"+k,icon:"icon-192.png",badge:"icon-192.png"})}}
+ await c.put("./rem-sent.json",new Response(JSON.stringify(sent)))}catch(e){}}
+self.addEventListener("periodicsync",e=>{if(e.tag==="alkitab-rem")e.waitUntil(remCheck())});
+self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():""}}e.waitUntil(self.registration.showNotification(d.title||"Bible Reading 2027",{body:d.body||"",tag:d.tag||"alkitab-push",icon:"icon-192.png",badge:"icon-192.png"}))});
