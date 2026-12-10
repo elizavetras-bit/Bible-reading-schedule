@@ -281,11 +281,11 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .stg a.btn{text-decoration:none;display:inline-flex;align-items:center}.stg label.btn{display:inline-flex;align-items:center}
 .bkr{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:4px 0;color:var(--ink)}
 body.nolog [data-ks]::after,body.nolog #setBtn::after{content:" 🔒";font-size:11px}
-/* v73 dashboard layout */
-body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--sky:light-dark(#eaf2fc,#1d2638)}
+/* v77 home layout (dashboard) */
+body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--sky:light-dark(#eaf2fc,#1d2638);--mute:light-dark(#5c6680,#a9b1c4);--soft:light-dark(#f4efe6,#202636)}
 .dsh .dl{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .dsh .dsb{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
-.dsh .dlogo{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left}
+.dsh .dlogo{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left;min-height:44px}
 .dsh .dlogo img{width:40px;height:40px;border-radius:12px}
 .dsh .dlogo b{font:700 17px/1.15 Literata,Georgia,serif}
 .dsh .dnv{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;color:var(--ink);font:500 15px Figtree,sans-serif;border:0;background:none;width:100%;text-align:left;cursor:pointer;min-height:46px}
@@ -293,53 +293,116 @@ body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--s
 .dsh .dnv:hover{background:var(--sky)}
 .dsh .dnv.on{background:var(--wine);color:var(--bg)}.dsh .dnv.on .di{background:color-mix(in srgb,var(--bg) 22%,transparent)}
 .dsh .dsp{flex:1}.dsh .dfl{margin:8px auto 0;opacity:.9}
-.dsh .dmn{padding:16px 28px 0;min-width:0}
+.dsh .dmn{padding:24px 36px 0;min-width:0;max-width:1100px;width:100%;margin:0 auto;box-sizing:border-box}
 .dsh .wrap{max-width:none;padding-left:0;padding-right:0}
-.dsh .dhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:14px}
-.dsh .dht{font:700 22px Literata,Georgia,serif;margin-right:auto}
-.dsh .dhd .mus,.dsh .dhd .lang,.dsh .dpl{margin:0;height:40px;min-height:40px}
-.dsh .dpl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Figtree,sans-serif;padding:0 13px;cursor:pointer;white-space:nowrap;text-decoration:none}
-.dsh .dhd .hctl{display:contents}
-.dsh .dhd .tg{margin:0;padding:0 14px;height:40px;border-radius:999px;background:#2AABEE;border-color:#2AABEE;color:#fff;max-width:none;gap:6px}
-.dsh .dhd .tg svg{width:20px;height:20px}.dsh .dhd .tg small,.dsh .dhd .tg .tga{display:none}.dsh .dhd .tg b{font-size:14px;color:#fff}
-.dsh .dacw{position:relative}
-.dsh .dav{width:28px;height:28px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:13px}
-.dsh .dacc{padding-left:5px}.dsh .dacc.out{background:var(--wine);color:var(--bg);border-color:var(--wine);padding-left:13px}
-.dsh .dacp{position:fixed;right:24px;top:62px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(20,30,50,.15);width:min(300px,90vw)}
+/* header */
+.dsh .dhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:18px}
+.dsh .dht{font:700 28px Literata,Georgia,serif;margin:0 auto 0 0}
+.dsh .dgrp{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.dsh .dgrp>button{width:42px;height:42px;min-height:42px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;margin:0}
+.dsh .dgrp>button span{display:none}
+.dsh .dgrp>button svg{width:19px;height:19px}
+.dsh .dgrp>button[aria-pressed=true]{background:var(--band);color:var(--gold)}
+.dsh .dgrp #mus[aria-pressed=true]{background:var(--gold);color:#fff}
+.dsh .dhd .lang{margin:0;padding:3px;height:50px;align-items:center;gap:2px}
+.dsh .dhd .lang button{border-radius:999px;min-height:42px;padding:0 14px}
+.dsh .dpl{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 15px Figtree,sans-serif;padding:0 18px;height:50px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.dsh .dav{width:30px;height:30px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:13px}
+.dsh .dacc{padding-left:8px}.dsh .dacc.out{background:var(--wine);color:var(--bg);border-color:var(--wine);padding-left:20px;padding-right:20px}
+.dsh .dacp,.dsh .ddp{position:fixed;right:24px;top:80px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(20,30,50,.15);width:min(300px,90vw)}
 .dsh .dacp .acct{flex-direction:column;align-items:stretch;margin:0;gap:8px}.dsh .dacp .acct .btn{width:100%}
-.dsh .dacp[hidden]{display:none}
-/* hero = existing .top */
-.dsh .top{border-radius:18px;padding:12px 20px;margin:0;background:linear-gradient(120deg,var(--band),var(--sky));position:relative;overflow:hidden}
-.dsh .top.sea{background:linear-gradient(120deg,color-mix(in srgb,var(--sea1) 22%,var(--band)),color-mix(in srgb,var(--sea2) 22%,var(--sky)))}
-.dsh .top .hrow,.dsh .top #tSub,.dsh .top .yrow .ycol{display:none}
-.dsh .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding-right:96px}
-.dsh .dgr{font:700 19px/1.3 Literata,Georgia,serif;margin:0;order:1}
-.dsh .seat{margin:0;font-size:12px;padding:2px 10px;order:2}
-.dsh .dvs{flex-basis:100%;order:3;margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dsh .dacp[hidden],.dsh .ddp[hidden]{display:none}
+.dsh .ddp{display:grid;gap:8px}.dsh .ddp>button,.dsh .ddp .lang{min-height:46px}
+.dsh .ddp>button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0 14px;font:600 15px Figtree,sans-serif;cursor:pointer;text-align:left}
+.dsh .ddp>button[aria-pressed=true]{border-color:var(--wine);background:color-mix(in srgb,var(--wine) 10%,var(--card))}
+.dsh .ddp .lang{margin:0;justify-content:stretch}.dsh .ddp .lang button{flex:1}
+.dsh #setBtn{display:none}
+/* welcome = existing .top */
+.dsh .top{border-radius:20px;padding:18px 22px;margin:0;background:light-dark(#efe8f6,#272236);position:relative}
+.dsh .top.sea{background:linear-gradient(120deg,color-mix(in srgb,var(--sea1) 16%,var(--card)),color-mix(in srgb,var(--sea2) 16%,var(--card)))}
+.dsh .top .hrow,.dsh .top #tSub,.dsh .top .yrow,.dsh .top .stats,.dsh .top .ach{display:none}
+.dsh .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 20px}
+.dsh .dwl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;grid-column:1;grid-row:1}
+.dsh .dgr{font:700 20px/1.3 Literata,Georgia,serif;margin:0}
+.dsh .seat{margin:0;font-size:12px;padding:3px 10px}
+.dsh .dvs{grid-column:1;grid-row:2;margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 .dsh .dvs a{color:var(--wine);font-weight:600;text-decoration:none;margin-left:4px;white-space:nowrap}
-.dsh .dill{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:80px;height:60px}
-.dsh .offb{flex-basis:100%;order:4}
-.dsh .top .yrow,.dsh .top .stats,.dsh .top .ach{display:none}
-/* grid */
-.dsh .dgd{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin:20px 0;align-items:start}
-.dsh .dcl{display:flex;flex-direction:column;gap:20px;min-width:0}
-.dsh .dcd{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.dsh .dcd h3{font:700 18px Literata,Georgia,serif;margin:0}
-.dsh .dch{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.dsh .dch .r{margin-left:auto}
-.dsh .dmu{color:var(--mute);font-size:13px}
-.dsh .dbt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13.5px Figtree,sans-serif;cursor:pointer;white-space:nowrap;min-height:38px}
+.dsh .top .tg{grid-column:2;grid-row:1/3;margin:0;padding:0 16px;height:46px;border-radius:999px;background:var(--card);border:1px solid var(--line);max-width:none;gap:8px;color:light-dark(#1f6fa8,#7cc4ee)}
+.dsh .top .tg svg{width:20px;height:20px}.dsh .top .tg small,.dsh .top .tg .tga{display:none}.dsh .top .tg b{font-size:14px;color:inherit}
+.dsh .offb{grid-column:1/-1}
+/* cards */
+.dsh .drow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;margin-top:20px;align-items:stretch}
+.dsh .dstk{display:flex;flex-direction:column;gap:20px;min-width:0}
+.dsh .dcd{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;min-width:0}
+.dsh .dcd h3{font:700 19px Literata,Georgia,serif;margin:0}
+.dsh .dch{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}.dsh .dch .r{margin-left:auto}
+.dsh .dmu{color:var(--mute);font-size:13.5px}
+.dsh .dbt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap;min-height:44px}
 .dsh .dbt.pri{background:var(--wine);color:var(--bg);border-color:var(--wine)}
-.dsh .dpg{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:16px;align-items:center}
-.dsh .dpg .stats{display:contents}
-.dsh .dpg .stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
-.dsh .dpg .stat[hidden]{display:none}
-.dsh .dpg .stat b{font-size:30px}
-.dsh .dpg #sPct,.dsh .dpg .stat:nth-child(2){display:none}
-.dsh .dpg .stat::after{position:absolute;right:14px;top:12px;font-size:17px}
-.dsh .dpg .stat:nth-child(1)::after{content:"✅"}.dsh .dpg .stat:nth-child(3)::after{content:"🔥"}.dsh .dpg .stat:nth-child(4)::after{content:"👥"}
-.dsh .drg{position:relative;width:128px;height:128px}
-.dsh .drg b{position:absolute;inset:0;display:grid;place-items:center;font:700 28px Literata,Georgia,serif;color:var(--wine)}
+.dsh .dlink{background:none;border:0;padding:8px 0;min-height:44px;color:var(--wine);font:600 14.5px Figtree,sans-serif;cursor:pointer;text-align:left;margin-top:auto}
+/* today */
+.dsh .dtd{display:flex;flex-direction:column}
+.dsh .dtd .dkick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#b4456f,#f2a7c3)}
+.dsh .dtd h3{font-size:26px;margin:4px 0 2px}
+.dsh .dtd .dst{font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;background:var(--sky);color:light-dark(#3f5878,#c9d6ea);white-space:nowrap}
+.dsh .dtd .dst.f{background:var(--wine);color:var(--bg)}
+.dsh .dth{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.dsh .drw{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.dsh .drw .chk{flex:none;border:0;background:none;padding:10px;margin:-10px;cursor:pointer;color:inherit}
+.dsh .drw .bx{width:24px;height:24px;display:grid;place-items:center;border:2px solid var(--mute);border-radius:7px}
+.dsh .drw.on .bx{background:var(--wine);border-color:var(--wine)}
+.dsh .drw.on .bx::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.dsh .drw .dx{min-width:0;flex:1}.dsh .drw small{display:block;color:var(--mute);font-size:12.5px}.dsh .drw .dx b{font-weight:600;font-size:17px}
+.dsh .drw.on .dx b{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--rose)}
+.dsh .drw.na{opacity:.65}
+.dsh .drw a{font-size:14px;font-weight:600;color:var(--wine);text-decoration:none;white-space:nowrap;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.dsh .dtd .dbt.pri{width:100%;min-height:52px;margin-top:10px;font-size:16px}
+/* progress */
+.dsh .dpg{display:flex;align-items:center;gap:20px}
+.dsh .drg{position:relative;width:92px;height:92px;flex:none}
+.dsh .drg b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px Literata,Georgia,serif;color:var(--wine)}
 .dsh .drg svg{width:100%;height:100%}
+.dsh .dnum{display:flex;flex-direction:column;gap:8px}
+.dsh .dnum div{font-size:14px;color:var(--mute)}.dsh .dnum b{font-size:22px;color:var(--wine);margin-right:4px}.dsh .dnum .str b{color:light-dark(#c0581f,#f2a36b)}
+.dsh .dpb{display:none}
+/* week */
+.dsh .dwk{display:flex;flex-direction:column;gap:12px}
+.dsh .dwk .dch{margin:0}
+.dsh .dwd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dsh .dwd span{text-align:center;font-size:12px;color:var(--mute)}
+.dsh .dwd i{display:grid;place-items:center;margin:6px auto 0;width:32px;height:32px;border-radius:50%;background:var(--sky);font-style:normal;font-size:12.5px;color:light-dark(#3f5878,#c9d6ea);font-weight:600}
+.dsh .dwd i.f{background:var(--wine);color:var(--bg)}.dsh .dwd i.p{background:var(--rose);color:var(--ink)}.dsh .dwd i.t{box-shadow:inset 0 0 0 2px var(--gold);background:var(--card);color:var(--ink)}
+/* tree */
+.dsh .dtr .tree{width:100%;height:100%;box-sizing:border-box;border-radius:20px;padding:22px 24px;gap:24px;flex-direction:row;align-items:center;text-align:left}
+.dsh .dtr .tree .tsv{flex:0 0 120px;width:120px;height:120px;position:relative}
+.dsh .dtr .tree .tn,.dsh .dtr .tree .tsb,.dsh .dtr .tree .trr{display:none}
+.dsh .dtr .tree>div>b{display:inline}.dsh .dtr .tree .tsa{display:inline;font:700 19px Literata,Georgia,serif}.dsh .dtr .tree .tsa::before{content:" · ";color:var(--mute)}
+.dsh .dtr .tree b{font:700 19px Literata,Georgia,serif}
+.dsh .tl1{display:none}.dsh .dtr .tl1{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.dsh .dtr .tree .tsa{color:light-dark(#3f7d50,#8fd19e)}
+.dsh .dtr .tree .trm{margin-top:8px;font-size:14px}
+.dsh .dtr .tree .tsh{margin-top:10px;justify-content:flex-start}
+.dsh .tsprout{display:none}.dsh .dtr .tseed .tsprout{display:block;position:absolute;left:50%;bottom:18%;width:44%;transform:translateX(-50%);pointer-events:none}
+/* rewards */
+.dsh .drw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dsh .drb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 13.5px Figtree,sans-serif;text-align:center;cursor:pointer;min-height:92px}
+.dsh .drb span{font-size:22px;line-height:1}.dsh .drb small{font-weight:500;color:var(--mute);font-size:12.5px}
+.dsh .drb:hover{border-color:var(--wine)}
+.dsh .dsum{margin-top:10px;width:100%}
+/* grow deeper */
+.dsh .dgw{margin-top:20px}
+.dsh .dgg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dsh .dg{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:44px}
+.dsh .dg:hover{border-color:var(--wine)}
+.dsh .dg .gi{font-size:22px;line-height:1}.dsh .dg b{font-size:15px}.dsh .dg small{font-size:13px;line-height:1.4;color:var(--mute)}
+/* goals */
+.dsh .dgl{margin-top:20px}.dsh .dgl .dch{margin-bottom:12px}
+.dsh .dglg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dsh .dgi{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.dsh .dgi .gi{font-size:22px;line-height:1.1}.dsh .dgi>div{flex:1;min-width:0}.dsh .dgi b{display:block;font-size:14.5px;line-height:1.3}.dsh .dgi small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
+.dsh .dgi .dbr{margin:8px 0 4px}.dsh .dgi .gn{font-weight:600;color:var(--ink)}
+/* calendar page */
+.dsh .dcal{margin-top:20px}
 .dsh .dmo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .dsh .dmc{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);text-align:left;color:var(--ink);font:inherit;cursor:pointer}
 .dsh .dmc:hover{border-color:var(--wine)}
@@ -347,79 +410,65 @@ body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--s
 .dsh .dmt{display:flex;justify-content:space-between;font-weight:600}.dsh .dmt span{color:var(--mute);font-weight:500;font-size:13px}
 .dsh .dmd{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;margin:9px 0}
 .dsh .dmd i{aspect-ratio:1;border-radius:2px;background:var(--empty)}
-.dsh .dmd i.f{background:var(--wine)}.dsh .dmd i.p{background:var(--rose)}.dsh .dmd i.t{outline:2px solid var(--gold);outline-offset:0;background-clip:content-box}
+.dsh .dmd i.f{background:var(--wine)}.dsh .dmd i.p{background:var(--rose)}.dsh .dmd i.t{outline:2px solid var(--gold);outline-offset:0}
 .dsh .dbr{height:6px;border-radius:9px;background:var(--empty);overflow:hidden}.dsh .dbr i{display:block;height:100%;background:var(--wine);border-radius:9px}
 .dsh .dcal .legend{margin-top:12px}
 .dsh .dall{display:none}
-.dsh .dtd .dst{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--empty);color:var(--mute)}
-.dsh .dtd .dst.p{background:var(--band);color:var(--gold)}.dsh .dtd .dst.f{background:var(--wine);color:var(--bg)}
-.dsh .drw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.dsh .drw .chk{flex:none;border:0;background:none;padding:6px;margin:-6px;cursor:pointer;color:inherit}
-.dsh .drw .bx{width:24px;height:24px;display:grid;place-items:center;border:2px solid var(--mute);border-radius:7px}
-.dsh .drw.on .bx{background:var(--wine);border-color:var(--wine)}
-.dsh .drw.on .bx::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.dsh .drw .dx{min-width:0;flex:1}.dsh .drw small{display:block;color:var(--mute);font-size:12px}.dsh .drw .dx b{font-weight:600}
-.dsh .drw.on .dx b{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--rose)}
-.dsh .drw.na{opacity:.6}
-.dsh .drw a{font-size:13px;font-weight:600;color:var(--wine);text-decoration:none;white-space:nowrap}
-.dsh .dtd .dbt.pri{width:100%;padding:12px;margin-top:10px;font-size:15px}
-.dsh .dwd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
-.dsh .dwd span{text-align:center;font-size:11px;color:var(--mute)}
-.dsh .dwd i{display:block;margin:4px auto 0;width:28px;height:28px;border-radius:50%;background:var(--empty);font-style:normal;font-size:12px;line-height:28px;color:var(--mute);font-weight:600}
-.dsh .dwd i.f{background:var(--wine);color:var(--bg)}.dsh .dwd i.p{background:var(--rose);color:var(--ink)}.dsh .dwd i.t{outline:2px solid var(--gold);outline-offset:1px}
-.dsh .dbig{font:700 28px Literata,Georgia,serif;color:var(--wine)}.dsh .dbig small{font:500 14px Figtree,sans-serif;color:var(--mute)}
-.dsh .dwk .dbt{width:100%;margin-top:14px}
-.dsh .dcl2 .tree{width:100%;border-radius:20px}
-.dsh .dcl2 .ach{margin:0}
-.dsh .dqa{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
-.dsh .dq{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 6px;font:600 13px/1.25 Figtree,sans-serif;cursor:pointer;text-align:center}
-.dsh .dq:hover{border-color:var(--wine)}
-.dsh .dq span{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}
-.dsh .dmnu{display:grid;gap:8px;margin-top:12px}.dsh .dmnu button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:600 15px Figtree,sans-serif;cursor:pointer;text-align:left;min-height:52px}
-.dsh .dmnu button span{font-size:20px}
-.dsh .dkb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.dsh .dkb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .dsh .dkb h3{font:700 22px Literata,Georgia,serif;margin:0}
 .dsh .tabs{margin-top:6px}
+/* views */
+.dsh[data-view=home] .dcal,.dsh[data-view=home] .dkb,.dsh[data-view=home] .tabs,.dsh[data-view=home] main{display:none}
+.dsh[data-view=cal] .top,.dsh[data-view=cal] .dhome{display:none}
+.dsh .dmnu{display:grid;gap:8px;margin-top:12px}.dsh .dmnu button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:600 15px Figtree,sans-serif;cursor:pointer;text-align:left;min-height:52px}
+.dsh .dmnu button span{font-size:20px}
 .dsh .dbn,.dsh .dtb{display:none}
-.dsh #wk,.dsh #dKb{scroll-margin-top:72px}
-.dglow{animation:dglow 2.6s ease-out;border-radius:16px}@keyframes dglow{0%,60%{box-shadow:0 0 0 3px var(--gold),0 0 0 9px color-mix(in srgb,var(--gold) 30%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
-.dq.dglow{outline:3px solid var(--gold);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.dglow{animation:none;outline:3px solid var(--gold)}}
 .dsh .dtb .dlogo{padding:0;margin-right:auto}
-@media (min-width:901px) and (max-width:1200px){.dsh .dgd{grid-template-columns:minmax(0,1fr)}.dsh .dmo{grid-template-columns:repeat(3,minmax(0,1fr))}.dsh .dqa{grid-template-columns:repeat(4,minmax(0,1fr))}.dsh .dcl2{display:grid;grid-template-columns:1fr 1fr}}
-@media (max-width:900px){
+.dsh #wk,.dsh #dKb,.dsh .dcal{scroll-margin-top:72px}
+.dglow{animation:dglow 2.6s ease-out;border-radius:16px}@keyframes dglow{0%,60%{box-shadow:0 0 0 3px var(--gold),0 0 0 9px color-mix(in srgb,var(--gold) 30%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.dg.dglow,.drb.dglow{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dglow{animation:none;outline:3px solid var(--gold)}}
+@media (min-width:768px) and (max-width:1100px){.dsh .dglg{grid-template-columns:repeat(2,minmax(0,1fr))}.dsh .dl{grid-template-columns:200px minmax(0,1fr)}.dsh .dmn{padding:20px 22px 0}.dsh .drow{grid-template-columns:minmax(0,1fr)}.dsh .dmo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
  .dsh .dl{display:block}
- .dsh .dsb{display:none}
- .dsh .dmn{padding:0 14px 92px}
- .dsh .dtb{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 8px}
- .dsh .dtb .dlogo img{width:34px;height:34px}.dsh .dtb .dlogo b{font-size:16px}
- .dsh .dht{display:none}
- .dsh .dhd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;gap:6px}
- .dsh .dhd::-webkit-scrollbar{display:none}
- .dsh .dhd>*{flex:none}
- .dsh .dhd .mus,.dsh .dhd .lang,.dsh .dpl,.dsh .dhd .tg{height:36px;min-height:36px}
- .dsh .dhd .dacw{display:none}
- .dsh .dacp{right:12px;top:calc(58px + env(safe-area-inset-top,0px))}
- .dsh .top{padding:10px 14px;border-radius:16px}.dsh .top .wrap{padding-right:58px}
- .dsh .dgr{font-size:16px}.dsh .dvs{font-size:13.5px}.dsh .dill{width:50px;height:40px;right:10px}
- .dsh .dgd{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:14px 0}
- .dsh .dcl,.dsh .dcl2{display:contents}
- .dsh .dcd{padding:16px;border-radius:18px}
- .dsh .dtd{order:1}.dsh .dprog{order:2}.dsh .dcal{order:3}.dsh .dwk{order:4}.dsh .dcl2 .tree{order:5}.dsh .dcl2 .ach{order:6}.dsh .dqac{order:7}
- .dsh .dpg{grid-template-columns:96px minmax(0,1fr);gap:8px 14px}
- .dsh .dpg .drg{grid-row:span 3;width:96px;height:96px}.dsh .drg b{font-size:22px}
- .dsh .dpg .stat{padding:6px 12px;border-radius:12px;display:flex;align-items:baseline;gap:8px}
- .dsh .dpg .stat b{font-size:20px}.dsh .dpg .stat span{font-size:13px}
- .dsh .dpg .stat::after{position:static;margin-left:auto;font-size:14px}
+ .dsh .dsb,.dsh .dhd{display:none}
+ .dsh .dmn{padding:0 14px 96px}
+ .dsh .dtb{display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 12px}
+ .dsh .dtb .dlogo{gap:8px;min-width:0}.dsh .dtb .dlogo img{width:36px;height:36px;border-radius:10px}.dsh .dtb .dlogo b{font-size:15px;line-height:1.1}
+ .dsh .dtb .dib{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+ .dsh .dtb .dib[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+ .dsh .dtb .dpl{height:44px;font-size:14px;padding:0 14px;flex:none}.dsh .dtb .dacc{padding-left:6px}
+ .dsh .dacp,.dsh .ddp{right:12px;top:calc(64px + env(safe-area-inset-top,0px))}
+ .dsh .top{padding:12px 14px;border-radius:16px}
+ .dsh .top .wrap{grid-template-columns:minmax(0,1fr)}
+ .dsh .top .tg{display:none}
+ .dsh .dgr{font-size:17px}.dsh .seat{font-size:11px;padding:2px 9px}
+ .dsh .dvs{font-size:14px;line-height:1.4}
+ .dsh .dmn{display:flex;flex-direction:column;gap:14px}
+ .dsh .dtb{order:-3}.dsh .top{order:-2}.dsh .dcal{order:10;margin:0}.dsh .dkb{order:11}.dsh .tabs{order:12}.dsh main{order:13}
+ .dsh .drow,.dsh .dstk{display:contents}
+ .dsh .dcd{padding:16px 18px;border-radius:18px}
+ .dsh .dtd{order:1}.dsh .dprog{order:2}.dsh .dgw{order:3}.dsh .dwk{order:5}.dsh .dtr{order:6}.dsh .drew{order:7}
+ .dsh .dglg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dsh .dgi{flex-direction:column;gap:6px;padding:12px}.dsh .dgi .dsc{display:none}
+ .dsh .dtd h3{font-size:22px;margin-top:0}.dsh .dtd .dkick{display:none}
+ .dsh .drw{padding:9px 0}.dsh .drw .dx b{font-size:16px}
+ .dsh .dprog{background:none;border:0;padding:0}
+ .dsh .dprog .dch,.dsh .dpg{display:none}
+ .dsh .dpb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .dsh .dpb div{padding:12px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--mute);line-height:1.3}
+ .dsh .dpb b{display:block;font-size:20px;color:var(--wine);margin-bottom:2px}.dsh .dpb .str b{color:light-dark(#c0581f,#f2a36b)}
+ .dsh .dgw{padding:0;background:none;border:0;margin:0}.dsh .dgw .dch{display:none}
+ .dsh .dgg{gap:8px}
+ .dsh .dg{align-items:center;text-align:center;padding:10px 2px;gap:6px;border-radius:14px}
+ .dsh .dg b{font-size:11.5px;line-height:1.2}.dsh .dg small{display:none}
+ .dsh .dtr .tree{padding:16px;gap:16px}.dsh .dtr .tree .tsv{flex-basis:96px;width:96px;height:96px}
  .dsh .dmo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .dsh .dmo:not(.all){grid-template-columns:1fr}.dsh .dmo:not(.all) .dmc:not(.now){display:none}
  .dsh .dall{display:block;width:100%;margin-top:10px}
- .dsh .dqa{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- .dsh .dq{padding:10px 4px;font-size:12px}.dsh .dq span{width:40px;height:40px;font-size:20px}
  .dsh .dbn{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
- .dsh .dbn button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 11px Figtree,sans-serif;color:var(--mute);min-height:54px;cursor:pointer}
+ .dsh .dbn button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 11px Figtree,sans-serif;color:var(--mute);min-height:56px;cursor:pointer}
  .dsh .dbn button span{font-size:20px;line-height:1}.dsh .dbn .on{color:var(--wine)}
- .dsh .toast{bottom:80px}
+ .dsh .toast{bottom:84px}
 }
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
@@ -466,13 +515,13 @@ let L="id";try{L=localStorage.getItem("alkitabLang")||((navigator.language||"").
 if(L!=="id"&&L!=="en")L="en";
 let BK,MON,MS,WD,LBL;
 const TX={
-id:{title:"Baca Alkitab 2027",sub:"Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.",days:"hari tuntas dari 365",pct:"bacaan dicentang",streak:"hari berturut-turut",ld:"Tuntas",lp:"Sebagian",ln:"Belum",lt:"Hari ini",goToday:"Ke hari ini",goJan:"Ke 1 Januari",goStart:"Ke awal",
+id:{title:"Baca Alkitab 2027",sub:"Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.",days:"dari 365 hari tuntas",pct:"bacaan dicentang",streak:"hari berturut-turut",ld:"Tuntas",lp:"Sebagian",ln:"Belum",lt:"Hari ini",goToday:"Ke hari ini",goJan:"Ke 1 Januari",goStart:"Ke awal",
 n1:"Mazmur dibaca 5 pasal sehari (tanggal 1: pasal 1–5, tanggal 30: 146–150). Tanggal 31 tidak ada Mazmur. Amsal mengikuti tanggal (tanggal 5 = Amsal 5). Di bulan 30 hari, Amsal 31 digabung ke tanggal 30.",
 n2:"2027 bukan tahun kabisat, jadi bacaan 29 Februari digabung ke 28 Februari. Hari itu juga menuntaskan Mazmur 136–150 dan Amsal 28–31.",
 minfo:(f,n)=>f+" dari "+n+" hari tuntas",none:"Tidak ada hari ini",someone:"Seseorang",bkLogin:"Berkat: masuk untuk melihat",bk:"Berkat",tg:"Gabung grup Telegram",report:"Laporkan",reported:"Sudah kamu laporkan",hidden:"Disembunyikan dari teman karena beberapa laporan.",rTitle:"Laporkan berkat ini?",rWhy:"Alasan",rWhys:["Tidak pantas atau kasar","Spam atau iklan","Tidak berhubungan dengan bacaan","Lainnya"],rSend:"Kirim laporan",rNote:"Laporan dikirim ke pengelola tanpa menampilkan namamu kepada penulis. Berkat otomatis disembunyikan setelah 3 laporan.",rDone:"Terima kasih, laporan terkirim.",adm:n=>"Laporan berkat ("+n+")",admT:"Laporan berkat",admNone:"Tidak ada laporan.",admDel:"Hapus berkat",admKeep:"Abaikan laporan",admBy:n=>n+" laporan",reply:"Balas",rph:"Tulis balasan…",rsend:"Kirim",readers:c=>"👥 "+c+" sudah baca",tRead:"pembaca hari ini",prayBy:"Didoakan oleh: ",prayL:"Doakan",tgS:"Untuk pengingat baca Alkitab setiap hari",read:"Baca (TB) ›",you:" (kamu)",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",empty:"Belum ada berkat untuk hari ini. Jadilah yang pertama.",name:"Nama kamu",nameReq:"Isi nama dulu",ph:"Berkat apa yang kamu terima dari pasal ini?",send:"Kirim berkat",sending:"Mengirim…",fail:"Gagal, coba lagi",ro:"Masuk dengan Google di bagian atas untuk membaca dan menulis berkat.",saving:"Menyimpan…",saved:"Tersimpan",local:"Tersimpan di perangkat ini",acctSaved:"Tersimpan di akun",offline:"Mode offline: centang tersimpan di HP ini saja.",signed:"Masuk sebagai",logout:"Keluar",login:"Masuk dengan Google",gateH:"Masuk dulu, yuk 👋",gateP:"Fitur ini terbuka setelah kamu masuk dengan akun Google: renungan, Pohonku, kebun komsel, ayat hafalan, kuis, lencana dan berkat bersama teman. Jadwal dan centang bacaan tetap bisa dipakai tanpa masuk.",gateN:"Gratis. Centang yang sudah ada di HP ini tetap aman dan otomatis tersimpan ke akunmu setelah masuk.",why:"supaya centang tersimpan dan bisa berbagi berkat",dbErr:"Database belum siap: ",
 eDomain:"Login belum diizinkan untuk alamat ini. Pemilik perlu menambahkan domain ini di Firebase (Authentication, Settings, Authorized domains).",eOff:"Login Google belum diaktifkan di Firebase.",eNet:"Koneksi internet bermasalah. Coba lagi.",eFail:c=>"Login gagal ("+c+"). Coba lagi.",
 mon:["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],ms:["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],wd:["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],lbl:{pb:"Perjanjian Baru",pl:"Perjanjian Lama",mz:"Mazmur",am:"Amsal"}},
-en:{title:"Bible Reading 2027",sub:"New Testament, Old Testament, Psalms and Proverbs every day. Tap a box to mark it, then share the blessing you received.",days:"days complete of 365",pct:"readings checked",streak:"day streak",ld:"Done",lp:"Partly",ln:"Not yet",lt:"Today",goToday:"Go to today",goJan:"Go to January 1",goStart:"Go to start",
+en:{title:"Bible Reading 2027",sub:"New Testament, Old Testament, Psalms and Proverbs every day. Tap a box to mark it, then share the blessing you received.",days:"of 365 days complete",pct:"readings checked",streak:"day streak",ld:"Done",lp:"Partly",ln:"Not yet",lt:"Today",goToday:"Go to today",goJan:"Go to January 1",goStart:"Go to start",
 n1:"Psalms: 5 chapters a day (day 1: chapters 1–5, day 30: 146–150). No Psalms on the 31st. Proverbs follows the date (day 5 = Proverbs 5). In 30-day months, Proverbs 31 is added to the 30th.",
 n2:"2027 is not a leap year, so the February 29 reading is merged into February 28. That day also finishes Psalms 136–150 and Proverbs 28–31.",
 minfo:(f,n)=>f+" of "+n+" days complete",none:"None today",someone:"Someone",bkLogin:"Blessings: sign in to view",bk:"Blessings",tg:"Join our Telegram group",report:"Report",reported:"You reported this",hidden:"Hidden from friends after several reports.",rTitle:"Report this blessing?",rWhy:"Reason",rWhys:["Inappropriate or offensive","Spam or advertising","Not related to the reading","Other"],rSend:"Send report",rNote:"Reports go to the app owner; your name is not shown to the writer. A blessing is hidden automatically after 3 reports.",rDone:"Thank you, report sent.",adm:n=>"Blessing reports ("+n+")",admT:"Blessing reports",admNone:"No reports.",admDel:"Delete blessing",admKeep:"Dismiss reports",admBy:n=>n+" reports",reply:"Reply",rph:"Write a reply…",rsend:"Send",readers:c=>"👥 "+c+" read this",tRead:"readers today",prayBy:"Prayed by: ",prayL:"Pray",tgS:"For daily Bible reading reminders",read:"Read (NIV) ›",you:" (you)",del:"Delete",delOk:"Tap again to delete",empty:"No blessings for this day yet. Be the first.",name:"Your name",nameReq:"Enter your name first",ph:"What blessing did you receive from this passage?",send:"Share blessing",sending:"Sending…",fail:"Failed, try again",ro:"Sign in with Google at the top to read and write blessings.",saving:"Saving…",saved:"Saved",local:"Saved on this device",acctSaved:"Saved to your account",offline:"Offline mode: checks are saved on this device only.",signed:"Signed in as",logout:"Sign out",login:"Sign in with Google",gateH:"Please sign in 👋",gateP:"This opens once you sign in with Google: devotions, My tree, small-group garden, memory verses, quizzes, badges and blessings with friends. The reading plan and checkboxes work without signing in.",gateN:"Free. Checks already on this phone stay safe and are saved to your account after you sign in.",why:"to save your progress and share blessings",dbErr:"Database not ready: ",
@@ -662,7 +711,7 @@ function kunangMark(){const h=new Date().getHours();if(h>=19||h<5){const e=new D
 function saveTreeName(v){v=String(v||"").replace(/\s+/g," ").trim().slice(0,16);TNAME=v;try{localStorage.setItem("alkitabTreeName",JSON.stringify(v))}catch(_){}if(me&&db)db.doc("berkat/"+me).set({pohonNm:v},{merge:true}).catch(()=>{});drawTree()}
 let TRN=-1;
 function treeInfo(n){const id=L==="id";const S7=[[0,id?"Benih":"Seed"],[1,id?"Tunas":"Sprout"],[7,id?"Pohon muda":"Young tree"],[30,id?"Pohon rindang":"Leafy tree"],[100,id?"Mulai berbunga":"In bloom"],[240,id?"Mulai berbuah":"Bearing fruit"],[365,id?"Berbuah lebat":"Full of fruit"]];
-  let i=0;S7.forEach((s,k)=>{if(n>=s[0])i=k});const nx=S7[i+1];const MN=[["Firman Tuhan seperti benih yang ditabur di hatimu.","God's word is a seed sown in your heart.","LUK 8:11","Luk 8:11","Luke 8:11"],["Tumbuh sedikit demi sedikit, setiap hari.","Growing little by little, every day.","MRK 4:28","Mrk 4:28","Mark 4:28"],["Berakar kuat dan dibangun di dalam Kristus.","Rooted deep and built up in Christ.","KOL 2:7","Kol 2:7","Col 2:7"],["Berakar kuat dan dibangun di dalam Kristus.","Rooted deep and built up in Christ.","KOL 2:7","Kol 2:7","Col 2:7"],["Hidupmu mulai memancarkan keindahan-Nya.","Your life begins to reflect His beauty.","2KOR 3:18","2Kor 3:18","2 Cor 3:18"],["Buah Roh mulai tampak: kasih, sukacita, damai sejahtera.","The fruit of the Spirit appears: love, joy, peace.","GAL 5:22-23","Gal 5:22-23","Gal 5:22-23"],["Hidupmu menjadi tempat berteduh dan berkat bagi orang lain.","Your life becomes shade and blessing for others.","MZM 1:3","Mzm 1:3 · Yoh 15:8","Ps 1:3 · John 15:8"]][i];return{m:{t:id?MN[0]:MN[1],r:MN[2],l:id?MN[3]:MN[4]},full:i===6,stage:S7[i][1],next:nx?(id?`${nx[0]-n} hari lagi: ${nx[1]}`:`${nx[0]-n} more days: ${nx[1]}`):(id?"Satu Alkitab penuh! 🎉":"The whole Bible! 🎉")}}
+  let i=0;S7.forEach((s,k)=>{if(n>=s[0])i=k});const nx=S7[i+1];const MN=[["Firman Tuhan seperti benih yang ditabur di hatimu.","God's word is a seed sown in your heart.","LUK 8:11","Luk 8:11","Luke 8:11"],["Tumbuh sedikit demi sedikit, setiap hari.","Growing little by little, every day.","MRK 4:28","Mrk 4:28","Mark 4:28"],["Berakar kuat dan dibangun di dalam Kristus.","Rooted deep and built up in Christ.","KOL 2:7","Kol 2:7","Col 2:7"],["Berakar kuat dan dibangun di dalam Kristus.","Rooted deep and built up in Christ.","KOL 2:7","Kol 2:7","Col 2:7"],["Hidupmu mulai memancarkan keindahan-Nya.","Your life begins to reflect His beauty.","2KOR 3:18","2Kor 3:18","2 Cor 3:18"],["Buah Roh mulai tampak: kasih, sukacita, damai sejahtera.","The fruit of the Spirit appears: love, joy, peace.","GAL 5:22-23","Gal 5:22-23","Gal 5:22-23"],["Hidupmu menjadi tempat berteduh dan berkat bagi orang lain.","Your life becomes shade and blessing for others.","MZM 1:3","Mzm 1:3 · Yoh 15:8","Ps 1:3 · John 15:8"]][i];return{m:{t:id?MN[0]:MN[1],r:MN[2],l:id?MN[3]:MN[4]},full:i===6,stage:S7[i][1],next:nx?(id?`${nx[0]-n} hari lagi menuju ${nx[1]}`:`${nx[0]-n} more day${nx[0]-n===1?"":"s"} to ${nx[1]}`):(id?"Satu Alkitab penuh! 🎉":"The whole Bible! 🎉")}}
 function treeState(){let n=0,gap=0,prev=0;if(!inYear&&now.getFullYear()<2027)return{n:0,gap:0,prev:0};
   const em=inYear?tM:11,ed=inYear?tD:S[11].length;
   for(let m=0;m<=em;m++)for(let d=1;d<=(m===em?ed:S[m].length);d++){const today=m===em&&d===ed&&inYear;
@@ -675,7 +724,7 @@ function trLines(t){const id=L==="id",inf=treeInfo(t.n);
   if(t.dead)return{m:{t:id?"Ranting yang lepas dari pokok anggur menjadi kering. Yuk, kembali dan mulai lagi.":"A branch cut off from the vine dries up. Come back and start again.",r:"YOH 15:5-6",l:id?"Yoh 15:5-6":"John 15:5-6"},big:id?"Pohonmu mati 🥀":"Your tree died 🥀",a:id?`${t.gap} hari tidak membaca`:`${t.gap} days without reading`,b:id?"Baca hari ini untuk menanam benih baru 🌱":"Read today to plant a new seed 🌱"};
   return{m:inf.m,full:inf.full,big:`${t.n} ${id?"hari":t.n===1?"day":"days"}`,a:inf.stage+(treeMode(t)?(id?` · layu, ${7-t.gap} hari lagi bisa mati 💧`:` · wilting, could die in ${7-t.gap} days 💧`):""),b:inf.next}}
 function drawTree(){const el=$("tree");if(!el)return;const t=treeState(),id=L==="id",x=trLines(t);TRS=t;TREEN=t.n;
-  el.innerHTML=`<div class="tsv">${trArt(t,"tm")}</div><div><b>🌳 ${TNAME?trEsc(TNAME):(id?"Pohonku":"My tree")}</b><div class="tn">${x.big}</div><small>${x.a}</small><small>${x.b}</small><small class="trm">“${x.m.t}” <i>${x.m.l}</i></small><small class="trr">${id?"Baca tiap hari supaya pohonnya tumbuh. 3 hari tidak membaca, pohonnya layu. 7 hari, pohonnya mati dan mulai lagi dari benih.":"Read every day to make it grow. Miss 3 days and it wilts. Miss 7 and it dies and starts again from a seed."}</small><div class="tsh">${t.dead?"🌱 "+(id?"Lihat":"View"):"📤 "+(id?"Bagikan":"Share")} <span class="tkb" data-kebun>🏡 ${id?"Kebun komsel":"Group garden"}</span></div></div>`;
+  el.innerHTML=`<div class="tsv">${trArt(t,"tm")}</div><div><b>🌳 ${TNAME?trEsc(TNAME):(id?"Pohonku":"My tree")}</b><div class="tn">${x.big}</div><small class="tsa">${x.a}</small><small class="tsb">${x.b}</small><small class="tl1">${x.big} · ${x.b}</small><small class="trm">“${x.m.t}” <i>${x.m.l}</i></small><small class="trr">${id?"Baca tiap hari supaya pohonnya tumbuh. 3 hari tidak membaca, pohonnya layu. 7 hari, pohonnya mati dan mulai lagi dari benih.":"Read every day to make it grow. Miss 3 days and it wilts. Miss 7 and it dies and starts again from a seed."}</small><div class="tsh">${t.dead?"🌱 "+(id?"Lihat":"View"):"📤 "+(id?"Bagikan":"Share")} <span class="tkb" data-kebun>🏡 ${id?"Kebun komsel":"Group garden"}</span></div></div>`;
   el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",(id?"Pohonku, ":"My tree, ")+x.big);
   if(typeof kbPublish==="function")setTimeout(kbPublish,0);const n=t.n;if(TRN>=0&&n>TRN){el.classList.remove("tgrow");void el.offsetWidth;el.classList.add("tgrow")}TRN=n}
 function openTree(){if(!me){askLogin();return}const t=TRS,x=trLines(t),id=L==="id";
@@ -690,7 +739,7 @@ function trExtras(t){const id=L==="id",o=myOpts(t),k=o.roh||0,w=curWeek();
   rows.push(`🐑 <b>${id?"Domba":"Sheep"}</b>${o.sh?` · ${o.sh}×`:""}<small>${o.sh?(id?"Hari Mazmur 23 sudah kamu tuntaskan. Tuhan gembalamu.":"You finished the Psalm 23 day. The Lord is your shepherd."):(id?"Muncul setelah hari bacaan Mazmur 23 dicentang tuntas (tanggal 5 setiap bulan).":"Appears after you complete the Psalm 23 day (the 5th of each month).")}</small>`);
   rows.push(`🌸 <b>${id?"Bunga hafalan":"Memory flowers"}</b> · ${o.fl||0}<small>${id?"Satu bunga untuk setiap ayat yang ditandai Sudah hafal (2 ayat per minggu).":"One flower for each verse marked Memorised (2 verses a week)."}</small>`);
   rows.push(`🐟 <b>${id?"Kolam doa":"Prayer pond"}</b> · ${o.fi||0} ${id?"doa":"prayers"}<small>${id?"Kolam muncul dengan doa pertama di Jurnal doa. Setiap 3 doa menambah satu ikan, doa yang dijawab menjadi ikan emas.":"The pond appears with your first prayer journal entry. Every 3 prayers add a fish; answered prayers become gold fish."}</small>`);
-  rows.push(`🍇 <b>${id?"Buah Roh":"Fruit of the Spirit"}</b> · ${k}/9 <small>${t.dead?(id?"Pohon mati, buah Roh mulai lagi dari awal.":"The tree died, the fruit starts over."):k<9?(id?`${(k+1)*40-t.n} hari lagi: ${ROH[k][0]}`:`${(k+1)*40-t.n} more days: ${ROH[k][1]}`):(id?"Kesembilan buah Roh sudah tumbuh!":"All nine have grown!")} · Gal 5:22-23</small><div class="rohg">${ROH.map((r,i)=>`<span class="${i<k?"on":"off"}">${i<k?r[2]:"🔒"} ${id?r[0]:r[1]}</span>`).join("")}</div>`);
+  rows.push(`🍇 <b>${id?"Buah Roh":"Fruit of the Spirit"}</b> · ${k}/9 <small>${t.dead?(id?"Pohon mati, buah Roh mulai lagi dari awal.":"The tree died, the fruit starts over."):k<9?(id?`${(k+1)*40-t.n} hari lagi menuju ${ROH[k][0]}`:`${(k+1)*40-t.n} more day${(k+1)*40-t.n===1?"":"s"} to ${ROH[k][1]}`):(id?"Kesembilan buah Roh sudah tumbuh!":"All nine have grown!")} · Gal 5:22-23</small><div class="rohg">${ROH.map((r,i)=>`<span class="${i<k?"on":"off"}">${i<k?r[2]:"🔒"} ${id?r[0]:r[1]}</span>`).join("")}</div>`);
   rows.push(`🧪 <b>${id?"Pupuk kuis":"Quiz fertiliser"}</b>${o.lush?(id?" · aktif minggu ini":" · active this week"):""}<small>${o.lush?(id?"Nilai kuis 20/20 membuat daun pohonmu lebih lebat minggu ini.":"Your 20/20 quiz score makes the leaves fuller this week."):(id?"Nilai 20/20 di kuis mingguan membuat daun lebih lebat selama seminggu.":"A 20/20 weekly quiz score makes the leaves fuller for a week.")}</small>`);
   rows.push(`✨ <b>${id?"Kunang-kunang":"Fireflies"}</b>${o.ff?(id?" · malam ini":" · tonight"):""}<small>${o.ff?(id?"Kamu membaca di malam hari, kunang-kunang menemanimu sampai pagi.":"You read at night, so fireflies keep you company until morning."):(id?"Muncul kalau kamu menuntaskan bacaan di malam hari (jam 7 malam sampai 5 pagi).":"Appear when you finish a reading at night (7 pm to 5 am).")}</small>`);
   const fr=albumFrames(),M=ALM();
@@ -1883,17 +1932,17 @@ function mergeNew(p){if(!p)return;if(Array.isArray(p.tanya)){const m=new Map();p
   if(p.tamat&&typeof p.tamat==="object"){TAMAT={...p.tamat,...TAMAT};lsSet("alkitabTamat",TAMAT)}if(p.diskusi&&typeof p.diskusi==="object"){DSK={...p.diskusi,...DSK};lsSet("alkitabDiskusi",DSK)}}
 var V68=true;
 drawOff();prefetchOff();setTimeout(autoMyBackup,3000);loadDbw();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadDbw()});drawDays();drawKomsel();drawTanyaAdm();
-/* v73 dashboard layout: only moves existing elements and adds shortcuts; all old features, data and listeners stay */
+/* v77 home layout: only moves existing elements and adds shortcuts; all old features, data and listeners stay */
 {const D=document,I=()=>L==="id";
 const DX={id:{home:"Beranda",cal:"Kalender",tree:"Pohonku",kebun:"Kebun Komsel",berkat:"Refleksi & Berkat",kuis:"Kuis & Pembelajaran",ach:"Pencapaian",set:"Pengaturan",more:"Lainnya",kebunS:"Kebun",
  prog:"Progress tahun 2027",dayOf:n=>"Hari ke-"+n+" dari 365",calT:"Kalender bacaan 2027",today:"Ke hari ini",allM:"Lihat semua bulan ›",hideM:"Sembunyikan bulan lain",qa:"Akses fitur utama",
- tdT:"Bacaan hari ini",open:"📖 Buka bacaan",read:"Baca ›",st:{f:"Tuntas",p:"Sebagian",n:"Belum"},pre:"Mulai 1 Januari 2027",wkT:"Ringkasan minggu ini",wkOf:(n,t)=>`dari ${t} hari tuntas`,detail:"Lihat detail ›",
+ tdT:"Bacaan hari ini",goalT:"Tujuan 2027",goal1:"membaca seluruh Alkitab, 1.189 pasal dalam 365 hari.",goalS:"Yang mau dicapai tahun ini",goals:[["📖","Baca seluruh Alkitab","1.189 pasal dalam 365 hari","hari"],["📜","Hafal 104 ayat","2 ayat setiap minggu","ayat"],["🌳","Pohon berbuah penuh","Baca tiap hari sampai 365 hari","hari"],["❓","Ikut 52 kuis","1 kuis setiap minggu","kuis"]],kick:"Mulai di sini",of4:(n,t)=>n+" dari "+t+" selesai",full:"Buka kalender lengkap →",rew:"Hadiah",locked:"Terkunci",grow:"Bertumbuh lebih dalam",unl:"Terbuka setelah masuk",ofY:"dari 2027",daysC:"hari tuntas",streakC:"hari berturut-turut",readersC:"pembaca hari ini",of365:"dari 365 hari tuntas",disp:"Pilihan tampilan",scenes:"Latar",music:"Musik",wkN:(w,n,t)=>"Minggu "+w+" · "+n+" dari "+t,gd:{rn:["Renungan","Renungan singkat dari bacaan hari ini"],hafal:["Ayat hafalan","Minggu ini: "],doa:["Jurnal doa","Tulis doa dan berkat"],quiz:["Kuis mingguan","Uji bacaan minggu ini"]},rw:{badge:"Lencana",story:"Kartu story",cert:"Sertifikat",make:"Buat",open:"Buka"},open:"📖 Buka bacaan",read:"Baca ›",st:{f:"Tuntas",p:"Sebagian",n:"Belum"},pre:"Mulai 1 Januari 2027",wkT:"Ringkasan minggu ini",wkOf:(n,t)=>`dari ${t} hari tuntas`,detail:"Lihat detail ›",
  g:["Selamat pagi","Selamat siang","Selamat sore","Selamat malam"],welcome:"Selamat datang",login:"Masuk",dark:"Gelap",light:"Terang",monthly:"Kalender bulanan",
  q:{tree:"Pohonku",kebun:"Kebun Komsel",doa:"Jurnal Doa",hafal:"Ayat Hafalan",rn:"Renungan",quiz:"Kuis Mingguan",ach:"Pencapaian Saya"},
  m:{sum:"Berkatku sebulan",wall:"Pokok doa teman",bg:"Doa bangsa",smg:"Semangat grup",tq:"Tanya pemimpin",bk:"Berkat hari ini",doa:"Jurnal doa",fav:"Ayat favorit",hafal:"Ayat hafalan minggu ini",quiz:"Kuis mingguan & urutkan peristiwa",setor:"Setor hafalan",rn:"Renungan hari ini",badge:"Lencana",story:"Kartu story",cert:"Sertifikat tamat",album:"Pohonku & album pertumbuhan"}},
 en:{home:"Home",cal:"Calendar",tree:"My tree",kebun:"Group garden",berkat:"Reflections & Blessings",kuis:"Quiz & Learning",ach:"Achievements",set:"Settings",more:"More",kebunS:"Garden",
  prog:"2027 progress",dayOf:n=>"Day "+n+" of 365",calT:"2027 reading calendar",today:"Go to today",allM:"Show all months ›",hideM:"Hide other months",qa:"Main features",
- tdT:"Today's reading",open:"📖 Open reading",read:"Read ›",st:{f:"Done",p:"Partly",n:"Not yet"},pre:"Starts January 1, 2027",wkT:"This week",wkOf:(n,t)=>`of ${t} days complete`,detail:"See details ›",
+ tdT:"Today's reading",goalT:"2027 goal",goal1:"read the whole Bible, 1,189 chapters in 365 days.",goalS:"What we aim for this year",goals:[["📖","Read the whole Bible","1,189 chapters in 365 days","days"],["📜","Memorise 104 verses","2 verses every week","verses"],["🌳","Grow a fruitful tree","Read daily for 365 days","days"],["❓","Take 52 quizzes","1 quiz every week","quizzes"]],kick:"Start here",of4:(n,t)=>n+" of "+t+" done",full:"Open full calendar →",rew:"Rewards",locked:"Locked",grow:"Grow deeper",unl:"Unlocked after sign in",ofY:"of 2027",daysC:"days complete",streakC:"day streak",readersC:"readers today",of365:"of 365 days complete",disp:"Display options",scenes:"Scenes",music:"Music",wkN:(w,n,t)=>"Week "+w+" · "+n+" of "+t,gd:{rn:["Devotion","A short reflection on today's passage"],hafal:["Memory verse","This week: "],doa:["Prayer journal","Write prayers and blessings"],quiz:["Weekly quiz","Check what you read this week"]},rw:{badge:"Badges",story:"Story card",cert:"Certificate",make:"Create",open:"Open"},open:"📖 Open reading",read:"Read ›",st:{f:"Done",p:"Partly",n:"Not yet"},pre:"Starts January 1, 2027",wkT:"This week",wkOf:(n,t)=>`of ${t} days complete`,detail:"See details ›",
  g:["Good morning","Good afternoon","Good afternoon","Good evening"],welcome:"Welcome",login:"Sign in",dark:"Dark",light:"Light",monthly:"Monthly calendar",
  q:{tree:"My tree",kebun:"Group garden",doa:"Prayer journal",hafal:"Memory verse",rn:"Devotion",quiz:"Weekly quiz",ach:"My achievements"},
  m:{sum:"My blessings this month",wall:"Friends' prayers",bg:"Pray for the nation",smg:"Encouragement",tq:"Ask a leader",bk:"Today's blessings",doa:"Prayer journal",fav:"Favourite verses",hafal:"This week's memory verses",quiz:"Weekly quiz & order the events",setor:"Recite memory verse",rn:"Today's devotion",badge:"Badges",story:"Story cards",cert:"Completion certificate",album:"My tree & growth album"}}};
@@ -1906,11 +1955,12 @@ const goEl=(el,blk)=>{if(el){el.scrollIntoView({behavior:"smooth",block:blk||"st
 const ks=k=>{const b=D.querySelector(`#ksl [data-ks="${k}"]`);if(b)b.click();else if(!me)askLogin()};
 const clk=id=>{const b=$(id);if(b)b.click();else if(!me)askLogin()};
 const wNow=()=>curWeek()||1;
-const goWeek=sel=>{wkSel=wNow();drawWeek();goEl(D.querySelector("#wk "+(sel||".wv"))||$("wk"),"center")};
+const goWeek=sel=>{setView("cal");wkSel=wNow();drawWeek();goEl(D.querySelector("#wk "+(sel||".wv"))||$("wk"),"center")};
 const goDay=(m,d,sel)=>{show(m,d);setTimeout(()=>{const c=$("d"+key(m,d));let e=c&&[...c.querySelectorAll(sel)].find(x=>!x.closest("[hidden]"));goEl(e||c,"center")},120)};
 const ACT={
- home:()=>scrollTo({top:0,behavior:"smooth"}),
- cal:()=>goEl($("dKb")),
+ home:()=>{setView("home");scrollTo({top:0,behavior:"smooth"})},
+ cal:()=>{setView("cal");scrollTo({top:0,behavior:"smooth"})},
+ full:()=>{setView("cal");setTimeout(()=>goEl($("dCal")),30)},
  tree:()=>openTree(),kebun:()=>openKebun(),
  set:()=>clk("setBtn"),
  sum:()=>openSummary(inYear?tM:cur),wall:()=>ks("wall"),bg:()=>ks("bg"),smg:()=>ks("smg"),tq:()=>ks("tq"),
@@ -1927,86 +1977,111 @@ function menu(t,ks2){const x=X2();sheet(`<h2 style="margin:0 0 4px">${MI[t==="ac
  D.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const k=b.dataset.dm;closeSheet();ACT[k]()})}
 const NAV=[["home","🏠"],["cal","📅"],["tree","🌳"],["kebun","🏡"],["berkat","💗"],["kuis","🧠"],["achM","🏅"],["set","⚙️"]];
 const BN=[["home","🏠"],["cal","📅"],["tree","🌳"],["kebun","🏡"],["more","☰"]];
-const QA=[["tree","🌳","#e6f3e6"],["kebun","🏡","var(--sky)"],["doa","🙏","var(--band)"],["hafal","📜","#fff1d8"],["rn","💭","#efe8fb"],["quiz","❓","#e3f4f4"],["ach","🏅","#fde3d9"]];
+const GD=[["rn","💭"],["hafal","📜"],["doa","🙏"],["quiz","❓"]];
 const FLOWER=`<svg class="dfl" width="150" height="90" viewBox="0 0 150 90" aria-hidden="true"><g fill="none" stroke="#b9cfe9" stroke-width="2" stroke-linecap="round"><path d="M20 88C30 60 46 48 70 40"/><path d="M75 88c4-26 18-44 44-52"/></g><g fill="#f5bccf"><circle cx="70" cy="34" r="8"/><circle cx="62" cy="42" r="8"/><circle cx="78" cy="42" r="8"/><circle cx="66" cy="50" r="7"/><circle cx="76" cy="50" r="7"/></g><circle cx="70" cy="44" r="5" fill="#fbe3a8"/><g fill="#cfe0f5"><circle cx="120" cy="30" r="7"/><circle cx="113" cy="37" r="7"/><circle cx="127" cy="37" r="7"/><circle cx="117" cy="44" r="6"/><circle cx="124" cy="44" r="6"/></g><circle cx="120" cy="39" r="4" fill="#fbe3a8"/><ellipse cx="40" cy="64" rx="9" ry="4" fill="#cfe7cf" transform="rotate(-35 40 64)"/><ellipse cx="96" cy="64" rx="9" ry="4" fill="#cfe7cf" transform="rotate(-50 96 64)"/></svg>`;
-const BOOK=`<svg class="dill" viewBox="0 0 150 110" aria-hidden="true"><path d="M20 82 75 92l55-10V30L75 40 20 30z" fill="#fff" stroke="#b9cfe9" stroke-width="2"/><path d="M75 40v52" stroke="#b9cfe9" stroke-width="2"/><path d="M30 44l35 6M30 54l35 6M30 64l35 6M85 50l35-6M85 60l35-6M85 70l35-6" stroke="#dfe6f2" stroke-width="3" stroke-linecap="round"/><path d="M75 40v30l5-5 5 5V38" fill="#e07fa3"/><g transform="translate(118 18)"><g fill="#f5bccf"><circle cy="-8" r="7"/><circle cx="-8" r="7"/><circle cx="8" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="5" cy="8" r="7"/></g><circle r="4.5" fill="#fbe3a8"/></g><g transform="translate(26 22) scale(.7)"><g fill="#cfe0f5"><circle cy="-8" r="7"/><circle cx="-8" r="7"/><circle cx="8" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="5" cy="8" r="7"/></g><circle r="4.5" fill="#fbe3a8"/></g></svg>`;
-const logo=()=>`<button class="dlogo" data-da="home"><img src="icon-192.png" alt=""><b>${esc(T.title).replace(/ 2027$/,"<br>2027")}</b></button>`;
+const MOON='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const SUN='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const NOTE='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg>';
+const SLID='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const logo=()=>`<button class="dlogo" data-da="home" aria-label="${esc(T.title)}"><img src="icon-192.png" alt=""><b>${esc(T.title).replace(/ 2027$/,"<br>2027")}</b></button>`;
+const isDark=()=>D.documentElement.dataset.theme?D.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+function setView(v){if(D.body.dataset.view===v)return;D.body.dataset.view=v;if(window.drawDash)drawDash()}
 /* build skeleton, moving the existing blocks */
 const top=D.querySelector(".top"),tabs=D.querySelector(".tabs"),main=D.querySelector("main");
-D.body.classList.add("dsh");
-const dl=D.createElement("div");dl.className="dl";dl.innerHTML=`<aside class="dsb" id="dSb"></aside><div class="dmn" id="dMn"><div class="dtb" id="dTb"></div><header class="dhd" id="dHd"><span class="dht" id="dHt"></span></header></div>`;
+D.body.classList.add("dsh");D.body.dataset.view="home";
+const dl=D.createElement("div");dl.className="dl";dl.innerHTML=`<aside class="dsb" id="dSb"></aside><div class="dmn" id="dMn"><div class="dtb" id="dTb"></div><header class="dhd" id="dHd"><h1 class="dht" id="dHt"></h1><div class="dgrp" id="dGrp"></div></header></div>`;
 D.body.insertBefore(dl,top);
-const mn=$("dMn"),hd=$("dHd");
+const mn=$("dMn"),hd=$("dHd"),grp=$("dGrp");
 const hctl=top.querySelector(".hctl");
+grp.appendChild($("mus"));grp.appendChild($("bgBtn"));
+const dk=D.createElement("button");dk.id="dDark";grp.appendChild(dk);
+hd.appendChild(hctl.querySelector(".lang"));
 [...hctl.children].forEach(c=>hd.appendChild(c));
-const dk=D.createElement("button");dk.className="dpl";dk.id="dDark";hd.insertBefore(dk,$("setBtn"));
-const tg=top.querySelector(".tg");hd.insertBefore(tg,$("setBtn"));
-const aw=D.createElement("div");aw.className="dacw";aw.innerHTML=`<button class="dpl dacc" id="dAcc" data-acc></button>`;hd.appendChild(aw);
+hd.insertAdjacentHTML("beforeend",`<button class="dpl dacc" id="dAcc" data-acc></button>`);
 const ap=D.createElement("div");ap.className="dacp";ap.id="dAccP";ap.hidden=true;D.body.appendChild(ap);
 $("dAccP").appendChild($("acct"));
+const dp=D.createElement("div");dp.className="ddp";dp.id="dDisp";dp.hidden=true;D.body.appendChild(dp);
 mn.appendChild(top);
 const wrap=top.querySelector(".wrap");
-const gr=D.createElement("p");gr.className="dgr";gr.id="dGr";wrap.insertBefore(gr,wrap.firstChild);
+wrap.insertAdjacentHTML("afterbegin",`<div class="dwl" id="dWl"><p class="dgr" id="dGr"></p></div>`);
 const vs=D.createElement("p");vs.className="dvs";vs.id="dVs";wrap.appendChild(vs);
-top.insertAdjacentHTML("beforeend",BOOK);
-const gd=D.createElement("div");gd.className="dgd";gd.innerHTML=`<div class="dcl"><section class="dcd dprog"><div class="dch"><h3 id="dPgT"></h3><span class="r dmu" id="dPgD"></span></div><div class="dpg" id="dPg"><div class="drg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--empty)" stroke-width="12"/><circle id="dRg" cx="60" cy="60" r="50" fill="none" stroke="var(--wine)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/></svg><b id="dRgN">0%</b></div></div></section>
-<section class="dcd dcal"><div class="dch"><h3 id="dCalT"></h3><button class="dbt r" id="dToday"></button></div><div class="dmo" id="dMo"></div><button class="dbt dall" id="dAll"></button></section>
-<section class="dcd dqac"><div class="dch"><h3 id="dQaT"></h3></div><div class="dqa" id="dQa"></div></section></div>
-<div class="dcl dcl2" id="dC2"><section class="dcd dtd" id="dTd"></section><section class="dcd dwk" id="dWk"></section></div>`;
-mn.appendChild(gd);
-$("dPg").appendChild(top.querySelector(".stats"));
-D.querySelector(".dcal").insertBefore(top.querySelector(".legend"),$("dAll").nextSibling);
-$("dC2").appendChild($("tree"));$("dC2").appendChild($("ach"));
+wrap.appendChild(top.querySelector(".tg"));
+mn.insertAdjacentHTML("beforeend",`<div class="dhome drow"><section class="dcd dtd" id="dTd" aria-labelledby="dTdH"></section><div class="dstk"><section class="dcd dprog"><div class="dch"><h3 id="dPgT"></h3><span class="r dmu" id="dPgD"></span></div><div class="dpg"><div class="drg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--empty)" stroke-width="12"/><circle id="dRg" cx="60" cy="60" r="50" fill="none" stroke="var(--wine)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/></svg><b id="dRgN">0%</b></div><div class="dnum" id="dNum"></div></div><div class="dpb" id="dPb"></div></section><section class="dcd dwk" id="dWk"></section></div></div>
+<div class="dhome drow"><div class="dtr" id="dTr"></div><section class="dcd drew"><div class="dch"><h3 id="dRwT"></h3></div><div class="drw3" id="dRw"></div></section></div>
+<section class="dhome dcd dgw"><div class="dch"><h3 id="dGwT"></h3><span class="r dmu" id="dGwU"></span></div><div class="dgg" id="dGg"></div></section>
+<section class="dcd dcal" id="dCal"><div class="dch"><h3 id="dCalT"></h3><button class="dbt r" id="dToday"></button></div><div class="dmo" id="dMo"></div><button class="dbt dall" id="dAll"></button></section>`);
+$("dTr").appendChild($("tree"));
+D.querySelector(".dcal").appendChild(top.querySelector(".legend"));
 const kb=D.createElement("div");kb.className="dkb";kb.id="dKb";kb.innerHTML=`<h3 id="dKbT"></h3>`;
 mn.appendChild(kb);mn.appendChild(tabs);mn.appendChild(main);
 const bn=D.createElement("nav");bn.className="dbn";bn.id="dBn";D.body.appendChild(bn);
+/* calendar day/month navigation lives on the Calendar page */
+const _show=show;show=function(m,d){setView("cal");_show(m,d)};
 /* events */
-D.addEventListener("click",e=>{const a=e.target.closest("[data-da]");if(a){e.preventDefault();const k=a.dataset.da;if(a.classList.contains("dq"))glow(a);D.querySelectorAll(".dnv,.dbn button").forEach(b=>b.classList.toggle("on",b.dataset.da===k&&["home","cal"].includes(k)));ACT[k]();return}
+D.addEventListener("click",e=>{const a=e.target.closest("[data-da]");if(a){e.preventDefault();const k=a.dataset.da;if(a.classList.contains("dg")||a.classList.contains("drb"))glow(a);ACT[k]();return}
  const mc=e.target.closest("[data-dmo]");if(mc){show(+mc.dataset.dmo);return}
- 
- const p=$("dAccP");if(p&&!p.hidden&&!e.target.closest(".dacp,[data-acc]"))p.hidden=true});
+ if(e.target.closest("[data-acc]")){if(!me){const b=$("login");if(b)b.click();else askLogin();return}$("dDisp").hidden=true;$("dAccP").hidden=!$("dAccP").hidden;return}
+ if(e.target.closest("[data-disp]")){$("dAccP").hidden=true;$("dDisp").hidden=!$("dDisp").hidden;return}
+ if(e.target.closest("[data-dmus]")){$("mus").click();setTimeout(drawDash,0);return}
+ const dpb=e.target.closest("#dDisp [data-dx]");if(dpb){const x=dpb.dataset.dx;if(x==="bg")$("bgBtn").click();else if(x==="dark")dk.click();setTimeout(drawDash,0);return}
+ const p=$("dAccP");if(p&&!p.hidden&&!e.target.closest(".dacp"))p.hidden=true;
+ const q=$("dDisp");if(q&&!q.hidden&&!e.target.closest(".ddp"))q.hidden=true});
 $("dToday").onclick=()=>$("goToday").click();
 $("dAll").onclick=()=>{$("dMo").classList.toggle("all");drawDash()};
-D.addEventListener("click",e=>{if(!e.target.closest("[data-acc]"))return;if(!me){const b=$("login");if(b)b.click();else askLogin();return}const p=$("dAccP");p.hidden=!p.hidden});
-dk.onclick=()=>{const isD=D.documentElement.dataset.theme?D.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;THM.m=isD?"light":"dark";lsSet("alkitabTheme",THM);applyTheme();drawDash()};
+dk.onclick=()=>{THM.m=isDark()?"light":"dark";lsSet("alkitabTheme",THM);applyTheme();drawDash()};
 window.drawDash=drawDash;
-function drawDash(){const x=X2(),[m0,d0]=tday();
- $("dSb").innerHTML=logo()+NAV.map(([k,e])=>`<button class="dnv${k==="home"?" on":""}" data-da="${k}"><span class="di">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER;
- $("dTb").innerHTML=logo()+`<button class="dpl dacc" data-acc id="dAcc2"></button>`;
- bn.innerHTML=BN.map(([k,e])=>`<button data-da="${k}" class="${k==="home"?"on":""}"><span>${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join("");
- $("dHt").textContent=x.home;
- const isD=D.documentElement.dataset.theme?D.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;dk.textContent=isD?"☀️ "+x.light:"🌙 "+x.dark;
+function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
+ $("dSb").innerHTML=logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER;
+ const mp=$("mus").getAttribute("aria-pressed")==="true";
+ $("dTb").innerHTML=logo()+`<button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`;
+ bn.innerHTML=BN.map(([k,e])=>`<button data-da="${k}" class="${k===view?"on":""}"><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join("");
+ $("dHt").textContent=view==="cal"?x.cal:x.home;
+ dk.innerHTML=isDark()?SUN:MOON;dk.setAttribute("aria-label",isDark()?x.light:x.dark);dk.setAttribute("aria-pressed",isDark());
+ $("mus").setAttribute("aria-label",x.music);
+ const bgOn=$("bgBtn").getAttribute("aria-pressed")==="true";
+ $("dDisp").innerHTML=`<button data-dx="bg" aria-pressed="${bgOn}">🖼️ ${esc(x.scenes)}</button><button data-dx="dark" aria-pressed="${isDark()}">${isDark()?"☀️ "+esc(x.light):"🌙 "+esc(x.dark)}</button><div class="lang" role="group" aria-label="Language"><button data-lang="id" aria-pressed="${L==="id"}">ID</button><button data-lang="en" aria-pressed="${L==="en"}">EN</button></div>`;
  const nm=me?(who(me)||"").split(" ")[0]:"";
- ["dAcc","dAcc2"].forEach(id=>{const b=$(id);b.innerHTML=me?`<span class="dav">${esc((nm||"?")[0].toUpperCase())}</span>${esc(nm)} ▾`:"🔐 "+x.login;b.classList.toggle("out",!me)});
- const h=new Date().getHours();$("dGr").textContent=(me?x.g[h<11?0:h<15?1:h<18?2:3]+", "+nm:x.welcome)+" 👋";
- {const w=wNow(),i=(w-1)*2+(new Date().getDay()%2),dd=WK[i],rf=L==="en"&&dd[1]?dd[1]:dd[0];let lb=L==="id"&&VLBL_ID[i]?VLBL_ID[i]:rf.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")lb=lb.replace(/^Psalms /,"Psalm ");
-  $("dVs").innerHTML=`“${esc((L==="id"?VTB:VNIV)[i])}”<a href="#wk" data-da="hafal">${esc(lb)}</a>`}
- /* progress */
- const pc=parseInt($("sPct").textContent)||0;$("dRg").setAttribute("stroke-dashoffset",(314.16*(1-pc/100)).toFixed(1));$("dRgN").textContent=pc+"%";
- $("dPgT").textContent=x.prog;$("dPgD").textContent=inYear?x.dayOf(doyOf(tM,tD)):x.pre;
- /* months */
- $("dCalT").textContent=x.calT;$("dToday").textContent="📍 "+$("goToday").textContent;$("dAll").textContent=$("dMo").classList.contains("all")?x.hideM:x.allM;
- const nowM=inYear?tM:0;
- $("dMo").innerHTML=MON.map((n,m)=>{let f=0,dots="";S[m].forEach((_,i)=>{const s=status(m,i+1);if(s==="f")f++;dots+=`<i class="${s}${m===tM&&i+1===tD?" t":""}"></i>`});const len=S[m].length;
-  return`<button class="dmc${m===nowM?" now":""}" data-dmo="${m}"><div class="dmt">${esc(n)}<span>${f}/${len}</span></div><div class="dmd">${dots}</div><div class="dbr"><i style="width:${(f/len*100).toFixed(1)}%"></i></div></button>`}).join("");
- /* quick access */
- $("dQaT").textContent=x.qa;$("dQa").innerHTML=QA.map(([k,e,c])=>`<button class="dq" data-da="${k}"><span style="background:${c}">${e}</span>${esc(x.q[k])}</button>`).join("");
+ ["dAcc","dAcc2"].forEach(id=>{const b=$(id);if(!b)return;b.innerHTML=me?`<span class="dav" aria-hidden="true">${esc((nm||"?")[0].toUpperCase())}</span>${esc(nm)} ▾`:esc(x.login);b.classList.toggle("out",!me);b.setAttribute("aria-label",me?(I()?"Akun: ":"Account: ")+nm:x.login)});
+ const h=new Date().getHours();$("dGr").textContent=me?x.g[h<11?0:h<15?1:h<18?2:3]+", "+nm:x.welcome;
+ {const sea=$("seaTag");if(sea&&sea.parentNode!==$("dWl"))$("dWl").appendChild(sea)}
+ const w=wNow(),vi=(w-1)*2+(new Date().getDay()%2);let vlb="";
+ {const dd=WK[vi],rf=L==="en"&&dd[1]?dd[1]:dd[0];vlb=L==="id"&&VLBL_ID[vi]?VLBL_ID[vi]:rf.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")vlb=vlb.replace(/^Psalms /,"Psalm ");
+  $("dVs").innerHTML=`<b>🎯 ${esc(x.goalT)}:</b> ${esc(x.goal1)}`}
  /* today */
  {const r=reading(m0,d0),v=st[key(m0,d0)]||"",s=status(m0,d0),n=items(m0,d0).filter(k=>v.includes(k)).length,tot=items(m0,d0).length;
   const dt=new Date(2027,m0,d0).toLocaleDateString(I()?"id-ID":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  $("dTd").innerHTML=`<div class="dch" style="margin-bottom:2px"><h3>${esc(x.tdT)}</h3><span class="r dst ${s}">${esc(x.st[s||"n"])} · ${n}/${tot}</span></div><div class="dmu" style="margin-bottom:10px">${esc(dt)} · ${esc(x.dayOf(doyOf(m0,d0)).replace(/ dari 365| of 365/,""))}</div>`+
-  K.map(k=>r[k]?`<div class="drw${v.includes(k)?" on":""}"><button class="chk" data-k="${k}" data-m="${m0}" data-d="${d0}" aria-pressed="${v.includes(k)}" aria-label="${esc(LBL[k])}"><i class="bx"></i></button><div class="dx"><small>${esc(LBL[k])}</small><b>${esc(r[k])}</b></div><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${esc(x.read)}</a></div>`:`<div class="drw na"><i class="bx" style="visibility:hidden"></i><div class="dx"><small>${esc(LBL[k])}</small><b>${esc(T.none)}</b></div></div>`).join("")+
+  $("dTd").innerHTML=`<div class="dth"><div><div class="dkick">${esc(x.kick)}</div><h3 id="dTdH">${esc(x.tdT)}</h3><div class="dmu">${esc(dt)} · ${esc(x.dayOf(doyOf(m0,d0)).replace(/ dari 365| of 365/,""))}</div></div><span class="dst ${s}">${esc(x.of4(n,tot))}</span></div>`+
+  K.map(k=>r[k]?`<div class="drw${v.includes(k)?" on":""}"><button class="chk" data-k="${k}" data-m="${m0}" data-d="${d0}" aria-pressed="${v.includes(k)}" aria-label="${esc(LBL[k]+": "+r[k])}"><i class="bx"></i></button><div class="dx"><small>${esc(LBL[k])}</small><b>${esc(r[k])}</b></div><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${esc(x.read)}</a></div>`:`<div class="drw na"><i class="bx" style="visibility:hidden"></i><div class="dx"><small>${esc(LBL[k])}</small><b>${esc(T.none)}</b></div></div>`).join("")+
   `<button class="dbt pri" id="dOpen">${esc(x.open)}</button>`;
   $("dOpen").onclick=()=>show(m0,d0)}
+ /* progress */
+ const pc=parseInt($("sPct").textContent)||0,days=$("sDays").textContent,stk=$("sStreak").textContent,rdOn=!$("stR").hidden,rd=$("sRead").textContent;
+ $("dRg").setAttribute("stroke-dashoffset",(314.16*(1-pc/100)).toFixed(1));$("dRgN").textContent=pc+"%";
+ $("dPgT").textContent=x.prog;$("dPgD").textContent=inYear?x.dayOf(doyOf(tM,tD)):x.pre;
+ $("dNum").innerHTML=`<div><b>${esc(days)}</b>${esc(x.of365)}</div><div class="str"><b>${esc(stk)}</b>${esc(x.streakC)}</div>${rdOn?`<div><b>${esc(rd)}</b>${esc(x.readersC)}</div>`:""}`;
+ $("dPb").innerHTML=`<div><b>${pc}%</b>${esc(x.ofY)}</div><div><b>${esc(days)} / 365</b>${esc(x.daysC)}</div><div class="str"><b>${esc(stk)}</b>${esc(x.streakC)}</div>`;
  /* week */
- {const w=wNow(),a=(w-1)*7+1,b=w===52?365:w*7,[n,len]=weekRead(w);let cells="";
+ {const a=(w-1)*7+1,b=w===52?365:w*7,[n,len]=weekRead(w);let cells="";
   for(let y=a;y<=b;y++){const[m,d]=mdOf(y),wd=new Date(2027,m,d).getDay();cells+=`<span>${esc(WD[wd].slice(0,3))}<i class="${status(m,d)}${m===tM&&d===tD?" t":""}">${d}</i></span>`}
-  $("dWk").innerHTML=`<div class="dch"><h3>${esc(x.wkT)}</h3><span class="r dmu">${I()?"Minggu "+w:"Week "+w}</span></div><div class="dbig">${n} <small>${esc(x.wkOf(n,len))}</small></div><div class="dwd" style="grid-template-columns:repeat(${b-a+1},1fr)">${cells}</div><div class="dbr"><i style="width:${(n/len*100).toFixed(1)}%"></i></div><button class="dbt" data-da="hafal">${esc(x.detail)}</button>`}
+  $("dWk").innerHTML=`<div class="dch"><h3>${esc(x.wkT)}</h3><span class="r dmu">${esc(x.wkN(w,n,len))}</span></div><div class="dwd" style="grid-template-columns:repeat(${b-a+1},1fr)">${cells}</div><button class="dlink" data-da="full">${esc(x.full)}</button>`}
+ /* tree: sprout drawing on the seed stage */
+ {const t=$("tree");if(t){const sv=t.querySelector(".tsv");t.classList.toggle("tseed",!!(TRS&&TRS.n===0&&!TRS.dead));if(sv&&!sv.querySelector(".tsprout"))sv.insertAdjacentHTML("beforeend",'<svg class="tsprout" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 48V28" stroke="#4e9a63" stroke-width="3.5" stroke-linecap="round"/><path d="M30 32c-9 0-14-5-14-12 8 0 14 4 14 12zM30 28c7 0 12-5 12-11-7 0-12 4-12 11z" fill="#6db37e"/></svg>')}}
+ /* rewards */
+ {const bt=$("openBadges"),bn2=bt&&bt.querySelector("small")?bt.querySelector("small").textContent:"0/81";
+  const rw=[["badge","🏅",x.rw.badge,me?bn2.replace("/"," / "):x.locked],["story","📸",x.rw.story,me?x.rw.make:x.locked],["cert","📜",x.rw.cert,me?x.rw.open:x.locked]];
+  $("dRwT").textContent=x.rew;$("dRw").innerHTML=rw.map(([k,e,nm,s])=>`<button class="drb" data-da="${k}"><span aria-hidden="true">${e}</span>${esc(nm)}<small>${esc(s)}</small></button>`).join("")+(me?`<button class="dbt dsum" data-da="sum">📖 ${esc(x.m.sum)}</button>`:"")}
+ /* grow deeper */
+ $("dGwT").textContent=x.grow;$("dGwU").textContent=me?"":x.unl;
+ $("dGg").innerHTML=GD.map(([k,e])=>`<button class="dg" data-da="${k}"><span class="gi" aria-hidden="true">${e}</span><b>${esc(x.gd[k][0])}</b><small>${esc(x.gd[k][1]+(k==="hafal"?vlb:""))}</small></button>`).join("");
+ /* calendar page */
+ $("dCalT").textContent=x.calT;$("dToday").textContent="📍 "+$("goToday").textContent;$("dAll").textContent=$("dMo").classList.contains("all")?x.hideM:x.allM;
+ const nowM=inYear?tM:0;
+ $("dMo").innerHTML=MON.map((nn,m)=>{let f=0,dots="";S[m].forEach((_,i)=>{const s=status(m,i+1);if(s==="f")f++;dots+=`<i class="${s}${m===tM&&i+1===tD?" t":""}"></i>`});const len=S[m].length;
+  return`<button class="dmc${m===nowM?" now":""}" data-dmo="${m}"><div class="dmt">${esc(nn)}<span>${f}/${len}</span></div><div class="dmd">${dots}</div><div class="dbr"><i style="width:${(f/len*100).toFixed(1)}%"></i></div></button>`}).join("");
  $("dKbT").textContent=x.monthly;
 }
 const _r=render;render=function(){_r();drawDash()};
 drawDash();}
-
 }
 </script>
 
