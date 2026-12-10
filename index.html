@@ -3413,7 +3413,7 @@ const _at=afterToggle;afterToggle=function(before,m,d){if(!SUP)return _at(before
 const _tg=toggle;toggle=function(k,m,d){const kk=key(m,d),was=status(m,d)==="f",had=(st[kk]||"").includes(k),[tm,td]=gDay(),first=!(GR[kk]&&GR[kk].c);
  SUP=!first;try{_tg(k,m,d)}finally{SUP=false}
  const nf=status(m,d)==="f";
- if(nf&&!was){const e=gE(kk);if(first&&m===tm&&d===td){JUST=kk;setTimeout(openPop,900)}e.f=1;e.c=1;saveGR();draw()}
+ if(nf&&!was){const e=gE(kk);if(m===tm&&d===td){if(first)JUST=kk;setTimeout(openPop,first?900:150)}e.f=1;e.c=1;saveGR();draw()}
  if(m===tm&&d===td&&was&&had&&!nf)undoToast(k,m,d)};
 function undoToast(k,m,d){const g=G(),r=reading(m,d),t=$("toast");if(!t)return;
  t.innerHTML=`<span>${esc(g.un(r[k]||LBL[k]))}</span><button class="btn gdUn" id="gdUn">${esc(g.undo)}</button><button class="tx" aria-label="${esc(X().close)}">×</button>`;t.hidden=false;
