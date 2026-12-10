@@ -14,6 +14,14 @@
       "keluarga yang kehilangan orang terkasih, rumah atau sawahnya",
       "relawan, petugas BNPB dan gereja setempat yang menolong",
       "daerah lain di puncak musim hujan, supaya terlindung"
+     ],
+     "r": "YES 41:10",
+     "tE": "Floods and landslides in 107 regions",
+     "dE": "From 1–26 November, floods and landslides hit 107 regencies and cities, mostly in Aceh, North Sumatra (worst in Central Tapanuli), West Sumatra, East Java and Central Java.",
+     "pE": [
+      "families who lost loved ones, homes or rice fields",
+      "volunteers, BNPB workers and local churches who are helping",
+      "other regions at the peak of the rainy season, that they stay safe"
      ]
     },
     {
@@ -24,6 +32,14 @@
       "keselamatan dan rasa aman bagi semua warga Papua",
       "para pemimpin, aparat dan tokoh gereja, supaya memilih jalan damai dan dialog",
       "pembangunan yang sungguh menolong orang Papua"
+     ],
+     "r": "YES 26:3",
+     "tE": "Peace in the land of Papua",
+     "dE": "In late November residents of Tambrauw reported living in fear, and in early December riots sparked by hoaxes broke out in Wamena and Sorong. The government also announced a social and economic development plan for Papua.",
+     "pE": [
+      "safety and peace for everyone in Papua",
+      "leaders, security forces and church leaders, that they choose peace and dialogue",
+      "development that truly helps the people of Papua"
      ]
     },
     {
@@ -33,12 +49,20 @@
      "p": [
       "keluarga yang sedang sulit mencukupi kebutuhan sehari-hari",
       "hati yang tidak kuatir dan mau berbagi dengan sesama"
+     ],
+     "r": "FLP 4:6",
+     "tE": "Families and the cost of living",
+     "dE": "The rupiah weakened to around Rp18,000 per US dollar and food prices rose in several regions. The government asked for stronger rice reserves in disaster-prone areas.",
+     "pE": [
+      "families struggling to meet daily needs",
+      "hearts free from worry and willing to share with others"
      ]
     }
    ],
    "ref": "RAT 3:22-23",
    "vt": "Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi; besar kesetiaan-Mu!",
-   "src": "Mendagri/BNPB via Harian Jogja 30 Nov, Monitor Papua, Polri via Mediapasti 6 Des, CNBC Indonesia 30 Nov 2026"
+   "src": "Mendagri/BNPB via Harian Jogja 30 Nov, Monitor Papua, Polri via Mediapasti 6 Des, CNBC Indonesia 30 Nov 2026",
+   "labelE": "November – early December 2026"
   },
   {
    "id": "2026-12-12",
@@ -54,6 +78,14 @@
       "keluarga korban dan pengungsi yang mulai membangun kembali",
       "dialog yang jujur dan damai antara pemerintah dan masyarakat Papua",
       "gereja-gereja di Papua, supaya menjadi tempat penghiburan"
+     ],
+     "r": "YES 26:3",
+     "tE": "Healing for Papua",
+     "dE": "Wamena and Sorong are slowly returning to normal after the early-December riots sparked by hoaxes: schools, offices and markets are reopening. Police arrested those spreading hoaxes, and many religious leaders are calling for dialogue.",
+     "pE": [
+      "victims' families and displaced people who are starting to rebuild",
+      "honest and peaceful dialogue between the government and the people of Papua",
+      "churches in Papua, that they become places of comfort"
      ]
     },
     {
@@ -63,6 +95,13 @@
      "p": [
       "warga yang rumahnya terendam, supaya tercukupi kebutuhannya",
       "daerah lain di puncak musim hujan, supaya terlindung"
+     ],
+     "r": "YES 41:10",
+     "tE": "Floods in Sumatra and Riau",
+     "dE": "Floods in Pelalawan (Riau), Mandailing Natal (North Sumatra) and Padang (West Sumatra) affected more than 3,000 people.",
+     "pE": [
+      "residents whose homes were flooded, that their needs are met",
+      "other regions at the peak of the rainy season, that they are protected"
      ]
     },
     {
@@ -71,12 +110,19 @@
      "d": "Di tengah banyak kabar, kita diajak bijak memilah informasi.",
      "p": [
       "supaya kita menjadi pembawa damai di keluarga, kantor dan media sosial"
+     ],
+     "r": "ROM 12:2",
+     "tE": "Our hearts",
+     "dE": "Amid so much news, we are called to be wise in sorting information.",
+     "pE": [
+      "that we become peacemakers in our families, workplaces and on social media"
      ]
     }
    ],
    "ref": "MZM 46:2",
    "vt": "Allah itu bagi kita tempat perlindungan dan kekuatan, sebagai penolong dalam kesesakan sangat terbukti.",
-   "src": "Polri via Mediapasti 6 Des, Suara.com 9 Des, BNPB 8 Des, Okezone 9 Des 2026"
+   "src": "Polri via Mediapasti 6 Des, Suara.com 9 Des, BNPB 8 Des, Okezone 9 Des 2026",
+   "labelE": "week of 8–14 Dec 2026"
   }
  ]
 }
