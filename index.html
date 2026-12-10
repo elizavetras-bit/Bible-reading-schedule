@@ -3342,7 +3342,7 @@ const gE=k=>GR[k]||(GR[k]={});
 function mark(f){const[m,d]=gDay(),k=key(m,d),e=gE(k);if(e[f])return;e[f]=1;saveGR()}
 /* a devotion opened today stays readable after an uncheck */
 window.rnKeep=id=>!!(GR[id]&&GR[id].rn&&GR[id].f);
-function detect(k){if(!me)return;const e=gE(k);let ch=false;const set=f=>{if(!e[f]){e[f]=1;ch=true}};
+function detect(k){const e=gE(k);let ch=false;{const w=curWeek()||1;if(e.hf&&!HF[w]){delete e.hf;ch=true}}if(!me){if(ch)saveGR();return}const set=f=>{if(!e[f]){e[f]=1;ch=true}};
  if(Object.keys(notes[me]||{}).some(z=>z.startsWith(k+"-")))set("bk");
  if(typeof BGMY!=="undefined"&&BGMY&&BGMY[k])set("bg");
  const t0=new Date();t0.setHours(0,0,0,0);if(typeof SMGT!=="undefined"&&(SMGT[me]||[]).some(x=>x&&x.at>=+t0))set("sm");
@@ -3432,6 +3432,14 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
  let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(nudge,120)}};
  if(D.readyState==="complete")setTimeout(nudge,300);else addEventListener("load",()=>setTimeout(nudge,300));D.addEventListener("visibilitychange",()=>{if(!D.hidden)setTimeout(nudge,300)})}
+/* phone Back button: previous page, or close the open pop up, instead of leaving the app */
+{let POP=false,IGN=0,QP=null,cv=D.body.dataset.view||"home";
+ try{history.replaceState({...(history.state||{}),v:cv},"")}catch(_){}
+ const ovOpen=()=>{const o=$("ov");return o&&!o.hidden};
+ const _sh=sheet;sheet=function(){const was=ovOpen();const r=_sh.apply(this,arguments);if(!was&&ovOpen()){try{history.pushState({v:D.body.dataset.view,sh:1},"")}catch(_){}}return r};
+ const _cs=closeSheet;closeSheet=function(){const was=ovOpen();_cs.apply(this,arguments);if(was&&!POP&&history.state&&history.state.sh){IGN++;history.back()}};
+ const _dp3=window.drawPages;window.drawPages=function(){if(_dp3)_dp3();const v=D.body.dataset.view;if(v&&v!==cv){cv=v;if(!POP){if(IGN)QP={v};else try{history.pushState({v},"")}catch(_){}}}};
+ addEventListener("popstate",e=>{if(IGN){IGN--;if(QP){try{history.pushState(QP,"")}catch(_){}QP=null}return}POP=true;try{if(ovOpen()){closeSheet();return}const v=(e.state&&e.state.v)||"home";if(v!==D.body.dataset.view&&window.setView){window.setView(v);scrollTo({top:0})}}finally{POP=false}})}
 draw();}
 
 }
