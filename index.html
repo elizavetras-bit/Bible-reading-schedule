@@ -470,6 +470,112 @@ body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--s
  .dsh .dbn button span{font-size:20px;line-height:1}.dsh .dbn .on{color:var(--wine)}
  .dsh .toast{bottom:84px}
 }
+/* v79 calendar page (layout only) */
+.dsh .dgo{display:none}
+.dsh[data-view=cal] .dhd .dgo{display:inline-flex;margin-right:4px}
+.dsh .dgo .gi{font-size:15px}
+.dsh #goToday,.dsh #dToday,.dsh .dall,.dsh[data-view=cal] .dkb,.dsh #ksl{display:none}
+.dsh .dch2,.dsh .dsib{display:none}
+.dsh[data-view=cal] .dsib{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 18px;background:var(--band);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));margin:0 0 18px}
+.dsh .dsib .dsl{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);font-size:18px}
+.dsh .dsib p{margin:0;flex:1;font-size:15px;line-height:1.45;color:var(--ink)}
+.dsh .dsib .s{display:none}
+.dsh .dsib button{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--wine);color:var(--bg);font:700 15px Figtree,sans-serif;padding:0 18px;min-height:46px;cursor:pointer}
+.dsh .dsib button .s{display:none}
+body.dsh.dsig .dsib{display:none!important}
+.dsh .dcal{margin-top:0}
+.dsh .dcal .dch{flex-wrap:wrap;gap:8px 16px}
+.dsh .dcal .dch .legend{margin:0 0 0 auto;padding:0;font-size:13px}
+.dsh .dcal>.legend{margin-top:12px}
+.dsh .dmc{padding:12px 12px 10px;display:flex;flex-direction:column;justify-content:flex-start}.dsh .dmc .dmt{width:100%}
+.dsh .dmg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;width:100%}
+.dsh .dmg b{font:600 10.5px Figtree,sans-serif;color:var(--mute);text-align:center;padding-bottom:2px}
+.dsh .dmg i{font:600 11px/1 Figtree,sans-serif;font-style:normal;height:22px;border-radius:5px;display:grid;place-items:center;color:var(--ink);background:var(--empty)}
+.dsh .dmg i.o{background:none}
+.dsh .dmg i.p{background:var(--rose)}
+.dsh .dmg i.f{background:light-dark(#3f6aa0,#9cc0ec);color:light-dark(#fff,#131722)}
+.dsh .dmg i.t{background:var(--card);box-shadow:inset 0 0 0 2px var(--gold);font-weight:800}
+.dsh .dmg i.t.f{background:light-dark(#3f6aa0,#9cc0ec);box-shadow:0 0 0 2px var(--gold)}
+.dsh[data-view=cal] .tabs{margin-top:20px}
+.dsh .mhead{margin:14px 0 12px;align-items:center}
+.dsh .dwt{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px;font:500 14px Figtree,sans-serif;cursor:pointer;min-height:52px;margin:0 0 14px}
+.dsh .dwt b{font-weight:700;font-size:15px}
+.dsh .dwt .dwv{flex:1;min-width:200px;color:var(--mute)}
+.dsh .dwt .dwq{color:var(--mute)}
+.dsh .dwt .dws{margin-left:auto;color:var(--wine);font-weight:700;white-space:nowrap}
+.dsh .dwt[aria-expanded=true]{border-bottom-left-radius:4px;border-bottom-right-radius:4px;margin-bottom:6px}
+.dsh #wk{display:none;margin:0 0 14px}
+.dsh.dwko #wk{display:block}
+.dsh .wq .btn:disabled{opacity:1;background:light-dark(#e6e9ef,#2b3142);color:light-dark(#4a5366,#b9c1d1);border-color:transparent}
+/* day cards */
+.dsh #days{display:grid;gap:14px;padding-bottom:20px}
+.dsh .day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0;grid-template-columns:4.2em minmax(0,1fr);gap:10px 16px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
+.dsh .day.today{background:var(--card);border:2px solid var(--gold);padding:15px 17px;margin:0}
+.dsh .day .dn{grid-row:1/span 3;padding-top:2px}
+.dsh .dn b{font-size:30px}
+.dsh .dn span{display:block;margin-top:4px}
+.dsh .dnp{display:none}
+.dsh .dtp{display:inline-block;font:700 11.5px Figtree,sans-serif;font-style:normal;color:light-dark(#9c2f5c,#f2a7c3);background:var(--band);border-radius:999px;padding:3px 9px;margin-top:8px}
+.dsh .day .scb{min-height:104px;border-radius:14px;padding-right:96px}
+.dsh .day .items{gap:8px}
+.dsh .tab{min-height:44px}
+.dsh #wk .wnav{min-height:44px;min-width:44px}.dsh #wk .hf,.dsh #wk .st,.dsh #wk .btn,.dsh #wk .stc{min-height:44px}.dsh #wk .wlk{display:inline-flex;align-items:center;min-height:44px}
+.dsh .day .it{border-radius:12px}
+.dsh .sca{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:2px;background:rgba(12,16,30,.38);border-radius:999px;padding:0 2px;z-index:1}
+.dsh .sca button{width:44px;height:44px;border:0;background:none;color:#fff;font:700 20px/1 Figtree,sans-serif;cursor:pointer;border-radius:999px;padding:0}
+.dsh .sca button:hover{background:rgba(255,255,255,.15)}
+.dsh .sca small{font:600 11px Figtree,sans-serif;color:#fff;min-width:24px;text-align:center}
+.dsh .scb:has(.sca) .sce{top:auto;bottom:8px;transform:none}
+.dsh .sce.scv svg{display:block;width:76px;height:57px}
+.dsh .dlk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+.dsh .dlk .dlki{font-size:13px;margin-right:2px}
+.dsh .dlk button{border:1px solid var(--line);background:var(--soft);color:var(--mute);border-radius:999px;font:600 12.5px Figtree,sans-serif;padding:0 12px;min-height:36px;cursor:pointer}
+.dsh .dlk button:hover{color:var(--wine);border-color:var(--wine)}
+.dsh .day>.dlk{grid-column:2}
+@media (max-width:767px){
+ .dsh[data-view=cal] .dch2{display:flex;align-items:center;gap:8px;order:7}
+ .dsh .dch2 h2{flex:1;font-size:24px;margin:0;min-width:0}
+ .dsh .dch2 button{flex:none;height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Figtree,sans-serif;padding:0 14px;cursor:pointer;display:grid;place-items:center}
+ .dsh .dch2 .dyb{padding:0;width:44px}
+ .dsh .dch2 .dyb[aria-expanded=true]{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+ .dsh[data-view=cal] .dsib{order:8;margin:0;padding:10px 12px;gap:10px;border-radius:16px}
+ .dsh .dsib .dsl{width:34px;height:34px;font-size:15px}
+ .dsh .dsib p{font-size:13.5px;line-height:1.35}
+ .dsh .dsib .l,.dsh .dsib button .l{display:none}.dsh .dsib .s,.dsh .dsib button .s{display:inline}
+ .dsh .dsib button{min-height:44px;font-size:14px;padding:0 16px}
+ .dsh[data-view=cal] .dcal{display:none}
+ .dsh.dyr[data-view=cal] .dcal{display:block;order:9}
+ .dsh .dcal .dch .legend{margin:0;width:100%}
+ .dsh .dmo,.dsh .dmo:not(.all){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dsh .dmo:not(.all) .dmc:not(.now){display:flex}
+ .dsh[data-view=cal] .tabs{margin-top:0}
+ .dsh .tabs .wrap{padding:0}
+ .dsh .tabrow{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:36px}
+ .dsh .tab{min-height:44px}
+ .dsh .mhead{margin:0 0 10px}.dsh .mhead h2{display:none}
+ .dsh .dwt{padding:10px 14px}.dsh .dwt .dwv,.dsh .dwt .dwq{display:none}
+ .dsh .day,.dsh .day.today{grid-template-columns:minmax(0,1fr);padding:14px;gap:10px}
+ .dsh .day.today{padding:13px}
+ .dsh .day .dn{grid-row:auto;display:flex;align-items:center;gap:8px;padding:0}
+ .dsh .day .dn b,.dsh .day .dn>span{display:none}
+ .dsh .dnp{display:block;font:700 18px Literata,Georgia,serif;font-style:normal;color:var(--ink)}
+ .dsh .day.done .dnp{color:var(--wine)}
+ .dsh .dtp{margin:0}
+ .dsh .day>.scn,.dsh .day>.items,.dsh .day>.rfl,.dsh .day>.bk,.dsh .day>.dlk,.dsh .bk{grid-column:1}
+ .dsh .day .scb{min-height:96px}
+ .dsh .day .items{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+ .dsh .day .it{border:0;border-radius:0;border-top:1px solid var(--line);min-height:56px;align-items:center}
+ .dsh .day .it:first-child{border-top:0}
+ .dsh .day .it .chk{flex:0 0 48px;align-self:stretch;align-items:center;padding:0}
+ .dsh .day .it .bx{margin-top:0}
+ .dsh .day .it .rd{flex-direction:row;align-items:center;gap:8px;padding:6px 6px 6px 0;min-width:0}
+ .dsh .day .it .rd>a{flex:1;min-width:0}
+ .dsh .day .it .rd>a span{word-break:normal;overflow-wrap:normal;hyphens:none}
+ .dsh .day .it .lk{flex:none;flex-wrap:nowrap;gap:0}
+ .dsh .day .it .lk a{min-height:44px;display:flex;align-items:center;padding:0 8px;margin:0;white-space:nowrap}
+ .dsh .day .it.na{padding:10px 10px 10px 0}.dsh .day .it.na .bx{margin-left:14px}
+ .dsh .dlk button{min-height:44px}
+}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1935,14 +2041,14 @@ drawOff();prefetchOff();setTimeout(autoMyBackup,3000);loadDbw();document.addEven
 /* v77 home layout: only moves existing elements and adds shortcuts; all old features, data and listeners stay */
 {const D=document,I=()=>L==="id";
 const DX={id:{home:"Beranda",cal:"Kalender",tree:"Pohonku",kebun:"Kebun Komsel",berkat:"Refleksi & Berkat",kuis:"Kuis & Pembelajaran",ach:"Pencapaian",set:"Pengaturan",more:"Lainnya",kebunS:"Kebun",
- prog:"Progress tahun 2027",dayOf:n=>"Hari ke-"+n+" dari 365",calT:"Kalender bacaan 2027",today:"Ke hari ini",allM:"Lihat semua bulan ›",hideM:"Sembunyikan bulan lain",qa:"Akses fitur utama",
- tdT:"Bacaan hari ini",goalT:"Tujuan 2027",goal1:"membaca seluruh Alkitab, 1.189 pasal dalam 365 hari.",goalS:"Yang mau dicapai tahun ini",goals:[["📖","Baca seluruh Alkitab","1.189 pasal dalam 365 hari","hari"],["📜","Hafal 104 ayat","2 ayat setiap minggu","ayat"],["🌳","Pohon berbuah penuh","Baca tiap hari sampai 365 hari","hari"],["❓","Ikut 52 kuis","1 kuis setiap minggu","kuis"]],kick:"Mulai di sini",of4:(n,t)=>n+" dari "+t+" selesai",full:"Buka kalender lengkap →",rew:"Hadiah",locked:"Terkunci",grow:"Bertumbuh lebih dalam",unl:"Terbuka setelah masuk",ofY:"dari 2027",daysC:"hari tuntas",streakC:"hari berturut-turut",readersC:"pembaca hari ini",of365:"dari 365 hari tuntas",disp:"Pilihan tampilan",scenes:"Latar",music:"Musik",wkN:(w,n,t)=>"Minggu "+w+" · "+n+" dari "+t,gd:{rn:["Renungan","Renungan singkat dari bacaan hari ini"],hafal:["Ayat hafalan","Minggu ini: "],doa:["Jurnal doa","Tulis doa dan berkat"],quiz:["Kuis mingguan","Uji bacaan minggu ini"]},rw:{badge:"Lencana",story:"Kartu story",cert:"Sertifikat",make:"Buat",open:"Buka"},open:"📖 Buka bacaan",read:"Baca ›",st:{f:"Tuntas",p:"Sebagian",n:"Belum"},pre:"Mulai 1 Januari 2027",wkT:"Ringkasan minggu ini",wkOf:(n,t)=>`dari ${t} hari tuntas`,detail:"Lihat detail ›",
+ prog:"Progress tahun 2027",dayOf:n=>"Hari ke-"+n+" dari 365",calT:"Sekilas 2027",today:"Ke hari ini",allM:"Lihat semua bulan ›",hideM:"Sembunyikan bulan lain",qa:"Akses fitur utama",
+ tdT:"Bacaan hari ini",goalT:"Tujuan 2027",goal1:"Membaca seluruh Alkitab dalam 365 hari — 1.189 pasal Perjanjian Lama dan Perjanjian Baru. Setiap hari juga membaca 5 pasal Mazmur dan 1 pasal Amsal, sehingga Mazmur dan Amsal selesai setiap bulan, 12 kali dalam setahun.",goalS:"Yang mau dicapai tahun ini",goals:[["📖","Baca seluruh Alkitab","1.189 pasal dalam 365 hari","hari"],["📜","Hafal 104 ayat","2 ayat setiap minggu","ayat"],["🌳","Pohon berbuah penuh","Baca tiap hari sampai 365 hari","hari"],["❓","Ikut 52 kuis","1 kuis setiap minggu","kuis"]],kick:"Mulai di sini",of4:(n,t)=>n+" dari "+t+" selesai",full:"Buka kalender lengkap →",rew:"Hadiah",locked:"Terkunci",grow:"Bertumbuh lebih dalam",unl:"Terbuka setelah masuk",ofY:"dari 2027",daysC:"hari tuntas",streakC:"hari berturut-turut",readersC:"pembaca hari ini",of365:"dari 365 hari tuntas",disp:"Pilihan tampilan",scenes:"Latar",music:"Musik",wkN:(w,n,t)=>"Minggu "+w+" · "+n+" dari "+t,gd:{rn:["Renungan","Renungan singkat dari bacaan hari ini"],hafal:["Ayat hafalan","Minggu ini: "],doa:["Jurnal doa","Tulis doa dan berkat"],quiz:["Kuis mingguan","Uji bacaan minggu ini"]},rw:{badge:"Lencana",story:"Kartu story",cert:"Sertifikat",make:"Buat",open:"Buka"},open:"📖 Buka bacaan",read:"Baca ›",st:{f:"Tuntas",p:"Sebagian",n:"Belum"},pre:"Mulai 1 Januari 2027",wkT:"Ringkasan minggu ini",wkOf:(n,t)=>`dari ${t} hari tuntas`,detail:"Lihat detail ›",
  g:["Selamat pagi","Selamat siang","Selamat sore","Selamat malam"],welcome:"Selamat datang",login:"Masuk",dark:"Gelap",light:"Terang",monthly:"Kalender bulanan",
  q:{tree:"Pohonku",kebun:"Kebun Komsel",doa:"Jurnal Doa",hafal:"Ayat Hafalan",rn:"Renungan",quiz:"Kuis Mingguan",ach:"Pencapaian Saya"},
  m:{sum:"Berkatku sebulan",wall:"Pokok doa teman",bg:"Doa bangsa",smg:"Semangat grup",tq:"Tanya pemimpin",bk:"Berkat hari ini",doa:"Jurnal doa",fav:"Ayat favorit",hafal:"Ayat hafalan minggu ini",quiz:"Kuis mingguan & urutkan peristiwa",setor:"Setor hafalan",rn:"Renungan hari ini",badge:"Lencana",story:"Kartu story",cert:"Sertifikat tamat",album:"Pohonku & album pertumbuhan"}},
 en:{home:"Home",cal:"Calendar",tree:"My tree",kebun:"Group garden",berkat:"Reflections & Blessings",kuis:"Quiz & Learning",ach:"Achievements",set:"Settings",more:"More",kebunS:"Garden",
- prog:"2027 progress",dayOf:n=>"Day "+n+" of 365",calT:"2027 reading calendar",today:"Go to today",allM:"Show all months ›",hideM:"Hide other months",qa:"Main features",
- tdT:"Today's reading",goalT:"2027 goal",goal1:"read the whole Bible, 1,189 chapters in 365 days.",goalS:"What we aim for this year",goals:[["📖","Read the whole Bible","1,189 chapters in 365 days","days"],["📜","Memorise 104 verses","2 verses every week","verses"],["🌳","Grow a fruitful tree","Read daily for 365 days","days"],["❓","Take 52 quizzes","1 quiz every week","quizzes"]],kick:"Start here",of4:(n,t)=>n+" of "+t+" done",full:"Open full calendar →",rew:"Rewards",locked:"Locked",grow:"Grow deeper",unl:"Unlocked after sign in",ofY:"of 2027",daysC:"days complete",streakC:"day streak",readersC:"readers today",of365:"of 365 days complete",disp:"Display options",scenes:"Scenes",music:"Music",wkN:(w,n,t)=>"Week "+w+" · "+n+" of "+t,gd:{rn:["Devotion","A short reflection on today's passage"],hafal:["Memory verse","This week: "],doa:["Prayer journal","Write prayers and blessings"],quiz:["Weekly quiz","Check what you read this week"]},rw:{badge:"Badges",story:"Story card",cert:"Certificate",make:"Create",open:"Open"},open:"📖 Open reading",read:"Read ›",st:{f:"Done",p:"Partly",n:"Not yet"},pre:"Starts January 1, 2027",wkT:"This week",wkOf:(n,t)=>`of ${t} days complete`,detail:"See details ›",
+ prog:"2027 progress",dayOf:n=>"Day "+n+" of 365",calT:"2027 at a glance",today:"Go to today",allM:"Show all months ›",hideM:"Hide other months",qa:"Main features",
+ tdT:"Today's reading",goalT:"2027 goal",goal1:"Read the whole Bible in 365 days — 1,189 chapters of the Old and New Testaments. Each day also read 5 chapters of Psalms and 1 chapter of Proverbs, so Psalms and Proverbs are finished every month, 12 times a year.",goalS:"What we aim for this year",goals:[["📖","Read the whole Bible","1,189 chapters in 365 days","days"],["📜","Memorise 104 verses","2 verses every week","verses"],["🌳","Grow a fruitful tree","Read daily for 365 days","days"],["❓","Take 52 quizzes","1 quiz every week","quizzes"]],kick:"Start here",of4:(n,t)=>n+" of "+t+" done",full:"Open full calendar →",rew:"Rewards",locked:"Locked",grow:"Grow deeper",unl:"Unlocked after sign in",ofY:"of 2027",daysC:"days complete",streakC:"day streak",readersC:"readers today",of365:"of 365 days complete",disp:"Display options",scenes:"Scenes",music:"Music",wkN:(w,n,t)=>"Week "+w+" · "+n+" of "+t,gd:{rn:["Devotion","A short reflection on today's passage"],hafal:["Memory verse","This week: "],doa:["Prayer journal","Write prayers and blessings"],quiz:["Weekly quiz","Check what you read this week"]},rw:{badge:"Badges",story:"Story card",cert:"Certificate",make:"Create",open:"Open"},open:"📖 Open reading",read:"Read ›",st:{f:"Done",p:"Partly",n:"Not yet"},pre:"Starts January 1, 2027",wkT:"This week",wkOf:(n,t)=>`of ${t} days complete`,detail:"See details ›",
  g:["Good morning","Good afternoon","Good afternoon","Good evening"],welcome:"Welcome",login:"Sign in",dark:"Dark",light:"Light",monthly:"Monthly calendar",
  q:{tree:"My tree",kebun:"Group garden",doa:"Prayer journal",hafal:"Memory verse",rn:"Devotion",quiz:"Weekly quiz",ach:"My achievements"},
  m:{sum:"My blessings this month",wall:"Friends' prayers",bg:"Pray for the nation",smg:"Encouragement",tq:"Ask a leader",bk:"Today's blessings",doa:"Prayer journal",fav:"Favourite verses",hafal:"This week's memory verses",quiz:"Weekly quiz & order the events",setor:"Recite memory verse",rn:"Today's devotion",badge:"Badges",story:"Story cards",cert:"Completion certificate",album:"My tree & growth album"}}};
@@ -1955,25 +2061,25 @@ const goEl=(el,blk)=>{if(el){el.scrollIntoView({behavior:"smooth",block:blk||"st
 const ks=k=>{const b=D.querySelector(`#ksl [data-ks="${k}"]`);if(b)b.click();else if(!me)askLogin()};
 const clk=id=>{const b=$(id);if(b)b.click();else if(!me)askLogin()};
 const wNow=()=>curWeek()||1;
-const goWeek=sel=>{setView("cal");wkSel=wNow();drawWeek();goEl(D.querySelector("#wk "+(sel||".wv"))||$("wk"),"center")};
+const goWeek=sel=>{setView("cal");wkSel=wNow();drawWeek();if(window.dWkOpen)dWkOpen(true);goEl(D.querySelector("#wk "+(sel||".wv"))||$("wk"),"center")};
 const goDay=(m,d,sel)=>{show(m,d);setTimeout(()=>{const c=$("d"+key(m,d));let e=c&&[...c.querySelectorAll(sel)].find(x=>!x.closest("[hidden]"));goEl(e||c,"center")},120)};
 const ACT={
  home:()=>{setView("home");scrollTo({top:0,behavior:"smooth"})},
  cal:()=>{setView("cal");scrollTo({top:0,behavior:"smooth"})},
- full:()=>{setView("cal");setTimeout(()=>goEl($("dCal")),30)},
+ full:()=>{setView("cal");setTimeout(()=>goEl(innerWidth<768&&$("dCh2")?$("dCh2"):$("dCal")),30)},
  tree:()=>openTree(),kebun:()=>openKebun(),
  set:()=>clk("setBtn"),
  sum:()=>openSummary(inYear?tM:cur),wall:()=>ks("wall"),bg:()=>ks("bg"),smg:()=>ks("smg"),tq:()=>ks("tq"),
  bk:()=>{const[m,d]=tday();goDay(m,d,".bk")},doa:()=>openDoa(),fav:()=>openFav(),
  hafal:()=>goWeek(".wv"),quiz:()=>{if(!me){askLogin();return}const w=wNow();if(quizOpen(w))openQuiz(w);else goWeek(".wq")},setor:()=>openSetor(wNow()),
- rn:()=>{const[m,d]=tday();goDay(m,d,".rnb,.rnl,.rnlog")},
+ rn:()=>{const[m,d]=tday();goDay(m,d,".rnb,.rnl,.rnlog,.dlk")},
  badge:()=>clk("openBadges"),story:()=>clk("openStory"),cert:()=>clk("openCert"),album:()=>openTree(),ach:()=>clk("openBadges"),
  berkat:()=>menu("berkat",["bk","sum","wall","bg","smg","tq"]),
  kuis:()=>menu("kuis",["hafal","quiz","setor","rn","fav","doa"]),
  achM:()=>menu("ach",["badge","story","cert","album"]),
  more:()=>menu("more",["berkat","kuis","achM","set"])};
 const MI={bk:"💗",sum:"📖",wall:"🙏",bg:"🇮🇩",smg:"🤝",tq:"📮",doa:"🙏",fav:"⭐",hafal:"📜",quiz:"❓",setor:"🎥",rn:"💭",badge:"🏅",story:"📸",cert:"📜",album:"🌳",berkat:"💗",kuis:"🧠",achM:"🏅",set:"⚙️"};
-function menu(t,ks2){const x=X2();sheet(`<h2 style="margin:0 0 4px">${MI[t==="ach"?"achM":t]||"☰"} ${esc(x[t]||x.more)}</h2><div class="dmnu">${ks2.map(k=>`<button data-dm="${k}"><span>${MI[k]}</span>${esc(x.m[k]||x[k==="achM"?"ach":k])}</button>`).join("")}</div>`);
+function menu(t,ks2){const x=X2();sheet(`<h2 style="margin:0 0 4px">${MI[t==="ach"?"achM":t]||"☰"} ${esc(x[t]||x.more)}</h2><div class="dmnu">${ks2.map(k=>`<button data-dm="${k}"><span>${MI[k]}</span>${esc(x.m[k]||x[k==="achM"?"ach":k])}${(()=>{const q=D.querySelector(`#ksl [data-ks="${k}"] .ksn`);return q?` <span class="ksn">${esc(q.textContent)}</span>`:""})()}</button>`).join("")}</div>`);
  D.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const k=b.dataset.dm;closeSheet();ACT[k]()})}
 const NAV=[["home","🏠"],["cal","📅"],["tree","🌳"],["kebun","🏡"],["berkat","💗"],["kuis","🧠"],["achM","🏅"],["set","⚙️"]];
 const BN=[["home","🏠"],["cal","📅"],["tree","🌳"],["kebun","🏡"],["more","☰"]];
@@ -2075,13 +2181,73 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  $("dGg").innerHTML=GD.map(([k,e])=>`<button class="dg" data-da="${k}"><span class="gi" aria-hidden="true">${e}</span><b>${esc(x.gd[k][0])}</b><small>${esc(x.gd[k][1]+(k==="hafal"?vlb:""))}</small></button>`).join("");
  /* calendar page */
  $("dCalT").textContent=x.calT;$("dToday").textContent="📍 "+$("goToday").textContent;$("dAll").textContent=$("dMo").classList.contains("all")?x.hideM:x.allM;
- const nowM=inYear?tM:0;
- $("dMo").innerHTML=MON.map((nn,m)=>{let f=0,dots="";S[m].forEach((_,i)=>{const s=status(m,i+1);if(s==="f")f++;dots+=`<i class="${s}${m===tM&&i+1===tD?" t":""}"></i>`});const len=S[m].length;
-  return`<button class="dmc${m===nowM?" now":""}" data-dmo="${m}"><div class="dmt">${esc(nn)}<span>${f}/${len}</span></div><div class="dmd">${dots}</div><div class="dbr"><i style="width:${(f/len*100).toFixed(1)}%"></i></div></button>`}).join("");
  $("dKbT").textContent=x.monthly;
+ if(window.drawCal)drawCal();
 }
 const _r=render;render=function(){_r();drawDash()};
 drawDash();}
+/* v79 calendar page: layout only. Same data, same listeners; only moves and restyles existing blocks. */
+{const D=document,I=()=>L==="id";
+const CX={id:{sib:"Masuk sekali untuk membuka renungan, “Tahukah kamu”, ayat favorit, jurnal doa, dan berkat di setiap hari.",sibS:"Masuk untuk membuka renungan, jurnal doa & berkat",sibB:"Masuk dengan Google",sibBS:"Masuk",wk:"Minggu",mv:"Ayat hafalan",mvS:"Ayat hafalan & kuis",qOpen:"Kuis mingguan sudah terbuka",qLock:n=>"Kuis mingguan terbuka setelah "+n+"/"+n+" hari",show:"Buka",hide:"Tutup",lk:["Renungan","Tahukah kamu","Jurnal doa","Berkat"],lkA:"terkunci, masuk untuk membuka",today:"Hari ini",year:"Lihat setahun",prev:"Gambar bab sebelumnya",next:"Gambar bab berikutnya",wd:["S","S","R","K","J","S","M"],of:(f,n)=>f+" dari "+n+" hari tuntas"},
+ en:{sib:"Sign in once to unlock devotions, “Did you know”, favourite verses, prayer journal and blessings for every day.",sibS:"Sign in to unlock devotions, prayer journal & blessings",sibB:"Sign in with Google",sibBS:"Sign in",wk:"Week",mv:"Memory verses",mvS:"Memory verses & quiz",qOpen:"Weekly quiz is open",qLock:n=>"Weekly quiz opens after "+n+"/"+n+" days",show:"Show",hide:"Hide",lk:["Devotion","Did you know","Prayer journal","Blessings"],lkA:"locked, sign in to open",today:"Today",year:"Year view",prev:"Previous chapter picture",next:"Next chapter picture",wd:["M","T","W","T","F","S","S"],of:(f,n)=>f+" of "+n+" days complete"}};
+const C=()=>CX[I()?"id":"en"];
+const mdOf=y=>{let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}return[m,d]};
+const GSVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M17.6 12.2c0-.4 0-.8-.1-1.2H12v2.3h3.2a2.7 2.7 0 0 1-1.2 1.8v1.5h1.9c1.1-1 1.7-2.5 1.7-4.4z" fill="#4285F4"/><path d="M12 18c1.6 0 2.9-.5 3.9-1.4L14 15.1c-.5.4-1.2.6-2 .6-1.5 0-2.8-1-3.3-2.4H6.8v1.5A6 6 0 0 0 12 18z" fill="#34A853"/><path d="M8.7 13.3a3.6 3.6 0 0 1 0-2.6V9.2H6.8a6 6 0 0 0 0 5.6z" fill="#FBBC05"/><path d="M12 8.4c.9 0 1.6.3 2.2.9l1.7-1.7A6 6 0 0 0 6.8 9.2l1.9 1.5c.5-1.4 1.8-2.3 3.3-2.3z" fill="#EA4335"/></svg>';
+const YSVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+/* clearer pictures for two chapters (wooden ark, tree with fruit) */
+const SCI={"KEJ|6":'<svg viewBox="0 0 64 48"><path d="M0 41q8-4 16 0t16 0 16 0 16 0v7H0z" fill="#6fb2e0"/><path d="M3 25h58l-7 15H10z" fill="#8a5a3c"/><path d="M5 29.5h54M7.5 34.5h49" stroke="#5e3b26" stroke-width="1.6"/><path d="M17 37v-11M29 39v-13M41 39v-13M51 36v-10" stroke="#5e3b26" stroke-width="1" opacity=".55"/><rect x="17" y="13" width="30" height="12" fill="#b07c55"/><path d="M17 17.5h30M17 21.5h30" stroke="#8a5a3c" stroke-width="1"/><path d="M13 14 32 4l19 10z" fill="#6b4329"/><rect x="29" y="16" width="6" height="7" rx="1" fill="#3d2616"/></svg>',
+ "KEJ|3":'<svg viewBox="0 0 64 48"><rect x="29" y="25" width="6" height="22" rx="2" fill="#7a4e33"/><path d="M29 34q-6-2-9-7M35 32q5-1 8-5" stroke="#7a4e33" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="17" r="14" fill="#3f8f4e"/><circle cx="20" cy="20" r="9" fill="#4fa35d"/><circle cx="44" cy="20" r="9" fill="#4fa35d"/><circle cx="32" cy="8" r="8" fill="#56ad64"/><circle cx="21" cy="21" r="3.2" fill="#d9342b"/><circle cx="37" cy="9" r="3.2" fill="#d9342b"/><circle cx="44" cy="23" r="3.2" fill="#d9342b"/><circle cx="29" cy="15" r="3" fill="#d9342b"/><path d="M38 46q-6-3 0-6t1-6q-3-2 1-3" stroke="#9bc53d" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="40.5" cy="31" r="1.6" fill="#9bc53d"/></svg>'};
+/* skeleton */
+const hd=$("dHd"),mn=$("dMn"),cal=$("dCal"),main=D.querySelector("main"),wk=$("wk");
+const go=D.createElement("button");go.className="dpl dgo";go.id="dGo";$("dGrp").before(go);
+go.onclick=()=>$("goToday").click();
+cal.insertAdjacentHTML("beforebegin",`<div class="dch2" id="dCh2"><h2 id="dChT"></h2><button id="dChTd"></button><button class="dyb" id="dChY" aria-expanded="false" aria-controls="dCal">${YSVG}</button></div><div class="dsib" id="dSib"><span class="dsl" aria-hidden="true">🔒</span><p><span class="l" id="dSibL"></span><span class="s" id="dSibS"></span></p><button data-login>${GSVG}<span class="l" id="dSibB"></span><span class="s" id="dSibBS"></span></button></div>`);
+$("dChTd").onclick=()=>{D.body.classList.remove("dyr");$("goToday").click()};
+$("dChY").onclick=()=>{const o=D.body.classList.toggle("dyr");$("dChY").setAttribute("aria-expanded",o);if(o)$("dCal").scrollIntoView({block:"start",behavior:"smooth"})};
+cal.querySelector(".dch").appendChild(cal.querySelector(".legend"));
+const mh=D.querySelector(".mhead");main.insertBefore(mh,wk);
+const wt=D.createElement("button");wt.className="dwt";wt.id="dWt";wt.setAttribute("aria-controls","wk");main.insertBefore(wt,wk);
+window.dWkOpen=o=>{D.body.classList.toggle("dwko",!!o);drawWt()};
+wt.onclick=()=>dWkOpen(!D.body.classList.contains("dwko"));
+D.addEventListener("click",e=>{const mc=e.target.closest("[data-dmo]");if(mc&&D.body.classList.contains("dyr")){D.body.classList.remove("dyr");$("dChY").setAttribute("aria-expanded","false")}},true);
+function wLabel(i){const d=WK[i],ref=L==="en"&&d[1]?d[1]:d[0];let l=L==="id"&&VLBL_ID[i]?VLBL_ID[i]:ref.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")l=l.replace(/^Psalms /,"Psalm ");return l}
+function drawWt(){const x=C(),w=wkSel,o=D.body.classList.contains("dwko");
+ const a=(w-1)*7+1,b=w===52?365:w*7,[m1,d1]=mdOf(a),[m2,d2]=mdOf(b),[,len]=weekRead(w);
+ const rg=m1===m2?`${d1}–${d2} ${MS[m1]}`:`${d1} ${MS[m1]} – ${d2} ${MS[m2]}`;
+ wt.setAttribute("aria-expanded",o);
+ wt.innerHTML=`<b>${esc(x.wk)} ${w} · ${esc(rg)}</b><span class="dwv">${esc(x.mv)}: ${esc(wLabel((w-1)*2))} · ${esc(wLabel((w-1)*2+1))}</span><span class="dwq">${esc(quizOpen(w)?x.qOpen:x.qLock(len))}</span><span class="dws">${esc(o?x.hide:x.show)} ${o?"▴":"▾"}</span>`}
+/* glance: mini calendars, Monday first */
+window.drawCal=function(){const x=C();
+ go.innerHTML=`<span class="gi" aria-hidden="true">📍</span>${esc(T.goToday)}`;
+ $("dChT").textContent=$("mTitle").textContent;$("dChTd").textContent=x.today;$("dChY").setAttribute("aria-label",x.year);
+ $("dSibL").textContent=x.sib;$("dSibS").textContent=x.sibS;$("dSibB").textContent=x.sibB;$("dSibBS").textContent=x.sibBS;
+ D.body.classList.toggle("dsig",!!me);
+ const nowM=inYear?tM:0;
+ $("dMo").innerHTML=MON.map((nn,m)=>{let f=0,c="";const off=(new Date(2027,m,1).getDay()+6)%7,len=S[m].length;
+  for(let i=0;i<off;i++)c+='<i class="o"></i>';
+  for(let d=1;d<=len;d++){const s=status(m,d);if(s==="f")f++;c+=`<i class="${s}${m===tM&&d===tD?" t":""}">${d}</i>`}
+  return`<button class="dmc${m===nowM?" now":""}" data-dmo="${m}" aria-label="${esc(nn+": "+x.of(f,len))}"><div class="dmt">${esc(nn)}<span>${f}/${len}</span></div><div class="dmg" aria-hidden="true">${x.wd.map(k=>`<b>${k}</b>`).join("")}${c}</div></button>`}).join("");
+ drawWt()};
+/* day cards: phone title "Fri, 1 Jan" and Today pill */
+const _dd=drawDays;drawDays=function(){_dd();const x=C();
+ D.querySelectorAll("#days .day").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2),dn=el.querySelector(".dn");if(!dn||dn.querySelector(".dnp"))return;
+  const dt=new Date(2027,m,d),lc=I()?"id-ID":"en-GB",t=dt.toLocaleDateString(lc,{weekday:"short"})+", "+d+" "+dt.toLocaleDateString(lc,{month:"short"});
+  dn.insertAdjacentHTML("beforeend",`<em class="dnp">${esc(t)}</em>${m===tM&&d===tD?`<i class="dtp">${esc(x.today)}</i>`:""}`)});
+ if($("dChT"))$("dChT").textContent=$("mTitle").textContent};
+const _dw=drawWeek;drawWeek=function(){_dw();drawWt()};
+/* locked labels instead of per-day sign-in boxes */
+const lockRow=()=>{const x=C();return`<div class="dlk"><span class="dlki" aria-hidden="true">🔒</span>${x.lk.map(t=>`<button data-login aria-label="${esc(t+", "+x.lkA)}">${esc(t)}</button>`).join("")}</div>`};
+const _rf=rflHtml;rflHtml=function(m,d){return me?_rf(m,d):lockRow()};
+const _bk=bkHtml;bkHtml=function(m,d){return me?_bk(m,d):""};
+/* banner: arrows instead of the chapter chip row */
+const _sc=scnHtml;scnHtml=function(m,d){let h=_sc(m,d);if(!h)return h;const x=C(),id=key(m,d);
+ const ch=dayChapters(m,d).filter(([b,c])=>CR.b[b]&&CR.b[b][c-1]),n=ch.length;let sel=scnSel[id];if(sel==null){sel=ch.findIndex(z=>z[2]==="pl");if(sel<0)sel=0}if(sel>=n)sel=0;
+ const ci=h.indexOf('<div class="scc"');if(ci>=0)h=h.slice(0,ci);
+ const ic=SCI[ch[sel][0]+"|"+ch[sel][1]];if(ic)h=h.replace(/<span class="sce" aria-hidden="true">[^<]*<\/span>/,`<span class="sce scv" aria-hidden="true">${ic}</span>`);
+ if(n>1)h=h.replace(/<\/div>$/,`<div class="sca"><button data-scn="${id}|${(sel-1+n)%n}" data-dir="p" aria-label="${esc(x.prev)}">‹</button><small>${sel+1}/${n}</small><button data-scn="${id}|${(sel+1)%n}" data-dir="n" aria-label="${esc(x.next)}">›</button></div></div>`);
+ return h};
+D.addEventListener("click",e=>{const a=e.target.closest(".sca [data-dir]");if(!a||!me)return;const id=a.dataset.scn.split("|")[0],dr=a.dataset.dir;setTimeout(()=>{const b=D.querySelector(`#s${id} .sca [data-dir="${dr}"]`);if(b)b.focus()},0)});
+render()}
 }
 </script>
 
