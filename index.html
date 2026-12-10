@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Baca Alkitab 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -1008,6 +1008,8 @@ body.dsh.dsig .dsib{display:none!important}
 
 /* perf: day cards off screen are not drawn until you scroll near them (same content, much less work on phones) */
 .day:not(.today){content-visibility:auto;contain-intrinsic-size:auto 560px}
+#vvP{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+.ov .sh{max-height:min(92vh,calc(100% - 8px))}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -3444,7 +3446,18 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  for(const k in GR)for(const f in GR[k])if(!(c[k]&&c[k][f]))up=true;
  if(up)saveGR();else if(ch){GR=cleanGR(GR);lsSet("alkitabGrow",GR)}if(ch)setTimeout(draw,0)};
 /* bottom menu on phones: some Android installed apps only paint it after a scroll */
-{let vvb="";const fix=()=>{const vv=window.visualViewport;let b=0;if(vv)b=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));const nv=(b>0&&b<120?b:0)+"px";/* perf: only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}};
+/* v100: on some Android phones the area used for fixed items (bottom menu, pop ups) is taller than the screen,
+   so the bottom menu and the pop up panel sat below the screen. Measure that area with an invisible probe and
+   pin the menu and the pop up to the part of the page you can actually see. */
+{let vvb="";const pr=D.createElement("div");pr.id="vvP";pr.setAttribute("aria-hidden","true");D.body.appendChild(pr);
+ const typing=()=>{const a=D.activeElement;return!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+ const fitOv=()=>{const o=$("ov"),vv=window.visualViewport;if(!o)return;if(o.hidden||!vv||vv.scale>1.05){if(o.style.top)o.style.cssText="";return}
+  const r=pr.getBoundingClientRect(),t=Math.round(vv.offsetTop-r.top),h=Math.round(vv.height);
+  if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
+  o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
+ const fix=()=>{const vv=window.visualViewport;let b=0;if(vv&&vv.scale<=1.05){const r=pr.getBoundingClientRect();b=Math.max(0,Math.round(r.bottom-vv.offsetTop-vv.height));if(typing()&&b<600)b=0}
+  const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}fitOv()};
+ const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  if(window.visualViewport){visualViewport.addEventListener("resize",fix);visualViewport.addEventListener("scroll",fix)}addEventListener("resize",fix);
  const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
  let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(nudge,120)}};
