@@ -3400,12 +3400,11 @@ D.addEventListener("click",ev=>{const b=ev.target.closest("[data-gd]");if(b){con
   if(a==="rn"){mark("rn");window.goSec("kuis","pDev")}
   else if(a==="bk")openBless();
   else if(a==="bg")window.goSec("pray","pNat");
-  else if(a==="hf"){mark("hf");window.goSec("kuis","pVer")}
+  else if(a==="hf")window.goSec("kuis","pVer");
   else if(a==="sm")openSemangat();
   return}
- if(me&&ev.target.closest("[data-hafal],[data-setor]")){mark("hf");setTimeout(draw,0)}});
-/* the devotion page counts as reading it */
-const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();try{const[m,d]=gDay(),k=key(m,d);if(me&&D.body.dataset.view==="kuis"&&status(m,d)==="f"&&D.querySelector("#pDev .pdv")&&!(GR[k]&&GR[k].rn)){gE(k).rn=1;saveGR()}draw()}catch(e){console.error(e)}};
+ const hb=me&&ev.target.closest("[data-hafal]");if(hb){const w=hb.dataset.hafal;setTimeout(()=>{if(+w!==(curWeek()||1))return;const[m,d]=gDay(),k=key(m,d),e=gE(k);if(HF[w])e.hf=1;else delete e.hf;saveGR();draw()},0)}});
+const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();try{draw()}catch(e){console.error(e)}};
 const _os=openSemangat;openSemangat=function(){_os.apply(this,arguments);draw()};
 /* first 4/4 of a day celebrates once; checking again later is quiet */
 let SUP=false;
