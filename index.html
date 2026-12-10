@@ -269,6 +269,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .sgb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}.sgt b{font:700 24px Literata,Georgia,serif;color:var(--wine)}.sgt span{color:var(--mute);font-size:13.5px}
 .sgbar{height:9px;border-radius:6px;background:var(--empty);overflow:hidden;margin:6px 0}.sgbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--wine))}.sgb small{color:var(--mute);font-size:13px}
 .sgm{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.sgp{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);font:600 11px Figtree,sans-serif;cursor:pointer;width:52px}
+.dbt{display:inline-block;background:var(--band);color:var(--gold);font-weight:700;font-size:12px;border-radius:999px;padding:3px 9px;margin-bottom:6px}.dbe{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:14px}.dbe:first-of-type{border:0;margin:0;padding:0}.dbe p{margin:2px 0 4px;font-size:14px!important}.dbe ul{margin:0 0 4px;padding-left:18px}.dbs{font-size:11.5px;color:var(--mute);margin:6px 0 0}
 .sgh{display:grid;gap:2px;border:2px solid var(--rose);background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0}.sgh b{font:700 18px Literata,Georgia,serif;color:var(--wine)}.sgh span{font-size:14px;color:var(--ink)}
 .sgi{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.sgi p{margin:2px 0 0}.sgi small{color:var(--mute)}
 .dkq{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;margin:6px 0;font-size:14.5px;line-height:1.45}.dkq a{font-size:13px;color:var(--wine);white-space:nowrap}
@@ -279,7 +280,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .stg{border-bottom:1px solid var(--line);padding:4px 0 10px}.stg .chips{margin-top:4px}.stg .row2{margin-top:8px}.stg .row2 input[type=time]{flex:0 1 120px;min-width:0;font:15px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
 .stg a.btn{text-decoration:none;display:inline-flex;align-items:center}.stg label.btn{display:inline-flex;align-items:center}
 .bkr{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:4px 0;color:var(--ink)}
-body.nolog [data-ks]::after{content:" 🔒";font-size:11px}
+body.nolog [data-ks]::after,body.nolog #setBtn::after{content:" 🔒";font-size:11px}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1482,7 +1483,7 @@ function openName(){if(!me)return;const id=L==="id",cur=nick[me]||names[me]||"";
       if($("myNm"))$("myNm").textContent=v;closeSheet();render();toastMsg(id?"Nama disimpan":"Name saved")}
     catch(e){b.disabled=false;b.textContent=id?"Simpan":"Save";er.textContent=T.fail;er.hidden=false}}}
 function gateHtml(){return`<div class="gbx"><div style="font-size:44px">📖</div><h2 id="gH">${T.gateH}</h2><p>${T.gateP}</p><div><button class="gbtn" data-login><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M17.6 12.2c0-.4 0-.8-.1-1.2H12v2.3h3.2a2.7 2.7 0 0 1-1.2 1.8v1.5h1.9c1.1-1 1.7-2.5 1.7-4.4z" fill="#4285F4"/><path d="M12 18c1.6 0 2.9-.5 3.9-1.4L14 15.1c-.5.4-1.2.6-2 .6-1.5 0-2.8-1-3.3-2.4H6.8v1.5A6 6 0 0 0 12 18z" fill="#34A853"/><path d="M8.7 13.3a3.6 3.6 0 0 1 0-2.6V9.2H6.8a6 6 0 0 0 0 5.6z" fill="#FBBC05"/><path d="M12 8.4c.9 0 1.6.3 2.2.9l1.7-1.7A6 6 0 0 0 6.8 9.2l1.9 1.5c.5-1.4 1.8-2.3 3.3-2.3z" fill="#EA4335"/></svg>${T.login}</button></div><p class="gmsg" id="gMsg"></p><p class="gn">${T.gateN}</p></div>`}
-const LOCKSEL="[data-ks],#tree,.abtn,[data-hafal],[data-setor],[data-quiz],[data-scn],.rfc,[data-kebun],[data-kbdoa],[data-kbbuah],[data-favday],[data-tool],[data-nubuat],[data-kitab],[data-wk],.wlk";
+const LOCKSEL="#setBtn,[data-ks],#tree,.abtn,[data-hafal],[data-setor],[data-quiz],[data-scn],.rfc,[data-kebun],[data-kbdoa],[data-kbbuah],[data-favday],[data-tool],[data-nubuat],[data-kitab],[data-wk],.wlk";
 function askLogin(){sheet(gateHtml())}
 function lockHit(e){if(me)return;const t=e.target.closest&&e.target.closest(LOCKSEL);if(!t||t.closest(".sh,.ov"))return;e.preventDefault();e.stopImmediatePropagation();askLogin()}
 document.addEventListener("click",lockHit,true);
@@ -1681,14 +1682,25 @@ function bgFor(m,d){const dt=new Date(2027,m,d),wd=dt.getDay(),t=BGS[wd],v=Math.
 function cleanBg(x){const o={};if(x&&typeof x==="object")for(const k in x)if(/^\d{4}$/.test(k))o[k]=1;return o}
 function bgCount(k){let n=0;for(const u in BGA)if(u!==me&&BGA[u][k])n++;return n}
 function openBangsa(md){if(!me){askLogin();return}const I=I2();const[m,d]=md||bgDay(),k=key(m,d),b=bgFor(m,d),on=!!BGMY[k],n=bgCount(k);
-  sheet(`<h3>${I?"🇮🇩 Doa untuk bangsa":"🌍 Pray for the nation"}</h3><p class="shs">${WD[b.wd]} ${d} ${MS[m]} · ${esc(I?b.ttl[0]:b.ttl[1])}</p>
+  const wk=dbwNow();sheet(`<h3>${I?"🇮🇩 Doa untuk bangsa":"🌍 Pray for the nation"}</h3>${wk?dbwHtml(wk)+`<h4>${I?"Tema hari ini":"Today's theme"}</h4>`:""}<p class="shs">${WD[b.wd]} ${d} ${MS[m]} · ${esc(I?b.ttl[0]:b.ttl[1])}</p>
   <div class="bgc"><p>${esc(I?b.x[0]:b.x[1])}</p><p class="shs">📖 ${refLink(b.ref)}</p><div class="shb"><button class="btn ${on?"":"pri"}" id="bgOk" aria-pressed="${on}">🙏 ${on?(I?"Sudah kudoakan ✓":"Prayed ✓"):(I?"Sudah kudoakan":"I prayed")}</button><button class="btn" id="bgSh">📤 ${I?"Bagikan":"Share"}</button></div>${n?`<p class="shs" style="margin-top:6px">🙏 ${I?n+" teman ikut mendoakan hari ini":n+(n>1?" friends":" friend")+" prayed today"}</p>`:""}</div>
   <h4>${I?"Tema tiap hari":"Daily themes"}</h4><div class="bgw">${[1,2,3,4,5,6,0].map(i=>`<span class="${i===b.wd?"on":""}">${WD[i].slice(0,3)} · ${esc(I?BGS[i][1][0]:BGS[i][1][1])}</span>`).join("")}</div>`);
-  $("bgOk").onclick=()=>{if(BGMY[k])delete BGMY[k];else BGMY[k]=1;const ks=Object.keys(BGMY).sort().slice(-14),o={};ks.forEach(z=>o[z]=1);BGMY=o;lsSet("alkitabBangsa",BGMY);BGA[me]=BGMY;if(db)db.doc("berkat/"+me).set({bangsa:BGMY},{merge:true}).catch(()=>{});openBangsa([m,d])};
+  if(wk)dbwBind(wk,md);$("bgOk").onclick=()=>{if(BGMY[k])delete BGMY[k];else BGMY[k]=1;const ks=Object.keys(BGMY).sort().slice(-14),o={};ks.forEach(z=>o[z]=1);BGMY=o;lsSet("alkitabBangsa",BGMY);BGA[me]=BGMY;if(db)db.doc("berkat/"+me).set({bangsa:BGMY},{merge:true}).catch(()=>{});openBangsa([m,d])};
   $("bgSh").onclick=async()=>{const t=(I?"🙏 Doa untuk bangsa · ":"🙏 Pray for the nation · ")+d+" "+MS[m]+"\n"+(I?b.x[0]:b.x[1])+"\n("+refLbl(b.ref)+")\n\n"+APPURL;if(navigator.share){try{await navigator.share({text:t})}catch(_){}}else{try{await navigator.clipboard.writeText(t);toastMsg(SX[L].copied)}catch(_){}}}}
+
+/* --- 12b. Doa akhir pekan: doa-mingguan.json {weeks:[{id,from,to,label,ev:[{e,t,d,p[]}],ref,vt,src}]}, diambil tiap app dibuka --- */
+let DBW=null,DBWMY=lsGet("alkitabBangsaW",{}),BGWA={};
+const ymd=()=>{const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())};
+function loadDbw(){if(!navigator.onLine&&DBW)return;fetch("doa-mingguan.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.weeks)){DBW=j.weeks;drawKomsel()}}).catch(()=>{})}
+function dbwNow(){if(!DBW)return null;const t=ymd();return DBW.find(w=>w&&w.from<=t&&t<=w.to)||null}
+function dbwCount(id){let n=0;for(const u in BGWA)if(u!==me&&BGWA[u][id])n++;return n}
+function dbwHtml(w){const I=I2(),on=!!DBWMY[w.id],n=dbwCount(w.id);return`<div class="bgc dbw"><span class="dbt">🗓 ${I?"Doa akhir pekan · ":"Weekend prayer · "}${esc(w.label||"")}</span>${(w.ev||[]).map(e=>`<div class="dbe"><b>${esc(e.e||"")} ${esc(e.t||"")}</b><p>${esc(e.d||"")}</p><ul>${(e.p||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}${w.ref?`<p class="shs">📖 ${refLink(w.ref)}${w.vt?": "+esc(w.vt):""}</p>`:""}<div class="shb"><button class="btn ${on?"":"pri"}" id="dbwOk">🙏 ${on?(I?"Sudah kudoakan ✓":"Prayed ✓"):(I?"Sudah kudoakan":"I prayed")}</button><button class="btn" id="dbwSh">📤 ${I?"Bagikan":"Share"}</button></div>${n?`<p class="shs" style="margin-top:6px">🙏 ${I?n+" teman ikut mendoakan":n+" friends prayed"}</p>`:""}${w.src?`<p class="dbs">${I?"Sumber":"Source"}: ${esc(w.src)}</p>`:""}</div>`}
+function dbwBind(w,md){$("dbwOk").onclick=()=>{if(DBWMY[w.id])delete DBWMY[w.id];else DBWMY[w.id]=1;const ks=Object.keys(DBWMY).sort().slice(-8),o={};ks.forEach(z=>o[z]=1);DBWMY=o;lsSet("alkitabBangsaW",o);BGWA[me]=o;if(db)db.doc("berkat/"+me).set({bangsaW:o},{merge:true}).catch(()=>{});openBangsa(md);drawKomsel()};
+  $("dbwSh").onclick=async()=>{const t="🙏 Doa akhir pekan untuk Indonesia · "+(w.label||"")+"\n\n"+(w.ev||[]).map(e=>(e.e||"")+" "+e.t+"\n"+(e.p||[]).map(x=>"• "+x).join("\n")).join("\n\n")+(w.ref?"\n\n"+refLbl(w.ref)+(w.vt?": "+w.vt:""):"")+"\n\n"+APPURL;if(navigator.share){try{await navigator.share({text:t})}catch(_){}}else{try{await navigator.clipboard.writeText(t);toastMsg(SX[L].copied)}catch(_){}}}}
+function cleanBgW(x){const o={};if(x&&typeof x==="object")for(const k in x)if(/^\d{4}-\d\d-\d\d$/.test(k))o[k]=1;return o}
 /* --- Baris komsel di bawah kartu mingguan --- */
 function drawKomsel(){const el=$("ksl");if(!el)return;const I=I2(),[m,d]=bgDay(),b=bgFor(m,d);let nw=0;if(me){const seen=+lsGet("alkitabSmgSeen",0);for(const u in SMGT)if(u!==me)for(const e of SMGT[u])if(e.at>seen&&(e.to==="*"||e.to===me))nw++}
-  el.innerHTML=`<button class="ksb" data-ks="smg">🤝 ${I?"Semangat grup":"Encouragement"}${nw?` <span class="ksn">${nw}</span>`:""}</button><button class="ksb" data-ks="tq">📮 ${I?"Tanya pemimpin":"Ask a leader"}</button><button class="ksb" data-ks="bg">${I?"🇮🇩 Doa bangsa":"🌍 Pray for nation"}${me&&BGMY[key(m,d)]?" ✓":""}</button>`}
+  el.innerHTML=`<button class="ksb" data-ks="smg">🤝 ${I?"Semangat grup":"Encouragement"}${nw?` <span class="ksn">${nw}</span>`:""}</button><button class="ksb" data-ks="tq">📮 ${I?"Tanya pemimpin":"Ask a leader"}</button><button class="ksb" data-ks="bg">${I?"🇮🇩 Doa bangsa":"🌍 Pray for nation"}${(()=>{const w=dbwNow();return w&&!DBWMY[w.id]?` <span class="ksn">${I?"baru":"new"}</span>`:""})()}${me&&BGMY[key(m,d)]?" ✓":""}</button>`}
 document.addEventListener("click",e=>{const k=e.target.closest("[data-ks]");if(k){const v=k.dataset.ks;if(v==="smg"){lsSet("alkitabSmgSeen",Date.now());openSemangat();drawKomsel()}else if(v==="tq")openTanya();else if(v==="bg")openBangsa();return}
   const p=e.target.closest("[data-prof]");if(p){openProfile(p.dataset.prof);return}
   const nx=e.target.closest("[data-nxt]");if(nx){const[m,d]=nx.dataset.nxt.split("|").map(Number);show(m,d);return}
@@ -1714,11 +1726,11 @@ function openSettings(){const I=I2(),h=lsGet("alkitabMyBk",[]),ct=lsGet("alkitab
   $("bkF").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{let ok=false;try{ok=restoreBk(JSON.parse(t))}catch(_){}toastMsg(ok?(I?"Backup dipulihkan":"Backup restored"):(I?"File tidak dikenali":"File not recognised"));if(ok)closeSheet()})};
   $("ov").querySelectorAll("[data-bkr]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=I?"Yakin? Ketuk lagi":"Sure? Tap again";return}restoreBk(h[+b.dataset.bkr]);closeSheet();toastMsg(I?"Backup dipulihkan":"Backup restored")})}
 function drawTanyaAdm(){let b=$("tqAdm");if(!owner&&!isLead()){if(b)b.remove();return}if(!b){b=document.createElement("button");b.id="tqAdm";b.className="btn alt";$("acct").appendChild(b);b.onclick=openTanyaAdmin}b.textContent="📮 "+(I2()?"Pertanyaan anggota":"Members' questions")}
-function newSnap(d,b){if(b.profil)PRA[d]=cleanProf(b.profil);else delete PRA[d];SMG[d]=b.smg&&typeof b.smg==="object"?{w:+b.smg.w||0,n:+b.smg.n||0}:SMG[d];if(!b.smg)delete SMG[d];SMGT[d]=cleanSmgt(b.smgt);BGA[d]=cleanBg(b.bangsa);const j=cleanJwb(b.jawab);if(Object.keys(j).length)JWB[d]=j;else delete JWB[d]}
+function newSnap(d,b){if(b.profil)PRA[d]=cleanProf(b.profil);else delete PRA[d];SMG[d]=b.smg&&typeof b.smg==="object"?{w:+b.smg.w||0,n:+b.smg.n||0}:SMG[d];if(!b.smg)delete SMG[d];SMGT[d]=cleanSmgt(b.smgt);BGA[d]=cleanBg(b.bangsa);BGWA[d]=cleanBgW(b.bangsaW);const j=cleanJwb(b.jawab);if(Object.keys(j).length)JWB[d]=j;else delete JWB[d]}
 function mergeNew(p){if(!p)return;if(Array.isArray(p.tanya)){const m=new Map();p.tanya.forEach(q=>{if(q&&q.id)m.set(q.id,q)});TANYA.forEach(q=>{if(!m.has(q.id))m.set(q.id,q)});TANYA=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,30);lsSet("alkitabTanya",TANYA)}
   if(p.tamat&&typeof p.tamat==="object"){TAMAT={...p.tamat,...TAMAT};lsSet("alkitabTamat",TAMAT)}if(p.diskusi&&typeof p.diskusi==="object"){DSK={...p.diskusi,...DSK};lsSet("alkitabDiskusi",DSK)}}
 var V68=true;
-drawOff();prefetchOff();setTimeout(autoMyBackup,3000);drawDays();drawKomsel();drawTanyaAdm();
+drawOff();prefetchOff();setTimeout(autoMyBackup,3000);loadDbw();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadDbw()});drawDays();drawKomsel();drawTanyaAdm();
 }
 </script>
 
