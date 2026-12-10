@@ -792,7 +792,7 @@ body.dsh.dsig .dsib{display:none!important}
  .dsh .dbn button:not(.on) span{filter:grayscale(.55);opacity:.8}
 }
 .pfacc{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.pfacc h4{margin:0 0 8px}.pfab{display:flex;flex-wrap:wrap;gap:8px}.pfab .btn{min-height:44px}
-.dsh .dsum2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dsh .dsum2 .dbt{white-space:normal;line-height:1.2}
+.smw{display:flex;width:100%;justify-content:center;margin:12px 0 4px;min-height:48px}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2396,7 +2396,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  /* rewards */
  {const bt=$("openBadges"),bn2=bt&&bt.querySelector("small")?bt.querySelector("small").textContent:"0/81";
   const rw=[["badge","🏅",x.rw.badge,me?bn2.replace("/"," / "):x.locked],["story","📸",x.rw.story,me?x.rw.make:x.locked],["cert","📜",x.rw.cert,me?x.rw.open:x.locked]];
-  $("dRwT").textContent=x.rew;$("dRw").innerHTML=rw.map(([k,e,nm,s])=>`<button class="drb" data-da="${k}"><span aria-hidden="true">${e}</span>${esc(nm)}<small>${esc(s)}</small></button>`).join("")+(me?`<div class="dsum2"><button class="dbt pri" data-pa="bless">✍️ ${esc(I()?"Tulis berkat hari ini":"Write today's blessing")}</button><button class="dbt" data-da="sum">📖 ${esc(x.m.sum)}</button></div>`:"")}
+  $("dRwT").textContent=x.rew;$("dRw").innerHTML=rw.map(([k,e,nm,s])=>`<button class="drb" data-da="${k}"><span aria-hidden="true">${e}</span>${esc(nm)}<small>${esc(s)}</small></button>`).join("")+(me?`<button class="dbt dsum" data-da="sum">📖 ${esc(x.m.sum)}</button>`:"")}
  /* grow deeper */
  $("dGwT").textContent=x.grow;$("dGwU").textContent=me?"":x.unl;
  $("dGg").innerHTML=GD.map(([k,e])=>`<button class="dg" data-da="${k}"><span class="gi" aria-hidden="true">${e}</span><b>${esc(x.gd[k][0])}</b><small>${esc(x.gd[k][1]+(k==="hafal"?vlb:""))}</small></button>`).join("");
@@ -2743,6 +2743,9 @@ const _ss=saveStudy;saveStudy=function(f){_ss(f);drawPages()};
 const _dw=drawWeek;drawWeek=function(){_dw();drawPages()};
 const _dk=drawKomsel;drawKomsel=function(){_dk();drawPages()};
 const _dd=drawDays;drawDays=function(){_dd();drawPages()};
+/* v86: write-blessing button inside "Berkatku sebulan" */
+const _os=openSummary;openSummary=function(m){_os(m);if(!me)return;const sh=D.querySelector("#ov .sh"),pk=$("smPick");if(!sh||!pk)return;
+ pk.insertAdjacentHTML("afterend",`<button class="btn pri smw" id="smW">✍️ ${I()?"Tulis berkat hari ini":"Write today's blessing"}</button>`);$("smW").onclick=openBless};
 /* v84: own profile sheet also holds the account actions (proxies for the buttons in #acct) */
 const _op=openProfile;openProfile=function(u){_op(u);if(!me||u!==me)return;const sh=D.querySelector("#ov .sh"),ac=$("acct");if(!sh||!ac)return;
  const bs=[...ac.querySelectorAll("button")].filter(x=>x.textContent.trim());if(!bs.length)return;
