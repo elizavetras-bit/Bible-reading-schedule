@@ -791,6 +791,7 @@ body.dsh.dsig .dsib{display:none!important}
  .dsh .dbn button.on::before{content:"";position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--wine)}
  .dsh .dbn button:not(.on) span{filter:grayscale(.55);opacity:.8}
 }
+.pfacc{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.pfacc h4{margin:0 0 8px}.pfab{display:flex;flex-wrap:wrap;gap:8px}.pfab .btn{min-height:44px}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2345,7 +2346,7 @@ const _show=show;show=function(m,d){setView("cal");_show(m,d)};
 /* events */
 D.addEventListener("click",e=>{const a=e.target.closest("[data-da]");if(a){e.preventDefault();const k=a.dataset.da;if(a.classList.contains("dg")||a.classList.contains("drb"))glow(a);ACT[k]();return}
  const mc=e.target.closest("[data-dmo]");if(mc){show(+mc.dataset.dmo);return}
- if(e.target.closest("[data-acc]")){if(!me){const b=$("login");if(b)b.click();else askLogin();return}$("dDisp").hidden=true;$("dAccP").hidden=!$("dAccP").hidden;return}
+ if(e.target.closest("[data-acc]")){if(!me){const b=$("login");if(b)b.click();else askLogin();return}$("dDisp").hidden=true;$("dAccP").hidden=true;openProfile(me);return}
  if(e.target.closest("[data-disp]")){$("dAccP").hidden=true;$("dDisp").hidden=!$("dDisp").hidden;return}
  if(e.target.closest("[data-dmus]")){$("mus").click();setTimeout(drawDash,0);return}
  const dpb=e.target.closest("#dDisp [data-dx]");if(dpb){const x=dpb.dataset.dx;if(x==="bg")$("bgBtn").click();else if(x==="dark")dk.click();setTimeout(drawDash,0);return}
@@ -2741,6 +2742,11 @@ const _ss=saveStudy;saveStudy=function(f){_ss(f);drawPages()};
 const _dw=drawWeek;drawWeek=function(){_dw();drawPages()};
 const _dk=drawKomsel;drawKomsel=function(){_dk();drawPages()};
 const _dd=drawDays;drawDays=function(){_dd();drawPages()};
+/* v84: own profile sheet also holds the account actions (proxies for the buttons in #acct) */
+const _op=openProfile;openProfile=function(u){_op(u);if(!me||u!==me)return;const sh=D.querySelector("#ov .sh"),ac=$("acct");if(!sh||!ac)return;
+ const bs=[...ac.querySelectorAll("button")].filter(x=>x.textContent.trim());if(!bs.length)return;
+ sh.insertAdjacentHTML("beforeend",`<div class="pfacc"><h4>${I()?"Akun":"Account"}</h4><div class="pfab">${bs.map((x,i)=>`<button class="btn alt" data-accp="${i}">${esc(x.textContent.trim())}</button>`).join("")}</div></div>`);
+ sh.querySelectorAll("[data-accp]").forEach(x=>x.onclick=()=>{const o=bs[+x.dataset.accp];closeSheet();if(o)o.click()})};
 drawPages();}
 }
 </script>
