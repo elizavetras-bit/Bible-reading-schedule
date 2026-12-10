@@ -816,7 +816,7 @@ body.dsh.dsig .dsib{display:none!important}
 .cu .cuOp:focus-within{outline:2px solid var(--wine);outline-offset:2px}
 .cu .cuPv{padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .cu .cuPv>b{display:block;font-size:14.5px;margin-bottom:8px}
-.cu .cuG{display:grid;grid-template-columns:72px minmax(0,1fr);row-gap:8px;font-size:13.5px}
+.cu .cuG{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:13.5px}
 .cu .cuG .x{color:var(--cuO);font-weight:700}
 .cu .cuG .ok{color:var(--cuG);font-weight:700}
 .cu .cuG .mu{color:var(--mute)}
@@ -3015,8 +3015,8 @@ drawAch();setTimeout(check,2500);}
 /* v90: catch-up plan, daily reminder + install app, 2027 in review. Adds new data only (progress.catchup, progress.rem); existing checks and features unchanged. */
 {const D=document,I=()=>L==="id";
 const CX={id:{behind:n=>n+" hari tertinggal",cuH:"Tidak apa-apa. Yuk, menyusul pelan-pelan.",cuP:s=>"Kamu melewatkan "+s+". Pilih rencana, centang yang sudah ada tetap aman.",pick:"Pilih rencana",
- spread:"Dicicil tiap hari",rec:"Disarankan",spreadS:d=>"Tambah bacaan satu hari yang terlewat setiap hari. Kembali sesuai jadwal "+d+".",
- wkend:"Susul akhir pekan ini",wkendS:"Bacaan yang terlewat dibagi ke Sabtu dan Minggu terdekat.",fromT:"Lanjut dari hari ini",fromTS:"Tidak ada tambahan. Hari yang terlewat tetap terbuka di Kalender.",
+ spread:"Dicicil tiap hari",rec:"Disarankan",spreadS:(d,p)=>"Tambah bacaan "+(p>1?p+" hari":"satu hari")+" yang terlewat setiap hari. Kembali sesuai jadwal "+d+".",
+ wkend:"Susul di akhir pekan",wkendS:"Bacaan yang terlewat dibagi ke Sabtu dan Minggu, paling banyak 3 hari susulan per hari.",fromT:"Lanjut dari hari ini",fromTS:"Tidak ada tambahan. Hari yang terlewat tetap terbuka di Kalender.",
  next:"Hari-hari berikutnya",todayR:"Bacaan hari ini",back:"Kembali sesuai jadwal",more:n=>"+"+n+" hari lagi",stayOpen:"Hari terlewat tetap terbuka di Kalender",
  trOk:"Baca hari ini, pohonmu tidak akan layu.",trWilt:"Baca hari ini, pohonmu segar lagi.",trDead:"Tuntaskan bacaan hari ini untuk menanam benih baru.",trPre:"Pohonmu mulai tumbuh 1 Januari 2027.",
  start:"Mulai rencana menyusul",notNow:"Nanti saja",cuK:d=>"Susulan · "+d,today:n=>"Hari ini · hari ke-"+n,cuDone:"✓ Susulan hari ini selesai",started:"Rencana menyusul dimulai. Semangat!",onTrack:"Kamu kembali sesuai jadwal! 🎉",
@@ -3034,8 +3034,8 @@ const CX={id:{behind:n=>n+" hari tertinggal",cuH:"Tidak apa-apa. Yuk, menyusul p
  yr:n=>n?"Tahun "+n+" bersama Firman":"Tahunku bersama Firman",chap:"pasal dibaca",books:"kitab selesai",streak:"hari beruntun terpanjang",mem:"ayat dihafal",treeY:"Pohonku sepanjang tahun",withG:n=>"Bersama kebun komsel · "+n+" teman",
  rcHT:"Rangkuman 2027-mu sudah siap ✨",rcHS:"Lihat perjalanan setahunmu bersama Firman dan bagikan kartunya.",rcHB:"Lihat rangkuman",rcM:"Rangkuman 2027"},
 en:{behind:n=>n+" days behind",cuH:"It's okay. Let's catch up gently.",cuP:s=>"You missed "+s+". Pick a plan, and your checkmarks so far stay safe.",pick:"Choose a plan",
- spread:"Spread it out",rec:"Recommended",spreadS:d=>"Read one missed day extra each day. Back on track by "+d+".",
- wkend:"Catch up this weekend",wkendS:"Missed days are split between the nearest Saturday and Sunday.",fromT:"Continue from today",fromTS:"Nothing extra. Missed days stay open in Calendar to read any time.",
+ spread:"Spread it out",rec:"Recommended",spreadS:(d,p)=>"Read "+(p>1?p+" missed days":"one missed day")+" extra each day. Back on track by "+d+".",
+ wkend:"Catch up on weekends",wkendS:"Missed days go to Saturdays and Sundays, at most 3 catch-up days per day.",fromT:"Continue from today",fromTS:"Nothing extra. Missed days stay open in Calendar to read any time.",
  next:"Your next days",todayR:"Today's reading",back:"Back on track",more:n=>"+"+n+" more days",stayOpen:"Missed days stay open in Calendar",
  trOk:"Read today and your tree won't wilt.",trWilt:"Read today and your tree perks up again.",trDead:"Finish today's reading to plant a new seed.",trPre:"Your tree starts growing on 1 January 2027.",
  start:"Start catch-up plan",notNow:"Not now",cuK:d=>"Catch-up · "+d,today:n=>"Today · day "+n,cuDone:"✓ Today's catch-up is done",started:"Catch-up plan started. You can do it!",onTrack:"You're back on track! 🎉",
@@ -3056,7 +3056,7 @@ const C=()=>CX[I()?"id":"en"];
 const TY=inYear?doy(tM,tD):0;
 const mdOf=y=>{let m=0,d=y;while(m<11&&d>S[m].length){d-=S[m].length;m++}return[m,d]};
 const dShort=y=>{const[m,d]=mdOf(y);return d+" "+MS[m]};
-const wdShort=y=>{const[m,d]=mdOf(y);return WD[new Date(2027,m,d).getDay()].slice(0,3)+" "+d};
+const wdShort=y=>{const[m,d]=mdOf(y);return WD[new Date(2027,m,d).getDay()].slice(0,3)+" "+d+(m!==mdOf(TY)[0]?" "+MS[m]:"")};
 const fullOf=y=>{const[m,d]=mdOf(y);return status(m,d)==="f"};
 function ranges(list){const r=[];list.forEach(y=>{const l=r[r.length-1];if(l&&y===l[1]+1&&mdOf(y)[0]===mdOf(l[0])[0])l[1]=y;else r.push([y,y])});
  return r.map(([a,b])=>{if(a===b)return dShort(a);const[m1,d1]=mdOf(a),[,d2]=mdOf(b);return d1+"–"+d2+" "+MS[m1]})}
@@ -3069,10 +3069,11 @@ CU=cleanCU(CU);
 let PICK="spread";
 const saveCU=()=>{lsSet("alkitabCatchup",CU);if(me&&ref2)ref2.set({catchup:CU},{mergeFields:["catchup"]}).catch(()=>{})};
 function missed(){const out=[];for(let y=1;y<TY;y++)if(!fullOf(y))out.push(y);return out}
-function makePlan(mode,list){const asg={},n=list.length;let back=TY;
- if(mode==="spread"){list.forEach((y,i)=>{const day=Math.min(TY+i,365);(asg[day]=asg[day]||[]).push(y)});back=TY+n}
- else if(mode==="weekend"){const[m,d]=mdOf(TY),wd=new Date(2027,m,d).getDay();let days=wd===6?[TY,TY+1]:wd===0?[TY]:[TY+6-wd,TY+7-wd];days=[...new Set(days.map(x=>Math.min(x,365)))];
-  const h=days.length===1?n:Math.ceil(n/2);list.forEach((y,i)=>{const day=i<h?days[0]:days[1];(asg[day]=asg[day]||[]).push(y)});back=days[days.length-1]+1}
+function makePlan(mode,list){const asg={},n=list.length;let back=TY;const put=(day,y)=>{(asg[day]=asg[day]||[]).push(y)};
+ if(mode==="spread"){const left=365-TY+1,per=Math.max(1,Math.ceil(n/left));list.forEach((y,i)=>put(TY+Math.floor(i/per),y));back=TY+Math.ceil(n/per)}
+ else if(mode==="weekend"){const[m,d]=mdOf(TY),wd=new Date(2027,m,d).getDay();let first=wd===6?TY:wd===0?TY-1:TY+6-wd;const days=[];
+  for(let s=first;days.length*3<n&&s<=365;s+=7){if(s>=TY)days.push(s);if(s+1<=365)days.push(s+1)}
+  const per=Math.max(3,Math.ceil(n/Math.max(1,days.length)));list.forEach((y,i)=>put(days[Math.min(days.length-1,Math.floor(i/per))]||TY,y));const last=Math.max(...Object.keys(asg).map(Number));back=last+1}
  return{mode,list:list.slice(),asg,start:TY,at:Date.now(),back,done:0}}
 function cuToday(){if(!CU||CU.mode==="today"||!inYear)return[];const out=[];for(const k in CU.asg)if(+k<=TY)CU.asg[k].forEach(y=>{if(!fullOf(y)||(+k===TY))out.push(y)});return[...new Set(out)].sort((a,b)=>a-b)}
 function cuShow(){if(!inYear||TY<3)return false;const ms=missed();if(ms.length<2)return false;const cov=new Set(CU?CU.list:[]);if(!ms.some(y=>!cov.has(y)))return false;return lsGet("alkitabCuNN",0)!==TY}
@@ -3085,7 +3086,7 @@ function preview(mode,ms){const x=C(),p=makePlan(mode,ms),rows=[];
  if(mode==="weekend"&&days[0]>TY)rows.push([wdShort(TY),esc(x.todayR)]);
  days.slice(0,3).forEach(dy=>rows.push([wdShort(dy),`${esc(x.todayR)} <span class="x">+ ${esc(ranges(p.asg[dy]).join(", "))}</span>`]));
  if(days.length>3)rows.push(["",`<span class="mu">${esc(x.more(days.length-3))}</span>`]);
- if(p.back<=365)rows.push([`<span class="ok">${esc(wdShort(p.back))}</span>`,`<span class="ok">${esc(x.back)}</span>`]);
+ if(p.back>365)rows.push([`<span class="ok">${esc(wdShort(365))}</span>`,`<span class="ok">${esc(I()?"Semua terkejar":"All caught up")}</span>`]);else rows.push([`<span class="ok">${esc(wdShort(p.back))}</span>`,`<span class="ok">${esc(x.back)}</span>`]);
  return rows}
 function drawCU(){let el=$("cuCard");if(!el){el=D.createElement("section");el.className="cu dhome";el.id="cuCard";el.setAttribute("aria-labelledby","cuH");const top=D.querySelector("#dMn>.top");if(!top)return;top.before(el)}
  const on=cuShow();el.classList.toggle("show",on);if(!on){el.innerHTML="";return}
@@ -3093,7 +3094,7 @@ function drawCU(){let el=$("cuCard");if(!el){el=D.createElement("section");el.cl
  const opt=(v,t,s,rec)=>`<label class="cuOp${PICK===v?" on":""}"><span class="cuH"><input type="radio" name="cuP" value="${v}"${PICK===v?" checked":""}>${esc(t)}</span>${rec?`<span class="cuRec">${esc(x.rec)}</span>`:""}<small>${esc(s)}</small></label>`;
  const keep=D.activeElement&&D.activeElement.name==="cuP"?D.activeElement.value:null;
  el.innerHTML=`<div class="cuL"><div class="cuK">${CLOCK}${esc(x.behind(n))}</div><h2 id="cuH">${esc(x.cuH)}</h2><p>${esc(x.cuP(rangeText(ms)))}</p>
- <fieldset><legend class="sr">${esc(x.pick)}</legend>${opt("spread",x.spread,x.spreadS(sp.back<=365?dShort(sp.back):"31 "+MS[11]),1)}${opt("weekend",x.wkend,x.wkendS)}${opt("today",x.fromT,x.fromTS)}</fieldset></div>
+ <fieldset><legend class="sr">${esc(x.pick)}</legend>${opt("spread",x.spread,x.spreadS(sp.back<=365?dShort(sp.back):"31 "+MS[11],Math.max(1,Math.ceil(n/(365-TY+1)))),1)}${opt("weekend",x.wkend,x.wkendS)}${opt("today",x.fromT,x.fromTS)}</fieldset></div>
  <div class="cuR"><div class="cuPv"><b>${esc(x.next)}</b><div class="cuG">${preview(PICK,ms).map(([a,b])=>`<b>${a&&a[0]==="<"?a:esc(a)}</b><span>${b}</span>`).join("")}</div></div>
  <p class="cuTr">${LEAF}${esc(treeNote())}</p>
  <div class="cuB"><button class="dbt pri" id="cuGo">${esc(x.start)}</button><button class="dbt no" id="cuNo">${esc(x.notNow)}</button></div></div>`;
