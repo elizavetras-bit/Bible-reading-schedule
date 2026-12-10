@@ -1894,17 +1894,17 @@ const goEl=(el,blk)=>{if(el){el.scrollIntoView({behavior:"smooth",block:blk||"st
 const ks=k=>{const b=D.querySelector(`#ksl [data-ks="${k}"]`);if(b)b.click();else if(!me)askLogin()};
 const clk=id=>{const b=$(id);if(b)b.click();else if(!me)askLogin()};
 const wNow=()=>curWeek()||1;
-const goWeek=()=>{wkSel=wNow();drawWeek();goEl($("wk"))};
-const goDay=(m,d,sub)=>{show(m,d);setTimeout(()=>{let e=$(sub+key(m,d));if(!e||e.hidden)e=$("d"+key(m,d));goEl(e,"center")},60)};
+const goWeek=sel=>{wkSel=wNow();drawWeek();goEl(D.querySelector("#wk "+(sel||".wv"))||$("wk"),"center")};
+const goDay=(m,d,sel)=>{show(m,d);setTimeout(()=>{const c=$("d"+key(m,d));let e=c&&[...c.querySelectorAll(sel)].find(x=>!x.closest("[hidden]"));goEl(e||c,"center")},120)};
 const ACT={
  home:()=>scrollTo({top:0,behavior:"smooth"}),
  cal:()=>goEl($("dKb")),
  tree:()=>openTree(),kebun:()=>openKebun(),
  set:()=>clk("setBtn"),
  sum:()=>openSummary(inYear?tM:cur),wall:()=>ks("wall"),bg:()=>ks("bg"),smg:()=>ks("smg"),tq:()=>ks("tq"),
- bk:()=>{const[m,d]=tday();goDay(m,d,"d")},doa:()=>openDoa(),fav:()=>openFav(),
- hafal:()=>goWeek(),quiz:()=>{if(!me){askLogin();return}const w=wNow();if(quizOpen(w))openQuiz(w);else goWeek()},setor:()=>openSetor(wNow()),
- rn:()=>{const[m,d]=tday();goDay(m,d,"r")},
+ bk:()=>{const[m,d]=tday();goDay(m,d,".bk")},doa:()=>openDoa(),fav:()=>openFav(),
+ hafal:()=>goWeek(".wv"),quiz:()=>{if(!me){askLogin();return}const w=wNow();if(quizOpen(w))openQuiz(w);else goWeek(".wq")},setor:()=>openSetor(wNow()),
+ rn:()=>{const[m,d]=tday();goDay(m,d,".rnb,.rnl,.rnlog")},
  badge:()=>clk("openBadges"),story:()=>clk("openStory"),cert:()=>clk("openCert"),album:()=>openTree(),ach:()=>clk("openBadges"),
  berkat:()=>menu("berkat",["bk","sum","wall","bg","smg","tq"]),
  kuis:()=>menu("kuis",["hafal","quiz","setor","rn","fav","doa"]),
