@@ -240,6 +240,12 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .urc.on{border-color:var(--wine);background:var(--band)}.urn{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--line);font:700 14px Figtree,sans-serif;color:var(--wine)}
 .urc.on .urn{background:var(--wine);border:0;color:var(--bg)}.urc.ok{border-color:#3f9a6b}.urc.ok .urn{background:#3f9a6b}.urc.no{border-color:#d0566b}.urc.no .urn{background:#d0566b}.urc:disabled{cursor:default}
 .urr{min-height:1em;font-weight:600;margin:4px 0 8px}#urCheck:disabled{opacity:.45}
+.kbsv{cursor:zoom-in}.kbzh{margin:-4px 0 6px;font-size:12.5px;color:var(--mute);text-align:center}
+.kbz{position:fixed;inset:0;z-index:9999;background:rgba(18,22,34,.94);display:flex;flex-direction:column}
+.kbzs{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
+.kbzi{position:absolute;left:50%;top:50%;transform-origin:50% 50%}.kbzi svg{width:100%;height:100%;display:block;border-radius:10px}
+.kbzb{display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.kbzb button{border:0;border-radius:999px;background:#fff;color:#4f7db5;font:700 15px Figtree,sans-serif;min-width:48px;min-height:44px;padding:0 16px;cursor:pointer}
 .kbsb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.kbsb .btn{flex:1 1 auto}
 .wpmini{display:none}
 @media(max-width:699px){.wside .wpr{display:none}.wpmini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:linear-gradient(165deg,var(--band),var(--bg) 80%);color:var(--ink);cursor:pointer;font:inherit;order:-1}
@@ -528,7 +534,10 @@ function cleanDoa(x){const o={};if(x&&typeof x==="object")for(const k in x)if(ty
 function cleanBuah(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.to==="string"&&typeof e.r==="string").slice(-30).map(e=>({to:e.to.slice(0,80),r:String(e.r).slice(0,40),n:typeof e.n==="string"?e.n.slice(0,160):"",a:Math.round(+e.a)||0})):[]}
 function kbMine(){const t=treeState();const b=achState().books.size;const tf=inYear&&status(tM,tD)==="f";const q=myOpts(t);return{n:t.n,g:t.gap,p:t.prev,b,t:tf?1:0,a:TODN(),o:{nm:q.nm||"",sh:q.sh||0,fl:q.fl||0,fi:q.fi||0,fg:q.fg||0,q:q.lush?1:0,f:q.ff?FFE:0}}}
 function kbPublish(){if(!me||!db)return;clearTimeout(KBt);KBt=setTimeout(()=>{const k=kbMine(),j=JSON.stringify(k);if(j===KBpub)return;KBpub=j;KBA[me]=k;const body={kebun:k};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{merge:true}).catch(()=>{KBpub=""})},1500)}
-function kbNow(x){if(!x)return null;const today=TODN();let g=x.g,n=x.n,p=x.p,dead=false;const lag=today-x.a;if(lag>0)g=x.g+(x.t?lag-1:lag);if(g>=7&&n>0){p=n;n=0;dead=true}else if(g>=7&&n===0&&p>0)dead=true;return{n,g,p,dead,b:x.b,td:x.a===today&&x.t===1,act:today-x.a<=14,o:x.o||{},ag:today-x.a}}
+function kbNow(x){if(!x)return null;const today=TODN(),y0=dnum(new Date(2027,0,1));let g=x.g,n=x.n,p=x.p,dead=false;
+  /* sebelum 2027 kebun belum dihitung: tidak ada layu/mati; data lama sebelum 2027 dianggap mulai dari nol */
+  if(today<y0)return{n:0,g:0,p:0,dead:false,b:x.b,td:false,act:today-x.a<=14,o:x.o||{},ag:today-x.a};
+  if(x.a<y0){g=Math.max(0,today-y0);n=0;p=0}else{const lag=today-x.a;if(lag>0)g=x.g+(x.t?lag-1:lag)}if(g>=7&&n>0){p=n;n=0;dead=true}else if(g>=7&&n===0&&p>0)dead=true;return{n,g,p,dead,b:x.b,td:x.a===today&&x.t===1,act:today-x.a<=14,o:x.o||{},ag:today-x.a}}
 function kbPrayers(u){const today=TODN(),out=[];for(const w in DOAA){const v=DOAA[w][u];if(v&&today-v<=2&&w!==u)out.push(w)}return out}
 function kbBf(u){const now=Date.now();let c=0;const n=notes[u]||{};for(const k in n){const e=n[k];if(e&&+e.at>now-7*864e5)c++}return Math.min(3,c)}
 function kbName(u){return u===me?(L==="id"?"Kamu":"You"):(nick[u]||names[u]||(L==="id"?"Anggota":"Member")).slice(0,14)}
@@ -644,7 +653,7 @@ function openKebun(){if(!me){askLogin();return}const id=L==="id",M=kbMembers(),t
     const tn=m.o&&m.o.nm?` <span class="shs">🌳 ${esc(m.o.nm)}</span>`:"";return`<div class="kbr"><div><b>${esc(kbName(m.u))}</b>${tn} <span class="shs">${m.dead?0:m.n} ${id?"hari":"days"} · ${st}${pr.length?` · 🙏 ${pr.length}`:""}</span></div><div class="kbb">${(m.dead||m.g>=3)?`<button class="btn alt" data-kbdoa="${esc(m.u)}" ${iPr?"disabled":""}>${iPr?(id?"🙏 Sudah didoakan":"🙏 Prayed"):(id?"🙏 Doakan":"🙏 Pray")}</button>`:""}${canPick?`<button class="btn alt" data-kbbuah="${esc(m.u)}">🍎 ${id?"Kirim buah":"Send fruit"}</button>`:""}</div></div>`}).join("");
   const got=[];for(const f in BUAHA)(BUAHA[f]||[]).forEach(e=>{if(e.to===me&&today-e.a<=30)got.push({...e,f})});got.sort((a,b)=>b.a-a.a);
   const prMe=me?kbPrayers(me):[];
-  sheet(`<h3>🏡 ${id?"Kebun komsel":"Group garden"}</h3><div class="kbsv">${gardenSvg(M)}</div><div class="kbsb"><button class="btn alt" id="kbShot">📸 ${id?"Bagikan gambar kebun":"Share garden picture"}</button><button class="btn alt" id="kbSave">⬇ ${id?"Simpan":"Save"}</button></div>
+  sheet(`<h3>🏡 ${id?"Kebun komsel":"Group garden"}</h3><div class="kbsv" role="button" tabindex="0" aria-label="${id?"Buka gambar kebun layar penuh":"Open garden full screen"}">${gardenSvg(M)}</div><p class="kbzh">🔍 ${id?"Ketuk gambar untuk memperbesar dan memutar":"Tap the picture to zoom and rotate"}</p><div class="kbsb"><button class="btn alt" id="kbShot">📸 ${id?"Bagikan gambar kebun":"Share garden picture"}</button><button class="btn alt" id="kbSave">⬇ ${id?"Simpan":"Save"}</button></div>
   ${!me?`<p class="shs">${id?"Masuk dengan Google untuk melihat pohon semua anggota.":"Sign in with Google to see everyone's trees."}</p>`:""}
   ${prMe.length?`<p class="kbn">🙏 ${esc(prMe.map(kbName).join(", "))} ${id?"mendoakan pohonmu.":"prayed for your tree."}</p>`:""}
   ${got.length?`<div class="kbg"><b>🍎 ${id?"Buah untukmu":"Fruit for you"}</b>${got.slice(0,8).map(e=>`<div class="kbf"><span>${esc(kbName(e.f))}:</span> <b>${esc(e.r)}</b>${e.n?` <i>“${esc(e.n)}”</i>`:""}</div>`).join("")}</div>`:""}
@@ -918,7 +927,29 @@ function kebunCanvas(){return new Promise((res,rej)=>{const sv=document.querySel
     const id=L==="id";g.fillStyle="#4f7db5";g.font="700 30px Figtree, sans-serif";g.textBaseline="middle";g.fillText("🏡 "+(id?"Kebun komsel":"Group garden"),36,665);
     g.font="600 22px Figtree, sans-serif";g.fillStyle="#d9739a";g.textAlign="right";g.fillText((id?"Baca Alkitab 2027 · ":"Bible reading 2027 · ")+new Date().toLocaleDateString(id?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"}),1164,665);
     res(cv)};im.onerror=rej;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(c))})}
-function kbShotBind(){const nm="kebun-komsel.png";
+/* Lihat kebun layar penuh: cubit/scroll untuk zoom, geser, ketuk dua kali, tombol putar 90° */
+function openKbZoom(){const src=document.querySelector(".kbsv svg");if(!src)return;const id=L==="id";
+  const o=document.createElement("div");o.className="kbz";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML=`<div class="kbzs"><div class="kbzi"></div></div><div class="kbzb"><button data-z="rot">⟳ ${id?"Putar":"Rotate"}</button><button data-z="out" aria-label="${id?"Perkecil":"Zoom out"}">－</button><button data-z="in" aria-label="${id?"Perbesar":"Zoom in"}">＋</button><button data-z="x">✕ ${id?"Tutup":"Close"}</button></div>`;
+  const inner=o.querySelector(".kbzi"),stage=o.querySelector(".kbzs");const c=src.cloneNode(true);c.removeAttribute("style");inner.appendChild(c);document.body.appendChild(o);
+  const AR=620/1200;let r=(innerHeight>innerWidth*1.2)?270:0,sc=1,tx=0,ty=0;
+  const fit=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0;const w=rot?Math.min(H,W/AR):Math.min(W,H/AR);inner.style.width=w+"px";inner.style.height=(w*AR)+"px"};
+  const lim=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0,w=inner.offsetWidth*sc,h=inner.offsetHeight*sc,bw=rot?h:w,bh=rot?w:h,mx=Math.max(0,(bw-W)/2),my=Math.max(0,(bh-H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))};
+  const ap=()=>{lim();inner.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) rotate(${r}deg) scale(${sc})`};
+  const zoom=(k)=>{sc=Math.max(1,Math.min(5,sc*k));if(sc===1){tx=0;ty=0}ap()};
+  fit();ap();const onR=()=>{fit();ap()};addEventListener("resize",onR);
+  const close=()=>{removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove()};
+  const onK=e=>{if(e.key==="Escape")close()};addEventListener("keydown",onK);
+  o.querySelector(".kbzb").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;if(z==="x")close();else if(z==="in")zoom(1.4);else if(z==="out")zoom(1/1.4);else{r=r?0:270;sc=1;tx=0;ty=0;fit();ap()}};
+  const P=new Map();let d0=0,s0=1,last=0;
+  stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);s0=sc}
+    const t=Date.now();if(P.size===1&&t-last<300){sc>1?(sc=1,tx=0,ty=0):(sc=2.5);ap();last=0}else last=t});
+  stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p)return;if(P.size===1){tx+=e.clientX-p.x;ty+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;ap()}
+    else if(P.size===2){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d0){sc=Math.max(1,Math.min(5,s0*d/d0));if(sc===1){tx=0;ty=0}ap()}}});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)d0=0};stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+  stage.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
+  o.querySelector("[data-z=x]").focus()}
+function kbShotBind(){const zv=document.querySelector(".kbsv");if(zv){zv.onclick=openKbZoom;zv.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openKbZoom()}}}const nm="kebun-komsel.png";
   if($("kbShot"))$("kbShot").onclick=e=>{const b=e.currentTarget;kebunCanvas().then(cv=>shareCanvas(cv,nm,b)).catch(()=>{})};
   if($("kbSave"))$("kbSave").onclick=e=>{const b=e.currentTarget;kebunCanvas().then(cv=>saveCanvas(cv,nm,b)).catch(()=>{})}}
 function saveCanvas(cv,name,btn){cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn){const o=btn.textContent;btn.textContent=X().saved;setTimeout(()=>btn.textContent=o,2000)}},"image/png")}
