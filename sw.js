@@ -1,4 +1,4 @@
-const C="alkitab2027-v96";
+const C="alkitab2027-v97";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="alkitab-rem").map(k=>caches.delete(k)))));self.clients.claim()});
@@ -21,4 +21,4 @@ async function remCheck(){try{const c=await caches.open("alkitab-rem"),r=await c
  for(const [k,t,want] of slots){const a=mins(t);if(nm>=a&&nm<a+180&&sent[k]!==ds){sent[k]=ds;if(want)await self.registration.showNotification(s.title||"Bible Reading 2027",{body:day.b,tag:"alkitab-"+ds+"-"+k,icon:"icon-192.png",badge:"icon-192.png"})}}
  await c.put("./rem-sent.json",new Response(JSON.stringify(sent)))}catch(e){}}
 self.addEventListener("periodicsync",e=>{if(e.tag==="alkitab-rem")e.waitUntil(remCheck())});
-self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():""}}e.waitUntil(self.registration.showNotification(d.title||"Bible Reading 2027",{body:d.body||"",tag:d.tag||"alkitab-push",icon:"icon-192.png",badge:"icon-192.png"}))});
+self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():""}}if(d&&d.data&&typeof d.data==="object")d=Object.assign({},d.notification||{},d.data);e.waitUntil(self.registration.showNotification(d.title||"Bible Reading 2027",{body:d.body||"",tag:d.tag||"alkitab-push",icon:"icon-192.png",badge:"icon-192.png"}))});
