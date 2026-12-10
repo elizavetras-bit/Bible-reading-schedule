@@ -240,6 +240,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .urc.on{border-color:var(--wine);background:var(--band)}.urn{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--line);font:700 14px Figtree,sans-serif;color:var(--wine)}
 .urc.on .urn{background:var(--wine);border:0;color:var(--bg)}.urc.ok{border-color:#3f9a6b}.urc.ok .urn{background:#3f9a6b}.urc.no{border-color:#d0566b}.urc.no .urn{background:#d0566b}.urc:disabled{cursor:default}
 .urr{min-height:1em;font-weight:600;margin:4px 0 8px}#urCheck:disabled{opacity:.45}
+.kbsb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.kbsb .btn{flex:1 1 auto}
 .wpmini{display:none}
 @media(max-width:699px){.wside .wpr{display:none}.wpmini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:linear-gradient(165deg,var(--band),var(--bg) 80%);color:var(--ink);cursor:pointer;font:inherit;order:-1}
 .wpav{display:flex}.wpav .wpa{width:30px;height:30px;flex:0 0 30px;border:2px solid var(--bg)}.wpav .wpa+.wpa{margin-left:-10px}
@@ -643,7 +644,7 @@ function openKebun(){if(!me){askLogin();return}const id=L==="id",M=kbMembers(),t
     const tn=m.o&&m.o.nm?` <span class="shs">🌳 ${esc(m.o.nm)}</span>`:"";return`<div class="kbr"><div><b>${esc(kbName(m.u))}</b>${tn} <span class="shs">${m.dead?0:m.n} ${id?"hari":"days"} · ${st}${pr.length?` · 🙏 ${pr.length}`:""}</span></div><div class="kbb">${(m.dead||m.g>=3)?`<button class="btn alt" data-kbdoa="${esc(m.u)}" ${iPr?"disabled":""}>${iPr?(id?"🙏 Sudah didoakan":"🙏 Prayed"):(id?"🙏 Doakan":"🙏 Pray")}</button>`:""}${canPick?`<button class="btn alt" data-kbbuah="${esc(m.u)}">🍎 ${id?"Kirim buah":"Send fruit"}</button>`:""}</div></div>`}).join("");
   const got=[];for(const f in BUAHA)(BUAHA[f]||[]).forEach(e=>{if(e.to===me&&today-e.a<=30)got.push({...e,f})});got.sort((a,b)=>b.a-a.a);
   const prMe=me?kbPrayers(me):[];
-  sheet(`<h3>🏡 ${id?"Kebun komsel":"Group garden"}</h3><div class="kbsv">${gardenSvg(M)}</div>
+  sheet(`<h3>🏡 ${id?"Kebun komsel":"Group garden"}</h3><div class="kbsv">${gardenSvg(M)}</div><div class="kbsb"><button class="btn alt" id="kbShot">📸 ${id?"Bagikan gambar kebun":"Share garden picture"}</button><button class="btn alt" id="kbSave">⬇ ${id?"Simpan":"Save"}</button></div>
   ${!me?`<p class="shs">${id?"Masuk dengan Google untuk melihat pohon semua anggota.":"Sign in with Google to see everyone's trees."}</p>`:""}
   ${prMe.length?`<p class="kbn">🙏 ${esc(prMe.map(kbName).join(", "))} ${id?"mendoakan pohonmu.":"prayed for your tree."}</p>`:""}
   ${got.length?`<div class="kbg"><b>🍎 ${id?"Buah untukmu":"Fruit for you"}</b>${got.slice(0,8).map(e=>`<div class="kbf"><span>${esc(kbName(e.f))}:</span> <b>${esc(e.r)}</b>${e.n?` <i>“${esc(e.n)}”</i>`:""}</div>`).join("")}</div>`:""}
@@ -651,7 +652,7 @@ function openKebun(){if(!me){askLogin();return}const id=L==="id",M=kbMembers(),t
   ${me&&!canPick&&!myT.dead&&myT.n>=7?`<p class="shs">🍎 ${id?"Kamu sudah memetik buah hari ini. Besok bisa lagi.":"You picked fruit today. Come back tomorrow."}</p>`:""}
   ${me&&myT.n<7&&!myT.dead?`<p class="shs">🍎 ${id?"Buah bisa dipetik setelah pohonmu 7 hari.":"You can pick fruit once your tree is 7 days old."}</p>`:""}
   <details class="kbh"><summary>${id?"Cara kerja kebun":"How the garden works"}</summary><ol>${(id?["Setiap anggota punya satu pohon. Makin setia membaca, makin besar pohonnya.","Sungai mengalir kalau semua anggota aktif sudah tuntas hari ini.","Burung datang bersarang setelah 50 hari.","Kebun ikut kalender gereja: salju di Adven dan Natal, kelopak bunga di Paskah.","Pohon teman layu? Ketuk Doakan, awan doa muncul di atas pohonnya.","Setiap berkat yang kamu tulis minggu ini menjadi kupu-kupu.","Petik satu buah sehari dan kirim ke teman sebagai ayat penyemangat.","Rumahmu bertambah bata setiap satu kitab selesai. 66 kitab, rumahnya jadi.","Langit kebun ikut jam di HP: pagi, siang, senja, malam.","Pelangi muncul seminggu setelah kamu membaca kisah Nuh.","Hujan berkat turun kalau semua anggota menulis berkat di hari yang sama.","Nama pohon, domba, bunga hafalan, kolam doa, buah Roh, pupuk kuis dan kunang-kunang dari Pohonku juga terlihat di kebun."]:["Each member has one tree. The more faithfully you read, the bigger it grows.","The river flows when every active member has finished today.","Birds build a nest after 50 days.","The garden follows the church calendar: snow at Advent and Christmas, petals at Easter.","A friend's tree wilting? Tap Pray and a prayer cloud appears over it.","Each blessing you write this week becomes a butterfly.","Pick one fruit a day and send it to a friend as an encouraging verse.","Your house gains bricks with each book finished. 66 books and it's complete.","The sky follows your phone's clock: morning, midday, dusk, night.","A rainbow appears for a week after you read the story of Noah.","Blessing rain falls when every member writes a blessing on the same day.","Tree names, sheep, memory flowers, prayer ponds, fruit of the Spirit, quiz fertiliser and fireflies from My tree also show in the garden."]).map(t=>`<li>${t}</li>`).join("")}</ol></details>`);
-  const sh=$("ov").querySelector(".sh");if(sh)sh.classList.add("shw")}
+  const sh=$("ov").querySelector(".sh");if(sh)sh.classList.add("shw");kbShotBind()}
 function kbBuahForm(to){const id=L==="id";const ch=inYear?dayChapters(tM,tD):[];
   sheet(`<h3>🍎 ${id?"Kirim buah ke":"Send fruit to"} ${esc(kbName(to))}</h3><p class="shs">${id?"Pilih ayat penyemangat. Buah ini terlihat oleh anggota kebun.":"Pick an encouraging verse. Garden members can see it."}</p><div class="frm"><input id="kbR" maxlength="30" placeholder="${id?"Ayat, mis. Yoh 15:8":"Verse, e.g. John 15:8"}" value="${ch.length?esc(shortBk(ch[0][0])+" "+ch[0][1]+":"):""}"><textarea id="kbN" maxlength="140" placeholder="${id?"Pesan singkat (boleh kosong)":"Short note (optional)"}"></textarea><p class="sterr" id="kbE" hidden></p><button class="btn pri" id="kbS">🍎 ${id?"Kirim":"Send"}</button></div>`);
   $("kbS").onclick=async()=>{const r=$("kbR").value.trim();if(!/\d/.test(r)||r.length<4){const e=$("kbE");e.textContent=id?"Tulis ayatnya, misalnya Yoh 15:8":"Write the verse, e.g. John 15:8";e.hidden=false;return}
@@ -909,6 +910,17 @@ async function shareCanvas(cv,name,btn){
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:X().shareTxt+" https://"+APPURL+"/"});return}catch(e){if(e&&e.name==="AbortError")return}}
   saveCanvas(cv,name,btn);
 }
+/* Foto kebun: SVG kebun digambar ulang ke kanvas (2x) dengan pita judul di bawah */
+function kebunCanvas(){return new Promise((res,rej)=>{const sv=document.querySelector(".kbsv svg");if(!sv)return rej(new Error("no svg"));
+  const c=sv.cloneNode(true);c.setAttribute("xmlns","http://www.w3.org/2000/svg");c.setAttribute("width","1200");c.setAttribute("height","620");
+  const im=new Image();im.onload=()=>{const S=2,cv=document.createElement("canvas");cv.width=1200*S;cv.height=710*S;const g=cv.getContext("2d");g.scale(S,S);
+    g.fillStyle="#fde9f0";g.fillRect(0,0,1200,710);g.drawImage(im,0,0,1200,620);
+    const id=L==="id";g.fillStyle="#4f7db5";g.font="700 30px Figtree, sans-serif";g.textBaseline="middle";g.fillText("🏡 "+(id?"Kebun komsel":"Group garden"),36,665);
+    g.font="600 22px Figtree, sans-serif";g.fillStyle="#d9739a";g.textAlign="right";g.fillText((id?"Baca Alkitab 2027 · ":"Bible reading 2027 · ")+new Date().toLocaleDateString(id?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"}),1164,665);
+    res(cv)};im.onerror=rej;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(c))})}
+function kbShotBind(){const nm="kebun-komsel.png";
+  if($("kbShot"))$("kbShot").onclick=e=>{const b=e.currentTarget;kebunCanvas().then(cv=>shareCanvas(cv,nm,b)).catch(()=>{})};
+  if($("kbSave"))$("kbSave").onclick=e=>{const b=e.currentTarget;kebunCanvas().then(cv=>saveCanvas(cv,nm,b)).catch(()=>{})}}
 function saveCanvas(cv,name,btn){cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn){const o=btn.textContent;btn.textContent=X().saved;setTimeout(()=>btn.textContent=o,2000)}},"image/png")}
 function openStory(sel,head,fromBadge){if(!me){askLogin();return}
   const x=X(),a=achState();
