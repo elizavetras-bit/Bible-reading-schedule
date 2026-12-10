@@ -979,6 +979,12 @@ body.dsh.dsig .dsib{display:none!important}
 @keyframes gdPop{0%{transform:translateY(8px) scale(.97);opacity:0}100%{transform:none;opacity:1}}
 @keyframes gdCk{0%{transform:scale(.4)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.gdPop,.gdPop .gdCk{animation:none}}
+.gdSh .gdShD{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--gdBg);border:1px solid var(--gdLn);margin:4px 44px 18px 0}
+.gdSh .gdShD .gdT{font-size:20px;margin:2px 0 0}.gdSh .gdShD .gdCk{width:52px;height:52px}.gdSh .gdShD .gdCk svg{width:28px;height:28px}.gdSh .gdShD .gdSee{display:block;min-height:36px}
+.gdSh .gdShG{padding:16px 18px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.gdSh .gdShG .dch{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.gdSh .gdShG .dch .r{margin-left:auto}.gdSh .gdShG h3{font-size:20px;margin:0}
+.gdSh .gdLater{display:flex;width:100%;justify-content:center;margin-top:14px;min-height:48px}
+@media (max-width:767px){.gdSh .gdShD{margin-right:40px;padding:14px}.gdSh .gdShD .gdT{font-size:18px}}
 @media (min-width:768px) and (max-width:1100px){.dsh[data-view=home].gdA .gdrow{grid-template-columns:minmax(0,1fr);grid-template-areas:"done" "grow" "td"}}
 @media (max-width:767px){
  .dsh[data-view=home].gdA .gdrow{display:contents}
@@ -3382,20 +3388,23 @@ function draw(){if(!ROW)return;const[m,d]=gDay(),k=key(m,d),g=G();if(k!==LASTK){
   L5.map(([id,t,sub,btn])=>{const ok=!!e[id];return`<div class="gdI g-${id}${ok?" ok":""}"><span class="gdIc">${ico(id)}</span><div class="gdTx"><b>${esc(t)}</b><small>${esc(sub)}</small></div>${ok?`<span class="gdOk"><i>${SV_.ok}</i>${esc(g.done)}</span>`:btn?`<button class="gdB" data-gd="${id}" aria-label="${esc(btn+": "+t)}">${esc(btn)}</button>`:`<span class="gdLk" title="${esc(rnSub)}">${SV_.lk}</span>`}</div>`}).join("");
  if(FOC){const f=D.querySelector(FOC);FOC="";if(f)f.focus()}}
 window.gdDraw=draw;
+function openPop(){if(!DONE.innerHTML||!GROW.innerHTML)return;const o=$("ov");if(o&&!o.hidden)return;const strip=h=>h.replace(/ id="[^"]*"/g,"");
+ sheet(`<div class="gdSh" aria-label="${esc(G().gT)}"><div class="gdShD">${strip(DONE.innerHTML)}</div><div class="gdShG">${strip(GROW.innerHTML)}</div><button class="btn gdLater" data-gdx>${esc(I()?"Nanti saja":"Maybe later")}</button></div>`);
+ const x=D.querySelector("#ov [data-gdx]");if(x)x.onclick=closeSheet;const f=D.querySelector("#ov .gdB");if(f)f.focus()}
+window.gdPop=openPop;
 /* actions */
-D.addEventListener("click",ev=>{const b=ev.target.closest("[data-gd]");if(b){const a=b.dataset.gd;
+D.addEventListener("click",ev=>{const b=ev.target.closest("[data-gd]");if(b){const a=b.dataset.gd;if(b.closest("#ov"))closeSheet();
   if(a==="show"){GXP=!GXP;FOC=".gdShow";draw();if(GXP){const td=$("dTd");if(td)td.scrollIntoView({behavior:"smooth",block:"nearest"})}return}
   if(a==="tree"){openTree();return}
   if(!me){askLogin();return}
   if(a==="rn"){mark("rn");window.goSec("kuis","pDev")}
   else if(a==="bk")openBless();
   else if(a==="bg")window.goSec("pray","pNat");
-  else if(a==="hf"){mark("hf");window.goSec("kuis","pVer")}
+  else if(a==="hf")window.goSec("kuis","pVer");
   else if(a==="sm")openSemangat();
   return}
- if(me&&ev.target.closest("[data-hafal],[data-setor]")){mark("hf");setTimeout(draw,0)}});
-/* the devotion page counts as reading it */
-const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();try{const[m,d]=gDay(),k=key(m,d);if(me&&D.body.dataset.view==="kuis"&&status(m,d)==="f"&&D.querySelector("#pDev .pdv")&&!(GR[k]&&GR[k].rn)){gE(k).rn=1;saveGR()}draw()}catch(e){console.error(e)}};
+ const hb=me&&ev.target.closest("[data-hafal]");if(hb){const w=hb.dataset.hafal;setTimeout(()=>{if(+w!==(curWeek()||1))return;const[m,d]=gDay(),k=key(m,d),e=gE(k);if(HF[w])e.hf=1;else delete e.hf;saveGR();draw()},0)}});
+const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();try{draw()}catch(e){console.error(e)}};
 const _os=openSemangat;openSemangat=function(){_os.apply(this,arguments);draw()};
 /* first 4/4 of a day celebrates once; checking again later is quiet */
 let SUP=false;
@@ -3403,7 +3412,7 @@ const _at=afterToggle;afterToggle=function(before,m,d){if(!SUP)return _at(before
 const _tg=toggle;toggle=function(k,m,d){const kk=key(m,d),was=status(m,d)==="f",had=(st[kk]||"").includes(k),[tm,td]=gDay(),first=!(GR[kk]&&GR[kk].c);
  SUP=!first;try{_tg(k,m,d)}finally{SUP=false}
  const nf=status(m,d)==="f";
- if(nf&&!was){const e=gE(kk);if(first&&m===tm&&d===td)JUST=kk;e.f=1;e.c=1;saveGR();draw()}
+ if(nf&&!was){const e=gE(kk);if(first&&m===tm&&d===td){JUST=kk;setTimeout(openPop,900)}e.f=1;e.c=1;saveGR();draw()}
  if(m===tm&&d===td&&was&&had&&!nf)undoToast(k,m,d)};
 function undoToast(k,m,d){const g=G(),r=reading(m,d),t=$("toast");if(!t)return;
  t.innerHTML=`<span>${esc(g.un(r[k]||LBL[k]))}</span><button class="btn gdUn" id="gdUn">${esc(g.undo)}</button><button class="tx" aria-label="${esc(X().close)}">×</button>`;t.hidden=false;
