@@ -1,4 +1,4 @@
-const C="alkitab2027-v99";
+const C="alkitab2027-v101";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="alkitab-rem").map(k=>caches.delete(k)))));self.clients.claim()});
@@ -6,7 +6,13 @@ self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET")return;
   if(u.origin===location.origin){
-    e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("./index.html"))));
+    const rq=e.request.mode==="navigate"?new Request(e.request.url,{cache:"no-cache",credentials:"same-origin"}):e.request;
+    /* fresh copy from the network first; on a slow signal, open the saved copy after 3 s (the fresh one is still saved for next time) */
+    const net=fetch(rq).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r});
+    e.waitUntil(net.catch(()=>{}));
+    e.respondWith(new Promise(res=>{let done=false;const fin=r=>{if(!done&&r){done=true;res(r)}};
+      const t=setTimeout(()=>caches.match(e.request).then(fin),3000);
+      net.then(r=>{clearTimeout(t);fin(r)}).catch(()=>{clearTimeout(t);caches.match(e.request).then(r=>r||caches.match("./index.html")).then(r=>fin(r||Response.error()))})}));
   }else if(/gstatic\.com\/firebasejs|fonts\.(googleapis|gstatic)\.com/.test(u.href)){
     e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(e.request,cp));return res})));
   }

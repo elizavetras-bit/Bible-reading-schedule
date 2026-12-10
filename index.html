@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Baca Alkitab 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -1005,6 +1005,11 @@ body.dsh.dsig .dsib{display:none!important}
  .gdMini>span{flex:1 1 auto;font-size:14.5px}.gdMini .gdMn{color:var(--gdK);font-weight:600}
  .dsh.gdA:not(.gdX) .gdrow>#dTd{display:none}
 }
+
+/* perf: day cards off screen are not drawn until you scroll near them (same content, much less work on phones) */
+.day:not(.today){content-visibility:auto;contain-intrinsic-size:auto 560px}
+#vvP{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+.ov .sh{max-height:min(92vh,calc(100% - 8px))}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1073,7 +1078,10 @@ const ref=s=>s.split(";").map(p=>{const i=p.indexOf(" ");return BK[p.slice(0,i)]
 const K=["pb","pl","mz","am"];
 const pad=n=>String(n).padStart(2,"0");
 const key=(m,d)=>pad(m+1)+pad(d);
-function reading(m,d){
+/* perf: reading() is pure for a given language, so cache it (called thousands of times per render) */
+const _RDC={};let _RDB=null;
+function reading(m,d){if(_RDB!==BK){for(const z in _RDC)delete _RDC[z];_RDB=BK}const z=m*32+d;return _RDC[z]||(_RDC[z]=reading0(m,d))}
+function reading0(m,d){
   const len=S[m].length,r=S[m][d-1];
   const P=BK.MZM,A=BK.AMS;let mz=null,am=A+" "+d;
   if(d<=30)mz=P+" "+(5*d-4)+"–"+(5*d);
@@ -1083,7 +1091,7 @@ function reading(m,d){
   if(d<=30)raw.mz="MZM "+(m===1&&d===28?"136-150":(5*d-4)+"-"+(5*d));
   return{pb:ref(r[0]),pl:ref(r[1]),mz,am,raw};
 }
-const items=(m,d)=>K.filter(k=>reading(m,d)[k]);
+const _ITC={};const items=(m,d)=>{const z=m*32+d;return _ITC[z]||(_ITC[z]=K.filter(k=>reading(m,d)[k]))};
 let st={};
 try{st=JSON.parse(localStorage.getItem("alkitab2027")||"{}")||{}}catch(e){}
 const now=new Date();
@@ -1302,7 +1310,10 @@ function kbName(u){return u===me?(L==="id"?"Kamu":"You"):(nick[u]||names[u]||(L=
 function kbNoah(){for(let m=0;m<3;m++)for(let d=1;d<=S[m].length;d++)if(dayChapters(m,d).some(c=>c[0]==="KEJ"&&c[1]===9))return[m,d];return null}
 function kbStrip(svg){return svg.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"").replace(/<circle cx="100" cy="100" r="98" fill="url\(#[^)]*sky\)"\/>/,"").replace(/<ellipse cx="100" cy="192"[^>]*\/>/,"").replace(/ clip-path="url\([^)]*\)"/,"").replace(/<path class="tsp"[^>]*\/>/g,"")}
 /* Tata letak kebun: tiap pohon (tajuk + label nama) diberi kotak sendiri yang tidak boleh bertabrakan, tidak di sungai dan tidak menutupi rumah. */
-function kbLayout(M){
+/* perf: the garden layout search is slow with many members; same tree sizes give the same layout, so remember it */
+const _KBL={};
+function kbLayout(M){const z=M.map(m=>(m.dead?"d"+(m.p||0):(m.n||0))).join(",");return _KBL[z]||(_KBL[z]=kbLayout0(M))}
+function kbLayout0(M){
   const RV=[[340,680,800],[420,690,810],[480,700,885],[550,680,840],[620,760,870],[700,790,965]];
   const riv=y=>{let a=RV[0],b=RV[RV.length-1];for(let i=0;i<RV.length-1;i++)if(y>=RV[i][0]&&y<=RV[i+1][0]){a=RV[i];b=RV[i+1];break}const t=b[0]===a[0]?0:Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0])));return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
   /* ukuran gambar pohon per tahap (bagian dari kotak 200x200): lebar, puncak */
@@ -1893,7 +1904,7 @@ function chaptersOf(raw){const out=[];if(!raw)return out;raw.split(";").forEach(
   for(let c=a;c<=z;c++)out.push([b,c])});return out}
 const shortBk=b=>{const n=BK[b]||b;return n.replace(/^(\d )?(\S{3})\S*.*$/,"$1$2")};
 function dayChapters(m,d){const r=reading(m,d).raw;let l=[];["pb","pl","mz","am"].forEach(k=>{l=l.concat(chaptersOf(r[k]).map(x=>[...x,k]))});return l}
-function loadCerita(){if(CR||crLoading||!BGON)return;crLoading=true;fetch("cerita-2027.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.b){CR=j;fillScn()}}).catch(()=>{}).finally(()=>{crLoading=false})}
+function loadCerita(){if(CR||crLoading||!BGON)return;crLoading=true;fetch("cerita-2027.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.b){CR=j;fillScn()}}).catch(()=>{}).finally(()=>{crLoading=false})}
 function scnHtml(m,d){const ch=dayChapters(m,d).filter(([b,c])=>CR.b[b]&&CR.b[b][c-1]);if(!ch.length)return"";const id=key(m,d);
   let sel=scnSel[id];if(sel==null){sel=ch.findIndex(x=>x[2]==="pl");if(sel<0)sel=0}if(sel>=ch.length)sel=0;
   const [b,c]=ch[sel],e=CR.b[b][c-1],li=Math.floor(e[0]/10),si=e[0]%10,se=seasonOf(new Date(2027,m,d)),S2=se&&SEAS[se];
@@ -1911,9 +1922,9 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-scn]");if(
 
 /* ==== Pelajari: renungan, fakta, kamus, pengantar kitab, silsilah, nubuat, ayat favorit, jurnal doa ==== */
 let PJ=null,pjLoading=null;
-function loadPJ(){if(PJ)return Promise.resolve(PJ);if(!pjLoading)pjLoading=fetch("pelajari-2027.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rf){PJ=j;fillRfl()}return PJ}).catch(()=>null).finally(()=>{if(!PJ)pjLoading=null});return pjLoading}
-const PX={id:{tools:"Pelajari",kamus:"Kamus",kitab:"Pengantar kitab",silsilah:"Silsilah",nubuat:"Nubuat",fav:"Ayat favorit",doa:"Jurnal doa",rf:"Renungan",fact:"Tahukah kamu?",rnT:"Renungan hari ini",rnV:"Ayat kunci",rnQ:"Pertanyaan",rnS:"Langkah hari ini",rnD:"Doa",rnL:"Renungan hari ini terbuka setelah semua bacaan dicentang",rnLog:"Masuk untuk membuka renungan, Tahukah kamu, ayat favorit dan jurnal doa.",intro:b=>"Mulai kitab "+b,ful:"Nubuat digenapi",save:"⭐ Simpan ayat",search:"Cari kata…",none:"Tidak ditemukan.",kamusT:"Kamus kata sulit",kitabT:"Pengantar kitab",ot:"Perjanjian Lama",nt:"Perjanjian Baru",ssT:"Silsilah Adam sampai Yesus",ssNote:"Daftar ini mengikuti Kejadian 5, 11 dan Matius 1 (garis Yusuf). Lukas 3 mencatat silsilah lain lewat Natan, anak Daud. Matius juga melewati beberapa nama raja.",nbT:"Nubuat PL dan penggenapannya di PB",nbSub:"Ketuk referensi untuk membaca ayatnya.",favT:"Ayat favorit",favSub:"Hanya kamu yang bisa melihat daftar ini.",favCh:"Pasal",favV:"Ayat (contoh: 16 atau 1-3)",favN:"Catatan (boleh kosong)",favAdd:"Simpan",favNone:"Belum ada ayat favorit. Simpan dari kartu bacaan harian.",favBad:"Isi nomor ayat dulu.",doaT:"Jurnal doa",doaSub:"Pribadi secara bawaan. Pilih 🌍 Publik kalau ingin teman ikut mendoakan.",dPriv:"🔒 Pribadi",dPub:"🌍 Publik",dPrayN:n=>"🙏 "+n+" teman mendoakan",wT:"Pokok doa teman",wAll:n=>"Lihat semua ("+n+") ›",wNone:"Belum ada pokok doa publik. Bagikan doamu dengan pilihan 🌍 Publik di Jurnal doa.",wSub:"Doakan satu per satu. Tekan 🙏 supaya temanmu tahu ia didoakan.",wPray:"Aku doakan",wPrayed:"Sudah kudoakan",wAns:"🙌 Sudah dijawab Tuhan!",wMine:"Jurnal doaku ›",doaPh:"Tulis pokok doamu…",doaAdd:"Tambah",doaOpen:"Masih didoakan",doaDone:"Sudah dijawab 🙌",doaMark:"Tandai sudah dijawab",doaUn:"Belum dijawab",doaNone:"Belum ada pokok doa.",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",since:"sejak",answered:"dijawab",local:"Tersimpan di HP ini. Masuk dengan Google supaya tersimpan di akun.",read:"Baca"},
-en:{tools:"Study",kamus:"Glossary",kitab:"Book intros",silsilah:"Genealogy",nubuat:"Prophecy",fav:"Favorite verses",doa:"Prayer journal",rf:"Reflect",fact:"Did you know?",rnT:"Today's devotion",rnV:"Key verse",rnQ:"Question",rnS:"Today's step",rnD:"Prayer",rnL:"Today's devotion opens once all readings are checked",rnLog:"Sign in to open the devotion, Did you know, favourite verses and prayer journal.",intro:b=>"Starting "+b,ful:"Prophecy fulfilled",save:"⭐ Save verse",search:"Search a word…",none:"Nothing found.",kamusT:"Glossary of hard words",kitabT:"Book introductions",ot:"Old Testament",nt:"New Testament",ssT:"Genealogy from Adam to Jesus",ssNote:"This follows Genesis 5, 11 and Matthew 1 (Joseph's line). Luke 3 gives another line through Nathan, David's son. Matthew also skips some kings.",nbT:"OT prophecies fulfilled in the NT",nbSub:"Tap a reference to read it.",favT:"Favorite verses",favSub:"Only you can see this list.",favCh:"Chapter",favV:"Verse (e.g. 16 or 1-3)",favN:"Note (optional)",favAdd:"Save",favNone:"No favorite verses yet. Save one from a daily reading card.",favBad:"Enter a verse number first.",doaT:"Prayer journal",doaSub:"Private by default. Choose 🌍 Public if you want friends to pray with you.",dPriv:"🔒 Private",dPub:"🌍 Public",dPrayN:n=>"🙏 "+n+(n>1?" friends are":" friend is")+" praying",wT:"Friends' prayer requests",wAll:n=>"See all ("+n+") ›",wNone:"No public prayer requests yet. Share yours with 🌍 Public in the Prayer journal.",wSub:"Pray for each one. Tap 🙏 so your friend knows they are being prayed for.",wPray:"I'll pray",wPrayed:"Praying",wAns:"🙌 Answered by God!",wMine:"My prayer journal ›",doaPh:"Write your prayer request…",doaAdd:"Add",doaOpen:"Still praying",doaDone:"Answered 🙌",doaMark:"Mark as answered",doaUn:"Not answered yet",doaNone:"No prayer requests yet.",del:"Delete",delOk:"Tap again to delete",since:"since",answered:"answered",local:"Saved on this phone. Sign in with Google to save to your account.",read:"Read"}};
+function loadPJ(){if(PJ)return Promise.resolve(PJ);if(!pjLoading)pjLoading=fetch("pelajari-2027.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rf){PJ=j;fillRfl()}return PJ}).catch(()=>null).finally(()=>{if(!PJ)pjLoading=null});return pjLoading}
+const PX={id:{tools:"Pelajari",kamus:"Kamus",kitab:"Pengantar kitab",silsilah:"Silsilah",nubuat:"Nubuat",fav:"Ayat favorit",doa:"Jurnal doa",rf:"Renungan",fact:"Tahukah kamu?",rnT:"Renungan hari ini",rnV:"Ayat kunci",rnQ:"Pertanyaan",rnS:"Langkah hari ini",rnD:"Doa",rnL:"Renungan & Tahukah kamu hari ini terbuka setelah semua bacaan dicentang",rnLog:"Masuk untuk membuka renungan, Tahukah kamu, ayat favorit dan jurnal doa.",intro:b=>"Mulai kitab "+b,ful:"Nubuat digenapi",save:"⭐ Simpan ayat",search:"Cari kata…",none:"Tidak ditemukan.",kamusT:"Kamus kata sulit",kitabT:"Pengantar kitab",ot:"Perjanjian Lama",nt:"Perjanjian Baru",ssT:"Silsilah Adam sampai Yesus",ssNote:"Daftar ini mengikuti Kejadian 5, 11 dan Matius 1 (garis Yusuf). Lukas 3 mencatat silsilah lain lewat Natan, anak Daud. Matius juga melewati beberapa nama raja.",nbT:"Nubuat PL dan penggenapannya di PB",nbSub:"Ketuk referensi untuk membaca ayatnya.",favT:"Ayat favorit",favSub:"Hanya kamu yang bisa melihat daftar ini.",favCh:"Pasal",favV:"Ayat (contoh: 16 atau 1-3)",favN:"Catatan (boleh kosong)",favAdd:"Simpan",favNone:"Belum ada ayat favorit. Simpan dari kartu bacaan harian.",favBad:"Isi nomor ayat dulu.",doaT:"Jurnal doa",doaSub:"Pribadi secara bawaan. Pilih 🌍 Publik kalau ingin teman ikut mendoakan.",dPriv:"🔒 Pribadi",dPub:"🌍 Publik",dPrayN:n=>"🙏 "+n+" teman mendoakan",wT:"Pokok doa teman",wAll:n=>"Lihat semua ("+n+") ›",wNone:"Belum ada pokok doa publik. Bagikan doamu dengan pilihan 🌍 Publik di Jurnal doa.",wSub:"Doakan satu per satu. Tekan 🙏 supaya temanmu tahu ia didoakan.",wPray:"Aku doakan",wPrayed:"Sudah kudoakan",wAns:"🙌 Sudah dijawab Tuhan!",wMine:"Jurnal doaku ›",doaPh:"Tulis pokok doamu…",doaAdd:"Tambah",doaOpen:"Masih didoakan",doaDone:"Sudah dijawab 🙌",doaMark:"Tandai sudah dijawab",doaUn:"Belum dijawab",doaNone:"Belum ada pokok doa.",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",since:"sejak",answered:"dijawab",local:"Tersimpan di HP ini. Masuk dengan Google supaya tersimpan di akun.",read:"Baca"},
+en:{tools:"Study",kamus:"Glossary",kitab:"Book intros",silsilah:"Genealogy",nubuat:"Prophecy",fav:"Favorite verses",doa:"Prayer journal",rf:"Reflect",fact:"Did you know?",rnT:"Today's devotion",rnV:"Key verse",rnQ:"Question",rnS:"Today's step",rnD:"Prayer",rnL:"Today's devotion & Did you know open once all readings are checked",rnLog:"Sign in to open the devotion, Did you know, favourite verses and prayer journal.",intro:b=>"Starting "+b,ful:"Prophecy fulfilled",save:"⭐ Save verse",search:"Search a word…",none:"Nothing found.",kamusT:"Glossary of hard words",kitabT:"Book introductions",ot:"Old Testament",nt:"New Testament",ssT:"Genealogy from Adam to Jesus",ssNote:"This follows Genesis 5, 11 and Matthew 1 (Joseph's line). Luke 3 gives another line through Nathan, David's son. Matthew also skips some kings.",nbT:"OT prophecies fulfilled in the NT",nbSub:"Tap a reference to read it.",favT:"Favorite verses",favSub:"Only you can see this list.",favCh:"Chapter",favV:"Verse (e.g. 16 or 1-3)",favN:"Note (optional)",favAdd:"Save",favNone:"No favorite verses yet. Save one from a daily reading card.",favBad:"Enter a verse number first.",doaT:"Prayer journal",doaSub:"Private by default. Choose 🌍 Public if you want friends to pray with you.",dPriv:"🔒 Private",dPub:"🌍 Public",dPrayN:n=>"🙏 "+n+(n>1?" friends are":" friend is")+" praying",wT:"Friends' prayer requests",wAll:n=>"See all ("+n+") ›",wNone:"No public prayer requests yet. Share yours with 🌍 Public in the Prayer journal.",wSub:"Pray for each one. Tap 🙏 so your friend knows they are being prayed for.",wPray:"I'll pray",wPrayed:"Praying",wAns:"🙌 Answered by God!",wMine:"My prayer journal ›",doaPh:"Write your prayer request…",doaAdd:"Add",doaOpen:"Still praying",doaDone:"Answered 🙌",doaMark:"Mark as answered",doaUn:"Not answered yet",doaNone:"No prayer requests yet.",del:"Delete",delOk:"Tap again to delete",since:"since",answered:"answered",local:"Saved on this phone. Sign in with Google to save to your account.",read:"Read"}};
 const PT=()=>PX[L];
 const fmtD=t=>new Date(+t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",year:"numeric"});
 const NTB=new Set(["MAT","MRK","LUK","YOH","KIS","ROM","1KOR","2KOR","GAL","EF","FLP","KOL","1TES","2TES","1TIM","2TIM","TIT","FLM","IBR","YAK","1PET","2PET","1YOH","2YOH","3YOH","YUD","WHY"]);
@@ -1948,8 +1959,8 @@ function rflHtml(m,d){if(!PJ)return"";const x=PT(),id=key(m,d),r=PJ.rf[id];let h
   const n=PJ.rn&&PJ.rn[id],I=L==="id";
   const arr=now.getFullYear()>2027||(inYear&&(m<tM||(m===tM&&d<=tD)));
   if(n&&arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id)))){const nw=RNNEW.has(id);RNNEW.delete(id);h+=`<div class="rnb${nw?" rnnew":""}"><p class="rnh">✨ ${x.rnT}</p><p><b>📖 ${x.rnV}</b> ${refLink(n[0])}</p><p><b>💭 ${x.rf}</b> ${esc(I?n[1]:n[4])}</p>${(n[7]||r)?`<p><b>❓ ${x.rnQ}</b> ${esc(n[7]?(I?n[7]:n[8]):(I?r[0]:r[1]))}</p>`:""}<p><b>👣 ${x.rnS}</b> ${esc(I?n[2]:n[5])}</p><p class="rnd"><b>🙏 ${x.rnD}</b> <i>${esc(I?n[3]:n[6])}</i></p></div>`}
-  else if(n)h+=`<p class="rnl">🔒 ${arr?x.rnL:(I?"Renungan hari ini terbuka pada tanggalnya, setelah bacaan hari itu dicentang semua.":"This devotion opens on its date, once that day's readings are all checked.")}</p>`;
-  if(r)h+=`<p class="rff"><b>💡 ${x.fact}</b> ${esc(I?r[2]:r[3])}</p>`;
+  else if(n)h+=`<p class="rnl">🔒 ${arr?x.rnL:(I?"Renungan & Tahukah kamu terbuka pada tanggalnya, setelah bacaan hari itu dicentang semua.":"This devotion & Did you know open on their date, once that day's readings are all checked.")}</p>`;
+  if(r&&arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id))))h+=`<p class="rff"><b>💡 ${x.fact}</b> ${esc(I?r[2]:r[3])}</p>`;
   const chips=[];
   chips.push(`<button class="rfc" data-favday="${id}">⭐ ${x.fav}</button>`,`<button class="rfc" data-tool="doa">🙏 ${x.doa}</button>`);
   return h+`<div class="rfcs">${chips.join("")}</div>`}
@@ -2074,7 +2085,7 @@ function openSetorAdmin(){const x=WXT(),rows=[];for(const u in SALL)for(const w 
 let QDATA=null;
 let UDATA=null,UR=[],UW=0;
 async function drawUrut(w){const el=$("ur");if(!el)return;const id=L==="id";
-  try{if(!UDATA){const r=await fetch("urut-2027.json");if(!r.ok)throw 0;UDATA=await r.json()}}catch(e){el.remove();return}
+  try{if(!UDATA){const r=await fetch("urut-2027.json",{cache:"no-cache"});if(!r.ok)throw 0;UDATA=await r.json()}}catch(e){el.remove();return}
   const it=UDATA[w-1];if(!it)return;if(UW!==w){UW=w;UR=[]}let o,k=0;do{o=shuf(it.length,w*17+3+k++)}while(o.filter((v,i)=>v===i).length>0&&k<50);
   el.innerHTML=`<h4 class="urh">🧩 ${id?"Bonus: Urutkan peristiwa":"Bonus: Put it in order"}</h4><p class="shs">${id?"Tekan kartu sesuai urutannya di bacaan minggu ini. Tekan lagi untuk membatalkan.":"Tap the cards in the order they appear in this week's reading. Tap again to undo."}</p><div class="url">`+o.map(i=>{const n=UR.indexOf(i);return`<button class="urc${n>=0?" on":""}" data-ur="${i}"><span class="urn">${n>=0?n+1:""}</span><span>${esc(it[i][id?0:1])}</span></button>`}).join("")+`</div><p class="urr" id="urr" role="status"></p><button class="btn pri" id="urCheck" ${UR.length<it.length?"disabled":""}>${id?"Periksa urutan":"Check order"}</button>`;
   el.querySelectorAll("[data-ur]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ur,k=UR.indexOf(i);if(k>=0)UR.splice(k,1);else UR.push(i);drawUrut(w)});
@@ -2082,7 +2093,7 @@ async function drawUrut(w){const el=$("ur");if(!el)return;const id=L==="id";
     const all=ok===it.length;$("urr").textContent=all?(id?"🎉 Benar semua! Urutannya tepat.":"🎉 All correct!"):(id?`${ok}/${it.length} tepat. Coba lagi ya.`:`${ok}/${it.length} in the right place. Try again.`);
     if(all){confetti();const d=lsGet("alkitabUrut",{});d[w]=1;lsSet("alkitabUrut",d)}
     $("urCheck").textContent=all?(id?"Main lagi":"Play again"):(id?"Coba lagi":"Try again");$("urCheck").onclick=()=>{UR=[];drawUrut(w)}}}
-async function loadQuiz(){if(QDATA)return QDATA;const r=await fetch("quiz-2027.json");if(!r||!r.ok)throw new Error("load");QDATA=await r.json();return QDATA}
+async function loadQuiz(){if(QDATA)return QDATA;const r=await fetch("quiz-2027.json",{cache:"no-cache"});if(!r||!r.ok)throw new Error("load");QDATA=await r.json();return QDATA}
 async function openQuiz(w){if(!me){askLogin();return}if(!quizOpen(w))return;
   const x=WXT();sheet(`<h3>${x.quiz}</h3><p class="shs">${x.loading}</p>`);
   let qs;try{qs=(await loadQuiz())[w-1]}catch(e){sheet(`<h3>${x.quiz}</h3><p class="shs">${x.loadErr}</p>`);return}
@@ -2831,7 +2842,7 @@ const QX={id:{pT:"Refleksi & Berkat",pS:"Berdoa, bersyukur, dan saling menguatka
  thT:"Tema doa bangsa tiap hari",
  lT:"Kuis & Pembelajaran",lS:(w,r)=>"Minggu ke-"+w+" · "+r,cD:"Renungan",cV:"Ayat hafalan",cQ:"Kuis",cFv:"Favorit",
  dK:"Renungan hari ini",dLock:"Terbuka setelah semua bacaan hari ini dicentang.",dDate:"Renungan ini terbuka pada tanggalnya, setelah bacaan hari itu dicentang semua.",dOf:(n,t)=>n+" dari "+t+" sudah dibaca",dGo:"Ke bacaan hari ini",dLog:"Masuk untuk membuka renungan harian.",
- yT:"Tahukah kamu?",yLog:"Masuk untuk melihat fakta menarik hari ini.",
+ yT:"Tahukah kamu?",yLock:"Terbuka bersama renungan, setelah semua bacaan hari ini dicentang.",yDate:"Terbuka pada tanggalnya, setelah bacaan hari itu dicentang semua.",yLog:"Masuk untuk melihat fakta menarik hari ini.",
  vT:"Ayat hafalan minggu ini",rec:"🎥 Rekam hafalan",recOk:"✅ Sudah setor",
  qT:"Kuis mingguan",qLockS:(n)=>"Terbuka setelah 7 hari minggu ini dibaca · "+n+" dari 7 selesai",qOpenS:"Semua bacaan minggu ini sudah dibaca. Kuis terbuka!",qBtnL:n=>"Kuis terkunci · "+n+" hari lagi",qBtn:"Mulai kuis (20 soal)",qRe:"Ulangi kuis",qBest:n=>"Skor terbaik: "+n+"/20",
  uT:"Urutkan peristiwa",uS:"Susun 5 peristiwa minggu ini sesuai urutannya",uL:"🔒 Terkunci",uP:"Main ›",uOk:"Selesai ✓",
@@ -2850,7 +2861,7 @@ en:{pT:"Reflections & Blessings",pS:"Pray, give thanks and encourage each other"
  thT:"Daily themes for the nation",
  lT:"Quiz & Learning",lS:(w,r)=>"Week "+w+" · "+r,cD:"Devotion",cV:"Memory verses",cQ:"Quiz",cFv:"Favourites",
  dK:"Today's devotion",dLock:"Opens once today's readings are all checked.",dDate:"This devotion opens on its date, once that day's readings are all checked.",dOf:(n,t)=>n+" of "+t+" read",dGo:"Go to today's reading",dLog:"Sign in to open the daily devotion.",
- yT:"Did you know?",yLog:"Sign in to see today's fun fact.",
+ yT:"Did you know?",yLock:"Opens with the devotion, once today's readings are all checked.",yDate:"Opens on its date, once that day's readings are all checked.",yLog:"Sign in to see today's fun fact.",
  vT:"This week's memory verses",rec:"🎥 Record a recitation",recOk:"✅ Submitted",
  qT:"Weekly quiz",qLockS:n=>"Opens after all 7 days of this week are read · "+n+" of 7 done",qOpenS:"All of this week's readings are done. The quiz is open!",qBtnL:n=>"Quiz locked · "+n+" day"+(n===1?"":"s")+" to go",qBtn:"Start quiz (20 questions)",qRe:"Retake quiz",qBest:n=>"Best score: "+n+"/20",
  uT:"Order the events",uS:"Put 5 events from this week in order",uL:"🔒 Locked",uP:"Play ›",uOk:"Solved ✓",
@@ -2866,7 +2877,7 @@ const md2=y=>{let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}return[m,d]};
 const wRange=w=>{const[m,d]=md2((w-1)*7+1),[m2,d2]=md2(w===52?365:w*7);return m===m2?d+"–"+d2+" "+MS[m]:d+" "+MS[m]+" – "+d2+" "+MS[m2]};
 const ini=s=>esc(((s||"?").trim().charAt(0)||"?").toUpperCase());
 let NEWSOPEN=null,CRX=null,crx=false;
-const getCR=()=>{if(CR)return CR;if(CRX)return CRX;if(!crx){crx=true;fetch("cerita-2027.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.b){CRX=j;drawPages()}}).catch(()=>{crx=false})}return null};
+const getCR=()=>{if(CR)return CR;if(CRX)return CRX;if(!crx){crx=true;fetch("cerita-2027.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.b){CRX=j;drawPages()}}).catch(()=>{crx=false})}return null};
 /* weekly prayer news: this week's entry, else the latest one already started */
 function newsWeek(){if(!DBW)return null;const t=ymd();return dbwNow()||DBW.filter(w=>w&&w.from<=t).sort((a,b)=>a.from<b.from?1:-1)[0]||null}
 const ago=s=>(Date.now()-new Date(s+"T00:00:00").getTime())/864e5;
@@ -2917,7 +2928,8 @@ function learnHtml(){const q=Q(),x=PT(),wx=WXT(),[m,d]=today(),id=key(m,d),w=wee
  h+=`</section>`;
  /* did you know */
  const rf=PJ&&PJ.rf[id];
- h+=`<section class="pdk" id="pDyk"><b>💡 ${esc(q.yT)}</b>${me?(rf?`<p>${esc(I()?rf[2]:rf[3])}</p>`:`<p class="pm">…</p>`):`<p class="pm">🔒 ${esc(q.yLog)}</p>`}</section>`;
+ const fo=arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id)));
+ h+=`<section class="pdk" id="pDyk"><b>💡 ${esc(q.yT)}</b>${me?(!fo?`<p class="pm">🔒 ${esc(arr?q.yLock:q.yDate)}</p>`:rf?`<p>${esc(I()?rf[2]:rf[3])}</p>`:`<p class="pm">…</p>`):`<p class="pm">🔒 ${esc(q.yLog)}</p>`}</section>`;
  /* memory verses */
  const vs=[0,1].map(k=>{const i=(w-1)*2+k,dd=WK[i],ref=L==="en"&&dd[1]?dd[1]:dd[0];let label=L==="id"&&VLBL_ID[i]?VLBL_ID[i]:ref.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")label=label.replace(/^Psalms /,"Psalm ");
   return`<div class="pvi"><span class="pk">${esc(k?wx.nt:wx.ot)}</span><b><a href="${passUrl(ref)}" target="_blank" rel="noopener">${esc(label)}</a></b><blockquote>${esc((L==="id"?VTB:VNIV)[i])}</blockquote></div>`}).join("");
@@ -2965,11 +2977,14 @@ D.addEventListener("click",e=>{const g=e.target.closest("[data-pgo]");if(g){cons
   doa:openDoa,wall:openWall,bless:openBless,bmon:()=>openSummary(m),godev:()=>show(m,d),urut:openUrut,fav:()=>openFav(null),past:openPast})[k]?.()});
 /* old entry points now open the page section */
 openBangsa=function(){window.goSec("pray","pNat")};
-const _tp=togPray;togPray=function(k){_tp(k);drawPages()};
-const _ss=saveStudy;saveStudy=function(f){_ss(f);drawPages()};
-const _dw=drawWeek;drawWeek=function(){_dw();drawPages()};
-const _dk=drawKomsel;drawKomsel=function(){_dk();drawPages()};
-const _dd=drawDays;drawDays=function(){_dd();drawPages()};
+/* perf: inside one render() the page is redrawn once at the end instead of after every part */
+let _inR=0,_dpW=false;const dpOnce=()=>{if(_inR){_dpW=true;return}drawPages()};
+const _rnd=render;render=function(){_inR++;try{return _rnd.apply(this,arguments)}finally{_inR--;if(!_inR&&_dpW){_dpW=false;drawPages()}}};
+const _tp=togPray;togPray=function(k){_tp(k);dpOnce()};
+const _ss=saveStudy;saveStudy=function(f){_ss(f);dpOnce()};
+const _dw=drawWeek;drawWeek=function(){_dw();dpOnce()};
+const _dk=drawKomsel;drawKomsel=function(){_dk();dpOnce()};
+const _dd=drawDays;drawDays=function(){_dd();dpOnce()};
 /* v86: write-blessing button inside "Berkatku sebulan" */
 const _os=openSummary;openSummary=function(m){_os(m);if(!me)return;const sh=D.querySelector("#ov .sh"),pk=$("smPick");if(!sh||!pk)return;
  pk.insertAdjacentHTML("afterend",`<button class="btn pri smw" id="smW">✍️ ${I()?"Tulis berkat hari ini":"Write today's blessing"}</button>`);$("smW").onclick=openBless};
@@ -3442,7 +3457,18 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  for(const k in GR)for(const f in GR[k])if(!(c[k]&&c[k][f]))up=true;
  if(up)saveGR();else if(ch){GR=cleanGR(GR);lsSet("alkitabGrow",GR)}if(ch)setTimeout(draw,0)};
 /* bottom menu on phones: some Android installed apps only paint it after a scroll */
-{const fix=()=>{const vv=window.visualViewport;let b=0;if(vv)b=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));D.documentElement.style.setProperty("--vvb",(b>0&&b<120?b:0)+"px")};
+/* v100: on some Android phones the area used for fixed items (bottom menu, pop ups) is taller than the screen,
+   so the bottom menu and the pop up panel sat below the screen. Measure that area with an invisible probe and
+   pin the menu and the pop up to the part of the page you can actually see. */
+{let vvb="";const pr=D.createElement("div");pr.id="vvP";pr.setAttribute("aria-hidden","true");D.body.appendChild(pr);
+ const typing=()=>{const a=D.activeElement;return!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+ const fitOv=()=>{const o=$("ov"),vv=window.visualViewport;if(!o)return;if(o.hidden||!vv||vv.scale>1.05){if(o.style.top)o.style.cssText="";return}
+  const r=pr.getBoundingClientRect(),t=Math.round(vv.offsetTop-r.top),h=Math.round(vv.height);
+  if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
+  o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
+ const fix=()=>{const vv=window.visualViewport;let b=0;if(vv&&vv.scale<=1.05){const r=pr.getBoundingClientRect();b=Math.max(0,Math.round(r.bottom-vv.offsetTop-vv.height));if(typing()&&b<600)b=0}
+  const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}fitOv()};
+ const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  if(window.visualViewport){visualViewport.addEventListener("resize",fix);visualViewport.addEventListener("scroll",fix)}addEventListener("resize",fix);
  const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
  let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(nudge,120)}};
