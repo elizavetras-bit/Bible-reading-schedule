@@ -1,6 +1,46 @@
 {
  "weeks": [
   {
+   "id": "2026-11",
+   "from": "2026-12-10",
+   "to": "2026-12-11",
+   "label": "November – awal Desember 2026",
+   "ev": [
+    {
+     "e": "🌧️",
+     "t": "Banjir dan longsor di 107 daerah",
+     "d": "Sepanjang 1–26 November, banjir dan tanah longsor melanda 107 kabupaten/kota, terutama di Aceh, Sumatra Utara (paling parah di Tapanuli Tengah), Sumatra Barat, Jawa Timur dan Jawa Tengah.",
+     "p": [
+      "keluarga yang kehilangan orang terkasih, rumah atau sawahnya",
+      "relawan, petugas BNPB dan gereja setempat yang menolong",
+      "daerah lain di puncak musim hujan, supaya terlindung"
+     ]
+    },
+    {
+     "e": "🕊️",
+     "t": "Damai di Tanah Papua",
+     "d": "Akhir November ada kabar warga di Tambrauw yang ketakutan, lalu awal Desember terjadi kerusuhan di Wamena dan Sorong yang dipicu hoaks. Pemerintah juga mengumumkan rencana pembangunan sosial dan ekonomi Papua.",
+     "p": [
+      "keselamatan dan rasa aman bagi semua warga Papua",
+      "para pemimpin, aparat dan tokoh gereja, supaya memilih jalan damai dan dialog",
+      "pembangunan yang sungguh menolong orang Papua"
+     ]
+    },
+    {
+     "e": "🍚",
+     "t": "Keluarga dan harga kebutuhan",
+     "d": "Rupiah melemah ke sekitar Rp18.000 per dolar dan harga pangan naik di beberapa daerah. Pemerintah meminta cadangan beras diperkuat di daerah rawan bencana.",
+     "p": [
+      "keluarga yang sedang sulit mencukupi kebutuhan sehari-hari",
+      "hati yang tidak kuatir dan mau berbagi dengan sesama"
+     ]
+    }
+   ],
+   "ref": "RAT 3:22-23",
+   "vt": "Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi; besar kesetiaan-Mu!",
+   "src": "Mendagri/BNPB via Harian Jogja 30 Nov, Monitor Papua, Polri via Mediapasti 6 Des, CNBC Indonesia 30 Nov 2026"
+  },
+  {
    "id": "2026-12-12",
    "from": "2026-12-12",
    "to": "2026-12-13",
