@@ -1,0 +1,4023 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Baca Alkitab 2027//ID
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bible Reading 2027
+X-WR-TIMEZONE:Asia/Jakarta
+BEGIN:VEVENT
+UID:alkitab2027-en-20270101@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 1
+DESCRIPTION:Matthew 1\nGenesis 1-2\nPsalms 1-5\nProverbs 1\n\nhttps://eli
+ zavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270102@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 2
+DESCRIPTION:Matthew 2\nGenesis 3-5\nPsalms 6-10\nProverbs 2\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270103@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 3
+DESCRIPTION:Matthew 3\nGenesis 6-8\nPsalms 11-15\nProverbs 3\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270104@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 4
+DESCRIPTION:Matthew 4\nGenesis 9-11\nPsalms 16-20\nProverbs 4\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270105@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 5
+DESCRIPTION:Matthew 5:1-26\nGenesis 12-14\nPsalms 21-25\nProverbs 5\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270106@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 6
+DESCRIPTION:Matthew 5:27-48\nGenesis 15-17\nPsalms 26-30\nProverbs 6\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270107@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 7
+DESCRIPTION:Matthew 6\nGenesis 18-19\nPsalms 31-35\nProverbs 7\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270108@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 8
+DESCRIPTION:Matthew 7\nGenesis 20-22\nPsalms 36-40\nProverbs 8\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270109@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 9
+DESCRIPTION:Matthew 8\nGenesis 23-24\nPsalms 41-45\nProverbs 9\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270110@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 10
+DESCRIPTION:Matthew 9:1-17\nGenesis 25-26\nPsalms 46-50\nProverbs 10\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270111@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 11
+DESCRIPTION:Matthew 9:18-38\nGenesis 27-28\nPsalms 51-55\nProverbs 11\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270112@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 12
+DESCRIPTION:Matthew 10:1-23\nGenesis 29-30\nPsalms 56-60\nProverbs 12\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270113@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 13
+DESCRIPTION:Matthew 10:24-42\nGenesis 31-32\nPsalms 61-65\nProverbs 13\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270114@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 14
+DESCRIPTION:Matthew 11\nGenesis 33-35\nPsalms 66-70\nProverbs 14\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270115@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 15
+DESCRIPTION:Matthew 12:1-21\nGenesis 36-37\nPsalms 71-75\nProverbs 15\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270116@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 16
+DESCRIPTION:Matthew 12:22-50\nGenesis 38-40\nPsalms 76-80\nProverbs 16\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270117@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 17
+DESCRIPTION:Matthew 13:1-35\nGenesis 41\nPsalms 81-85\nProverbs 17\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270118@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 18
+DESCRIPTION:Matthew 13:36-58\nGenesis 42-43\nPsalms 86-90\nProverbs 18\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270119@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 19
+DESCRIPTION:Matthew 14:1-21\nGenesis 44-45\nPsalms 91-95\nProverbs 19\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270120@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 20
+DESCRIPTION:Matthew 14:22-36\nGenesis 46-48\nPsalms 96-100\nProverbs 20\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270121@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 21
+DESCRIPTION:Matthew 15:1-20\nGenesis 49-50\nPsalms 101-105\nProverbs 21\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270122@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 22
+DESCRIPTION:Matthew 15:21-39\nExodus 1-3\nPsalms 106-110\nProverbs 22\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270123@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 23
+DESCRIPTION:Matthew 16\nExodus 4-6\nPsalms 111-115\nProverbs 23\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270124@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 24
+DESCRIPTION:Matthew 17\nExodus 7-8\nPsalms 116-120\nProverbs 24\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270125@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 25
+DESCRIPTION:Matthew 18:1-20\nExodus 9-10\nPsalms 121-125\nProverbs 25\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270126@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 26
+DESCRIPTION:Matthew 18:21-35\nExodus 11-12\nPsalms 126-130\nProverbs 26\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270127@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 27
+DESCRIPTION:Matthew 19:1-15\nExodus 13-15\nPsalms 131-135\nProverbs 27\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270128@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 28
+DESCRIPTION:Matthew 19:16-30\nExodus 16-18\nPsalms 136-140\nProverbs 28\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270129@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 29
+DESCRIPTION:Matthew 20:1-16\nExodus 19-21\nPsalms 141-145\nProverbs 29\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270130@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 30
+DESCRIPTION:Matthew 20:17-34\nExodus 22-24\nPsalms 146-150\nProverbs 30\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270131@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 31
+DESCRIPTION:Matthew 21:1-22\nExodus 25-26\nProverbs 31\n\nhttps://elizave
+ tras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270201@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 32
+DESCRIPTION:Matthew 21:23-46\nExodus 27-28\nPsalms 1-5\nProverbs 1\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270202@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 33
+DESCRIPTION:Matthew 22:1-22\nExodus 29-30\nPsalms 6-10\nProverbs 2\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270203@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 34
+DESCRIPTION:Matthew 22:23-46\nExodus 31-33\nPsalms 11-15\nProverbs 3\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270204@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 35
+DESCRIPTION:Matthew 23:1-22\nExodus 34-36\nPsalms 16-20\nProverbs 4\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270205@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 36
+DESCRIPTION:Matthew 23:23-39\nExodus 37-38\nPsalms 21-25\nProverbs 5\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270206@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 37
+DESCRIPTION:Matthew 24:1-26\nExodus 39-40\nPsalms 26-30\nProverbs 6\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270207@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 38
+DESCRIPTION:Matthew 24:27-51\nLeviticus 1-3\nPsalms 31-35\nProverbs 7\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270208@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 39
+DESCRIPTION:Matthew 25:1-30\nLeviticus 4-6\nPsalms 36-40\nProverbs 8\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270209@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 40
+DESCRIPTION:Matthew 25:31-46\nLeviticus 7-9\nPsalms 41-45\nProverbs 9\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270210@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 41
+DESCRIPTION:Matthew 26:1-25\nLeviticus 10-12\nPsalms 46-50\nProverbs 10\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270211@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 42
+DESCRIPTION:Matthew 26:26-56\nLeviticus 13\nPsalms 51-55\nProverbs 11\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270212@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 43
+DESCRIPTION:Matthew 26:57-75\nLeviticus 14\nPsalms 56-60\nProverbs 12\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270213@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 44
+DESCRIPTION:Matthew 27:1-31\nLeviticus 15-17\nPsalms 61-65\nProverbs 13\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270214@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 45
+DESCRIPTION:Matthew 27:32-66\nLeviticus 18-19\nPsalms 66-70\nProverbs 14\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270215@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 46
+DESCRIPTION:Matthew 28:1-20\nLeviticus 20-21\nPsalms 71-75\nProverbs 15\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270216@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 47
+DESCRIPTION:Mark 1:1-20\nLeviticus 22-23\nPsalms 76-80\nProverbs 16\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270217@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 48
+DESCRIPTION:Mark 1:21-45\nLeviticus 24-25\nPsalms 81-85\nProverbs 17\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270218@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 49
+DESCRIPTION:Mark 2\nLeviticus 26-27\nPsalms 86-90\nProverbs 18\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270219@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 50
+DESCRIPTION:Mark 3:1-19\nNumbers 1-2\nPsalms 91-95\nProverbs 19\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270220@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 51
+DESCRIPTION:Mark 3:20-35\nNumbers 3-4\nPsalms 96-100\nProverbs 20\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270221@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 52
+DESCRIPTION:Mark 4:1-20\nNumbers 5-6\nPsalms 101-105\nProverbs 21\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270222@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 53
+DESCRIPTION:Mark 4:21-41\nNumbers 7\nPsalms 106-110\nProverbs 22\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270223@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 54
+DESCRIPTION:Mark 5:1-20\nNumbers 8-10\nPsalms 111-115\nProverbs 23\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270224@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 55
+DESCRIPTION:Mark 5:21-43\nNumbers 11-13\nPsalms 116-120\nProverbs 24\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270225@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 56
+DESCRIPTION:Mark 6:1-29\nNumbers 14-15\nPsalms 121-125\nProverbs 25\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270226@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 57
+DESCRIPTION:Mark 6:30-56\nNumbers 16-17\nPsalms 126-130\nProverbs 26\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270227@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 58
+DESCRIPTION:Mark 7:1-23\nNumbers 18-20\nPsalms 131-135\nProverbs 27\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270228@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 59
+DESCRIPTION:Mark 7:24-8:21\nNumbers 21-25\nPsalms 136-150\nProverbs 28-31
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270301@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 60
+DESCRIPTION:Mark 8:22-38\nNumbers 26-27\nPsalms 1-5\nProverbs 1\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270302@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 61
+DESCRIPTION:Mark 9:1-29\nNumbers 28-29\nPsalms 6-10\nProverbs 2\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270303@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 62
+DESCRIPTION:Mark 9:30-50\nNumbers 30-31\nPsalms 11-15\nProverbs 3\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270304@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 63
+DESCRIPTION:Mark 10:1-31\nNumbers 32-33\nPsalms 16-20\nProverbs 4\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270305@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 64
+DESCRIPTION:Mark 10:32-52\nNumbers 34-36\nPsalms 21-25\nProverbs 5\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270306@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 65
+DESCRIPTION:Mark 11:1-19\nDeuteronomy 1-2\nPsalms 26-30\nProverbs 6\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270307@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 66
+DESCRIPTION:Mark 11:20-33\nDeuteronomy 3-4\nPsalms 31-35\nProverbs 7\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270308@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 67
+DESCRIPTION:Mark 12:1-27\nDeuteronomy 5-7\nPsalms 36-40\nProverbs 8\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270309@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 68
+DESCRIPTION:Mark 12:28-44\nDeuteronomy 8-10\nPsalms 41-45\nProverbs 9\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270310@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 69
+DESCRIPTION:Mark 13:1-13\nDeuteronomy 11-13\nPsalms 46-50\nProverbs 10\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270311@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 70
+DESCRIPTION:Mark 13:14-37\nDeuteronomy 14-16\nPsalms 51-55\nProverbs 11\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270312@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 71
+DESCRIPTION:Mark 14:1-25\nDeuteronomy 17-19\nPsalms 56-60\nProverbs 12\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270313@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 72
+DESCRIPTION:Mark 14:26-52\nDeuteronomy 20-22\nPsalms 61-65\nProverbs 13\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270314@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 73
+DESCRIPTION:Mark 14:53-72\nDeuteronomy 23-25\nPsalms 66-70\nProverbs 14\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270315@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 74
+DESCRIPTION:Mark 15:1-32\nDeuteronomy 26-27\nPsalms 71-75\nProverbs 15\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270316@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 75
+DESCRIPTION:Mark 15:33-47\nDeuteronomy 28\nPsalms 76-80\nProverbs 16\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270317@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 76
+DESCRIPTION:Mark 16\nDeuteronomy 29-30\nPsalms 81-85\nProverbs 17\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270318@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 77
+DESCRIPTION:Luke 1:1-25\nDeuteronomy 31-32\nPsalms 86-90\nProverbs 18\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270319@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 78
+DESCRIPTION:Luke 1:26-56\nDeuteronomy 33-34\nPsalms 91-95\nProverbs 19\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270320@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 79
+DESCRIPTION:Luke 1:57-80\nJoshua 1-3\nPsalms 96-100\nProverbs 20\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270321@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 80
+DESCRIPTION:Luke 2:1-20\nJoshua 4-6\nPsalms 101-105\nProverbs 21\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270322@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 81
+DESCRIPTION:Luke 2:21-52\nJoshua 7-8\nPsalms 106-110\nProverbs 22\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270323@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 82
+DESCRIPTION:Luke 3\nJoshua 9-10\nPsalms 111-115\nProverbs 23\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270324@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 83
+DESCRIPTION:Luke 4:1-30\nJoshua 11-13\nPsalms 116-120\nProverbs 24\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270325@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 84
+DESCRIPTION:Luke 4:31-44\nJoshua 14-15\nPsalms 121-125\nProverbs 25\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270326@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 85
+DESCRIPTION:Luke 5:1-16\nJoshua 16-18\nPsalms 126-130\nProverbs 26\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270327@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 86
+DESCRIPTION:Luke 5:17-39\nJoshua 19-20\nPsalms 131-135\nProverbs 27\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270328@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 87
+DESCRIPTION:Luke 6:1-28\nJoshua 21-22\nPsalms 136-140\nProverbs 28\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270329@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 88
+DESCRIPTION:Luke 6:29-49\nJoshua 23-24\nPsalms 141-145\nProverbs 29\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270330@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 89
+DESCRIPTION:Luke 7:1-35\nJudges 1-2\nPsalms 146-150\nProverbs 30\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270331@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 90
+DESCRIPTION:Luke 7:36-50\nJudges 3-5\nProverbs 31\n\nhttps://elizavetras-
+ bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270401@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 91
+DESCRIPTION:Luke 8:1-21\nJudges 6-7\nPsalms 1-5\nProverbs 1\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270402@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 92
+DESCRIPTION:Luke 8:22-56\nJudges 8-9\nPsalms 6-10\nProverbs 2\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270403@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 93
+DESCRIPTION:Luke 9:1-36\nJudges 10-11\nPsalms 11-15\nProverbs 3\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270404@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 94
+DESCRIPTION:Luke 9:37-62\nJudges 12-14\nPsalms 16-20\nProverbs 4\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270405@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 95
+DESCRIPTION:Luke 10:1-24\nJudges 15-17\nPsalms 21-25\nProverbs 5\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270406@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 96
+DESCRIPTION:Luke 10:25-42\nJudges 18-19\nPsalms 26-30\nProverbs 6\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270407@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 97
+DESCRIPTION:Luke 11:1-28\nJudges 20-21\nPsalms 31-35\nProverbs 7\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270408@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 98
+DESCRIPTION:Luke 11:29-54\nRuth 1-4\nPsalms 36-40\nProverbs 8\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270409@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 99
+DESCRIPTION:Luke 12:1-34\n1 Samuel 1-3\nPsalms 41-45\nProverbs 9\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270410@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 100
+DESCRIPTION:Luke 12:35-59\n1 Samuel 4-6\nPsalms 46-50\nProverbs 10\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270411@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 101
+DESCRIPTION:Luke 13:1-21\n1 Samuel 7-9\nPsalms 51-55\nProverbs 11\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270412@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 102
+DESCRIPTION:Luke 13:22-35\n1 Samuel 10-12\nPsalms 56-60\nProverbs 12\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270413@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 103
+DESCRIPTION:Luke 14:1-24\n1 Samuel 13-14\nPsalms 61-65\nProverbs 13\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270414@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 104
+DESCRIPTION:Luke 14:25-35\n1 Samuel 15-16\nPsalms 66-70\nProverbs 14\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270415@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 105
+DESCRIPTION:Luke 15:1-10\n1 Samuel 17-18\nPsalms 71-75\nProverbs 15\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270416@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 106
+DESCRIPTION:Luke 15:11-32\n1 Samuel 19-21\nPsalms 76-80\nProverbs 16\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270417@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 107
+DESCRIPTION:Luke 16:1-18\n1 Samuel 22-24\nPsalms 81-85\nProverbs 17\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270418@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 108
+DESCRIPTION:Luke 16:19-31\n1 Samuel 25-26\nPsalms 86-90\nProverbs 18\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270419@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 109
+DESCRIPTION:Luke 17:1-19\n1 Samuel 27-29\nPsalms 91-95\nProverbs 19\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270420@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 110
+DESCRIPTION:Luke 17:20-37\n1 Samuel 30-31\nPsalms 96-100\nProverbs 20\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270421@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 111
+DESCRIPTION:Luke 18:1-17\n2 Samuel 1-3\nPsalms 101-105\nProverbs 21\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270422@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 112
+DESCRIPTION:Luke 18:18-43\n2 Samuel 4-6\nPsalms 106-110\nProverbs 22\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270423@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 113
+DESCRIPTION:Luke 19:1-27\n2 Samuel 7-9\nPsalms 111-115\nProverbs 23\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270424@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 114
+DESCRIPTION:Luke 19:28-48\n2 Samuel 10-12\nPsalms 116-120\nProverbs 24\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270425@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 115
+DESCRIPTION:Luke 20:1-28\n2 Samuel 13-14\nPsalms 121-125\nProverbs 25\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270426@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 116
+DESCRIPTION:Luke 20:29-47\n2 Samuel 15-16\nPsalms 126-130\nProverbs 26\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270427@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 117
+DESCRIPTION:Luke 21:1-19\n2 Samuel 17-18\nPsalms 131-135\nProverbs 27\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270428@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 118
+DESCRIPTION:Luke 21:20-38\n2 Samuel 19-20\nPsalms 136-140\nProverbs 28\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270429@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 119
+DESCRIPTION:Luke 22:1-38\n2 Samuel 21-22\nPsalms 141-145\nProverbs 29\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270430@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 120
+DESCRIPTION:Luke 22:39-53\n2 Samuel 23-24\nPsalms 146-150\nProverbs 30-31
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270501@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 121
+DESCRIPTION:Luke 22:54-71\n1 Kings 1-2\nPsalms 1-5\nProverbs 1\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270502@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 122
+DESCRIPTION:Luke 23:1-25\n1 Kings 3-5\nPsalms 6-10\nProverbs 2\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270503@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 123
+DESCRIPTION:Luke 23:26-43\n1 Kings 6-7\nPsalms 11-15\nProverbs 3\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270504@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 124
+DESCRIPTION:Luke 23:44-56\n1 Kings 8-9\nPsalms 16-20\nProverbs 4\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270505@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 125
+DESCRIPTION:Luke 24:1-35\n1 Kings 10-11\nPsalms 21-25\nProverbs 5\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270506@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 126
+DESCRIPTION:Luke 24:36-53\n1 Kings 12-13\nPsalms 26-30\nProverbs 6\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270507@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 127
+DESCRIPTION:John 1:1-28\n1 Kings 14-15\nPsalms 31-35\nProverbs 7\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270508@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 128
+DESCRIPTION:John 1:29-51\n1 Kings 16-18\nPsalms 36-40\nProverbs 8\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270509@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 129
+DESCRIPTION:John 2\n1 Kings 19-20\nPsalms 41-45\nProverbs 9\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270510@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 130
+DESCRIPTION:John 3:1-21\n1 Kings 21-22\nPsalms 46-50\nProverbs 10\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270511@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 131
+DESCRIPTION:John 3:22-36\n2 Kings 1-3\nPsalms 51-55\nProverbs 11\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270512@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 132
+DESCRIPTION:John 4:1-42\n2 Kings 4-5\nPsalms 56-60\nProverbs 12\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270513@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 133
+DESCRIPTION:John 4:43-54\n2 Kings 6-8\nPsalms 61-65\nProverbs 13\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270514@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 134
+DESCRIPTION:John 5:1-18\n2 Kings 9-11\nPsalms 66-70\nProverbs 14\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270515@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 135
+DESCRIPTION:John 5:19-47\n2 Kings 12-14\nPsalms 71-75\nProverbs 15\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270516@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 136
+DESCRIPTION:John 6:1-24\n2 Kings 15-17\nPsalms 76-80\nProverbs 16\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270517@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 137
+DESCRIPTION:John 6:25-59\n2 Kings 18-19\nPsalms 81-85\nProverbs 17\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270518@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 138
+DESCRIPTION:John 6:60-71\n2 Kings 20-22\nPsalms 86-90\nProverbs 18\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270519@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 139
+DESCRIPTION:John 7:1-24\n2 Kings 23-25\nPsalms 91-95\nProverbs 19\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270520@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 140
+DESCRIPTION:John 7:25-52\n1 Chronicles 1-2\nPsalms 96-100\nProverbs 20\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270521@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 141
+DESCRIPTION:John 8:1-20\n1 Chronicles 3-5\nPsalms 101-105\nProverbs 21\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270522@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 142
+DESCRIPTION:John 8:21-36\n1 Chronicles 6-7\nPsalms 106-110\nProverbs 22\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270523@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 143
+DESCRIPTION:John 8:37-59\n1 Chronicles 8-10\nPsalms 111-115\nProverbs 23\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270524@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 144
+DESCRIPTION:John 9:1-23\n1 Chronicles 11-13\nPsalms 116-120\nProverbs 24\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270525@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 145
+DESCRIPTION:John 9:24-41\n1 Chronicles 14-16\nPsalms 121-125\nProverbs 25
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270526@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 146
+DESCRIPTION:John 10:1-21\n1 Chronicles 17-19\nPsalms 126-130\nProverbs 26
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270527@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 147
+DESCRIPTION:John 10:22-42\n1 Chronicles 20-22\nPsalms 131-135\nProverbs 2
+ 7\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270528@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 148
+DESCRIPTION:John 11:1-17\n1 Chronicles 23-25\nPsalms 136-140\nProverbs 28
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270529@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 149
+DESCRIPTION:John 11:18-46\n1 Chronicles 26-27\nPsalms 141-145\nProverbs 2
+ 9\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270530@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 150
+DESCRIPTION:John 11:47-57\n1 Chronicles 28-29\nPsalms 146-150\nProverbs 3
+ 0\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270531@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 151
+DESCRIPTION:John 12:1-19\n2 Chronicles 1-3\nProverbs 31\n\nhttps://elizav
+ etras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270601@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 152
+DESCRIPTION:John 12:20-50\n2 Chronicles 4-6\nPsalms 1-5\nProverbs 1\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270602@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 153
+DESCRIPTION:John 13:1-20\n2 Chronicles 7-9\nPsalms 6-10\nProverbs 2\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270603@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 154
+DESCRIPTION:John 13:21-38\n2 Chronicles 10-12\nPsalms 11-15\nProverbs 3\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270604@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 155
+DESCRIPTION:John 14\n2 Chronicles 13-16\nPsalms 16-20\nProverbs 4\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270605@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 156
+DESCRIPTION:John 15\n2 Chronicles 17-19\nPsalms 21-25\nProverbs 5\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270606@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 157
+DESCRIPTION:John 16:1-15\n2 Chronicles 20-22\nPsalms 26-30\nProverbs 6\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270607@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 158
+DESCRIPTION:John 16:16-33\n2 Chronicles 23-25\nPsalms 31-35\nProverbs 7\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270608@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 159
+DESCRIPTION:John 17\n2 Chronicles 26-28\nPsalms 36-40\nProverbs 8\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270609@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 160
+DESCRIPTION:John 18:1-27\n2 Chronicles 29-31\nPsalms 41-45\nProverbs 9\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270610@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 161
+DESCRIPTION:John 18:28-40\n2 Chronicles 32-33\nPsalms 46-50\nProverbs 10\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270611@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 162
+DESCRIPTION:John 19:1-27\n2 Chronicles 34-36\nPsalms 51-55\nProverbs 11\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270612@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 163
+DESCRIPTION:John 19:28-42\nEzra 1-2\nPsalms 56-60\nProverbs 12\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270613@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 164
+DESCRIPTION:John 20\nEzra 3-5\nPsalms 61-65\nProverbs 13\n\nhttps://eliza
+ vetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270614@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 165
+DESCRIPTION:John 21\nEzra 6-8\nPsalms 66-70\nProverbs 14\n\nhttps://eliza
+ vetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270615@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 166
+DESCRIPTION:Acts 1\nEzra 9-10\nPsalms 71-75\nProverbs 15\n\nhttps://eliza
+ vetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270616@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 167
+DESCRIPTION:Acts 2:1-13\nNehemiah 1-3\nPsalms 76-80\nProverbs 16\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270617@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 168
+DESCRIPTION:Acts 2:14-47\nNehemiah 4-6\nPsalms 81-85\nProverbs 17\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270618@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 169
+DESCRIPTION:Acts 3\nNehemiah 7-8\nPsalms 86-90\nProverbs 18\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270619@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 170
+DESCRIPTION:Acts 4:1-22\nNehemiah 9-11\nPsalms 91-95\nProverbs 19\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270620@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 171
+DESCRIPTION:Acts 4:23-37\nNehemiah 12-13\nPsalms 96-100\nProverbs 20\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270621@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 172
+DESCRIPTION:Acts 5:1-16\nEsther 1-3\nPsalms 101-105\nProverbs 21\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270622@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 173
+DESCRIPTION:Acts 5:17-42\nEsther 4-6\nPsalms 106-110\nProverbs 22\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270623@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 174
+DESCRIPTION:Acts 6\nEsther 7-10\nPsalms 111-115\nProverbs 23\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270624@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 175
+DESCRIPTION:Acts 7:1-19\nJob 1-3\nPsalms 116-120\nProverbs 24\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270625@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 176
+DESCRIPTION:Acts 7:20-43\nJob 4-6\nPsalms 121-125\nProverbs 25\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270626@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 177
+DESCRIPTION:Acts 7:44-60\nJob 7-9\nPsalms 126-130\nProverbs 26\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270627@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 178
+DESCRIPTION:Acts 8:1-25\nJob 10-12\nPsalms 131-135\nProverbs 27\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270628@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 179
+DESCRIPTION:Acts 8:26-40\nJob 13-15\nPsalms 136-140\nProverbs 28\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270629@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 180
+DESCRIPTION:Acts 9:1-19a\nJob 16-18\nPsalms 141-145\nProverbs 29\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270630@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 181
+DESCRIPTION:Acts 9:19b-43\nJob 19-20\nPsalms 146-150\nProverbs 30-31\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270701@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 182
+DESCRIPTION:Acts 10:1-23\nJob 21-22\nPsalms 1-5\nProverbs 1\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270702@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 183
+DESCRIPTION:Acts 10:24-48\nJob 23-25\nPsalms 6-10\nProverbs 2\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270703@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 184
+DESCRIPTION:Acts 11\nJob 26-28\nPsalms 11-15\nProverbs 3\n\nhttps://eliza
+ vetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270704@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 185
+DESCRIPTION:Acts 12\nJob 29-30\nPsalms 16-20\nProverbs 4\n\nhttps://eliza
+ vetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270705@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 186
+DESCRIPTION:Acts 13:1-23\nJob 31-32\nPsalms 21-25\nProverbs 5\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270706@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 187
+DESCRIPTION:Acts 13:24-52\nJob 33-34\nPsalms 26-30\nProverbs 6\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270707@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270708
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 188
+DESCRIPTION:Acts 14\nJob 35-37\nPsalms 31-35\nProverbs 7\n\nhttps://eliza
+ vetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270708@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 189
+DESCRIPTION:Acts 15:1-21\nJob 38-39\nPsalms 36-40\nProverbs 8\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270709@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 190
+DESCRIPTION:Acts 15:22-41\nJob 40-42\nPsalms 41-45\nProverbs 9\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270710@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 191
+DESCRIPTION:Acts 16:1-18\nPsalms 1-3\nPsalms 46-50\nProverbs 10\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270711@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 192
+DESCRIPTION:Acts 16:19-40\nPsalms 4-6\nPsalms 51-55\nProverbs 11\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270712@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 193
+DESCRIPTION:Acts 17:1-15\nPsalms 7-9\nPsalms 56-60\nProverbs 12\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270713@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 194
+DESCRIPTION:Acts 17:16-34\nPsalms 10-12\nPsalms 61-65\nProverbs 13\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270714@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 195
+DESCRIPTION:Acts 18\nPsalms 13-16\nPsalms 66-70\nProverbs 14\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270715@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 196
+DESCRIPTION:Acts 19:1-20\nPsalms 17-18\nPsalms 71-75\nProverbs 15\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270716@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 197
+DESCRIPTION:Acts 19:21-40\nPsalms 19-21\nPsalms 76-80\nProverbs 16\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270717@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 198
+DESCRIPTION:Acts 20:1-16\nPsalms 22-24\nPsalms 81-85\nProverbs 17\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270718@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 199
+DESCRIPTION:Acts 20:17-38\nPsalms 25-27\nPsalms 86-90\nProverbs 18\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270719@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 200
+DESCRIPTION:Acts 21:1-14\nPsalms 28-30\nPsalms 91-95\nProverbs 19\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270720@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 201
+DESCRIPTION:Acts 21:15-40\nPsalms 31-33\nPsalms 96-100\nProverbs 20\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270721@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270721
+DTEND;VALUE=DATE:20270722
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 202
+DESCRIPTION:Acts 22\nPsalms 34-35\nPsalms 101-105\nProverbs 21\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270722@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270723
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 203
+DESCRIPTION:Acts 23:1-11\nPsalms 36-37\nPsalms 106-110\nProverbs 22\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270723@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 204
+DESCRIPTION:Acts 23:12-35\nPsalms 38-40\nPsalms 111-115\nProverbs 23\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270724@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270725
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 205
+DESCRIPTION:Acts 24\nPsalms 41-43\nPsalms 116-120\nProverbs 24\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270725@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 206
+DESCRIPTION:Acts 25\nPsalms 44-46\nPsalms 121-125\nProverbs 25\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270726@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 207
+DESCRIPTION:Acts 26\nPsalms 47-49\nPsalms 126-130\nProverbs 26\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270727@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 208
+DESCRIPTION:Acts 27:1-25\nPsalms 50-52\nPsalms 131-135\nProverbs 27\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270728@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 209
+DESCRIPTION:Acts 27:26-44\nPsalms 53-55\nPsalms 136-140\nProverbs 28\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270729@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 210
+DESCRIPTION:Acts 28:1-16\nPsalms 56-58\nPsalms 141-145\nProverbs 29\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270730@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 211
+DESCRIPTION:Acts 28:17-31\nPsalms 59-61\nPsalms 146-150\nProverbs 30\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270731@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 212
+DESCRIPTION:Romans 1\nPsalms 62-64\nProverbs 31\n\nhttps://elizavetras-bi
+ t.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270801@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 213
+DESCRIPTION:Romans 2\nPsalms 65-67\nPsalms 1-5\nProverbs 1\n\nhttps://eli
+ zavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270802@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 214
+DESCRIPTION:Romans 3\nPsalms 68-69\nPsalms 6-10\nProverbs 2\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270803@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270804
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 215
+DESCRIPTION:Romans 4\nPsalms 70-72\nPsalms 11-15\nProverbs 3\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270804@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270804
+DTEND;VALUE=DATE:20270805
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 216
+DESCRIPTION:Romans 5\nPsalms 73-74\nPsalms 16-20\nProverbs 4\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270805@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 217
+DESCRIPTION:Romans 6\nPsalms 75-77\nPsalms 21-25\nProverbs 5\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270806@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 218
+DESCRIPTION:Romans 7\nPsalms 78\nPsalms 26-30\nProverbs 6\n\nhttps://eliz
+ avetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270807@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 219
+DESCRIPTION:Romans 8:1-17\nPsalms 79-81\nPsalms 31-35\nProverbs 7\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270808@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 220
+DESCRIPTION:Romans 8:18-39\nPsalms 82-84\nPsalms 36-40\nProverbs 8\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270809@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 221
+DESCRIPTION:Romans 9\nPsalms 85-87\nPsalms 41-45\nProverbs 9\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270810@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 222
+DESCRIPTION:Romans 10\nPsalms 88-89\nPsalms 46-50\nProverbs 10\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270811@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 223
+DESCRIPTION:Romans 11:1-24\nPsalms 90-92\nPsalms 51-55\nProverbs 11\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270812@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 224
+DESCRIPTION:Romans 11:25-36\nPsalms 93-95\nPsalms 56-60\nProverbs 12\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270813@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 225
+DESCRIPTION:Romans 12\nPsalms 96-98\nPsalms 61-65\nProverbs 13\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270814@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 226
+DESCRIPTION:Romans 13\nPsalms 99-102\nPsalms 66-70\nProverbs 14\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270815@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 227
+DESCRIPTION:Romans 14\nPsalms 103-104\nPsalms 71-75\nProverbs 15\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270816@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 228
+DESCRIPTION:Romans 15:1-21\nPsalms 105-106\nPsalms 76-80\nProverbs 16\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270817@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 229
+DESCRIPTION:Romans 15:22-33\nPsalms 107-108\nPsalms 81-85\nProverbs 17\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270818@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270818
+DTEND;VALUE=DATE:20270819
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 230
+DESCRIPTION:Romans 16\nPsalms 109-111\nPsalms 86-90\nProverbs 18\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270819@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 231
+DESCRIPTION:1 Corinthians 1\nPsalms 112-115\nPsalms 91-95\nProverbs 19\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270820@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 232
+DESCRIPTION:1 Corinthians 2\nPsalms 116-118\nPsalms 96-100\nProverbs 20\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270821@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 233
+DESCRIPTION:1 Corinthians 3\nPsalms 119:1-48\nPsalms 101-105\nProverbs 21
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270822@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270822
+DTEND;VALUE=DATE:20270823
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 234
+DESCRIPTION:1 Corinthians 4\nPsalms 119:49-104\nPsalms 106-110\nProverbs 
+ 22\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270823@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 235
+DESCRIPTION:1 Corinthians 5\nPsalms 119:105-176\nPsalms 111-115\nProverbs
+  23\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270824@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 236
+DESCRIPTION:1 Corinthians 6\nPsalms 120-123\nPsalms 116-120\nProverbs 24\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270825@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 237
+DESCRIPTION:1 Corinthians 7:1-24\nPsalms 124-127\nPsalms 121-125\nProverb
+ s 25\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270826@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 238
+DESCRIPTION:1 Corinthians 7:25-40\nPsalms 128-131\nPsalms 126-130\nProver
+ bs 26\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270827@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270828
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 239
+DESCRIPTION:1 Corinthians 8\nPsalms 132-135\nPsalms 131-135\nProverbs 27\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270828@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 240
+DESCRIPTION:1 Corinthians 9\nPsalms 136-138\nPsalms 136-140\nProverbs 28\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270829@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 241
+DESCRIPTION:1 Corinthians 10:1-13\nPsalms 139-141\nPsalms 141-145\nProver
+ bs 29\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270830@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 242
+DESCRIPTION:1 Corinthians 10:14-33\nPsalms 142-144\nPsalms 146-150\nProve
+ rbs 30\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270831@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 243
+DESCRIPTION:1 Corinthians 11:1-16\nPsalms 145-147\nProverbs 31\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270901@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 244
+DESCRIPTION:1 Corinthians 11:17-34\nPsalms 148-150\nPsalms 1-5\nProverbs 
+ 1\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270902@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270903
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 245
+DESCRIPTION:1 Corinthians 12\nProverbs 1-2\nPsalms 6-10\nProverbs 2\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270903@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 246
+DESCRIPTION:1 Corinthians 13\nProverbs 3-4\nPsalms 11-15\nProverbs 3\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270904@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 247
+DESCRIPTION:1 Corinthians 14:1-25\nProverbs 5-6\nPsalms 16-20\nProverbs 4
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270905@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 248
+DESCRIPTION:1 Corinthians 14:26-40\nProverbs 7-8\nPsalms 21-25\nProverbs 
+ 5\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270906@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 249
+DESCRIPTION:1 Corinthians 15:1-34\nProverbs 9-10\nPsalms 26-30\nProverbs 
+ 6\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270907@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 250
+DESCRIPTION:1 Corinthians 15:35-58\nProverbs 11-12\nPsalms 31-35\nProverb
+ s 7\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270908@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270908
+DTEND;VALUE=DATE:20270909
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 251
+DESCRIPTION:1 Corinthians 16\nProverbs 13-14\nPsalms 36-40\nProverbs 8\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270909@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 252
+DESCRIPTION:2 Corinthians 1\nProverbs 15-16\nPsalms 41-45\nProverbs 9\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270910@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 253
+DESCRIPTION:2 Corinthians 2\nProverbs 17-18\nPsalms 46-50\nProverbs 10\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270911@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 254
+DESCRIPTION:2 Corinthians 3\nProverbs 19-20\nPsalms 51-55\nProverbs 11\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270912@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 255
+DESCRIPTION:2 Corinthians 4\nProverbs 21-22\nPsalms 56-60\nProverbs 12\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270913@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 256
+DESCRIPTION:2 Corinthians 5\nProverbs 23-24\nPsalms 61-65\nProverbs 13\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270914@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 257
+DESCRIPTION:2 Corinthians 6\nProverbs 25-27\nPsalms 66-70\nProverbs 14\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270915@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 258
+DESCRIPTION:2 Corinthians 7\nProverbs 28-29\nPsalms 71-75\nProverbs 15\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270916@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 259
+DESCRIPTION:2 Corinthians 8\nProverbs 30-31\nPsalms 76-80\nProverbs 16\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270917@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 260
+DESCRIPTION:2 Corinthians 9\nEcclesiastes 1-3\nPsalms 81-85\nProverbs 17\
+ n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270918@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 261
+DESCRIPTION:2 Corinthians 10\nEcclesiastes 4-6\nPsalms 86-90\nProverbs 18
+ \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270919@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270919
+DTEND;VALUE=DATE:20270920
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 262
+DESCRIPTION:2 Corinthians 11:1-15\nEcclesiastes 7-9\nPsalms 91-95\nProver
+ bs 19\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270920@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 263
+DESCRIPTION:2 Corinthians 11:16-33\nEcclesiastes 10-12\nPsalms 96-100\nPr
+ overbs 20\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270921@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 264
+DESCRIPTION:2 Corinthians 12\nSong of Songs 1-3\nPsalms 101-105\nProverbs
+  21\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270922@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270922
+DTEND;VALUE=DATE:20270923
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 265
+DESCRIPTION:2 Corinthians 13\nSong of Songs 4-5\nPsalms 106-110\nProverbs
+  22\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270923@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 266
+DESCRIPTION:Galatians 1\nSong of Songs 6-8\nPsalms 111-115\nProverbs 23\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270924@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 267
+DESCRIPTION:Galatians 2\nIsaiah 1-3\nPsalms 116-120\nProverbs 24\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270925@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 268
+DESCRIPTION:Galatians 3\nIsaiah 4-6\nPsalms 121-125\nProverbs 25\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270926@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 269
+DESCRIPTION:Galatians 4\nIsaiah 7-9\nPsalms 126-130\nProverbs 26\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270927@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 270
+DESCRIPTION:Galatians 5\nIsaiah 10-12\nPsalms 131-135\nProverbs 27\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270928@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270928
+DTEND;VALUE=DATE:20270929
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 271
+DESCRIPTION:Galatians 6\nIsaiah 13-15\nPsalms 136-140\nProverbs 28\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270929@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270929
+DTEND;VALUE=DATE:20270930
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 272
+DESCRIPTION:Ephesians 1\nIsaiah 16-18\nPsalms 141-145\nProverbs 29\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20270930@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 273
+DESCRIPTION:Ephesians 2\nIsaiah 19-21\nPsalms 146-150\nProverbs 30-31\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271001@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 274
+DESCRIPTION:Ephesians 3\nIsaiah 22-23\nPsalms 1-5\nProverbs 1\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271002@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 275
+DESCRIPTION:Ephesians 4\nIsaiah 24-26\nPsalms 6-10\nProverbs 2\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271003@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 276
+DESCRIPTION:Ephesians 5\nIsaiah 27-28\nPsalms 11-15\nProverbs 3\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271004@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 277
+DESCRIPTION:Ephesians 6\nIsaiah 29-30\nPsalms 16-20\nProverbs 4\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271005@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 278
+DESCRIPTION:Philippians 1\nIsaiah 31-33\nPsalms 21-25\nProverbs 5\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271006@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 279
+DESCRIPTION:Philippians 2\nIsaiah 34-36\nPsalms 26-30\nProverbs 6\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271007@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 280
+DESCRIPTION:Philippians 3\nIsaiah 37-38\nPsalms 31-35\nProverbs 7\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271008@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 281
+DESCRIPTION:Philippians 4\nIsaiah 39-40\nPsalms 36-40\nProverbs 8\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271009@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 282
+DESCRIPTION:Colossians 1\nIsaiah 41-42\nPsalms 41-45\nProverbs 9\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271010@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 283
+DESCRIPTION:Colossians 2\nIsaiah 43-44\nPsalms 46-50\nProverbs 10\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271011@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 284
+DESCRIPTION:Colossians 3\nIsaiah 45-47\nPsalms 51-55\nProverbs 11\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271012@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 285
+DESCRIPTION:Colossians 4\nIsaiah 48-49\nPsalms 56-60\nProverbs 12\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271013@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271014
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 286
+DESCRIPTION:1 Thessalonians 1\nIsaiah 50-52\nPsalms 61-65\nProverbs 13\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271014@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 287
+DESCRIPTION:1 Thessalonians 2\nIsaiah 53-55\nPsalms 66-70\nProverbs 14\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271015@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 288
+DESCRIPTION:1 Thessalonians 3\nIsaiah 56-58\nPsalms 71-75\nProverbs 15\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271016@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 289
+DESCRIPTION:1 Thessalonians 4\nIsaiah 59-61\nPsalms 76-80\nProverbs 16\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271017@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 290
+DESCRIPTION:1 Thessalonians 5\nIsaiah 62-64\nPsalms 81-85\nProverbs 17\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271018@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 291
+DESCRIPTION:2 Thessalonians 1\nIsaiah 65-66\nPsalms 86-90\nProverbs 18\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271019@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 292
+DESCRIPTION:2 Thessalonians 2\nJeremiah 1-2\nPsalms 91-95\nProverbs 19\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271020@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 293
+DESCRIPTION:2 Thessalonians 3\nJeremiah 3-4\nPsalms 96-100\nProverbs 20\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271021@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271022
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 294
+DESCRIPTION:1 Timothy 1\nJeremiah 5-6\nPsalms 101-105\nProverbs 21\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271022@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271023
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 295
+DESCRIPTION:1 Timothy 2\nJeremiah 7-8\nPsalms 106-110\nProverbs 22\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271023@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 296
+DESCRIPTION:1 Timothy 3\nJeremiah 9-10\nPsalms 111-115\nProverbs 23\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271024@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271025
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 297
+DESCRIPTION:1 Timothy 4\nJeremiah 11-13\nPsalms 116-120\nProverbs 24\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271025@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 298
+DESCRIPTION:1 Timothy 5\nJeremiah 14-16\nPsalms 121-125\nProverbs 25\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271026@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271026
+DTEND;VALUE=DATE:20271027
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 299
+DESCRIPTION:1 Timothy 6\nJeremiah 17-19\nPsalms 126-130\nProverbs 26\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271027@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 300
+DESCRIPTION:2 Timothy 1\nJeremiah 20-22\nPsalms 131-135\nProverbs 27\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271028@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 301
+DESCRIPTION:2 Timothy 2\nJeremiah 23-24\nPsalms 136-140\nProverbs 28\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271029@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 302
+DESCRIPTION:2 Timothy 3\nJeremiah 25-26\nPsalms 141-145\nProverbs 29\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271030@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 303
+DESCRIPTION:2 Timothy 4\nJeremiah 27-28\nPsalms 146-150\nProverbs 30\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271031@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 304
+DESCRIPTION:Titus 1\nJeremiah 29-30\nProverbs 31\n\nhttps://elizavetras-b
+ it.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271101@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 305
+DESCRIPTION:Titus 2\nJeremiah 31-32\nPsalms 1-5\nProverbs 1\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271102@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 306
+DESCRIPTION:Titus 3\nJeremiah 33-35\nPsalms 6-10\nProverbs 2\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271103@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 307
+DESCRIPTION:Philemon 1\nJeremiah 36-37\nPsalms 11-15\nProverbs 3\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271104@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271105
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 308
+DESCRIPTION:Hebrews 1\nJeremiah 38-39\nPsalms 16-20\nProverbs 4\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271105@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 309
+DESCRIPTION:Hebrews 2\nJeremiah 40-42\nPsalms 21-25\nProverbs 5\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271106@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 310
+DESCRIPTION:Hebrews 3\nJeremiah 43-45\nPsalms 26-30\nProverbs 6\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271107@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271108
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 311
+DESCRIPTION:Hebrews 4\nJeremiah 46-48\nPsalms 31-35\nProverbs 7\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271108@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271109
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 312
+DESCRIPTION:Hebrews 5\nJeremiah 49-50\nPsalms 36-40\nProverbs 8\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271109@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 313
+DESCRIPTION:Hebrews 6\nJeremiah 51-52\nPsalms 41-45\nProverbs 9\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271110@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 314
+DESCRIPTION:Hebrews 7\nLamentations 1-2\nPsalms 46-50\nProverbs 10\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271111@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 315
+DESCRIPTION:Hebrews 8\nLamentations 3-5\nPsalms 51-55\nProverbs 11\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271112@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 316
+DESCRIPTION:Hebrews 9\nEzekiel 1-3\nPsalms 56-60\nProverbs 12\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271113@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 317
+DESCRIPTION:Hebrews 10:1-18\nEzekiel 4-6\nPsalms 61-65\nProverbs 13\n\nht
+ tps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271114@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 318
+DESCRIPTION:Hebrews 10:19-39\nEzekiel 7-9\nPsalms 66-70\nProverbs 14\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271115@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 319
+DESCRIPTION:Hebrews 11:1-19\nEzekiel 10-12\nPsalms 71-75\nProverbs 15\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271116@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 320
+DESCRIPTION:Hebrews 11:20-40\nEzekiel 13-15\nPsalms 76-80\nProverbs 16\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271117@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 321
+DESCRIPTION:Hebrews 12\nEzekiel 16\nPsalms 81-85\nProverbs 17\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271118@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271119
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 322
+DESCRIPTION:Hebrews 13\nEzekiel 17-19\nPsalms 86-90\nProverbs 18\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271119@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 323
+DESCRIPTION:James 1\nEzekiel 20-21\nPsalms 91-95\nProverbs 19\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271120@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 324
+DESCRIPTION:James 2\nEzekiel 22-23\nPsalms 96-100\nProverbs 20\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271121@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271122
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 325
+DESCRIPTION:James 3\nEzekiel 24-26\nPsalms 101-105\nProverbs 21\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271122@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271122
+DTEND;VALUE=DATE:20271123
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 326
+DESCRIPTION:James 4\nEzekiel 27-28\nPsalms 106-110\nProverbs 22\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271123@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 327
+DESCRIPTION:James 5\nEzekiel 29-31\nPsalms 111-115\nProverbs 23\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271124@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 328
+DESCRIPTION:1 Peter 1\nEzekiel 32-33\nPsalms 116-120\nProverbs 24\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271125@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 329
+DESCRIPTION:1 Peter 2\nEzekiel 34-35\nPsalms 121-125\nProverbs 25\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271126@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 330
+DESCRIPTION:1 Peter 3\nEzekiel 36-37\nPsalms 126-130\nProverbs 26\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271127@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271128
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 331
+DESCRIPTION:1 Peter 4\nEzekiel 38-39\nPsalms 131-135\nProverbs 27\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271128@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 332
+DESCRIPTION:1 Peter 5\nEzekiel 40\nPsalms 136-140\nProverbs 28\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271129@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271130
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 333
+DESCRIPTION:2 Peter 1\nEzekiel 41-42\nPsalms 141-145\nProverbs 29\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271130@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 334
+DESCRIPTION:2 Peter 2\nEzekiel 43-44\nPsalms 146-150\nProverbs 30-31\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271201@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 335
+DESCRIPTION:2 Peter 3\nEzekiel 45-46\nPsalms 1-5\nProverbs 1\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271202@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 336
+DESCRIPTION:1 John 1\nEzekiel 47-48\nPsalms 6-10\nProverbs 2\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271203@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 337
+DESCRIPTION:1 John 2\nDaniel 1-2\nPsalms 11-15\nProverbs 3\n\nhttps://eli
+ zavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271204@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271205
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 338
+DESCRIPTION:1 John 3\nDaniel 3-4\nPsalms 16-20\nProverbs 4\n\nhttps://eli
+ zavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271205@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 339
+DESCRIPTION:1 John 4\nDaniel 5-6\nPsalms 21-25\nProverbs 5\n\nhttps://eli
+ zavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271206@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 340
+DESCRIPTION:1 John 5\nDaniel 7-8\nPsalms 26-30\nProverbs 6\n\nhttps://eli
+ zavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271207@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 341
+DESCRIPTION:2 John 1\nDaniel 9-10\nPsalms 31-35\nProverbs 7\n\nhttps://el
+ izavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271208@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 342
+DESCRIPTION:3 John 1\nDaniel 11-12\nPsalms 36-40\nProverbs 8\n\nhttps://e
+ lizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271209@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 343
+DESCRIPTION:Jude 1\nHosea 1-3\nPsalms 41-45\nProverbs 9\n\nhttps://elizav
+ etras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271210@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 344
+DESCRIPTION:Revelation 1\nHosea 4-6\nPsalms 46-50\nProverbs 10\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271211@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 345
+DESCRIPTION:Revelation 2\nHosea 7-9\nPsalms 51-55\nProverbs 11\n\nhttps:/
+ /elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271212@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 346
+DESCRIPTION:Revelation 3\nHosea 10-12\nPsalms 56-60\nProverbs 12\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271213@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 347
+DESCRIPTION:Revelation 4\nHosea 13-14\nPsalms 61-65\nProverbs 13\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271214@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271214
+DTEND;VALUE=DATE:20271215
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 348
+DESCRIPTION:Revelation 5\nJoel 1-3\nPsalms 66-70\nProverbs 14\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271215@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 349
+DESCRIPTION:Revelation 6\nAmos 1-3\nPsalms 71-75\nProverbs 15\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271216@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 350
+DESCRIPTION:Revelation 7\nAmos 4-6\nPsalms 76-80\nProverbs 16\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271217@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 351
+DESCRIPTION:Revelation 8\nAmos 7-9\nPsalms 81-85\nProverbs 17\n\nhttps://
+ elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271218@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 352
+DESCRIPTION:Revelation 9\nObadiah 1 & Jonah 1-2\nPsalms 86-90\nProverbs 1
+ 8\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271219@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 353
+DESCRIPTION:Revelation 10\nJonah 3-4\nPsalms 91-95\nProverbs 19\n\nhttps:
+ //elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271220@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 354
+DESCRIPTION:Revelation 11\nMicah 1-3\nPsalms 96-100\nProverbs 20\n\nhttps
+ ://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271221@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271221
+DTEND;VALUE=DATE:20271222
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 355
+DESCRIPTION:Revelation 12\nMicah 4-5\nPsalms 101-105\nProverbs 21\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271222@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271222
+DTEND;VALUE=DATE:20271223
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 356
+DESCRIPTION:Revelation 13\nMicah 6-7\nPsalms 106-110\nProverbs 22\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271223@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 357
+DESCRIPTION:Revelation 14\nNahum 1-3\nPsalms 111-115\nProverbs 23\n\nhttp
+ s://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271224@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271225
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 358
+DESCRIPTION:Revelation 15\nHabakkuk 1-3\nPsalms 116-120\nProverbs 24\n\nh
+ ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271225@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 359
+DESCRIPTION:Revelation 16\nZephaniah 1-3\nPsalms 121-125\nProverbs 25\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271226@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 360
+DESCRIPTION:Revelation 17\nHaggai 1-2\nPsalms 126-130\nProverbs 26\n\nhtt
+ ps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271227@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 361
+DESCRIPTION:Revelation 18\nZechariah 1-4\nPsalms 131-135\nProverbs 27\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271228@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 362
+DESCRIPTION:Revelation 19\nZechariah 5-8\nPsalms 136-140\nProverbs 28\n\n
+ https://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271229@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271229
+DTEND;VALUE=DATE:20271230
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 363
+DESCRIPTION:Revelation 20\nZechariah 9-11\nPsalms 141-145\nProverbs 29\n\
+ nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271230@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 364
+DESCRIPTION:Revelation 21\nZechariah 12-14\nPsalms 146-150\nProverbs 30\n
+ \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+BEGIN:VEVENT
+UID:alkitab2027-en-20271231@elizavetras-bit.github.io
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+TRANSP:TRANSPARENT
+SUMMARY:📖 Bible reading day 365
+DESCRIPTION:Revelation 22\nMalachi 1-4\nProverbs 31\n\nhttps://elizavetra
+ s-bit.github.io/Bible-reading-schedule/
+URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
+END:VEVENT
+END:VCALENDAR
