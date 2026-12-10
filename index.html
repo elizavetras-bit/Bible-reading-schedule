@@ -381,6 +381,10 @@ body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--s
 .dsh .dkb h3{font:700 22px Literata,Georgia,serif;margin:0}
 .dsh .tabs{margin-top:6px}
 .dsh .dbn,.dsh .dtb{display:none}
+.dsh #wk,.dsh #dKb{scroll-margin-top:72px}
+.dglow{animation:dglow 2.6s ease-out;border-radius:16px}@keyframes dglow{0%,60%{box-shadow:0 0 0 3px var(--gold),0 0 0 9px color-mix(in srgb,var(--gold) 30%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.dq.dglow{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dglow{animation:none;outline:3px solid var(--gold)}}
 .dsh .dtb .dlogo{padding:0;margin-right:auto}
 @media (min-width:901px) and (max-width:1200px){.dsh .dgd{grid-template-columns:minmax(0,1fr)}.dsh .dmo{grid-template-columns:repeat(3,minmax(0,1fr))}.dsh .dqa{grid-template-columns:repeat(4,minmax(0,1fr))}.dsh .dcl2{display:grid;grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
@@ -1885,12 +1889,13 @@ const X2=()=>DX[I()?"id":"en"];
 const doyOf=(m,d)=>{let n=d;for(let i=0;i<m;i++)n+=S[i].length;return n};
 const mdOf=y=>{let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}return[m,d]};
 const tday=()=>inYear?[tM,tD]:[0,1];
-const goEl=(el,blk)=>{if(el)el.scrollIntoView({behavior:"smooth",block:blk||"start"})};
+const glow=el=>{if(!el)return;el.classList.remove("dglow");void el.offsetWidth;el.classList.add("dglow");clearTimeout(el._dg);el._dg=setTimeout(()=>el.classList.remove("dglow"),2600)};
+const goEl=(el,blk)=>{if(el){el.scrollIntoView({behavior:"smooth",block:blk||"start"});glow(el)}};
 const ks=k=>{const b=D.querySelector(`#ksl [data-ks="${k}"]`);if(b)b.click();else if(!me)askLogin()};
 const clk=id=>{const b=$(id);if(b)b.click();else if(!me)askLogin()};
 const wNow=()=>curWeek()||1;
 const goWeek=()=>{wkSel=wNow();drawWeek();goEl($("wk"))};
-const goDay=(m,d,sub)=>{show(m,d);setTimeout(()=>{const e=$(sub+key(m,d));if(e&&!e.hidden)goEl(e,"center")},60)};
+const goDay=(m,d,sub)=>{show(m,d);setTimeout(()=>{let e=$(sub+key(m,d));if(!e||e.hidden)e=$("d"+key(m,d));goEl(e,"center")},60)};
 const ACT={
  home:()=>scrollTo({top:0,behavior:"smooth"}),
  cal:()=>goEl($("dKb")),
@@ -1944,7 +1949,7 @@ const kb=D.createElement("div");kb.className="dkb";kb.id="dKb";kb.innerHTML=`<h3
 mn.appendChild(kb);mn.appendChild(tabs);mn.appendChild(main);
 const bn=D.createElement("nav");bn.className="dbn";bn.id="dBn";D.body.appendChild(bn);
 /* events */
-D.addEventListener("click",e=>{const a=e.target.closest("[data-da]");if(a){e.preventDefault();const k=a.dataset.da;D.querySelectorAll(".dnv,.dbn button").forEach(b=>b.classList.toggle("on",b.dataset.da===k&&["home","cal"].includes(k)));ACT[k]();return}
+D.addEventListener("click",e=>{const a=e.target.closest("[data-da]");if(a){e.preventDefault();const k=a.dataset.da;if(a.classList.contains("dq"))glow(a);D.querySelectorAll(".dnv,.dbn button").forEach(b=>b.classList.toggle("on",b.dataset.da===k&&["home","cal"].includes(k)));ACT[k]();return}
  const mc=e.target.closest("[data-dmo]");if(mc){show(+mc.dataset.dmo);return}
  
  const p=$("dAccP");if(p&&!p.hidden&&!e.target.closest(".dacp,[data-acc]"))p.hidden=true});
