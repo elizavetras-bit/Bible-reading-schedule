@@ -792,6 +792,7 @@ body.dsh.dsig .dsib{display:none!important}
  .dsh .dbn button:not(.on) span{filter:grayscale(.55);opacity:.8}
 }
 .pfacc{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.pfacc h4{margin:0 0 8px}.pfab{display:flex;flex-wrap:wrap;gap:8px}.pfab .btn{min-height:44px}
+.dsh .dsum2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dsh .dsum2 .dbt{white-space:normal;line-height:1.2}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2395,7 +2396,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  /* rewards */
  {const bt=$("openBadges"),bn2=bt&&bt.querySelector("small")?bt.querySelector("small").textContent:"0/81";
   const rw=[["badge","🏅",x.rw.badge,me?bn2.replace("/"," / "):x.locked],["story","📸",x.rw.story,me?x.rw.make:x.locked],["cert","📜",x.rw.cert,me?x.rw.open:x.locked]];
-  $("dRwT").textContent=x.rew;$("dRw").innerHTML=rw.map(([k,e,nm,s])=>`<button class="drb" data-da="${k}"><span aria-hidden="true">${e}</span>${esc(nm)}<small>${esc(s)}</small></button>`).join("")+(me?`<button class="dbt dsum" data-da="sum">📖 ${esc(x.m.sum)}</button>`:"")}
+  $("dRwT").textContent=x.rew;$("dRw").innerHTML=rw.map(([k,e,nm,s])=>`<button class="drb" data-da="${k}"><span aria-hidden="true">${e}</span>${esc(nm)}<small>${esc(s)}</small></button>`).join("")+(me?`<div class="dsum2"><button class="dbt pri" data-pa="bless">✍️ ${esc(I()?"Tulis berkat hari ini":"Write today's blessing")}</button><button class="dbt" data-da="sum">📖 ${esc(x.m.sum)}</button></div>`:"")}
  /* grow deeper */
  $("dGwT").textContent=x.grow;$("dGwU").textContent=me?"":x.unl;
  $("dGg").innerHTML=GD.map(([k,e])=>`<button class="dg" data-da="${k}"><span class="gi" aria-hidden="true">${e}</span><b>${esc(x.gd[k][0])}</b><small>${esc(x.gd[k][1]+(k==="hafal"?vlb:""))}</small></button>`).join("");
@@ -2712,7 +2713,7 @@ function openEv(i){const w=newsWeek();if(!w)return;const q=Q(),wl=dbwL(w),e=wl.e
 function openBless(){if(!me){askLogin();return}const q=Q(),[m,d]=today(),kk=key(m,d),r=reading(m,d);
  if(!canW){sheet(`<h3>💗 ${esc(q.bW)}</h3><p class="shs">${T.ro}</p>`);return}
  sheet(`<div class="pbless"><h3>💗 ${esc(q.bW)}</h3><p class="shs">${esc(dLbl(m,d))} · ${esc(q.bQ)}</p><div class="frm">${nick[me]||names[me]?"":`<input id="pbNm" placeholder="${T.name}" maxlength="40">`}<select id="pbSel" aria-label="${esc(LBL.pb||"")}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="pbTa" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn pri" id="pbGo">${T.send}</button></div><p class="shs">👥 ${esc(I()?"Berkat bisa dibaca teman komsel.":"Blessings can be read by your group.")}</p></div>`);
- $("pbGo").onclick=async()=>{const ta=$("pbTa"),txt=(ta.value||"").trim();if(!txt){ta.focus();return}const nm=$("pbNm");if(nm){const v=nm.value.trim();if(!v){nm.focus();nm.placeholder=T.nameReq;return}nick[me]=v.slice(0,40)}
+ setTimeout(()=>{const t=$("pbTa");if(t)t.focus()},80);$("pbGo").onclick=async()=>{const ta=$("pbTa"),txt=(ta.value||"").trim();if(!txt){ta.focus();return}const nm=$("pbNm");if(nm){const v=nm.value.trim();if(!v){nm.focus();nm.placeholder=T.nameReq;return}nick[me]=v.slice(0,40)}
   const b=$("pbGo"),k=$("pbSel").value,n=myNotes(me);n[kk+"-"+k+"-"+Date.now()]={t:txt.slice(0,2000),at:Date.now()};b.disabled=true;b.textContent=T.sending;
   try{await writeUser(me,n);notes[me]=n;closeSheet();drawDays();drawPages();if(typeof toastMsg==="function")toastMsg(I()?"Berkat tersimpan 💗":"Blessing saved 💗")}catch(e){b.disabled=false;b.textContent=T.fail}}}
 function openUrut(){const w=weekNow();if(!me){askLogin();return}if(!quizOpen(w))return;sheet(`<p class="shs">${esc(WXT().wkTitle(w))}</p><div class="ur" id="ur"></div>`);drawUrut(w)}
