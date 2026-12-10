@@ -269,6 +269,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .sgb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}.sgt b{font:700 24px Literata,Georgia,serif;color:var(--wine)}.sgt span{color:var(--mute);font-size:13.5px}
 .sgbar{height:9px;border-radius:6px;background:var(--empty);overflow:hidden;margin:6px 0}.sgbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--wine))}.sgb small{color:var(--mute);font-size:13px}
 .sgm{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.sgp{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);font:600 11px Figtree,sans-serif;cursor:pointer;width:52px}
+.sgh{display:grid;gap:2px;border:2px solid var(--rose);background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0}.sgh b{font:700 18px Literata,Georgia,serif;color:var(--wine)}.sgh span{font-size:14px;color:var(--ink)}
 .sgi{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.sgi p{margin:2px 0 0}.sgi small{color:var(--mute)}
 .dkq{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;margin:6px 0;font-size:14.5px;line-height:1.45}.dkq a{font-size:13px;color:var(--wine);white-space:nowrap}
 .dkn{margin-top:10px}.dkn summary,.stg summary{cursor:pointer;font-weight:600;padding:6px 0}
@@ -1611,6 +1612,10 @@ function openProfile(u){if(!me){askLogin();return}const I=I2(),mine=u===me;
     b.disabled=true;try{await db.doc("berkat/"+me).set({profil:PROF.pub?{ic:PROF.ic,ay:PROF.ay,ks:PROF.ks}:firebase.firestore.FieldValue.delete()},{merge:true});if(PROF.pub)PRA[me]=cleanProf(PROF);else delete PRA[me];closeSheet();toastMsg(I?"Profil disimpan":"Profile saved")}catch(_){b.disabled=false;b.textContent=T.fail}}}
 function kbStatLine(u){const k=KBA[u];if(!k)return"";const I=I2();return`<p class="shs" style="margin-top:10px">🌳 ${I?"Pohon":"Tree"}: ${k.n} ${I?"hari":"days"} · 📜 ${k.b} ${I?"kitab tamat":"books done"}</p>`}
 /* --- 9. Papan semangat grup (tanpa peringkat) --- */
+function smgHead(){const I=I2(),n=new Date(),y=n.getFullYear();
+  if(y<2027){const d=Math.ceil((new Date(2027,0,1)-new Date(y,n.getMonth(),n.getDate()))/864e5);return`<div class="sgh"><b>⏳ ${I?d+" hari lagi":d+" days to go"}</b><span>${I?"Semangat menuju 1 Januari 2027! Yuk siap membaca Alkitab bersama.":"Get ready for January 1, 2027! Let's read the Bible together."}</span></div>`}
+  if(!inYear)return"";const r=reading(tM,tD),l=K.filter(k=>r[k]).map(k=>esc(r[k])).join(" · ");
+  return`<div class="sgh"><b>📖 ${I?"Semangat membaca hari ini!":"Keep going today!"}</b><span>${l}</span></div>`}
 let SMG={},SMGT={};
 function myWeekN(w){const a=(w-1)*7+1,b=w===52?365:w*7;let n=0;for(let y=a;y<=b;y++){let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}if(status(m,d)==="f")n++}return n}
 let SMGpub="";function smgPublish(){if(!me||!db)return;const w=weekNow(),v={w,n:myWeekN(w)},j=JSON.stringify(v);if(j===SMGpub)return;SMGpub=j;SMG[me]=v;db.doc("berkat/"+me).set({smg:v},{merge:true}).catch(()=>{SMGpub=""})}
@@ -1618,7 +1623,7 @@ function cleanSmgt(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.id==="stri
 function members(){const s=new Set([...Object.keys(SMG),...Object.keys(KBA)]);if(me)s.add(me);return[...s].sort((a,b)=>who(a).localeCompare(who(b)))}
 function openSemangat(){if(!me){askLogin();return}smgPublish();const I=I2(),w=weekNow(),mem=members();let tot=0;for(const u in SMG)if(SMG[u].w===w)tot+=Math.min(7,+SMG[u].n||0);const tgt=Math.max(7,mem.length*7),pc=Math.min(100,Math.round(tot/tgt*100));
   const msgs=[];const old=Date.now()-14*864e5;for(const u in SMGT)for(const e of SMGT[u])if(e.at>old&&(e.to==="*"||e.to===me||u===me))msgs.push({...e,o:u});msgs.sort((a,b)=>b.at-a.at);
-  sheet(`<h3>🤝 ${I?"Papan semangat grup":"Group encouragement"}</h3><p class="shs">${I?"Saling menyemangati lewat pesan singkat.":"Cheer each other on with short messages."}</p>
+  sheet(`<h3>🤝 ${I?"Papan semangat grup":"Group encouragement"}</h3><p class="shs">${I?"Saling menyemangati lewat pesan singkat.":"Cheer each other on with short messages."}</p>${smgHead()}
   
   <div class="sgm">${mem.map(u=>`<button class="sgp" data-prof="${esc(u)}">${avHtml(u)}<span>${esc(who(u).split(" ")[0].slice(0,12))}</span></button>`).join("")}</div>
   <div class="frm"><div class="row2"><select id="sgTo"><option value="*">${I?"Untuk semua":"To everyone"}</option>${mem.filter(u=>u!==me).map(u=>`<option value="${esc(u)}">${I?"Untuk ":"To "}${esc(who(u))}</option>`).join("")}</select></div><textarea id="sgX" maxlength="300" style="min-height:56px" placeholder="${I?"Tulis kata penyemangat…":"Write an encouraging word…"}"></textarea><button class="btn pri" id="sgS">💌 ${I?"Kirim semangat":"Send"}</button></div>
