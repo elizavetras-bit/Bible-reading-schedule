@@ -3361,13 +3361,13 @@ const putAfter=(node,ref)=>{if(ref.nextElementSibling!==node)ref.after(node)};
 function place(s){const td=$("dTd");if(!td)return;
  if(s==="A"){if(GROW.parentNode!==ROW||GROW.previousElementSibling!==DONE)DONE.after(GROW);putAfter(MINI,GROW);putAfter(td,MINI);GROW.classList.remove("gdBl")}
  else{if(td.parentNode!==ORIG||ORIG.firstElementChild!==td)ORIG.prepend(td);
-  if(s==="B"){putAfter(GROW,ORIG);GROW.classList.add("gdBl")}else{if(GROW.parentNode!==ROW)DONE.after(GROW);GROW.classList.remove("gdBl")}}}
+  if(GROW.parentNode!==ROW)DONE.after(GROW);GROW.classList.remove("gdBl")}}
 function draw(){if(!ROW)return;const[m,d]=gDay(),k=key(m,d),g=G();if(k!==LASTK){GXP=false;LASTK=k}
  const it=items(m,d),v=st[k]||"",n=it.filter(z=>v.includes(z)).length,tot=it.length,full=n===tot;
  if(full){const e=gE(k);if(!e.f||!e.c){e.f=1;e.c=1;saveGR()}}
  detect(k);const e=GR[k]||{},s=full?"A":e.f?"B":"";
  const B=D.body;B.classList.toggle("gdA",s==="A");B.classList.toggle("gdB",s==="B");B.classList.toggle("gdX",GXP);
- place(s);if(!s){GROW.innerHTML="";DONE.innerHTML="";MINI.innerHTML="";return}
+ place(s);if(s!=="A"){GROW.innerHTML="";DONE.innerHTML="";MINI.innerHTML="";return}
  /* done card */
  if(s==="A"){DONE.innerHTML=`<span class="gdCk" aria-hidden="true">${SV_.ck}</span><div class="gdDt"><div class="gdK">${esc(g.kick(doy(m,d),n,tot))}</div><h3 class="gdT" id="gdDT">${esc(titleTxt())}</h3><button class="gdSee" data-gd="tree">${esc(g.see)}</button></div>`;
   if(JUST===k){JUST="";DONE.classList.remove("gdPop");void DONE.offsetWidth;DONE.classList.add("gdPop")}
