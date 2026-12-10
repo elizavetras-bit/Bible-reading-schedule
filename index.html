@@ -3342,7 +3342,7 @@ const gE=k=>GR[k]||(GR[k]={});
 function mark(f){const[m,d]=gDay(),k=key(m,d),e=gE(k);if(e[f])return;e[f]=1;saveGR()}
 /* a devotion opened today stays readable after an uncheck */
 window.rnKeep=id=>!!(GR[id]&&GR[id].rn&&GR[id].f);
-function detect(k){if(!me)return;const e=gE(k);let ch=false;const set=f=>{if(!e[f]){e[f]=1;ch=true}};
+function detect(k){const e=gE(k);let ch=false;{const w=curWeek()||1;if(e.hf&&!HF[w]){delete e.hf;ch=true}}if(!me){if(ch)saveGR();return}const set=f=>{if(!e[f]){e[f]=1;ch=true}};
  if(Object.keys(notes[me]||{}).some(z=>z.startsWith(k+"-")))set("bk");
  if(typeof BGMY!=="undefined"&&BGMY&&BGMY[k])set("bg");
  const t0=new Date();t0.setHours(0,0,0,0);if(typeof SMGT!=="undefined"&&(SMGT[me]||[]).some(x=>x&&x.at>=+t0))set("sm");
