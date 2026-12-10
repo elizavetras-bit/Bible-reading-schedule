@@ -793,6 +793,7 @@ body.dsh.dsig .dsib{display:none!important}
 }
 .pfacc{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.pfacc h4{margin:0 0 8px}.pfab{display:flex;flex-wrap:wrap;gap:8px}.pfab .btn{min-height:44px}
 .smw{display:flex;width:100%;justify-content:center;margin:12px 0 4px;min-height:48px}
+.bdg.b2 i{font-size:24px}.bdg.b2.off i{filter:grayscale(1);opacity:.45}.bdg.b2 .b2d{font-size:11px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.bdg.b2.off b{color:var(--mute)}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1510,7 +1511,7 @@ function kbShotBind(){const zv=document.querySelector(".kbsv");if(zv){zv.onclick
 function saveCanvas(cv,name,btn){cv.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn){const o=btn.textContent;btn.textContent=X().saved;setTimeout(()=>btn.textContent=o,2000)}},"image/png")}
 function openStory(sel,head,fromBadge){if(!me){askLogin();return}
   const x=X(),a=achState();
-  const opts=[["day",x.cToday],["invite",x.cInvite]];if(sel.t==="quiz")opts.unshift(["quiz",L==="id"?"Hasil kuis":"Quiz result"]);if(sel.t==="tree")opts.unshift(["tree",L==="id"?"Pohonku":"My tree"]);if(sel.t==="bangsa")opts.unshift(["bangsa",L==="id"?"Doa bangsa":"Nation prayer"]);
+  const opts=[["day",x.cToday],["invite",x.cInvite]];if(sel.t==="quiz")opts.unshift(["quiz",L==="id"?"Hasil kuis":"Quiz result"]);if(sel.t==="tree")opts.unshift(["tree",L==="id"?"Pohonku":"My tree"]);if(sel.t==="bangsa")opts.unshift(["bangsa",L==="id"?"Doa bangsa":"Nation prayer"]);if(sel.t==="b2")opts.unshift(["b2",x.cBadge]);
   const lb=lastBadge&&lastBadge.t!=="mile"?lastBadge:null;if(lb||sel.t==="book"||sel.t==="month")opts.push(["badge",x.cBadge]);
   if(a.miles.length||sel.t==="mile")opts.push(["mile",x.cMile]);
   let cur=sel.t==="book"||sel.t==="month"?"badge":sel.t;
@@ -1520,7 +1521,7 @@ function openStory(sel,head,fromBadge){if(!me){askLogin();return}
   <div class="prev"><canvas id="card" aria-label="${x.preview}"></canvas></div>
   <div class="shb"><button class="btn pri" id="cShare">${head||fromBadge||sel.t==="quiz"||sel.t==="tree"||sel.t==="bangsa"?"📤 "+x.shareStory:x.share}</button><button class="btn" id="cSave">${x.saveImg}</button><button class="btn" id="cMot">🔄 ${L==="id"?"Kata-kata lain":"Another quote"}</button></div>`);
   const cv=$("card");nextMot();
-  const selFor=v=>v==="quiz"||v==="tree"||v==="bangsa"?sel:v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
+  const selFor=v=>v==="quiz"||v==="tree"||v==="bangsa"||v==="b2"?sel:v==="badge"?(sel.t==="book"||sel.t==="month"?sel:lb):v==="mile"?(sel.t==="mile"?sel:{t:"mile",v:a.miles[a.miles.length-1]}):v==="day"?(sel.t==="day"?sel:{t:"day"}):{t:"invite"};
   const redraw=()=>{$("cMot").style.display=cur==="bangsa"?"none":"";drawCard(cv,selFor(cur))};redraw();
   $("cPick").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;$("cPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
   $("dPick").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;design=b.dataset.d;try{localStorage.setItem("alkitabDesign",design)}catch(_){ }$("dPick").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));redraw()};
@@ -2644,7 +2645,7 @@ const getCR=()=>{if(CR)return CR;if(CRX)return CRX;if(!crx){crx=true;fetch("ceri
 function newsWeek(){if(!DBW)return null;const t=ymd();return dbwNow()||DBW.filter(w=>w&&w.from<=t).sort((a,b)=>a.from<b.from?1:-1)[0]||null}
 const ago=s=>(Date.now()-new Date(s+"T00:00:00").getTime())/864e5;
 function natToggle(){if(!me){askLogin();return}const[m,d]=today(),k=key(m,d),b=bgFor(m,d);if(BGMY[k])delete BGMY[k];else BGMY[k]=1;const ks=Object.keys(BGMY).sort().slice(-14),o={};ks.forEach(z=>o[z]=1);BGMY=o;lsSet("alkitabBangsa",BGMY);BGA[me]=BGMY;if(db)db.doc("berkat/"+me).set({bangsa:BGMY},{merge:true}).catch(()=>{});drawKomsel();drawPages();
- if(BGMY[k])openStory({t:"bangsa",b,m,d},I()?"Terima kasih sudah berdoa untuk bangsa":"Thank you for praying for the nation")}
+ if(BGMY[k]){if(window.b2Mark)b2Mark("nat");openStory({t:"bangsa",b,m,d},I()?"Terima kasih sudah berdoa untuk bangsa":"Thank you for praying for the nation")}}
 function prayHtml(){const q=Q(),x=PT(),[m,d]=today(),k=key(m,d),b=bgFor(m,d),on=!!(me&&BGMY[k]),n=bgCount(k);
  const fl=me?wallList():[],fo=fl.filter(e=>!e.a);
  let h=`<div class="pgh"><h2>${esc(q.pT)}</h2><p>${esc(q.pS)}</p><div class="pgc"><button data-pgo="pNat">${FL} ${esc(q.cN)}</button><button data-pgo="pMine">🙏 ${esc(q.cM)}</button><button data-pgo="pFr">👥 ${esc(q.cF)}${fo.length?` <span class="pgn" aria-label="${fo.length}">${fo.length}</span>`:""}</button><button data-pgo="pBless">💗 ${esc(q.cB)}</button></div></div>`;
@@ -2752,6 +2753,104 @@ const _op=openProfile;openProfile=function(u){_op(u);if(!me||u!==me)return;const
  sh.insertAdjacentHTML("beforeend",`<div class="pfacc"><h4>${I()?"Akun":"Account"}</h4><div class="pfab">${bs.map((x,i)=>`<button class="btn alt" data-accp="${i}">${esc(x.textContent.trim())}</button>`).join("")}</div></div>`);
  sh.querySelectorAll("[data-accp]").forEach(x=>x.onclick=()=>{const o=bs[+x.dataset.accp];closeSheet();if(o)o.click()})};
 drawPages();}
+/* v87 new badges (43): computed from existing data; time-of-day and nation-week badges tracked from now in progress/{uid}.b2 */
+{const D=document,I=()=>L==="id";
+const G=(a)=>a;
+/* [id, emoji, nameId, nameEn, descId, descEn, test()->[have,need] ] */
+const bk=l=>()=>[l.filter(b=>bookProg(b).done).length,l.length];
+const CHC={};function chDone(b,c){const k=b+c;if(!(k in CHC)){const l=[];(BI[b]||[]).forEach(([m,d,kk])=>{if(dayChapters(m,d).some(x=>x[0]===b&&+x[1]===c&&x[2]===kk))l.push([m,d,kk])});CHC[k]=l}const l=CHC[k];return[l.length&&l.every(([m,d,kk])=>has(m,d,kk))?1:0,1]}
+const run=a=>{const s=[...new Set(a)].sort((x,y)=>x-y);let b=0,r=0,p=null;s.forEach(v=>{r=p!==null&&v===p+1?r+1:1;p=v;if(r>b)b=r});return b};
+function rose(){/* resumed after the tree wilted (3+ days) or died */if(!inYear&&now.getFullYear()<2027)return 0;const em=inYear?tM:11,ed=inYear?tD:S[11].length;let gap=0,n=0,prev=0;
+ for(let m=0;m<=em;m++)for(let d=1;d<=(m===em?ed:S[m].length);d++){const today=m===em&&d===ed&&inYear;if(status(m,d)==="f"){if(gap>=3&&(n>0||prev>0))return 1;if(gap>=7&&n>0){prev=n;n=0}n++;gap=0}else if(!today)gap++}return 0}
+const OTL=["KEJ","KEL","IM","BIL","UL","YOS","HAK","RUT","1SAM","2SAM","1RAJ","2RAJ","1TAW","2TAW","EZR","NEH","EST","AYB","MZM","AMS","PKH","KID","YES","YER","RAT","YEH","DAN","HOS","YL","AM","OB","YUN","MI","NAH","HAB","ZEF","HAG","ZA","MAL"];
+const NTL=["MAT","MRK","LUK","YOH","KIS","ROM","1KOR","2KOR","GAL","EF","FLP","KOL","1TES","2TES","1TIM","2TIM","TIT","FLM","IBR","YAK","1PET","2PET","1YOH","2YOH","3YOH","YUD","WHY"];
+const B2=[
+ ["ket","Ketekunan","Perseverance",[
+  ["pagi","🌅","Embun Pagi","Morning Dew","Membaca sebelum jam 7 pagi selama 7 hari","Read before 7 am on 7 days",()=>[ST.eb.length,7]],
+  ["malam","🕯️","Pelita Malam","Night Lamp","Menuntaskan bacaan setelah jam 9 malam selama 7 hari","Finish the day's reading after 9 pm on 7 days",()=>[ST.pm.length,7]],
+  ["api","🔥","Api Tak Padam","Unquenchable Fire","Membaca 30 hari berturut-turut","Read 30 days in a row",()=>[myStreak(),30]],
+  ["karang","🪨","Batu Karang","Solid Rock","Membaca 100 hari berturut-turut","Read 100 days in a row",()=>[myStreak(),100]],
+  ["bangkit","🌱","Bangkit Lagi","Rise Again","Kembali membaca setelah pohonmu layu","Read again after your tree wilted",()=>[rose(),1]]]],
+ ["isi","Isi Alkitab","Through the Bible",[
+  ["gembala","🐑","Gembala Setia","Faithful Shepherd","Menuntaskan Mazmur 12 kali","Finish Psalms 12 times",()=>[monthsFor("mz"),12]],
+  ["salomo","🦉","Hikmat Salomo","Wisdom of Solomon","Menuntaskan Amsal 12 kali","Finish Proverbs 12 times",()=>[monthsFor("am"),12]],
+  ["taurat","📜","Penjelajah Taurat","Torah Explorer","Kejadian sampai Ulangan selesai","Genesis to Deuteronomy finished",bk(["KEJ","KEL","IM","BIL","UL"])],
+  ["paulus","✉️","Sahabat Paulus","Friend of Paul","Semua surat Paulus selesai","All of Paul's letters finished",bk(["ROM","1KOR","2KOR","GAL","EF","FLP","KOL","1TES","2TES","1TIM","2TIM","TIT","FLM"])],
+  ["pelangi","🌈","Janji Pelangi","Rainbow Promise","Membaca kisah Nuh, Kejadian 6–9","Read the story of Noah, Genesis 6–9",()=>[[6,7,8,9].filter(c=>chDone("KEJ",c)[0]).length,4]]]],
+ ["kom","Komunitas","Community",[
+  ["pendoa","🤝","Pendoa Setia","Faithful Intercessor","Mendoakan 10 pokok doa teman","Pray for 10 friends' prayer requests",()=>[Object.keys(DIDA[me]||{}).length,10]],
+  ["tembok","🧱","Penjaga Tembok","Watchman on the Walls","Mendoakan bangsa 4 minggu berturut-turut","Pray for the nation 4 weeks in a row",()=>[run(ST.nw),4]],
+  ["semangat","💌","Pembawa Semangat","Encourager","Mengirim 10 ayat penyemangat dari buah pohonmu","Send 10 encouraging verses from your tree's fruit",()=>[(BUAHA[me]||[]).length,10]],
+  ["petik","🍇","Pemetik Buah","Fruit Picker","Memetik buah dan mengirimnya ke teman","Pick a fruit and send it to a friend",()=>[(BUAHA[me]||[]).length,1]]]],
+ ["hk","Hafalan & Kuis","Memory & Quiz",[
+  ["harta","💎","Harta di Hati","Treasure in the Heart","Menghafal 10 ayat","Memorise 10 verses",()=>[Object.keys(HF).length*2,10]],
+  ["sempurna","🎯","Nilai Sempurna","Perfect Score","Skor 20/20 di kuis mingguan","Score 20/20 on a weekly quiz",()=>[Math.max(0,...Object.values(QZ).map(Number)),20]],
+  ["urutan","🧩","Ahli Urutan","Order Expert","Menyelesaikan Urutkan peristiwa dengan benar","Solve Order the events correctly",()=>[Object.keys(lsGet("alkitabUrut",{})).length?1:0,1]]]],
+ ["pl","Perjalanan Perjanjian Lama","Old Testament journey",[
+  ["abraham","⛺","Pengembara Bersama Abraham","Journeying with Abraham","Kejadian selesai","Genesis finished",bk(["KEJ"])],
+  ["teberau","🌊","Menyeberangi Laut Teberau","Crossing the Red Sea","Keluaran selesai","Exodus finished",bk(["KEL"])],
+  ["gurun","🏜️","40 Tahun di Padang Gurun","40 Years in the Wilderness","Bilangan selesai","Numbers finished",bk(["BIL"])],
+  ["yerikho","🧱","Tembok Yerikho","Walls of Jericho","Yosua selesai","Joshua finished",bk(["YOS"])],
+  ["rut","🌾","Setia seperti Rut","Loyal like Ruth","Rut selesai","Ruth finished",bk(["RUT"])],
+  ["daud","🪨","Lima Batu Daud","David's Five Stones","1 dan 2 Samuel selesai","1 and 2 Samuel finished",bk(["1SAM","2SAM"])],
+  ["raja","👑","Takhta Para Raja","Throne of the Kings","1–2 Raja-raja dan 1–2 Tawarikh selesai","1–2 Kings and 1–2 Chronicles finished",bk(["1RAJ","2RAJ","1TAW","2TAW"])],
+  ["bangun","🏗️","Pembangun Tembok","Wall Builders","Ezra dan Nehemia selesai","Ezra and Nehemiah finished",bk(["EZR","NEH"])],
+  ["ester","👸","Untuk Saat Seperti Ini","For Such a Time as This","Ester selesai","Esther finished",bk(["EST"])],
+  ["ayub","🌪️","Teguh seperti Ayub","Steadfast like Job","Ayub selesai","Job finished",bk(["AYB"])],
+  ["kidung","🎵","Kidung Agung","Song of Songs","Pengkhotbah dan Kidung Agung selesai","Ecclesiastes and Song of Songs finished",bk(["PKH","KID"])],
+  ["nabi","🔥","Suara Para Nabi Besar","Voices of the Major Prophets","Yesaya, Yeremia, Ratapan, Yehezkiel, Daniel selesai","Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel finished",bk(["YES","YER","RAT","YEH","DAN"])],
+  ["singa","🦁","Gua Singa","The Lions' Den","Daniel selesai","Daniel finished",bk(["DAN"])],
+  ["ikan","🐋","Perut Ikan Besar","Belly of the Great Fish","Yunus selesai","Jonah finished",bk(["YUN"])],
+  ["nabikecil","📯","12 Nabi Kecil","The 12 Minor Prophets","Hosea sampai Maleakhi selesai","Hosea to Malachi finished",bk(["HOS","YL","AM","OB","YUN","MI","NAH","HAB","ZEF","HAG","ZA","MAL"])],
+  ["pltamat","📖","Perjanjian Lama Tamat","Old Testament Complete","929 pasal Perjanjian Lama selesai","All 929 Old Testament chapters finished",bk(OTL)]]],
+ ["pb","Perjalanan Perjanjian Baru","New Testament journey",[
+  ["bintang","⭐","Bintang dari Timur","Star from the East","Matius selesai","Matthew finished",bk(["MAT"])],
+  ["roti","🐟","Lima Roti Dua Ikan","Five Loaves and Two Fish","Keempat Injil selesai","All four Gospels finished",bk(["MAT","MRK","LUK","YOH"])],
+  ["pentakosta","🕊️","Api Pentakosta","Fire of Pentecost","Kisah Para Rasul selesai","Acts finished",bk(["KIS"])],
+  ["penjara","⛓️","Surat dari Penjara","Letters from Prison","Efesus, Filipi, Kolose, Filemon selesai","Ephesians, Philippians, Colossians, Philemon finished",bk(["EF","FLP","KOL","FLM"])],
+  ["kasih","❤️","Kasih itu Sabar","Love Is Patient","Membaca 1 Korintus 13","Read 1 Corinthians 13",()=>chDone("1KOR",13)],
+  ["senjata","🛡️","Perlengkapan Senjata Allah","Armour of God","Membaca Efesus 6","Read Ephesians 6",()=>chDone("EF",6)],
+  ["pelari","🏃","Pelari Iman","Runner of Faith","Ibrani selesai (Ibrani 12)","Hebrews finished (Hebrews 12)",bk(["IBR"])],
+  ["am","💌","Surat-surat Am","General Letters","Yakobus sampai Yudas selesai","James to Jude finished",bk(["YAK","1PET","2PET","1YOH","2YOH","3YOH","YUD"])],
+  ["wahyu","🌅","Langit Baru Bumi Baru","New Heaven and New Earth","Wahyu selesai","Revelation finished",bk(["WHY"])],
+  ["pbtamat","✝️","Perjanjian Baru Tamat","New Testament Complete","260 pasal Perjanjian Baru selesai","All 260 New Testament chapters finished",bk(NTL)]]]];
+const ALL=[];B2.forEach(g=>g[3].forEach(b=>ALL.push(b)));const BYID={};ALL.forEach(b=>BYID[b[0]]=b);
+const TOT=81+ALL.length;
+/* tracked state: e = earned {id:time}, eb = dates read before 7am, pm = dates finished after 9pm, nw = week numbers with a nation prayer */
+const clean=o=>{const r={e:{},eb:[],pm:[],nw:[]};if(!o||typeof o!=="object")return r;if(o.e&&typeof o.e==="object")for(const k in o.e)if(BYID[k]&&Number.isFinite(+o.e[k]))r.e[k]=+o.e[k];
+ ["eb","pm"].forEach(f=>{if(Array.isArray(o[f]))r[f]=o[f].filter(x=>typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x)).slice(-60)});if(Array.isArray(o.nw))r.nw=o.nw.filter(x=>Number.isInteger(x)&&x>0).slice(-60);return r};
+let ST=clean(lsGet("alkitabB2",null)),USER=0,initDone=!!lsGet("alkitabB2i",0);
+const save=()=>{lsSet("alkitabB2",ST);if(typeof ref2!=="undefined"&&ref2)ref2.set({b2:ST},{mergeFields:["b2"]}).catch(()=>{})};
+const dstr=()=>{const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())};
+const wkn=()=>{const n=new Date();return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5+3)/7)};
+const nm=b=>I()?b[2]:b[3],ds=b=>I()?b[4]:b[5];
+function earnedN(){return Object.keys(ST.e).length}
+function check(){if(!me)return;const nw=[];ALL.forEach(b=>{if(ST.e[b[0]])return;let r;try{r=b[6]()}catch(_){return}if(r[0]>=r[1]){ST.e[b[0]]=Date.now();nw.push(b)}});
+ if(nw.length){save();drawAch();if(window.drawDash)drawDash();if(initDone&&Date.now()-USER<5000){const b=nw[0];setTimeout(()=>{if(typeof confetti==="function")confetti();toast((I()?"Lencana baru: ":"New badge: ")+b[1]+" "+nm(b)+(nw.length>1?(I()?" (+"+(nw.length-1)+" lagi)":" (+"+(nw.length-1)+" more)"):""),()=>openStory({t:"b2",v:b[0]},null,true))},400)}}
+ if(!initDone&&Object.keys(st||{}).length){initDone=true;lsSet("alkitabB2i",1)}}
+window.b2Mark=t=>{USER=Date.now();if(t==="nat"){const w=wkn();if(!ST.nw.includes(w)){ST.nw.push(w);save()}}setTimeout(check,50)};
+/* hooks */
+const _tg=toggle;toggle=function(k,m,d){const was=status(m,d)==="f",h=new Date().getHours();_tg(k,m,d);USER=Date.now();const on=(st[key(m,d)]||"").includes(k);let ch=false;
+ if(me&&on&&h<7){const t=dstr();if(!ST.eb.includes(t)){ST.eb.push(t);ch=true}}
+ if(me&&!was&&status(m,d)==="f"&&h>=21){const t=dstr();if(!ST.pm.includes(t)){ST.pm.push(t);ch=true}}
+ if(ch)save();setTimeout(check,60)};
+const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(d&&d.b2){const c=clean(d.b2);let ch=false;for(const k in c.e)if(!ST.e[k]){ST.e[k]=c.e[k];ch=true}
+ ["eb","pm","nw"].forEach(f=>c[f].forEach(v=>{if(!ST[f].includes(v)){ST[f].push(v);ch=true}}));lsSet("alkitabB2",ST);if(ch)drawAch()}
+ setTimeout(()=>{check();initDone=true;lsSet("alkitabB2i",1)},1500)};
+D.addEventListener("click",e=>{if(e.target.closest("[data-hafal],[data-fpray],[data-pray],#qCheck,#urCheck,#kbS"))setTimeout(()=>{USER=Date.now();check()},700)},true);
+const _da=drawAch;drawAch=function(){_da();const s=D.querySelector("#openBadges small");if(s){const a=achState();s.textContent=(a.months.size+a.books.size+a.miles.length+earnedN())+"/"+TOT}};
+const _ob=openBadges;openBadges=function(){_ob();if(!me)return;const sh=D.querySelector("#ov .sh");if(!sh)return;const a=achState(),p=sh.querySelector(".shs");
+ if(p)p.textContent=p.textContent.replace(/^\d+\/81/,(a.months.size+a.books.size+a.miles.length+earnedN())+"/"+TOT);
+ const chip=b=>{const on=!!ST.e[b[0]];let r=[0,1];try{r=b[6]()}catch(_){}const pr=on?"✓":(r[1]>1?Math.min(r[0],r[1])+"/"+r[1]:"");const ic=b[0]==="tembok"&&window.FLAGSVG?window.FLAGSVG:b[1];
+  return on?`<button type="button" class="bdg on b2" data-b2="${b[0]}" aria-label="${esc(nm(b))}: ${esc(X().shareStory)}"><i aria-hidden="true">${ic}</i><b>${esc(nm(b))}</b><small class="b2d">${esc(ds(b))}</small><small>✓</small><span class="bsh">📤 ${X().bShare}</span></button>`
+   :`<div class="bdg b2 off"><i aria-hidden="true">${ic}</i><b>${esc(nm(b))}</b><small class="b2d">${esc(ds(b))}</small>${pr?`<small>${pr}</small>`:""}</div>`};
+ const h=B2.map(g=>{const n=g[3].filter(b=>ST.e[b[0]]).length;return`<h4>${esc(I()?g[1]:g[2])} <span class="shs">${n}/${g[3].length}</span></h4><div class="bgrid">${g[3].map(chip).join("")}</div>`}).join("");
+ const first=sh.querySelector("h4");if(first)first.insertAdjacentHTML("beforebegin",`<div class="b2new">${h}</div>`);
+ sh.insertAdjacentHTML("beforeend",`<p class="shs" style="margin-top:12px">${I()?"Embun Pagi, Pelita Malam, dan Penjaga Tembok dihitung mulai sekarang.":"Morning Dew, Night Lamp and Watchman on the Walls count from now on."}</p>`);
+ sh.querySelectorAll("[data-b2]").forEach(el=>el.onclick=()=>openStory({t:"b2",v:el.dataset.b2},null,true))};
+const _cc=cardContent;cardContent=function(sel){if(sel&&sel.t==="b2"){const b=BYID[sel.v],a=achState(),x=X();if(b)return{kick:(I()?"LENCANA · ":"BADGE · ")+nm(b).toUpperCase(),big:b[1]+" "+nm(b),sub:ds(b),medal:"★",grid:true,stat:x.statLine(a.full,streakNow())}}return _cc(sel)};
+window.b2Total=()=>TOT;window.b2Earned=earnedN;
+drawAch();setTimeout(check,2500);}
 }
 </script>
 
