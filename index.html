@@ -252,14 +252,43 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .wpav{display:flex}.wpav .wpa{width:30px;height:30px;flex:0 0 30px;border:2px solid var(--bg)}.wpav .wpa+.wpa{margin-left:-10px}
 .wpmt{flex:1;min-width:0;display:grid;gap:2px}.wpmt b{font:700 14px Figtree,sans-serif;display:flex;align-items:center;gap:6px}.wpmt>span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpch{font-size:22px;color:var(--wine);line-height:1}}
+.offb{background:#fff6e5;border:1px solid #f3d9a4;color:#8a6420;border-radius:12px;padding:8px 12px;font-size:13.5px;margin:0 0 12px}.offb[hidden]{display:none}
+:root[data-theme=dark] .offb{background:#3a2f1c;border-color:#6b5428;color:#f3d9a4}
+#setBtn{padding:8px 11px}
+.nxt{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;width:100%;text-align:left;border:1px dashed var(--rose);background:color-mix(in srgb,var(--band) 60%,transparent);color:var(--ink);border-radius:10px;padding:7px 10px;font:13px/1.35 Figtree,sans-serif;cursor:pointer;margin-top:2px}
+.nxl{font-weight:700;color:var(--wine)}.nxr{flex:1 1 180px;color:var(--ink)}.nxm{color:var(--mute);font-weight:600;white-space:nowrap}
+.ksl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0;padding:2px 0}.ksl::-webkit-scrollbar{display:none}
+.ksb{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 13px Figtree,sans-serif;padding:6px 11px;min-height:34px;cursor:pointer;white-space:nowrap}
+.ksn{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.tmh{text-align:center}.tme{font-size:30px}.tms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.tms div{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px;text-align:center}.tms b{display:block;font:700 22px Literata,Georgia,serif;color:var(--wine)}.tms small{color:var(--mute);font-size:12px}
+.kav{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--band);font-size:16px;flex:none;font-weight:700;color:var(--wine)}
+.pfh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.pfh .kav{width:52px;height:52px;font-size:28px}
+.pfi{display:flex;flex-wrap:wrap;gap:4px}.pfi button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:19px;cursor:pointer}.pfi button[aria-pressed=true]{border:2px solid var(--wine);background:var(--band)}
+.pfa{border:1px solid var(--rose);border-radius:12px;padding:8px 12px;margin-top:8px}.pfa small{color:var(--mute)}.pfa p{margin:2px 0 0;font-style:italic}
+.row2[hidden]{display:none}.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row2 select,.row2 input:not([type=checkbox]){flex:1;min-width:110px}.row2 .opt{padding:0}
+.sgb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}.sgt b{font:700 24px Literata,Georgia,serif;color:var(--wine)}.sgt span{color:var(--mute);font-size:13.5px}
+.sgbar{height:9px;border-radius:6px;background:var(--empty);overflow:hidden;margin:6px 0}.sgbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--wine))}.sgb small{color:var(--mute);font-size:13px}
+.sgm{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.sgp{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);font:600 11px Figtree,sans-serif;cursor:pointer;width:52px}
+.sgi{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.sgi p{margin:2px 0 0}.sgi small{color:var(--mute)}
+.dkq{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;margin:6px 0;font-size:14.5px;line-height:1.45}.dkq a{font-size:13px;color:var(--wine);white-space:nowrap}
+.dkn{margin-top:10px}.dkn summary,.stg summary{cursor:pointer;font-weight:600;padding:6px 0}
+.tqi{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.tqi p{margin:2px 0}.tqi small{color:var(--mute)}.tqa{background:var(--band);border-radius:10px;padding:6px 10px;margin-top:4px}.tqw{font-size:12px;color:var(--wine);font-weight:600}
+.bgc{border:2px solid var(--rose);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card)}.bgc>p:first-child{margin:0 0 4px;font-size:15px;line-height:1.5}
+.bgw{display:flex;flex-wrap:wrap;gap:4px}.bgw span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mute)}.bgw span.on{background:var(--band);color:var(--wine);border-color:var(--rose);font-weight:700}
+.stg{border-bottom:1px solid var(--line);padding:4px 0 10px}.stg .chips{margin-top:4px}.stg .row2{margin-top:8px}.stg .row2 input[type=time]{flex:0 1 120px;min-width:0;font:15px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
+.stg a.btn{text-decoration:none;display:inline-flex;align-items:center}.stg label.btn{display:inline-flex;align-items:center}
+.bkr{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:4px 0;color:var(--ink)}
+body.nolog [data-ks]::after{content:" 🔒";font-size:11px}
 </style>
+<script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
 
 <div class="top"><div class="wrap">
-  <div class="hrow"><h1 id="tTitle">Baca Alkitab 2027</h1><div class="hctl"><button class="mus" id="mus" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="musL">Musik</span></button><button class="mus" id="bgBtn" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/></svg><span>Latar</span></button><div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div></div></div>
+  <div class="offb" id="offB" role="status" hidden></div>
+  <div class="hrow"><h1 id="tTitle">Baca Alkitab 2027</h1><div class="hctl"><button class="mus" id="mus" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="musL">Musik</span></button><button class="mus" id="bgBtn" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/></svg><span>Latar</span></button><button class="mus" id="setBtn" aria-label="Pengaturan / Settings"><span aria-hidden="true">⚙️</span></button><div class="lang" role="group" aria-label="Language"><button data-lang="id">ID</button><button data-lang="en">EN</button></div></div></div>
   <p class="sub" id="tSub">Perjanjian Baru, Perjanjian Lama, Mazmur dan Amsal setiap hari. Ketuk kotak untuk menandai, lalu bagikan berkat yang kamu terima.</p>
   <div class="acct" id="acct"></div>
   <a class="tg" href="https://t.me/+hLKDgMfQBU43NmNl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path d="M5.4 11.8l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.8z" fill="#fff"/></svg><span class="tgt"><b id="tTg">Gabung grup Telegram</b><small id="tTgS">Untuk pengingat baca Alkitab setiap hari</small></span><span class="tga" aria-hidden="true">›</span></a>
@@ -278,6 +307,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 
 <main class="wrap">
   <section class="wk" id="wk" aria-label="Minggu ini"></section>
+  <div class="ksl" id="ksl"></div>
   <div class="mhead"><h2 id="mTitle">Januari 2027</h2><span id="mInfo"></span><button class="btn" id="goToday">Ke hari ini</button></div>
   <div id="days"></div>
   <div class="notes">
@@ -360,7 +390,7 @@ function drawDays(){
   $("mInfo").textContent=T.minfo(f,S[m].length);
   $("days").innerHTML=S[m].map((_,i)=>{const d=i+1,r=reading(m,d),v=st[key(m,d)]||"",w=WD[new Date(2027,m,d).getDay()];
     return`<div class="day ${status(m,d)==="f"?"done":""} ${m===tM&&d===tD?"today":""}" id="d${key(m,d)}"><div class="dn"><b>${d}</b><span>${w}</span></div><div class="scn" id="s${key(m,d)}" hidden></div><div class="items">`+
-    (K.map(k=>r[k]?`<div class="it ${v.includes(k)?"on":""}"><button class="chk" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}" aria-label="${LBL[k]}"><i class="bx"></i></button><div class="rd"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener"><small>${LBL[k]}</small><span>${r[k]}</span></a><div class="lk"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${T.read}</a><a href="${vidUrl(r.raw[k])}" target="_blank" rel="noopener">Video ›</a></div></div></div>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>${T.none}</span></div></div>`).join("")+`</div><div class="rfl" id="r${key(m,d)}" hidden></div>`+bkHtml(m,d)+`</div>`)}).join("");
+    (K.map(k=>r[k]?`<div class="it ${v.includes(k)?"on":""}"><button class="chk" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}" aria-label="${LBL[k]}"><i class="bx"></i></button><div class="rd"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener"><small>${LBL[k]}</small><span>${r[k]}</span></a><div class="lk"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${T.read}</a><a href="${vidUrl(r.raw[k])}" target="_blank" rel="noopener">Video ›</a></div></div></div>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>${T.none}</span></div></div>`).join("")+`</div>${typeof V68!=="undefined"&&(inYear?(m===tM&&d===tD):(m===0&&d===1&&now.getFullYear()<2027))?nextHtml(m,d):""}<div class="rfl" id="r${key(m,d)}" hidden></div>`+bkHtml(m,d)+`</div>`)}).join("");
   for(const id in keep){const el=$(id);if(el)el.value=keep[id]}
   if(focusId&&$(focusId))$(focusId).focus();
   if(typeof fillScn==="function"){drawBgBtn();fillScn();loadCerita()}
@@ -698,15 +728,15 @@ function vidUrl(raw){const p=raw.split(";")[0],i=p.indexOf(" "),b=p.slice(0,i),c
 function passUrl(raw){const parts=raw.split(";").map(p=>{const i=p.indexOf(" ");return{b:p.slice(0,i),r:p.slice(i+1).replace(/[ab]/g,"")}});
   if(L==="id")return"https://alkitab.sabda.org/passage.php?version=tb&passage="+encodeURIComponent(parts.map(x=>SAB[x.b]+" "+x.r).join(";"));
   return"https://www.biblegateway.com/passage/?version=NIV&search="+encodeURIComponent(parts.map(x=>BKS.en[x.b]+" "+x.r).join("; "));}
-function render(){drawYear();stats();drawTabs();drawDays();drawAch();drawReaders();drawWeek();if(typeof drawAdmin==="function")drawAdmin()}
+function render(){drawYear();stats();drawTabs();drawDays();drawAch();drawReaders();drawWeek();if(typeof V68!=="undefined"){drawKomsel();drawTanyaAdm()}if(typeof drawAdmin==="function")drawAdmin()}
 let db=null,ref2=null,timer=null;
 function save(){
   try{localStorage.setItem("alkitab2027",JSON.stringify(st))}catch(e){}
   if(typeof saveSeen==="function")saveSeen();
-  if(!ref2)return;clearTimeout(timer);$("sync").textContent=T.saving;
+  if(!ref2)return;clearTimeout(timer);$("sync").textContent=navigator.onLine?T.saving:(L==="id"?"⏳ Tersimpan di HP, menunggu internet":"⏳ Saved on phone, waiting for internet");
   timer=setTimeout(()=>{ref2.set({checks:st,at:Date.now()},{mergeFields:["checks","at"]}).then(()=>{$("sync").textContent=T.saved}).catch(()=>{$("sync").textContent=T.local})},500);
 }
-function toggle(k,m,d){setTimeout(()=>{if(typeof drawWeek==="function")drawWeek()},0);const before={...achState(),dayFull:status(m,d)==="f"};const kk=key(m,d);let v=st[kk]||"";const add=!v.includes(k);v=add?v+k:v.replace(k,"");if(v)st[kk]=v;else delete st[kk];save();render();if(add){const cb=document.querySelector(`.chk[data-k="${k}"][data-m="${m}"][data-d="${d}"]`);if(cb){cb.classList.add("pop");if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}}if(status(m,d)==="f"&&!before.dayFull){const dc=$("d"+kk);if(dc)dc.classList.add("flash");kunangMark()}afterToggle(before,m,d)}}
+function toggle(k,m,d){setTimeout(()=>{if(typeof drawWeek==="function")drawWeek()},0);const before={...achState(),dayFull:status(m,d)==="f"};const kk=key(m,d);let v=st[kk]||"";const add=!v.includes(k);v=add?v+k:v.replace(k,"");if(v)st[kk]=v;else delete st[kk];save();render();if(typeof V68!=="undefined")smgPublish();if(add){const cb=document.querySelector(`.chk[data-k="${k}"][data-m="${m}"][data-d="${d}"]`);if(cb){cb.classList.add("pop");if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}}if(status(m,d)==="f"&&!before.dayFull){const dc=$("d"+kk);if(dc)dc.classList.add("flash");kunangMark()}afterToggle(before,m,d)}}
 function show(m,d){cur=m;render();const el=d?$("d"+key(m,d)):null;(el||$("mTitle")).scrollIntoView({block:d?"center":"start"})}
 document.addEventListener("click",e=>{
   const it=e.target.closest(".chk[data-k]");if(it){toggle(it.dataset.k,+it.dataset.m,+it.dataset.d);return}
@@ -763,7 +793,7 @@ function afterToggle(before,m,d){
   const mo=[...a.months].find(x=>!before.months.has(x));
   if(mo!==undefined){setLast({t:"month",v:mo});if(!celSeen("month-"+mo)){confetti();openStory({t:"month",v:mo},X().newBadge);return}}
   const bk=[...a.books].find(x=>!before.books.has(x));
-  if(bk){setLast({t:"book",v:bk});if(!celSeen("book-"+bk)){confetti();openStory({t:"book",v:bk},X().newBadge);return}}
+  if(bk){setLast({t:"book",v:bk});if(!celSeen("book-"+bk)){confetti();if(typeof V68!=="undefined")openTamat(bk);else openStory({t:"book",v:bk},X().newBadge);return}}
   if(status(m,d)==="f"&&!before.dayFull){confetti();toast(X().dayDone(doy(m,d)),()=>openStory({t:"day",m,d}))}
 }
 /* ---------- UI ---------- */
@@ -787,7 +817,7 @@ function openBadges(){if(!me){askLogin();return}
   <h4>${x.bMonths}</h4><div class="bgrid">${mo.join("")}</div>
   <h4>${x.bBooks} · ${L==="id"?"Perjanjian Lama":"Old Testament"}</h4><div class="bgrid">${OT.map(bk).join("")}</div>
   <h4>${x.bBooks} · ${L==="id"?"Perjanjian Baru":"New Testament"}</h4><div class="bgrid">${NT.map(bk).join("")}</div>`);
-  $("ov").querySelectorAll("[data-badge]").forEach(el=>el.onclick=()=>openStory(JSON.parse(el.dataset.badge),null,true));
+  $("ov").querySelectorAll("[data-badge]").forEach(el=>el.onclick=()=>{const sb=JSON.parse(el.dataset.badge);if(sb.t==="book"&&typeof V68!=="undefined")openTamat(sb.v);else openStory(sb,null,true)});
 }
 function toast(msg,act){
   let t=$("toast");t.innerHTML=`<span>🎉 ${esc(msg)}</span><button class="btn" id="tAct">${X().shareStory}${me?"":" 🔒"}</button><button class="tx" id="tX" aria-label="${X().close}">×</button>`;t.hidden=false;
@@ -1355,7 +1385,7 @@ function subReports(u){if(unsubP){unsubP();unsubP=null}REP={};owner=false;drawAd
   unsubP=db.collection("report").onSnapshot(s=>{const R={};s.docs.forEach(d=>{const x=d.data()||{};if(typeof x.o==="string"&&typeof x.nk==="string"&&typeof x.u==="string")(R[x.o+"__"+x.nk]=R[x.o+"__"+x.nk]||[]).push(x)});REP=R;drawDays();drawAdmin()},()=>{});
   db.doc("admin/check").get().then(()=>{owner=true;drawDays();drawAdmin()}).catch(()=>{owner=false});
 }
-function drawAdmin(){let b=$("admBtn");const ids=Object.keys(REP);
+function drawAdmin(){if(typeof V68!=="undefined")drawTanyaAdm();let b=$("admBtn");const ids=Object.keys(REP);
   if(!owner){if(b)b.remove();const k=$("bkpBtn");if(k)k.remove();const v=$("stAdmBtn");if(v)v.remove();return}
   if(!$("stAdmBtn")){const v=document.createElement("button");v.id="stAdmBtn";v.className="btn alt";v.textContent="🎥 "+WXT().stAdmT;$("acct").appendChild(v);v.onclick=openSetorAdmin}
   if(!b){b=document.createElement("button");b.id="admBtn";b.className="btn alt";$("acct").appendChild(b);b.onclick=openAdmin}
@@ -1393,9 +1423,10 @@ function sumText(m,l){return MON[m]+" 2027 · "+SX[L].n(l.length)+" · "+SX[L].p
 function openSummary(m){if(!me){askLogin();return}
   const x=SX[L],l=myMonth(m);
   sheet(`<h3>📖 ${x.t}</h3><div class="chips" id="smPick">${MS.map((n,i)=>`<button class="chip" data-sm="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
-  <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}${l.length?" · "+x.ppl(ppl(l)):""}</p>`+(l.length?l.map(n=>`<div class="note"><b>${esc(n.nm)}${n.u===me?T.you:""}</b><small>${n.d} ${MS[m]} · ${esc(n.ref)}</small><p>${esc(n.t)}</p></div>`).join("")+`<div class="shb" style="margin-top:12px"><button class="btn pri" id="smCard">${x.card}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div><div class="prev" id="smPrev" hidden><canvas id="smCv"></canvas></div><div class="shb" id="smShare" hidden><button class="btn pri" id="smS">${X().share}</button><button class="btn" id="smSv">${X().saveImg}</button></div>`:`<p class="empty">${x.none}</p>`));
+  <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}${l.length?" · "+x.ppl(ppl(l)):""}</p>`+(l.length?l.map(n=>`<div class="note"><b>${esc(n.nm)}${n.u===me?T.you:""}</b><small>${n.d} ${MS[m]} · ${esc(n.ref)}</small><p>${esc(n.t)}</p></div>`).join("")+`<div class="shb" style="margin-top:12px"><button class="btn pri" id="smCard">${x.card}</button><button class="btn" id="smKol">🖼 ${L==="id"?"Kolase":"Collage"}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div><div class="prev" id="smPrev" hidden><canvas id="smCv"></canvas></div><div class="shb" id="smShare" hidden><button class="btn pri" id="smS">${X().share}</button><button class="btn" id="smSv">${X().saveImg}</button></div>`:`<p class="empty">${x.none}</p>`));
   $("smPick").onclick=e=>{const b=e.target.closest("[data-sm]");if(b)openSummary(+b.dataset.sm)};
   if(!l.length)return;
+  $("smKol").onclick=()=>openKolase(m,false);
   $("smCopy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(sumText(m,l));b.textContent=x.copied}catch(_){}};
   $("smDl").onclick=()=>{const u=URL.createObjectURL(new Blob([sumText(m,l)],{type:"text/plain"})),a=document.createElement("a");a.href=u;a.download="berkat-"+MON[m].toLowerCase()+"-2027.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
   $("smCard").onclick=async()=>{const cv=$("smCv");await drawSumCard(cv,m,l);$("smPrev").hidden=false;$("smShare").hidden=false;$("smS").onclick=e=>shareCanvas(cv,"berkat-"+(m+1)+"-2027.png",e.currentTarget);$("smSv").onclick=e=>saveCanvas(cv,"berkat-"+(m+1)+"-2027.png",e.currentTarget);$("smPrev").scrollIntoView({block:"center",behavior:"smooth"})};
@@ -1431,7 +1462,7 @@ if(inYear)setTimeout(()=>{const el=$("d"+key(tM,tD));if(el)el.scrollIntoView({bl
 const firebaseConfig={apiKey:"AIzaSyD--jx1FproEdf83qWvgPBWrHaGtiJQRJo",authDomain:"bible-reading-schedule-59cd4.firebaseapp.com",projectId:"bible-reading-schedule-59cd4",storageBucket:"bible-reading-schedule-59cd4.firebasestorage.app",messagingSenderId:"173690573179",appId:"1:173690573179:web:c7472c17d11308a5a5adde"};
 /* =============================================== */
 const auth=(window.firebase&&firebaseConfig.apiKey)?(firebase.initializeApp(firebaseConfig),firebase.auth()):null;
-if(auth){db=firebase.firestore();shared=true}
+if(auth){db=firebase.firestore();try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}shared=true}
 let unsub=null;
 function acct(u){
   const a=$("acct");
@@ -1450,7 +1481,7 @@ function openName(){if(!me)return;const id=L==="id",cur=nick[me]||names[me]||"";
       if($("myNm"))$("myNm").textContent=v;closeSheet();render();toastMsg(id?"Nama disimpan":"Name saved")}
     catch(e){b.disabled=false;b.textContent=id?"Simpan":"Save";er.textContent=T.fail;er.hidden=false}}}
 function gateHtml(){return`<div class="gbx"><div style="font-size:44px">📖</div><h2 id="gH">${T.gateH}</h2><p>${T.gateP}</p><div><button class="gbtn" data-login><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M17.6 12.2c0-.4 0-.8-.1-1.2H12v2.3h3.2a2.7 2.7 0 0 1-1.2 1.8v1.5h1.9c1.1-1 1.7-2.5 1.7-4.4z" fill="#4285F4"/><path d="M12 18c1.6 0 2.9-.5 3.9-1.4L14 15.1c-.5.4-1.2.6-2 .6-1.5 0-2.8-1-3.3-2.4H6.8v1.5A6 6 0 0 0 12 18z" fill="#34A853"/><path d="M8.7 13.3a3.6 3.6 0 0 1 0-2.6V9.2H6.8a6 6 0 0 0 0 5.6z" fill="#FBBC05"/><path d="M12 8.4c.9 0 1.6.3 2.2.9l1.7-1.7A6 6 0 0 0 6.8 9.2l1.9 1.5c.5-1.4 1.8-2.3 3.3-2.3z" fill="#EA4335"/></svg>${T.login}</button></div><p class="gmsg" id="gMsg"></p><p class="gn">${T.gateN}</p></div>`}
-const LOCKSEL="#tree,.abtn,[data-hafal],[data-setor],[data-quiz],[data-scn],.rfc,[data-kebun],[data-kbdoa],[data-kbbuah],[data-favday],[data-tool],[data-nubuat],[data-kitab],[data-wk],.wlk";
+const LOCKSEL="[data-ks],#tree,.abtn,[data-hafal],[data-setor],[data-quiz],[data-scn],.rfc,[data-kebun],[data-kbdoa],[data-kbbuah],[data-favday],[data-tool],[data-nubuat],[data-kitab],[data-wk],.wlk";
 function askLogin(){sheet(gateHtml())}
 function lockHit(e){if(me)return;const t=e.target.closest&&e.target.closest(LOCKSEL);if(!t||t.closest(".sh,.ov"))return;e.preventDefault();e.stopImmediatePropagation();askLogin()}
 document.addEventListener("click",lockHit,true);
@@ -1466,18 +1497,219 @@ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 acct(null);setLog(null);
 if(auth)auth.onAuthStateChanged(async u=>{
   acct(u);setLog(u);if(unsub){unsub();unsub=null}
-  if(!u){me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
+  if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);drawKomsel()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
   if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);subSocial(u);subReports(u);drawDays();drawAch();
-  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
+  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
-    const snap=await ref2.get();const cloud=snap.exists?snap.data().checks:null;if(snap.exists&&typeof mergeQuizCloud==="function")mergeQuizCloud(snap.data());else if(typeof saveQuizCloud==="function"&&(Object.keys(QZ).length||Object.keys(HF).length))saveQuizCloud();
+    const snap=await ref2.get();const cloud=snap.exists?snap.data().checks:null;if(snap.exists&&typeof V68!=="undefined")mergeNew(snap.data());if(snap.exists&&typeof mergeQuizCloud==="function")mergeQuizCloud(snap.data());else if(typeof saveQuizCloud==="function"&&(Object.keys(QZ).length||Object.keys(HF).length))saveQuizCloud();
     if(cloud&&typeof cloud==="object"){const merged={...cloud};for(const k in st){const a=new Set([...(merged[k]||""),...st[k]].join("").match(/pb|pl|mz|am/g)||[]);merged[k]=[...a].join("")}st=merged;render();save()}
     else if(Object.keys(st).length)save();
     $("sync").textContent=T.acctSaved;
   }catch(e){$("sync").textContent=T.local}
 });
+/* ==== v68: 12 fitur baru (offline, tampilan, tamat kitab, kolase, besok, backup, profil, kalender, semangat grup, diskusi, tanya pemimpin, doa bangsa) ==== */
+const I2=()=>L==="id";
+/* --- 2. Tampilan: terang / ikut HP / gelap / sesuai jam --- */
+let THM=lsGet("alkitabTheme",{m:"auto",a:"19:00",b:"05:30"});if(!THM||typeof THM!=="object")THM={m:"auto",a:"19:00",b:"05:30"};
+const hm=s=>{const p=String(s||"0:0").split(":");return(+p[0]||0)*60+(+p[1]||0)};
+function themeNow(){if(THM.m==="light"||THM.m==="dark")return THM.m;if(THM.m==="time"){const d=new Date(),n=d.getHours()*60+d.getMinutes(),a=hm(THM.a),b=hm(THM.b);return(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}return""}
+function applyTheme(){const t=themeNow(),r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme;const dk=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=dk?"#2a1e28":"#fde9f0"}
+applyTheme();setInterval(applyTheme,60000);
+/* --- 1. Offline --- */
+function drawOff(){const b=$("offB");if(!b)return;const off=!navigator.onLine;b.hidden=!off;b.textContent=off?(I2()?"📴 Sedang offline. Centang, berkat dan catatan tetap tersimpan di HP dan dikirim otomatis saat online lagi.":"📴 You're offline. Checks, blessings and notes are kept on this phone and sent automatically when you're back online."):"";if(off&&$("sync"))$("sync").textContent=I2()?"⏳ Tersimpan di HP, menunggu internet":"⏳ Saved on phone, waiting for internet"}
+addEventListener("online",()=>{drawOff();if($("sync"))$("sync").textContent=T.saved;prefetchOff()});addEventListener("offline",drawOff);
+function prefetchOff(){if(!navigator.onLine)return;["pelajari-2027.json","quiz-2027.json","urut-2027.json","cerita-2027.json","diskusi-2027.json"].forEach((f,i)=>setTimeout(()=>fetch(f).catch(()=>{}),4000+i*1500))}
+/* --- 5. Bacaan besok --- */
+function estMin(m,d){const l=dayChapters(m,d);let t=0;l.forEach(x=>{t+=x[2]==="mz"?1.5:x[2]==="am"?2.5:4});return Math.max(5,Math.round(t/5)*5)}
+function nextHtml(m,d){let nm=m,nd=d+1;if(nd>S[m].length){nm++;nd=1}if(nm>11)return"";const r=reading(nm,nd),I=I2(),w=WD[new Date(2027,nm,nd).getDay()].slice(0,3);
+  const l=K.filter(k=>r[k]).map(k=>esc(r[k])).join(" · ");
+  return`<button class="nxt" data-nxt="${nm}|${nd}"><span class="nxl">👀 ${inYear&&m===tM&&d===tD?(I?"Besok":"Tomorrow"):(I?"Selanjutnya":"Next")} · ${w} ${nd} ${MS[nm]}</span><span class="nxr">${l}</span><span class="nxm">± ${estMin(nm,nd)} ${I?"mnt":"min"} ›</span></button>`}
+/* --- 3. Tamat kitab --- */
+let TAMAT=lsGet("alkitabTamat",{});
+function bookInfo(b){const l=(BI[b]||[]).slice().sort((x,y)=>doy(x[0],x[1])-doy(y[0],y[1]));if(!l.length)return null;const ch=new Set();l.forEach(([m,d,k])=>chaptersOf(reading(m,d).raw[k]).forEach(c=>{if(c[0]===b)ch.add(c[1])}));
+  const f=l[0],z=l[l.length-1],days=new Set(l.map(x=>x[0]*40+x[1])).size;let nx=null;const k=z[2];
+  for(let y=doy(z[0],z[1]);y<=365&&!nx;y++){let mm=0,dd=y;while(dd>S[mm].length){dd-=S[mm].length;mm++}const raw=reading(mm,dd).raw[k]||"";raw.split(";").forEach(p=>{const bb=p.slice(0,p.indexOf(" "));if(!nx&&bb&&bb!==b&&doy(mm,dd)>=doy(z[0],z[1]))nx=[bb,mm,dd]})}
+  return{f,z,ch:ch.size,days,nx}}
+function openTamat(b){if(!me){askLogin();return}const I=I2(),inf=bookInfo(b);if(!inf||b==="MZM"||b==="AMS"){openStory({t:"book",v:b},null,true);return}
+  const dt=([m,d])=>d+" "+MS[m];
+  sheet(`<div class="tmh"><div class="tme" aria-hidden="true">🎉📜🎊</div><h3 style="margin:0">${I?"Selamat! Kitab "+esc(BK[b])+" selesai":esc(BK[b])+" finished!"}</h3><p class="shs">${I?"Dijadwalkan":"Scheduled"} ${dt(inf.f)} – ${dt(inf.z)} 2027</p></div>
+  <div class="tms"><div><b>${inf.ch}</b><small>${I?"pasal dibaca":"chapters read"}</small></div><div><b>${inf.days}</b><small>${I?"hari bacaan":"reading days"}</small></div><div><b>${achState().books.size}</b><small>${I?"kitab tamat":"books done"}</small></div></div>
+  ${inf.nx?`<p class="shs">${I?"Berikutnya":"Next"}: <b style="color:var(--ink)">${esc(BK[inf.nx[0]])}</b> · ${dt([inf.nx[1],inf.nx[2]])}</p>`:""}
+  <div class="frm"><label class="shs" for="tmX">✍️ ${I?"Satu hal yang kupelajari dari kitab ini (pribadi)":"One thing I learned from this book (private)"}</label><textarea id="tmX" maxlength="500" style="min-height:64px">${esc(TAMAT[b]||"")}</textarea></div>
+  <div class="shb" style="margin-top:8px"><button class="btn pri" id="tmSh">📤 ${X().shareStory}</button><button class="btn" id="tmSv">${I?"Simpan catatan":"Save note"}</button></div>`);
+  $("tmSh").onclick=()=>openStory({t:"book",v:b},null,true);
+  $("tmSv").onclick=e=>{const v=$("tmX").value.trim().slice(0,500);if(v)TAMAT[b]=v;else delete TAMAT[b];lsSet("alkitabTamat",TAMAT);if(ref2)ref2.set({tamat:TAMAT},{mergeFields:["tamat"]}).catch(()=>{});e.currentTarget.textContent=I?"Tersimpan ✓":"Saved ✓"}}
+/* --- 4. Kolase berkat --- */
+let KOLIMG=null;
+async function drawKolase(cv,m,l,img){try{await Promise.all([document.fonts.load("700 80px Literata"),document.fonts.load("600 40px Figtree")])}catch(e){}
+  const c=DS[design],W=1080,H=1920,g=cv.getContext("2d");cv.width=W;cv.height=H;const I=I2();
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c.bg[0]);gr.addColorStop(1,c.bg[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.textAlign="center";g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText(I?"KOLASE BERKAT":"BLESSINGS COLLAGE",W/2,150);
+  g.fillStyle=c.ink;g.font="700 96px Literata, Georgia, serif";g.fillText(MON[m]+" 2027",W/2,260);
+  g.fillStyle=c.mute;g.font="500 38px Figtree, sans-serif";g.fillText(I?l.length+" berkat · "+new Set(l.map(n=>n.u)).size+" orang":l.length+" blessings · "+new Set(l.map(n=>n.u)).size+" people",W/2,320);g.textAlign="left";
+  const tint=design==="night"?["rgba(242,167,195,.16)","rgba(156,192,236,.16)","rgba(255,226,140,.14)","rgba(140,214,170,.14)","rgba(255,255,255,.08)"]:["#fde9f0","#e6effa","#fff4d6","#e6f5ec","#ffffff"];
+  const X0=70,G=24,CW=(W-2*X0-G)/2,cols=[380,380],bottom=H-230;let ti=0,used=0;
+  const tile=(ci,h,fill,fn)=>{const x=X0+ci*(CW+G),y=cols[ci];rr(g,x,y,CW,h,28);g.fillStyle=fill;g.fill();g.save();rr(g,x,y,CW,h,28);g.clip();fn(x,y);g.restore();cols[ci]+=h+G};
+  if(img){const ih=Math.round(CW*Math.min(1.3,img.height/img.width));tile(0,ih,"#fff",(x,y)=>{const s=Math.max(CW/img.width,ih/img.height),w=img.width*s,h=img.height*s;g.drawImage(img,x+(CW-w)/2,y+(ih-h)/2,w,h)})}
+  const lines=(t,mw)=>{const ws=t.replace(/\s+/g," ").split(" "),out=[];let ln="";for(const w of ws){const s=ln?ln+" "+w:w;if(g.measureText(s).width>mw&&ln){out.push(ln);ln=w;if(out.length===5)break}else ln=s}if(out.length<5&&ln)out.push(ln);if(out.length===5&&ws.join(" ").length>out.join(" ").length)out[4]=out[4].replace(/\s*\S*$/,"")+"…";return out};
+  for(const n of l.slice().sort((a,b)=>b.at-a.at)){g.font="italic 500 42px Literata, Georgia, serif";const ls=lines(n.t,CW-56),h=ls.length*56+112;const ci=cols[0]<=cols[1]?0:1;if(cols[ci]+h>bottom)break;
+    tile(ci,h,tint[ti++%tint.length],(x,y)=>{g.fillStyle=c.b;g.font="700 30px Figtree, sans-serif";let hd=n.d+" "+MS[m]+" · "+n.nm;while(g.measureText(hd).width>CW-56&&hd.length>6)hd=hd.slice(0,-2);g.fillText(hd,x+28,y+52);g.fillStyle=c.ink;g.font="italic 500 42px Literata, Georgia, serif";ls.forEach((t,i)=>g.fillText(t,x+28,y+106+i*56))});used++}
+  if(used<l.length){g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.textAlign="center";g.fillText(I?"+ "+(l.length-used)+" berkat lainnya":"+ "+(l.length-used)+" more",W/2,Math.min(bottom+40,Math.max(...cols)+30));g.textAlign="left"}
+  {const [mt,mr]=motText();g.fillStyle=c.ink;g.font="italic 600 34px Literata, Georgia, serif";g.textAlign="center";const t="“"+mt+"” — "+mr;const ls=lines(t,W-200).slice(0,2);ls.forEach((s,i)=>g.fillText(s,W/2,H-170+i*44))}
+  g.fillStyle=c.mute;g.font="600 30px Figtree, sans-serif";g.textAlign="center";g.fillText(APPURL,W/2,H-60);g.textAlign="left"}
+function openKolase(m,mine){if(!me){askLogin();return}const I=I2(),all=myMonth(m),l=mine?all.filter(n=>n.u===me):all;
+  sheet(`<h3>🖼 ${I?"Kolase berkat":"Blessings collage"}</h3><div class="chips" id="klPick">${MS.map((n,i)=>`<button class="chip" data-kl="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
+  <div class="chips" style="margin-top:8px"><button class="chip" data-klm="1" aria-pressed="${!!mine}">${I?"Berkatku":"Mine"}</button><button class="chip" data-klm="0" aria-pressed="${!mine}">${I?"Semua":"Everyone"}</button><label class="chip">📷 ${I?"Tambah foto":"Add photo"}<input type="file" accept="image/*" id="klF" hidden></label>${KOLIMG?`<button class="chip" id="klX">✕ ${I?"Foto":"Photo"}</button>`:""}</div>
+  ${l.length?`<div class="prev"><canvas id="klCv"></canvas></div><div class="shb"><button class="btn pri" id="klS">${X().share}</button><button class="btn" id="klSv">${X().saveImg}</button></div><p class="shs" style="margin-top:8px">${I?"Foto hanya dipakai di gambar ini, tidak diunggah.":"The photo is only used in this picture and is not uploaded."}</p>`:`<p class="empty">${SX[L].none}</p>`}`);
+  $("klPick").onclick=e=>{const b=e.target.closest("[data-kl]");if(b)openKolase(+b.dataset.kl,mine)};
+  $("ov").querySelectorAll("[data-klm]").forEach(b=>b.onclick=()=>openKolase(m,b.dataset.klm==="1"));
+  $("klF").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{KOLIMG=im;openKolase(m,mine)};im.src=URL.createObjectURL(f)};
+  if($("klX"))$("klX").onclick=()=>{KOLIMG=null;openKolase(m,mine)};
+  if(!l.length)return;const cv=$("klCv");drawKolase(cv,m,l,KOLIMG);
+  $("klS").onclick=e=>shareCanvas(cv,"kolase-berkat-"+(m+1)+"-2027.png",e.currentTarget);$("klSv").onclick=e=>saveCanvas(cv,"kolase-berkat-"+(m+1)+"-2027.png",e.currentTarget)}
+/* --- 6. Backup pribadi tiap 7 hari (di HP) + unduh/pulihkan --- */
+function myBackup(){return{app:"Baca Alkitab 2027",v:1,at:Date.now(),checks:{...st},fav:FAV,doa:DOA,tamat:TAMAT,diskusi:DSK}}
+function autoMyBackup(){const h=lsGet("alkitabMyBk",[]),last=h[0]?h[0].at:0;if(Date.now()-last<7*864e5||!Object.keys(st).length)return;h.unshift(myBackup());lsSet("alkitabMyBk",h.slice(0,4))}
+function restoreBk(b){if(!b||typeof b!=="object"||!b.checks)return false;for(const k in b.checks){if(!/^\d{4}$/.test(k))continue;const a=new Set([...(st[k]||""),...String(b.checks[k])].join("").match(/pb|pl|mz|am/g)||[]);if(a.size)st[k]=[...a].join("")}
+  const mg=(loc,cl)=>{const m=new Map();(Array.isArray(cl)?cl:[]).forEach(e=>{if(e&&e.id)m.set(e.id,e)});loc.forEach(e=>m.set(e.id,e));return[...m.values()].sort((a,b)=>b.t-a.t)};
+  FAV=mg(FAV,b.fav);DOA=mg(DOA,b.doa);saveStudy("fav");saveStudy("doa");if(b.tamat)TAMAT={...b.tamat,...TAMAT};lsSet("alkitabTamat",TAMAT);if(b.diskusi)DSK={...b.diskusi,...DSK};lsSet("alkitabDiskusi",DSK);save();render();return true}
+function dlFile(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+/* --- 8. Kalender (.ics) --- */
+const ICSBASE="https://"+APPURL+"/";
+function icsText(lang,time){const I=lang==="id",bk=BKS[lang];const rf=s=>s.split(";").map(p=>{const i=p.indexOf(" ");return bk[p.slice(0,i)]+" "+p.slice(i+1)}).join(" & ");
+  const esc2=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const fold=s=>{let o="",l=s;while(l.length>73){o+=l.slice(0,73)+"\r\n ";l=l.slice(73)}return o+l};
+  const out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Baca Alkitab 2027//ID","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+(I?"Baca Alkitab 2027":"Bible Reading 2027"),"X-WR-TIMEZONE:Asia/Jakarta"];
+  const stamp="20261210T000000Z";let n=0;
+  S.forEach((md,m)=>md.forEach((r,i)=>{const d=i+1,dd="2027"+pad(m+1)+pad(d);n++;const raw=reading(m,d).raw;
+    const ls=[rf(r[0]),rf(r[1])];if(raw.mz)ls.push(rf(raw.mz));ls.push(rf(raw.am));
+    const ev=["BEGIN:VEVENT","UID:alkitab2027-"+lang+"-"+dd+"@"+APPURL.split("/")[0],"DTSTAMP:"+stamp];
+    if(time){const t=time.replace(":","")+"00";ev.push("DTSTART:"+dd+"T"+t,"DURATION:PT20M")}else{let nm=m,nd=d+1;if(nd>md.length){nm++;nd=1}const e2=nm>11?"20280101":"2027"+pad(nm+1)+pad(nd);ev.push("DTSTART;VALUE=DATE:"+dd,"DTEND;VALUE=DATE:"+e2,"TRANSP:TRANSPARENT")}
+    ev.push("SUMMARY:"+esc2("📖 "+(I?"Baca Alkitab hari ":"Bible reading day ")+n),"DESCRIPTION:"+esc2(ls.join("\n")+"\n\n"+ICSBASE),"URL:"+ICSBASE);
+    if(time)ev.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(I?"Waktunya baca Alkitab":"Time to read the Bible"),"TRIGGER:PT0M","END:VALARM");
+    ev.push("END:VEVENT");ev.forEach(x=>out.push(fold(x)))}));
+  out.push("END:VCALENDAR");return out.join("\r\n")+"\r\n"}
+/* --- 7. Profil --- */
+let PROF=lsGet("alkitabProfil",{ic:"🌷",ay:"",ks:"",pub:1});let PRA={};
+const ICONS=["🌷","🌻","🌿","🌳","🕊️","🐑","⭐","🌈","☀️","🌙","📖","🙏","💛","🎵","🦋","🍎"];
+function cleanProf(p){if(!p||typeof p!=="object")return null;return{ic:typeof p.ic==="string"?p.ic.slice(0,8):"🌷",ay:typeof p.ay==="string"?p.ay.slice(0,200):"",ks:typeof p.ks==="string"?p.ks.slice(0,40):""}}
+function profIc(u){return(PRA[u]&&PRA[u].ic)||(u===me?PROF.ic:"")}
+function avHtml(u){const ic=profIc(u);return`<span class="kav" aria-hidden="true">${ic?esc(ic):esc((who(u).trim().charAt(0)||"?").toUpperCase())}</span>`}
+function openProfile(u){if(!me){askLogin();return}const I=I2(),mine=u===me;
+  if(!mine){const p=PRA[u];sheet(`<div class="pfh">${avHtml(u)}<div><h3 style="margin:0">${esc(who(u))}</h3>${p&&p.ks?`<p class="shs">${esc(p.ks)}</p>`:""}</div></div>${p?(p.ay?`<div class="pfa"><small>${I?"Ayat favorit":"Favourite verse"}</small><p>${esc(p.ay)}</p></div>`:""):`<p class="empty">${I?"Profil ini belum dibagikan.":"This profile isn't shared yet."}</p>`}${kbStatLine(u)}`);return}
+  const a=achState();
+  sheet(`<div class="pfh">${avHtml(me)}<div><h3 style="margin:0">${esc(who(me))}</h3><p class="shs">${a.full} ${I?"hari tuntas":"days done"} · ${a.books.size} ${I?"kitab tamat":"books done"}</p></div></div>
+  <div class="frm"><span class="shs">${I?"Ikon":"Icon"}</span><div class="pfi" id="pfI">${ICONS.map(x=>`<button type="button" data-ic="${x}" aria-pressed="${x===PROF.ic}">${x}</button>`).join("")}</div>
+  <input id="pfA" maxlength="200" placeholder="${I?"Ayat favorit, contoh: Mzm 119:105":"Favourite verse, e.g. Psalm 119:105"}" value="${esc(PROF.ay||"")}">
+  <input id="pfK" maxlength="40" placeholder="${I?"Komsel / gereja (boleh kosong)":"Small group / church (optional)"}" value="${esc(PROF.ks||"")}">
+  <label class="opt"><input type="checkbox" id="pfP" ${PROF.pub?"checked":""}> ${I?"Tampilkan profil ke anggota":"Show profile to members"}</label>
+  <button class="btn pri" id="pfS">${I?"Simpan":"Save"}</button></div><p class="shs" style="margin-top:8px">${I?"Tidak ada peringkat atau perbandingan. Nama diubah lewat ✏️ Ganti nama.":"No rankings or comparisons. Change your name with ✏️ Change name."}</p>`);
+  $("pfI").onclick=e=>{const b=e.target.closest("[data-ic]");if(!b)return;PROF.ic=b.dataset.ic;$("pfI").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+  $("pfS").onclick=async e=>{const b=e.currentTarget;PROF={ic:PROF.ic,ay:$("pfA").value.trim().slice(0,200),ks:$("pfK").value.trim().slice(0,40),pub:$("pfP").checked?1:0};lsSet("alkitabProfil",PROF);
+    b.disabled=true;try{await db.doc("berkat/"+me).set({profil:PROF.pub?{ic:PROF.ic,ay:PROF.ay,ks:PROF.ks}:firebase.firestore.FieldValue.delete()},{merge:true});if(PROF.pub)PRA[me]=cleanProf(PROF);else delete PRA[me];closeSheet();toastMsg(I?"Profil disimpan":"Profile saved")}catch(_){b.disabled=false;b.textContent=T.fail}}}
+function kbStatLine(u){const k=KBA[u];if(!k)return"";const I=I2();return`<p class="shs" style="margin-top:10px">🌳 ${I?"Pohon":"Tree"}: ${k.n} ${I?"hari":"days"} · 📜 ${k.b} ${I?"kitab tamat":"books done"}</p>`}
+/* --- 9. Papan semangat grup (tanpa peringkat) --- */
+let SMG={},SMGT={};
+function myWeekN(w){const a=(w-1)*7+1,b=w===52?365:w*7;let n=0;for(let y=a;y<=b;y++){let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}if(status(m,d)==="f")n++}return n}
+let SMGpub="";function smgPublish(){if(!me||!db)return;const w=weekNow(),v={w,n:myWeekN(w)},j=JSON.stringify(v);if(j===SMGpub)return;SMGpub=j;SMG[me]=v;db.doc("berkat/"+me).set({smg:v},{merge:true}).catch(()=>{SMGpub=""})}
+function cleanSmgt(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.id==="string"&&typeof e.x==="string").slice(0,20).map(e=>({id:e.id.slice(0,20),to:typeof e.to==="string"?e.to.slice(0,64):"*",x:e.x.slice(0,300),at:+e.at||0})):[]}
+function members(){const s=new Set([...Object.keys(SMG),...Object.keys(KBA)]);if(me)s.add(me);return[...s].sort((a,b)=>who(a).localeCompare(who(b)))}
+function openSemangat(){if(!me){askLogin();return}smgPublish();const I=I2(),w=weekNow(),mem=members();let tot=0;for(const u in SMG)if(SMG[u].w===w)tot+=Math.min(7,+SMG[u].n||0);const tgt=Math.max(7,mem.length*7),pc=Math.min(100,Math.round(tot/tgt*100));
+  const msgs=[];const old=Date.now()-14*864e5;for(const u in SMGT)for(const e of SMGT[u])if(e.at>old&&(e.to==="*"||e.to===me||u===me))msgs.push({...e,o:u});msgs.sort((a,b)=>b.at-a.at);
+  sheet(`<h3>🤝 ${I?"Papan semangat grup":"Group encouragement"}</h3><p class="shs">${WXT().wkTitle(w)} · ${I?"tanpa peringkat, hanya saling dukung":"no rankings, just cheering each other on"}</p>
+  <div class="sgb"><div class="sgt"><b>${tot}</b> <span>${I?"hari bacaan tuntas bersama dari "+tgt:"reading days done together of "+tgt}</span></div><div class="sgbar"><i style="width:${pc}%"></i></div><small>${tot>=tgt?(I?"🎉 Target minggu ini tercapai bersama!":"🎉 This week's goal reached together!"):(I?"🌱 Tinggal "+(tgt-tot)+" lagi, ayo saling dukung!":"🌱 "+(tgt-tot)+" to go, let's encourage each other!")}</small></div>
+  <div class="sgm">${mem.map(u=>`<button class="sgp" data-prof="${esc(u)}">${avHtml(u)}<span>${esc(who(u).split(" ")[0].slice(0,12))}</span></button>`).join("")}</div>
+  <div class="frm"><div class="row2"><select id="sgTo"><option value="*">${I?"Untuk semua":"To everyone"}</option>${mem.filter(u=>u!==me).map(u=>`<option value="${esc(u)}">${I?"Untuk ":"To "}${esc(who(u))}</option>`).join("")}</select></div><textarea id="sgX" maxlength="300" style="min-height:56px" placeholder="${I?"Tulis kata penyemangat…":"Write an encouraging word…"}"></textarea><button class="btn pri" id="sgS">💌 ${I?"Kirim semangat":"Send"}</button></div>
+  <h4>${I?"Pesan semangat":"Encouragement"}</h4>${msgs.length?msgs.slice(0,30).map(e=>`<div class="sgi">${avHtml(e.o)}<div><b>${esc(who(e.o))}</b> <small>${e.to==="*"?(I?"untuk semua":"to everyone"):(I?"untuk ":"to ")+esc(e.to===me?(I?"kamu":"you"):who(e.to))} · ${fmtD(e.at)}</small><p>${esc(e.x)}</p>${e.o===me?`<button class="tx2" data-sgdel="${esc(e.id)}">${T.del}</button>`:""}</div></div>`).join(""):`<p class="empty">${I?"Belum ada pesan. Jadilah yang pertama menyemangati!":"No messages yet. Be the first to encourage someone!"}</p>`}`);
+  $("sgS").onclick=async e=>{const x=$("sgX").value.trim();if(!x){$("sgX").focus();return}const b=e.currentTarget;b.disabled=true;const l=[{id:nid2(),to:$("sgTo").value,x:x.slice(0,300),at:Date.now()},...(SMGT[me]||[])].slice(0,20);
+    try{await db.doc("berkat/"+me).set({smgt:l},{merge:true});SMGT[me]=l;openSemangat()}catch(_){b.disabled=false;b.textContent=T.fail}};
+  $("ov").querySelectorAll("[data-sgdel]").forEach(b=>b.onclick=async()=>{const l=(SMGT[me]||[]).filter(e=>e.id!==b.dataset.sgdel);try{await db.doc("berkat/"+me).set({smgt:l},{merge:true});SMGT[me]=l;openSemangat()}catch(_){}})}
+/* --- 10. Pertanyaan diskusi komsel --- */
+let DK=null,DSK=lsGet("alkitabDiskusi",{});
+function openDiskusi(w){if(!me){askLogin();return}const I=I2();w=w||wkSel;
+  if(!DK){sheet(`<h3>💬 ${I?"Diskusi komsel":"Group discussion"}</h3><p class="shs">…</p>`);fetch("diskusi-2027.json").then(r=>r.json()).then(j=>{DK=j;openDiskusi(w)}).catch(()=>sheet(`<h3>💬</h3><p class="shs">${T.fail}</p>`));return}
+  const q=DK[w-1]||[],a=(w-1)*7+1,b=w===52?365:w*7,dm=y=>{let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}return[m,d]};const[m1,d1]=dm(a),[m2,d2]=dm(b);
+  const txt=()=>(I?"💬 Diskusi komsel · Minggu ":"💬 Group discussion · Week ")+w+" ("+d1+" "+MS[m1]+" – "+d2+" "+MS[m2]+")\n\n"+q.map((x,i)=>(i+1)+". "+(I?x[1]:x[2])+" ("+refLbl(x[0])+")").join("\n\n")+"\n\n"+APPURL;
+  sheet(`<h3>💬 ${I?"Diskusi komsel":"Group discussion"}</h3><div class="wkh" style="margin:6px 0"><button class="wnav" id="dkP" ${w<=1?"disabled":""}>‹</button><div><b>${WXT().wkTitle(w)}</b><small>${d1} ${MS[m1]} – ${d2} ${MS[m2]}</small></div><button class="wnav" id="dkN" ${w>=52?"disabled":""}>›</button></div>
+  ${q.map((x,i)=>`<div class="dkq"><b>${i+1}.</b> <span>${esc(I?x[1]:x[2])}</span> ${refLink(x[0])}</div>`).join("")}
+  <div class="shb" style="margin-top:10px"><button class="btn pri" id="dkS">📤 ${I?"Bagikan ke grup":"Share to group"}</button><button class="btn" id="dkC">${SX[L].copy}</button></div>
+  <details class="dkn"${DSK[w]?" open":""}><summary>✍️ ${I?"Catat jawabanku (pribadi)":"My answers (private)"}</summary><div class="frm"><textarea id="dkX" maxlength="2000">${esc(DSK[w]||"")}</textarea><button class="btn" id="dkV">${I?"Simpan":"Save"}</button></div></details>`);
+  $("dkP").onclick=()=>openDiskusi(w-1);$("dkN").onclick=()=>openDiskusi(w+1);
+  $("dkS").onclick=async()=>{const t=txt();if(navigator.share){try{await navigator.share({text:t})}catch(_){}}else location.href="https://wa.me/?text="+encodeURIComponent(t)};
+  $("dkC").onclick=async e=>{try{await navigator.clipboard.writeText(txt());e.currentTarget.textContent=SX[L].copied}catch(_){}};
+  $("dkV").onclick=e=>{const v=$("dkX").value.trim().slice(0,2000);if(v)DSK[w]=v;else delete DSK[w];lsSet("alkitabDiskusi",DSK);if(ref2)ref2.set({diskusi:DSK},{mergeFields:["diskusi"]}).catch(()=>{});e.currentTarget.textContent=I?"Tersimpan ✓":"Saved ✓"}}
+/* --- 11. Kotak pertanyaan untuk pemimpin: progress/{uid}.tanya (hanya pemilik + pengelola), jawaban di berkat/{pengelola}.jawab --- */
+let TANYA=lsGet("alkitabTanya",[]),JWB={};
+function cleanJwb(x){const o={};if(x&&typeof x==="object")for(const k in x){const v=x[k];if(k.length<30&&v&&typeof v.a==="string")o[k]={a:v.a.slice(0,2000),at:+v.at||0,pub:v.pub?1:0,q:typeof v.q==="string"?v.q.slice(0,500):""}}return o}
+function jwbFor(id){for(const u in JWB)if(JWB[u][id])return{...JWB[u][id],by:u};return null}
+function openTanya(){if(!me){askLogin();return}const I=I2();const faq=[];for(const u in JWB)for(const id in JWB[u]){const j=JWB[u][id];if(j.pub&&j.q)faq.push({...j,by:u})}faq.sort((a,b)=>b.at-a.at);
+  sheet(`<h3>📮 ${I?"Tanya pemimpin":"Ask the leader"}</h3><p class="shs">🔒 ${I?"Pertanyaanmu hanya bisa dibaca olehmu dan pemimpin (pengelola aplikasi).":"Only you and the leader (app owner) can read your question."}</p>
+  <div class="frm"><textarea id="tqX" maxlength="500" style="min-height:64px" placeholder="${I?"Contoh: Kenapa di Kejadian 22 Allah meminta Abraham mempersembahkan Ishak?":"e.g. Why did God ask Abraham to offer Isaac in Genesis 22?"}"></textarea><div class="row2"><input id="tqR" maxlength="40" placeholder="${I?"Ayat (boleh kosong)":"Verse (optional)"}"><label class="opt"><input type="checkbox" id="tqA"> ${I?"Tanpa nama":"Anonymous"}</label></div><button class="btn pri" id="tqS">${I?"Kirim":"Send"}</button></div>
+  <h4>${I?"Pertanyaanku":"My questions"}</h4>${TANYA.length?TANYA.map(q=>{const j=jwbFor(q.id);return`<div class="tqi"><p>❓ ${esc(q.q)}${q.r?` <small>· ${esc(q.r)}</small>`:""}</p>${j?`<div class="tqa"><small>${I?"Jawaban":"Answer"} · ${esc(who(j.by))}</small><p>${esc(j.a)}</p></div>`:`<span class="tqw">${I?"menunggu jawaban":"waiting for an answer"}</span>`}</div>`}).join(""):`<p class="empty">${I?"Belum ada pertanyaan.":"No questions yet."}</p>`}
+  ${faq.length?`<h4>${I?"Tanya-jawab komsel":"Group Q&A"}</h4>`+faq.slice(0,20).map(j=>`<div class="tqi"><p>❓ ${esc(j.q)}</p><div class="tqa"><small>${esc(who(j.by))}</small><p>${esc(j.a)}</p></div></div>`).join(""):""}`);
+  $("tqS").onclick=async e=>{const q=$("tqX").value.trim();if(!q){$("tqX").focus();return}const b=e.currentTarget;b.disabled=true;const l=[{id:nid2(),q:q.slice(0,500),r:$("tqR").value.trim().slice(0,40),an:$("tqA").checked?1:0,nm:$("tqA").checked?"":who(me),t:Date.now()},...TANYA].slice(0,30);
+    try{await ref2.set({tanya:l},{mergeFields:["tanya"]});TANYA=l;lsSet("alkitabTanya",TANYA);openTanya();toastMsg(I?"Pertanyaan terkirim":"Question sent")}catch(_){b.disabled=false;b.textContent=T.fail}}}
+async function openTanyaAdmin(){const I=I2();sheet(`<h3>📮 ${I?"Pertanyaan anggota":"Members' questions"}</h3><p class="shs">…</p>`);let all=[];
+  try{const s=await db.collection("progress").get();s.docs.forEach(d=>{const t=d.data().tanya;if(Array.isArray(t))t.forEach(q=>{if(q&&q.id&&q.q)all.push({...q,u:d.id})})})}catch(e){sheet(`<h3>📮</h3><p class="shs">${T.fail}</p>`);return}
+  all.sort((a,b)=>(!!jwbFor(a.id)-!!jwbFor(b.id))||b.t-a.t);
+  sheet(`<h3>📮 ${I?"Pertanyaan anggota":"Members' questions"}</h3><p class="shs">${all.filter(q=>!jwbFor(q.id)).length} ${I?"belum dijawab":"unanswered"}</p>`+(all.length?all.map(q=>{const j=jwbFor(q.id);return`<div class="tqi"><small>${q.an?(I?"Tanpa nama":"Anonymous"):esc(q.nm||who(q.u))} · ${fmtD(q.t)}${q.r?" · "+esc(q.r):""}</small><p>❓ ${esc(q.q)}</p>${j?`<div class="tqa"><p>${esc(j.a)}</p>${j.pub?`<small>🌍 ${I?"tampil di tanya-jawab":"shown in Q&A"}</small>`:""}</div>`:`<div class="frm"><textarea id="ja_${esc(q.id)}" maxlength="2000" style="min-height:56px" placeholder="${I?"Tulis jawaban…":"Write an answer…"}"></textarea><label class="opt"><input type="checkbox" id="jp_${esc(q.id)}"> ${I?"Tampilkan di tanya-jawab komsel (tanpa nama penanya)":"Show in group Q&A (without the asker's name)"}</label><button class="btn" data-jsend="${esc(q.id)}">${I?"Kirim jawaban":"Send answer"}</button></div>`}</div>`}).join(""):`<p class="empty">${I?"Belum ada pertanyaan.":"No questions yet."}</p>`));
+  $("ov").querySelectorAll("[data-jsend]").forEach(b=>b.onclick=async()=>{const id=b.dataset.jsend,a=$("ja_"+id).value.trim();if(!a)return;const q=all.find(x=>x.id===id),pub=$("jp_"+id).checked;const o={...(JWB[me]||{})};o[id]={a:a.slice(0,2000),at:Date.now(),pub:pub?1:0,q:pub?q.q:""};b.disabled=true;
+    try{await db.doc("berkat/"+me).set({jawab:o},{merge:true});JWB[me]=o;openTanyaAdmin()}catch(_){b.disabled=false;b.textContent=T.fail}})}
+/* --- 12. Doa untuk bangsa --- */
+const BGS=[
+ ["YOH 17:21",["Gereja dan kesatuan umat","Church and unity"],[["Doakan gereja-gereja di Indonesia supaya rukun, saling menghargai, dan bersatu dalam kasih Kristus.","Pray for churches in our nation to be united, respectful of one another and one in Christ's love."],["Doakan para gembala dan pelayan gereja supaya kuat, setia, dan tidak kelelahan.","Pray for pastors and church workers to be strong, faithful and not burnt out."],["Doakan gereja yang sulit beribadah atau sulit mendapat izin, supaya diberi damai dan jalan keluar.","Pray for churches that struggle to meet or get permits, for peace and a way forward."],["Doakan komsel dan persekutuan kecil supaya menjadi tempat orang bertumbuh dan dipedulikan.","Pray for small groups to be places where people grow and are cared for."]]],
+ ["1TIM 2:1-2",["Pemimpin negeri","Our leaders"],[["Doakan presiden, wakil presiden dan para menteri supaya diberi hikmat dan hati yang jujur.","Pray for national leaders to receive wisdom and honest hearts."],["Doakan para kepala daerah supaya memimpin dengan adil dan peduli pada rakyat kecil.","Pray for regional and city leaders to govern justly and care for the poor."],["Doakan anggota DPR dan para hakim supaya membuat keputusan yang benar dan bebas korupsi.","Pray for lawmakers and judges to make right decisions, free from corruption."],["Doakan TNI, Polri dan aparat keamanan supaya melindungi rakyat dengan benar.","Pray for the armed forces, police and security workers to protect people rightly."]]],
+ ["MZM 127:1",["Keluarga","Families"],[["Doakan keluarga-keluarga supaya dipenuhi kasih, saling mengampuni, dan membangun rumah di atas Tuhan.","Pray for families to be full of love and forgiveness, building their homes on God."],["Doakan anak-anak yang kesepian atau kurang perhatian di rumah supaya merasakan kasih.","Pray for children who are lonely or neglected at home to know love."],["Doakan pasangan yang sedang bergumul dalam pernikahan supaya dipulihkan.","Pray for couples struggling in their marriage to be restored."],["Doakan orang tua tunggal dan para lansia yang tinggal sendiri.","Pray for single parents and elderly people living alone."]]],
+ ["AMS 22:6",["Pendidikan dan generasi muda","Education and young people"],[["Doakan para guru supaya sabar, kreatif dan dihargai.","Pray for teachers to be patient, creative and valued."],["Doakan pelajar dan mahasiswa supaya rajin, jujur dan menemukan panggilan hidupnya.","Pray for students to be diligent, honest and to find their calling."],["Doakan anak muda supaya terlindung dari narkoba, judi online dan pergaulan yang merusak.","Pray for young people to be protected from drugs, online gambling and harmful influences."],["Doakan anak-anak di daerah terpencil supaya mendapat pendidikan yang layak.","Pray for children in remote areas to get a good education."]]],
+ ["MI 6:8",["Keadilan dan yang membutuhkan","Justice and those in need"],[["Doakan orang miskin dan yang kehilangan pekerjaan supaya tercukupi dan mendapat jalan.","Pray for the poor and the unemployed to be provided for and find a way."],["Doakan korban ketidakadilan dan kekerasan supaya mendapat perlindungan dan keadilan.","Pray for victims of injustice and violence to receive protection and justice."],["Doakan para pekerja migran dan keluarga yang mereka tinggalkan.","Pray for migrant workers and the families they leave behind."],["Doakan supaya korupsi diberantas dan kekayaan negeri dipakai untuk kesejahteraan bersama.","Pray for corruption to be uprooted and the nation's wealth used for the common good."]]],
+ ["YES 41:10",["Yang sakit dan daerah bencana","The sick and disaster areas"],[["Doakan daerah yang terkena banjir, gempa atau bencana lain supaya dipulihkan.","Pray for areas hit by floods, earthquakes or other disasters to be restored."],["Doakan para dokter, perawat dan tenaga kesehatan supaya kuat dan berhikmat.","Pray for doctors, nurses and health workers to be strong and wise."],["Doakan orang yang sedang sakit berat dan keluarganya supaya dikuatkan.","Pray for the seriously ill and their families to be strengthened."],["Doakan para relawan dan petugas penyelamat supaya dilindungi saat menolong.","Pray for volunteers and rescue workers to be protected as they help."]]],
+ ["MAT 28:19-20",["Bangsa-bangsa dan Injil","The nations and the gospel"],[["Doakan suku-suku yang belum mendengar Injil supaya mendapat kesempatan mengenal Yesus.","Pray for people groups who haven't heard the gospel to have the chance to know Jesus."],["Doakan para misionaris dan penerjemah Alkitab supaya dilindungi dan berbuah.","Pray for missionaries and Bible translators to be protected and fruitful."],["Doakan saudara seiman yang dianiaya di berbagai negara supaya tetap teguh.","Pray for persecuted believers around the world to stand firm."],["Doakan perdamaian di negara-negara yang sedang dilanda perang.","Pray for peace in countries torn by war."]]]];
+let BGA={},BGMY=lsGet("alkitabBangsa",{});
+function bgDay(){return inYear?[tM,tD]:[0,1]}
+function bgFor(m,d){const dt=new Date(2027,m,d),wd=dt.getDay(),t=BGS[wd],v=Math.floor((doy(m,d)-1)/7)%4;return{t,ref:t[0],ttl:t[1],x:t[2][v],wd}}
+function cleanBg(x){const o={};if(x&&typeof x==="object")for(const k in x)if(/^\d{4}$/.test(k))o[k]=1;return o}
+function bgCount(k){let n=0;for(const u in BGA)if(u!==me&&BGA[u][k])n++;return n}
+function openBangsa(md){if(!me){askLogin();return}const I=I2();const[m,d]=md||bgDay(),k=key(m,d),b=bgFor(m,d),on=!!BGMY[k],n=bgCount(k);
+  sheet(`<h3>${I?"🇮🇩 Doa untuk bangsa":"🌍 Pray for the nation"}</h3><p class="shs">${WD[b.wd]} ${d} ${MS[m]} · ${esc(I?b.ttl[0]:b.ttl[1])}</p>
+  <div class="bgc"><p>${esc(I?b.x[0]:b.x[1])}</p><p class="shs">📖 ${refLink(b.ref)}</p><div class="shb"><button class="btn ${on?"":"pri"}" id="bgOk" aria-pressed="${on}">🙏 ${on?(I?"Sudah kudoakan ✓":"Prayed ✓"):(I?"Sudah kudoakan":"I prayed")}</button><button class="btn" id="bgSh">📤 ${I?"Bagikan":"Share"}</button></div>${n?`<p class="shs" style="margin-top:6px">🙏 ${I?n+" teman ikut mendoakan hari ini":n+(n>1?" friends":" friend")+" prayed today"}</p>`:""}</div>
+  <h4>${I?"Tema tiap hari":"Daily themes"}</h4><div class="bgw">${[1,2,3,4,5,6,0].map(i=>`<span class="${i===b.wd?"on":""}">${WD[i].slice(0,3)} · ${esc(I?BGS[i][1][0]:BGS[i][1][1])}</span>`).join("")}</div>`);
+  $("bgOk").onclick=()=>{if(BGMY[k])delete BGMY[k];else BGMY[k]=1;const ks=Object.keys(BGMY).sort().slice(-14),o={};ks.forEach(z=>o[z]=1);BGMY=o;lsSet("alkitabBangsa",BGMY);BGA[me]=BGMY;if(db)db.doc("berkat/"+me).set({bangsa:BGMY},{merge:true}).catch(()=>{});openBangsa([m,d])};
+  $("bgSh").onclick=async()=>{const t=(I?"🙏 Doa untuk bangsa · ":"🙏 Pray for the nation · ")+d+" "+MS[m]+"\n"+(I?b.x[0]:b.x[1])+"\n("+refLbl(b.ref)+")\n\n"+APPURL;if(navigator.share){try{await navigator.share({text:t})}catch(_){}}else{try{await navigator.clipboard.writeText(t);toastMsg(SX[L].copied)}catch(_){}}}}
+/* --- Baris komsel di bawah kartu mingguan --- */
+function drawKomsel(){const el=$("ksl");if(!el)return;const I=I2(),[m,d]=bgDay(),b=bgFor(m,d),un=owner?0:TANYA.filter(q=>!jwbFor(q.id)).length;let nw=0;if(me){const seen=+lsGet("alkitabSmgSeen",0);for(const u in SMGT)if(u!==me)for(const e of SMGT[u])if(e.at>seen&&(e.to==="*"||e.to===me))nw++}
+  el.innerHTML=`<button class="ksb" data-ks="smg">🤝 ${I?"Semangat grup":"Encouragement"}${nw?` <span class="ksn">${nw}</span>`:""}</button><button class="ksb" data-ks="dk">💬 ${I?"Diskusi":"Discussion"}</button><button class="ksb" data-ks="tq">📮 ${I?"Tanya pemimpin":"Ask leader"}</button><button class="ksb" data-ks="bg">${I?"🇮🇩 Doa bangsa":"🌍 Pray for nation"}${me&&BGMY[key(m,d)]?" ✓":""}</button>`}
+document.addEventListener("click",e=>{const k=e.target.closest("[data-ks]");if(k){const v=k.dataset.ks;if(v==="smg"){lsSet("alkitabSmgSeen",Date.now());openSemangat();drawKomsel()}else if(v==="dk")openDiskusi(wkSel);else if(v==="tq")openTanya();else if(v==="bg")openBangsa();return}
+  const p=e.target.closest("[data-prof]");if(p){openProfile(p.dataset.prof);return}
+  const nx=e.target.closest("[data-nxt]");if(nx){const[m,d]=nx.dataset.nxt.split("|").map(Number);show(m,d);return}
+  if(e.target.closest("#setBtn"))openSettings()});
+/* --- Pengaturan: tampilan, profil, kalender, backup, offline --- */
+function openSettings(){const I=I2(),h=lsGet("alkitabMyBk",[]),ct=lsGet("alkitabIcsT","06:00");const md=[["light",I?"☀️ Terang":"☀️ Light"],["auto",I?"📱 Ikut HP":"📱 Phone"],["dark",I?"🌙 Gelap":"🌙 Dark"],["time",I?"🕖 Sesuai jam":"🕖 By time"]];
+  const gcal="https://calendar.google.com/calendar/r?cid="+encodeURIComponent("webcal://"+APPURL+"/jadwal-2027-"+L+".ics");
+  sheet(`<h3>⚙️ ${I?"Pengaturan":"Settings"}</h3>
+  <details class="stg" open><summary>🌙 ${I?"Tampilan":"Appearance"}</summary><div class="chips" id="thP">${md.map(([v,l])=>`<button class="chip" data-th="${v}" aria-pressed="${THM.m===v}">${l}</button>`).join("")}</div>
+  <div class="row2 thT" ${THM.m==="time"?"":"hidden"}><span class="shs">${I?"Gelap dari":"Dark from"}</span><input type="time" id="thA" value="${esc(THM.a)}"><span class="shs">${I?"sampai":"until"}</span><input type="time" id="thB" value="${esc(THM.b)}"></div></details>
+  ${me?`<details class="stg"><summary>👤 ${I?"Profil":"Profile"}</summary><button class="btn" data-prof="${esc(me)}">${PROF.ic} ${I?"Lihat & ubah profil":"View & edit profile"}</button></details>`:""}
+  <details class="stg"><summary>📅 ${I?"Masukkan jadwal ke kalender":"Add the plan to your calendar"}</summary><p class="shs">${I?"Bacaan tiap hari muncul di kalender HP. Pengingatnya dari kalender sendiri dan bisa dihapus kapan saja.":"Each day's reading shows in your calendar. Reminders come from your own calendar and can be removed any time."}</p>
+  <div class="shb"><a class="btn pri" href="${gcal}" target="_blank" rel="noopener">${I?"Tambah ke Google Kalender":"Add to Google Calendar"}</a><a class="btn" href="webcal://${APPURL}/jadwal-2027-${L}.ics">${I?"Kalender iPhone/lainnya":"iPhone / other calendar"}</a></div>
+  <div class="row2" style="margin-top:8px"><span class="shs">${I?"Atau unduh file dengan pengingat jam":"Or download a file with a reminder at"}</span><input type="time" id="icT" value="${esc(ct)}"><button class="btn" id="icD">⬇ .ics</button></div></details>
+  <details class="stg"><summary>💾 ${I?"Backup":"Backup"}</summary><p class="shs">${I?"Data tersimpan di akun"+(me?"":" (setelah masuk)")+" dan di HP. Selain itu, salinan otomatis dibuat di HP ini tiap 7 hari.":"Data is saved to your account"+(me?"":" (after sign-in)")+" and this phone. A copy is also made on this phone every 7 days."}</p>
+  ${h.length?h.map((b,i)=>`<div class="bkr"><span>${fmtD(b.at)} · ${Object.keys(b.checks||{}).length} ${I?"hari dicentang":"days checked"}</span><button class="tx2" data-bkr="${i}">${I?"Pulihkan":"Restore"}</button></div>`).join(""):`<p class="shs">${I?"Belum ada salinan otomatis.":"No automatic copy yet."}</p>`}
+  <div class="shb" style="margin-top:6px"><button class="btn" id="bkD">⬇ ${I?"Unduh file backup":"Download backup"}</button><label class="btn">⬆ ${I?"Pulihkan dari file":"Restore from file"}<input type="file" id="bkF" accept="application/json,.json" hidden></label></div><p class="shs" style="margin-top:6px">${I?"Memulihkan hanya menambahkan centang dan catatan yang hilang, tidak menghapus apa pun.":"Restoring only adds back missing checks and notes; nothing is deleted."}</p></details>
+  <details class="stg"><summary>📴 ${I?"Tanpa internet":"Offline"}</summary><p class="shs">${I?"Setelah dibuka sekali, jadwal, centang, renungan, kuis dan diskusi tetap bisa dipakai tanpa internet. Perubahan dikirim otomatis saat online. Link baca TB dan video tetap butuh internet.":"After opening once, the plan, checks, devotions, quiz and discussion work without internet. Changes sync automatically when online. TB/NIV reading links and videos still need internet."}</p></details>`);
+  $("thP").onclick=e=>{const b=e.target.closest("[data-th]");if(!b)return;THM.m=b.dataset.th;lsSet("alkitabTheme",THM);applyTheme();$("thP").querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelector(".thT").hidden=THM.m!=="time"};
+  const tc=()=>{THM.a=$("thA").value||"19:00";THM.b=$("thB").value||"05:30";lsSet("alkitabTheme",THM);applyTheme()};$("thA").onchange=tc;$("thB").onchange=tc;
+  $("icD").onclick=()=>{const t=$("icT").value||"06:00";lsSet("alkitabIcsT",t);dlFile("jadwal-baca-alkitab-2027.ics",icsText(L,t),"text/calendar")};
+  $("bkD").onclick=()=>dlFile("backup-saya-alkitab-2027-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(myBackup()),"application/json");
+  $("bkF").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{let ok=false;try{ok=restoreBk(JSON.parse(t))}catch(_){}toastMsg(ok?(I?"Backup dipulihkan":"Backup restored"):(I?"File tidak dikenali":"File not recognised"));if(ok)closeSheet()})};
+  $("ov").querySelectorAll("[data-bkr]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=I?"Yakin? Ketuk lagi":"Sure? Tap again";return}restoreBk(h[+b.dataset.bkr]);closeSheet();toastMsg(I?"Backup dipulihkan":"Backup restored")})}
+function drawTanyaAdm(){let b=$("tqAdm");if(!owner){if(b)b.remove();return}if(!b){b=document.createElement("button");b.id="tqAdm";b.className="btn alt";$("acct").appendChild(b);b.onclick=openTanyaAdmin}b.textContent="📮 "+(I2()?"Pertanyaan anggota":"Members' questions")}
+function newSnap(d,b){if(b.profil)PRA[d]=cleanProf(b.profil);else delete PRA[d];SMG[d]=b.smg&&typeof b.smg==="object"?{w:+b.smg.w||0,n:+b.smg.n||0}:SMG[d];if(!b.smg)delete SMG[d];SMGT[d]=cleanSmgt(b.smgt);BGA[d]=cleanBg(b.bangsa);const j=cleanJwb(b.jawab);if(Object.keys(j).length)JWB[d]=j;else delete JWB[d]}
+function mergeNew(p){if(!p)return;if(Array.isArray(p.tanya)){const m=new Map();p.tanya.forEach(q=>{if(q&&q.id)m.set(q.id,q)});TANYA.forEach(q=>{if(!m.has(q.id))m.set(q.id,q)});TANYA=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,30);lsSet("alkitabTanya",TANYA)}
+  if(p.tamat&&typeof p.tamat==="object"){TAMAT={...p.tamat,...TAMAT};lsSet("alkitabTamat",TAMAT)}if(p.diskusi&&typeof p.diskusi==="object"){DSK={...p.diskusi,...DSK};lsSet("alkitabDiskusi",DSK)}}
+var V68=true;
+drawOff();prefetchOff();setTimeout(autoMyBackup,3000);drawDays();drawKomsel();drawTanyaAdm();
 }
 </script>
 
