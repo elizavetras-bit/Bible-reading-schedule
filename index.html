@@ -950,6 +950,9 @@ body.dsh.dsig .dsib{display:none!important}
 .gdCk{width:56px;height:56px;flex:none;border-radius:50%;background:var(--gdC);color:#fff;display:grid;place-items:center}
 .gdK{font-size:13px;font-weight:700;color:var(--gdK)}
 .gdT{margin:2px 0 0;font:700 24px/1.2 Literata,Georgia,serif;color:var(--ink)}
+.gdAct{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+.gdStory{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--gdC);color:#fff;font:700 14px Figtree,sans-serif;cursor:pointer}
+.gdStory:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
 .gdSee{background:none;border:0;padding:0;min-height:44px;color:var(--wine);font:600 14.5px Figtree,sans-serif;cursor:pointer}
 .gdSee:hover{text-decoration:underline}
 .dsh .gdGrow .dch{margin-bottom:2px}.gdGrow h3{font-size:22px}
@@ -980,7 +983,7 @@ body.dsh.dsig .dsib{display:none!important}
 @keyframes gdCk{0%{transform:scale(.4)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.gdPop,.gdPop .gdCk{animation:none}}
 .gdSh .gdShD{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--gdBg);border:1px solid var(--gdLn);margin:4px 44px 18px 0}
-.gdSh .gdShD .gdT{font-size:20px;margin:2px 0 0}.gdSh .gdShD .gdCk{width:52px;height:52px}.gdSh .gdShD .gdCk svg{width:28px;height:28px}.gdSh .gdShD .gdSee{display:block;min-height:36px}
+.gdSh .gdShD .gdT{font-size:20px;margin:2px 0 0}.gdSh .gdShD .gdCk{width:52px;height:52px}.gdSh .gdShD .gdCk svg{width:28px;height:28px}.gdSh .gdShD .gdSee{display:inline-flex;align-items:center}
 .gdSh .gdShG{padding:16px 18px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .gdSh .gdShG .dch{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.gdSh .gdShG .dch .r{margin-left:auto}.gdSh .gdShG h3{font-size:20px;margin:0}
 .gdSh .gdLater{display:flex;width:100%;justify-content:center;margin-top:14px;min-height:48px}
@@ -3320,14 +3323,14 @@ redraw();}
 {const D=document,I=()=>L==="id";
 const GX={id:{kick:(x,n,t)=>"Hari ke-"+x+" · "+n+" dari "+t+" dibaca",grew:"Kerja bagus! Pohonmu bertumbuh hari ini.",now:s=>"Kerja bagus! Pohonmu sekarang "+s+".",see:"Lihat pohonku →",
  gT:"Bertumbuh lebih dalam hari ini",gS:"Beberapa menit lagi bersama bacaan yang baru kamu baca.",of5:n=>n+" dari 5",all:"Semua selesai untuk hari ini. Sampai jumpa besok!",lock:"Selesaikan bacaan hari ini untuk membuka renungan",
- rn:"Baca renungan hari ini",rnNew:m=>"Baru terbuka"+(m?" · sekitar "+m+" menit":""),rnSeen:m=>"Sudah kamu buka"+(m?" · sekitar "+m+" menit":""),rnLk:"Terkunci sampai bacaan hari ini selesai",rnDate:"Terbuka pada 1 Januari 2027",rnB:"Baca",
+ rn:"Baca renungan hari ini",rnNew:m=>"Baru terbuka"+(m?" · sekitar "+m+" menit":""),rnSeen:m=>"Sudah kamu buka"+(m?" · sekitar "+m+" menit":""),rnLk:"Terkunci sampai bacaan hari ini selesai",rnDate:"Terbuka pada 1 Januari 2027",rnB:"Baca",story:"Bagikan ke story",
  bk:"Tulis berkat",bkS:"Apa yang Tuhan tunjukkan hari ini?",bkB:"Tulis",bg:"Doakan bangsa",bgS:t=>"Hari ini: "+t,bgB:"Berdoa",
  hf:"Latih ayat hafalan",hfB:"Latih",sm:"Semangati teman",smS:"Kirim kata semangat untuk grupmu",smB:"Kirim",done:"Selesai",
  tdT:"Bacaan hari ini",of:(n,t)=>n+" dari "+t+" selesai",show:"Lihat",hide:"Tutup",un:s=>s+" batal dicentang",undo:"Urungkan",
  st:["menjadi benih","menjadi tunas","menjadi pohon muda","menjadi pohon rindang","mulai berbunga","mulai berbuah","berbuah lebat"]},
 en:{kick:(x,n,t)=>"Day "+x+" · "+n+" of "+t+" read",grew:"Well done! Your tree grew today.",now:s=>"Well done! Your tree is now "+s+".",see:"See my tree →",
  gT:"Grow deeper today",gS:"A few minutes more with what you just read.",of5:n=>n+" of 5",all:"All done for today. See you tomorrow!",lock:"Finish today's reading to unlock the devotion",
- rn:"Read today's devotion",rnNew:m=>"Just unlocked"+(m?" · about "+m+" min":""),rnSeen:m=>"Already opened"+(m?" · about "+m+" min":""),rnLk:"Locked until today's reading is done",rnDate:"Opens on 1 January 2027",rnB:"Read",
+ rn:"Read today's devotion",rnNew:m=>"Just unlocked"+(m?" · about "+m+" min":""),rnSeen:m=>"Already opened"+(m?" · about "+m+" min":""),rnLk:"Locked until today's reading is done",rnDate:"Opens on 1 January 2027",rnB:"Read",story:"Share to story",
  bk:"Write a blessing",bkS:"What did God show you today?",bkB:"Write",bg:"Pray for the nation",bgS:t=>"Today: "+t,bgB:"Pray",
  hf:"Practise memory verse",hfB:"Practise",sm:"Encourage a friend",smS:"Send a kind word to your group",smB:"Send",done:"Done",
  tdT:"Today's reading",of:(n,t)=>n+" of "+t+" done",show:"Show",hide:"Hide",un:s=>s+" unchecked",undo:"Undo",
@@ -3352,7 +3355,7 @@ function rnMin(k){const n=PJ&&PJ.rn&&PJ.rn[k];if(!n){if(typeof loadPJ==="functio
 function vLabel(){const w=curWeek()||1,vi=(w-1)*2+(new Date().getDay()%2),dd=WK[vi];if(!dd)return"";const rf=L==="en"&&dd[1]?dd[1]:dd[0];let v=L==="id"&&VLBL_ID[vi]?VLBL_ID[vi]:rf.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");return L==="en"?v.replace(/^Psalms /,"Psalm "):v}
 const STG=[0,1,7,30,100,240,365],sIdx=n=>{let i=0;STG.forEach((s,j)=>{if(n>=s)i=j});return i};
 function titleTxt(){const g=G(),t=treeState();if(!t.dead&&t.n>0&&sIdx(t.n)>sIdx(t.n-1))return g.now(g.st[sIdx(t.n)]);return g.grew}
-const SV_={ck:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+const SV_={sh:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',ck:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
  ok:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
  lk:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
  rn:'<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',bk:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',bg:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
@@ -3376,7 +3379,7 @@ function draw(){if(!ROW)return;const[m,d]=gDay(),k=key(m,d),g=G();if(k!==LASTK){
  const B=D.body;B.classList.toggle("gdA",s==="A");B.classList.toggle("gdB",s==="B");B.classList.toggle("gdX",GXP);
  place(s);if(s!=="A"){GROW.innerHTML="";DONE.innerHTML="";MINI.innerHTML="";return}
  /* done card */
- if(s==="A"){DONE.innerHTML=`<span class="gdCk" aria-hidden="true">${SV_.ck}</span><div class="gdDt"><div class="gdK">${esc(g.kick(doy(m,d),n,tot))}</div><h3 class="gdT" id="gdDT">${esc(titleTxt())}</h3><button class="gdSee" data-gd="tree">${esc(g.see)}</button></div>`;
+ if(s==="A"){DONE.innerHTML=`<span class="gdCk" aria-hidden="true">${SV_.ck}</span><div class="gdDt"><div class="gdK">${esc(g.kick(doy(m,d),n,tot))}</div><h3 class="gdT" id="gdDT">${esc(titleTxt())}</h3><div class="gdAct"><button class="gdStory" data-gd="story">${SV_.sh} ${esc(g.story)}</button><button class="gdSee" data-gd="tree">${esc(g.see)}</button></div></div>`;
   if(JUST===k){JUST="";DONE.classList.remove("gdPop");void DONE.offsetWidth;DONE.classList.add("gdPop")}
   MINI.innerHTML=`<span><b>${esc(g.tdT)}</b> <span class="gdMn">· ${esc(g.of(n,tot))}</span></span><button class="gdShow" data-gd="show" aria-expanded="${GXP}" aria-controls="dTd">${esc(GXP?g.hide:g.show)}</button>`}
  else{DONE.innerHTML="";MINI.innerHTML=""}
@@ -3398,6 +3401,7 @@ D.addEventListener("click",ev=>{const b=ev.target.closest("[data-gd]");if(b){con
   if(a==="show"){GXP=!GXP;FOC=".gdShow";draw();if(GXP){const td=$("dTd");if(td)td.scrollIntoView({behavior:"smooth",block:"nearest"})}return}
   if(a==="tree"){openTree();return}
   if(!me){askLogin();return}
+  if(a==="story"){const[m,d]=gDay();openStory({t:"day",m,d});return}
   if(a==="rn"){mark("rn");window.goSec("kuis","pDev")}
   else if(a==="bk")openBless();
   else if(a==="bg")window.goSec("pray","pNat");
