@@ -772,6 +772,13 @@ body.dsh.dsig .dsib{display:none!important}
 }
 @media (min-width:768px){.pgw .pgh h2{display:none}}
 @media (max-width:767px){.pgw .pc{padding:16px;border-radius:18px}.pgw .pgh h2{font-size:22px}}
+.dlg{display:none}
+@media (max-width:767px){.dsh .dtb .dlg{display:flex;flex:none;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+ .dsh .dtb .dlg button{min-width:38px;height:38px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--ink);font:700 13px Figtree,sans-serif;cursor:pointer;padding:0 8px}
+ .dsh .dtb .dlg button[aria-pressed=true]{background:var(--wine);color:var(--bg)}
+}
+@media (max-width:430px){.dsh .dtb .dan{display:none}.dsh .dtb .dacc:not(.out){padding:0 10px 0 6px}}
+@media (max-width:400px){.dsh .dtb .dlogo b{display:none}}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2339,7 +2346,7 @@ window.drawDash=drawDash;
 function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  $("dSb").innerHTML=logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER;
  const mp=$("mus").getAttribute("aria-pressed")==="true";
- $("dTb").innerHTML=logo()+`<button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`;
+ $("dTb").innerHTML=logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`;
  bn.innerHTML=BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&view==="kuis")?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join("");
  $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.berkat:view==="kuis"?x.kuis:x.home;
  dk.innerHTML=isDark()?SUN:MOON;dk.setAttribute("aria-label",isDark()?x.light:x.dark);dk.setAttribute("aria-pressed",isDark());
@@ -2347,7 +2354,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  const bgOn=$("bgBtn").getAttribute("aria-pressed")==="true";
  $("dDisp").innerHTML=`<button data-dx="bg" aria-pressed="${bgOn}">🖼️ ${esc(x.scenes)}</button><button data-dx="dark" aria-pressed="${isDark()}">${isDark()?"☀️ "+esc(x.light):"🌙 "+esc(x.dark)}</button><div class="lang" role="group" aria-label="Language"><button data-lang="id" aria-pressed="${L==="id"}">ID</button><button data-lang="en" aria-pressed="${L==="en"}">EN</button></div>`;
  const nm=me?(who(me)||"").split(" ")[0]:"";
- ["dAcc","dAcc2"].forEach(id=>{const b=$(id);if(!b)return;b.innerHTML=me?`<span class="dav" aria-hidden="true">${esc((nm||"?")[0].toUpperCase())}</span>${esc(nm)} ▾`:esc(x.login);b.classList.toggle("out",!me);b.setAttribute("aria-label",me?(I()?"Akun: ":"Account: ")+nm:x.login)});
+ ["dAcc","dAcc2"].forEach(id=>{const b=$(id);if(!b)return;b.innerHTML=me?`<span class="dav" aria-hidden="true">${esc((nm||"?")[0].toUpperCase())}</span><span class="dan">${esc(nm)}</span> ▾`:esc(x.login);b.classList.toggle("out",!me);b.setAttribute("aria-label",me?(I()?"Akun: ":"Account: ")+nm:x.login)});
  const h=new Date().getHours();$("dGr").textContent=me?x.g[h<11?0:h<15?1:h<18?2:3]+", "+nm:x.welcome;
  {const sea=$("seaTag");if(sea&&sea.parentNode!==$("dWl"))$("dWl").appendChild(sea)}
  const w=wNow(),vi=(w-1)*2+(new Date().getDay()%2);let vlb="";
