@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contoh dashboard · Baca Alkitab 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#fbf8f2;--band:#fde9f0;--ink:#263042;--mute:#66708a;--line:#ece6dc;--wine:#4f7db5;--rose:#f5bccf;--empty:#e6ebf3;--gold:#e07fa3;--card:#fff;--sky:#eaf2fc;--side:#fffdf9}
+body.dark{--bg:#131722;--band:#2a1e28;--ink:#eef1f8;--mute:#a9b1c4;--line:#2f3647;--wine:#9cc0ec;--rose:#7a4a5e;--empty:#2a3040;--gold:#f2a7c3;--card:#1a1f2c;--sky:#1d2638;--side:#171b27}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--wine)}
+.demo{display:table;margin:24px auto 0;background:#263042;color:#fff;font-size:12px;padding:6px 10px;border-radius:999px;opacity:.85}
+/* layout */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--side) 239px,var(--line) 239px 240px,var(--bg) 240px)}
+.side{position:sticky;top:0;height:100vh;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
+.logo .lg{width:40px;height:40px;border-radius:12px;background:var(--band);display:grid;place-items:center;font-size:21px}
+.logo b{font-family:Literata,serif;font-size:17px;line-height:1.15}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;border:0;background:none;width:100%;text-align:left}
+.nav .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:var(--sky)}
+.nav:hover{background:var(--sky)}
+.nav.on{background:var(--wine);color:#fff}.nav.on .ic{background:rgba(255,255,255,.22)}
+.side .sp{flex:1}
+.side .flower{opacity:.9;margin:6px auto 0}
+.main{padding:18px 28px 40px;min-width:0}
+/* header */
+.hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:16px}
+.hdr .tt{font-family:Literata,serif;font-size:22px;font-weight:700;margin-right:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
+.pill.ic{width:40px;padding:0;justify-content:center}
+.pill input[type=range]{width:74px;accent-color:var(--gold)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);height:40px}
+.seg button{border:0;background:none;padding:0 13px;font-weight:600;font-size:14px}
+.seg .on{background:var(--wine);color:#fff}
+.tgb{text-decoration:none;background:#2AABEE;color:#fff;border-color:#2AABEE}
+.acc{padding-left:5px}.acc .av{width:30px;height:30px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-weight:700;color:#7a2c4a}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--band),var(--sky));border-radius:22px;padding:22px 26px;display:flex;align-items:center;gap:20px;min-height:132px}
+.hero h1{font-family:Literata,serif;font-size:26px;margin:0 0 6px}
+.hero .v{font-size:15px;color:var(--ink);max-width:560px;margin:0}
+.hero .v cite{font-style:normal;color:var(--wine);font-weight:600;margin-left:4px}
+.hero .ill{margin-left:auto;flex:none}
+.hero .tag{display:inline-block;font-size:12px;font-weight:600;background:#7b62b8;color:#fff;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+/* grid */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h2{font-family:Literata,serif;font-size:18px;margin:0}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px}.ch .r{margin-left:auto}
+.btn{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px}
+.btn.pri{background:var(--wine);color:#fff;border-color:var(--wine)}
+/* progress */
+.prog{display:grid;grid-template-columns:auto repeat(3,1fr);gap:18px;align-items:center}
+.ring{position:relative;width:132px;height:132px}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-family:Literata,serif;color:var(--wine)}
+.ring b small{display:block;font:500 12px Figtree;color:var(--mute);margin-top:-30px}
+.st{background:var(--bg);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.st .n{font-family:Literata,serif;font-size:30px;font-weight:700;color:var(--wine);line-height:1.1}
+.st .n small{font-size:15px;color:var(--mute);font-family:Figtree;font-weight:500}
+.st .l{color:var(--mute);font-size:13px}
+.st .e{font-size:18px;float:right}
+/* months */
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mo{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);text-align:left}
+.mo:hover{border-color:var(--wine)}
+.mo .t{display:flex;justify-content:space-between;font-weight:600}
+.mo .t span{color:var(--mute);font-weight:500;font-size:13px}
+.mo .dots{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;margin:9px 0}
+.mo .dots i{aspect-ratio:1;border-radius:2px;background:var(--empty)}
+.mo .dots i.f{background:var(--wine)}.mo .dots i.p{background:var(--rose)}.mo .dots i.t{outline:2px solid var(--gold);background:transparent}
+.bar{height:6px;border-radius:9px;background:var(--empty);overflow:hidden}.bar i{display:block;height:100%;background:var(--wine);border-radius:9px}
+.mo.now{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 25%,transparent)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* today */
+.today .stt{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:var(--band);color:#a2416a;border-radius:999px;padding:3px 10px}
+.today .dt{color:var(--mute);font-size:13px;margin:4px 0 12px}
+.rd{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.rd .k{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:var(--card)}
+.rd.ok .k{background:var(--wine);border-color:var(--wine);color:#fff}
+.rd .x{min-width:0}.rd .x small{display:block;color:var(--mute);font-size:12px}.rd .x b{font-weight:600}
+.rd.ok .x b{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--rose)}
+.rd a{margin-left:auto;font-size:13px;font-weight:600;text-decoration:none}
+.today .btn.pri{width:100%;padding:12px;margin-top:12px;font-size:15px}
+/* week */
+.wkdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.wkdays span{text-align:center;font-size:11px;color:var(--mute)}
+.wkdays i{display:block;margin:4px auto 0;width:28px;height:28px;border-radius:50%;background:var(--empty);font-style:normal;font-size:12px;line-height:28px;color:var(--mute);font-weight:600}
+.wkdays i.f{background:var(--wine);color:#fff}.wkdays i.p{background:var(--rose);color:#7a2c4a}.wkdays i.t{outline:2px solid var(--gold);outline-offset:1px}
+.big{font-family:Literata,serif;font-size:28px;font-weight:700;color:var(--wine)}.big small{font:500 14px Figtree;color:var(--mute)}
+/* tree mini */
+.tree{display:flex;gap:14px;align-items:center}
+.tree .orb{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,var(--sky));display:grid;place-items:center;font-size:38px;flex:none}
+/* quick */
+.quick{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.q{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 8px;text-align:center;font-weight:600;font-size:13px}
+.q:hover{border-color:var(--wine)}
+.q .qi{width:46px;height:46px;border-radius:14px;margin:0 auto 8px;display:grid;place-items:center;font-size:23px}
+.c1{background:#e6f3e6}.c2{background:var(--band)}.c3{background:var(--sky)}.c4{background:#fff1d8}.c5{background:#efe8fb}.c6{background:#e3f4f4}.c7{background:#fde3d9}
+body.dark .nav.on,body.dark .btn.pri,body.dark .seg .on,body.dark .wkdays i.f{color:#131722}
+.mnav,.mtop{display:none}
+/* phone */
+@media (max-width:860px){
+ .app{display:block}
+ .side{display:none}
+ .main{padding:0 14px 96px}
+ .mtop{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0 10px;margin:0 -14px;padding-inline:14px}
+ .mtop .logo{padding:0;margin-right:auto}.mtop .logo .lg{width:34px;height:34px;font-size:18px}.mtop .logo b{font-size:16px}
+ .hdr{display:none}
+ .mhdr{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+ .mhdr .pill{height:36px;font-size:13px;padding:0 12px}.mhdr .seg{height:36px}
+ .hero{padding:16px 18px;min-height:0;border-radius:18px}.hero h1{font-size:20px}.hero .v{font-size:14px}.hero .ill{width:76px;height:76px;align-self:flex-end}
+ .app{background:var(--bg)}
+ .dash{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:14px}
+ .col{display:contents}
+ .card{padding:16px;border-radius:18px}
+ .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
+ .prog{grid-template-columns:96px 1fr;gap:8px 14px}
+ .prog .ringw{grid-row:span 3}
+ .ring{width:96px;height:96px}.ring b{font-size:22px}
+ .st{padding:6px 12px;display:flex;align-items:baseline;gap:8px;border-radius:12px}.st .n{font-size:20px}.st .e{order:3;margin-left:auto;font-size:15px}
+ .st.r4{grid-column:auto}
+ .months{grid-template-columns:repeat(2,1fr);gap:10px}
+ .quick{grid-template-columns:repeat(4,1fr);gap:8px}
+ .q{padding:10px 4px;font-size:12px}.q .qi{width:40px;height:40px;font-size:20px}
+ .rd{padding:12px 0}.rd .k{width:30px;height:30px}
+ .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .mnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);padding:4px 0;min-height:52px;justify-content:center}
+ .mnav button span{font-size:20px;line-height:1}
+ .mnav .on{color:var(--wine)}
+}
+@media (min-width:861px){.mhdr{display:none}}
+@media (min-width:861px) and (max-width:1180px){.dash{grid-template-columns:1fr}.months{grid-template-columns:repeat(3,1fr)}.quick{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo"><div class="lg">📖</div><b>Baca Alkitab<br>2027</b></div>
+  <button class="nav on"><span class="ic">🏠</span>Beranda</button>
+  <button class="nav"><span class="ic">📅</span>Kalender</button>
+  <button class="nav"><span class="ic">🌳</span>Pohonku</button>
+  <button class="nav"><span class="ic">🏡</span>Kebun Komsel</button>
+  <button class="nav"><span class="ic">💗</span>Refleksi &amp; Berkat</button>
+  <button class="nav"><span class="ic">🧠</span>Kuis &amp; Pembelajaran</button>
+  <button class="nav"><span class="ic">🏅</span>Pencapaian</button>
+  <button class="nav"><span class="ic">⚙️</span>Pengaturan</button>
+  <div class="sp"></div>
+  <svg class="flower" width="150" height="90" viewBox="0 0 150 90" aria-hidden="true"><g fill="none" stroke="#b9cfe9" stroke-width="2" stroke-linecap="round"><path d="M20 88C30 60 46 48 70 40"/><path d="M75 88c4-26 18-44 44-52"/></g><g fill="#f5bccf"><circle cx="70" cy="34" r="8"/><circle cx="62" cy="42" r="8"/><circle cx="78" cy="42" r="8"/><circle cx="66" cy="50" r="7"/><circle cx="76" cy="50" r="7"/></g><circle cx="70" cy="44" r="5" fill="#fbe3a8"/><g fill="#cfe0f5"><circle cx="120" cy="30" r="7"/><circle cx="113" cy="37" r="7"/><circle cx="127" cy="37" r="7"/><circle cx="117" cy="44" r="6"/><circle cx="124" cy="44" r="6"/></g><circle cx="120" cy="39" r="4" fill="#fbe3a8"/><ellipse cx="40" cy="64" rx="9" ry="4" fill="#cfe7cf" transform="rotate(-35 40 64)"/><ellipse cx="96" cy="64" rx="9" ry="4" fill="#cfe7cf" transform="rotate(-50 96 64)"/></svg>
+</aside>
+
+<div class="main">
+  <div class="mtop"><div class="logo"><div class="lg">📖</div><b>Baca Alkitab 2027</b></div><div class="acc pill" style="padding:0 4px;width:40px;justify-content:center"><span class="av">L</span></div></div>
+
+  <header class="hdr">
+    <span class="tt">Beranda</span>
+    <span class="pill"><button style="border:0;background:none;padding:0" aria-label="Putar musik">▶</button> Amazing Grace <input type="range" value="60" aria-label="Volume musik"></span>
+    <button class="pill" onclick="document.body.classList.toggle('dark')">🌙 Gelap</button>
+    <div class="seg"><button class="on">ID</button><button>EN</button></div>
+    <a class="pill tgb" href="#">✈️ Grup Telegram</a>
+    <button class="pill ic" aria-label="Pengaturan">⚙️</button>
+    <span class="pill acc"><span class="av">L</span>Liz ▾</span>
+  </header>
+  <div class="mhdr">
+    <span class="pill">▶ <input type="range" value="60" style="width:52px" aria-label="Volume"></span>
+    <button class="pill ic" onclick="document.body.classList.toggle('dark')" aria-label="Mode gelap">🌙</button>
+    <div class="seg"><button class="on">ID</button><button>EN</button></div>
+    <button class="pill ic" aria-label="Pengaturan">⚙️</button>
+    <a class="pill tgb" href="#">✈️ Telegram</a>
+  </div>
+
+  <section class="hero">
+    <div>
+      <span class="tag">🌿 Masa Pra-Paskah</span>
+      <h1>Selamat pagi, Liz 👋</h1>
+      <p class="v">“Firman-Mu itu pelita bagi kakiku dan terang bagi jalanku.”<cite>Mazmur 119:105</cite></p>
+    </div>
+    <svg class="ill" width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="100" rx="62" ry="7" fill="#000" opacity=".05"/><path d="M20 82 75 92l55-10V30L75 40 20 30z" fill="#fff" stroke="#b9cfe9" stroke-width="2"/><path d="M75 40v52" stroke="#b9cfe9" stroke-width="2"/><path d="M30 44l35 6M30 54l35 6M30 64l35 6M85 50l35-6M85 60l35-6M85 70l35-6" stroke="#dfe6f2" stroke-width="3" stroke-linecap="round"/><path d="M75 40v30l5-5 5 5V38" fill="#e07fa3"/><g transform="translate(118 18)"><g fill="#f5bccf"><circle cx="0" cy="-8" r="7"/><circle cx="-8" cy="0" r="7"/><circle cx="8" cy="0" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="5" cy="8" r="7"/></g><circle r="4.5" fill="#fbe3a8"/></g><g transform="translate(26 22) scale(.7)"><g fill="#cfe0f5"><circle cx="0" cy="-8" r="7"/><circle cx="-8" cy="0" r="7"/><circle cx="8" cy="0" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="5" cy="8" r="7"/></g><circle r="4.5" fill="#fbe3a8"/></g></svg>
+  </section>
+
+  <div class="dash">
+    <div class="col">
+      <section class="card o1">
+        <div class="ch"><h2>Progress tahun 2027</h2><span class="r" style="color:var(--mute);font-size:13px">Hari ke-77 dari 365</span></div>
+        <div class="prog">
+          <div class="ringw"><div class="ring"><svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--empty)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--wine)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="252" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="38" fill="none" stroke="var(--rose)" stroke-width="5" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="190" transform="rotate(-90 60 60)" opacity=".9"/></svg><b>20%</b></div></div>
+          <div class="st"><span class="e">✅</span><div class="n">73<small>/365</small></div><div class="l">hari tuntas</div></div>
+          <div class="st"><span class="e">🔥</span><div class="n">12</div><div class="l">hari berturut-turut</div></div>
+          <div class="st r4"><span class="e">👥</span><div class="n">23</div><div class="l">pembaca hari ini</div></div>
+        </div>
+      </section>
+
+      <section class="card o4">
+        <div class="ch"><h2>Kalender bacaan 2027</h2><button class="btn r">📍 Ke hari ini</button></div>
+        <div class="months" id="months"></div>
+        <div class="legend"><span><i style="background:var(--wine)"></i>Tuntas</span><span><i style="background:var(--rose)"></i>Sebagian</span><span><i style="background:var(--empty)"></i>Belum</span><span><i style="outline:2px solid var(--gold)"></i>Hari ini</span></div>
+      </section>
+
+      <section class="card o6">
+        <div class="ch"><h2>Akses fitur utama</h2></div>
+        <div class="quick">
+          <button class="q"><div class="qi c1">🌳</div>Pohonku</button>
+          <button class="q"><div class="qi c3">🏡</div>Kebun Komsel</button>
+          <button class="q"><div class="qi c2">🙏</div>Jurnal Doa</button>
+          <button class="q"><div class="qi c4">📜</div>Ayat Hafalan</button>
+          <button class="q"><div class="qi c5">💭</div>Renungan</button>
+          <button class="q"><div class="qi c6">❓</div>Kuis Mingguan</button>
+          <button class="q"><div class="qi c7">🏅</div>Pencapaian</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card today o2">
+        <div class="ch" style="margin-bottom:4px"><h2>Bacaan hari ini</h2><span class="stt r">Sebagian · 2/4</span></div>
+        <div class="dt">Kamis, 18 Maret 2027 · Hari ke-77</div>
+        <div class="rd ok" onclick="this.classList.toggle('ok')"><span class="k">✓</span><div class="x"><small>Perjanjian Baru</small><b>Lukas 1:26–56</b></div><a href="#">Baca ›</a></div>
+        <div class="rd ok" onclick="this.classList.toggle('ok')"><span class="k">✓</span><div class="x"><small>Perjanjian Lama</small><b>Ulangan 33–34</b></div><a href="#">Baca ›</a></div>
+        <div class="rd" onclick="this.classList.toggle('ok')"><span class="k">✓</span><div class="x"><small>Mazmur</small><b>Mazmur 86–90</b></div><a href="#">Baca ›</a></div>
+        <div class="rd" onclick="this.classList.toggle('ok')"><span class="k">✓</span><div class="x"><small>Amsal</small><b>Amsal 18</b></div><a href="#">Baca ›</a></div>
+        <button class="btn pri">📖 Buka bacaan</button>
+      </section>
+
+      <section class="card o3">
+        <div class="ch"><h2>Ringkasan minggu ini</h2><button class="btn r">Lihat detail</button></div>
+        <div class="big">3 <small>dari 7 hari tuntas</small></div>
+        <div class="wkdays"><span>Sen<i class="f">15</i></span><span>Sel<i class="f">16</i></span><span>Rab<i class="f">17</i></span><span>Kam<i class="p t">18</i></span><span>Jum<i>19</i></span><span>Sab<i>20</i></span><span>Min<i>21</i></span></div>
+        <div class="bar"><i style="width:43%"></i></div>
+      </section>
+
+      <section class="card o5">
+        <div class="tree"><div class="orb">🌳</div><div><b>Pohonku · 73 hari</b><div style="color:var(--mute);font-size:13px">Pohon muda. 27 hari lagi: Berbuah</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn">📤 Bagikan</button><button class="btn">🏡 Kebun</button></div></div></div>
+      </section>
+    </div>
+  </div>
+  <div class="demo">Contoh tampilan · data contoh, belum tersambung ke akun</div>
+</div>
+</div>
+
+<nav class="mnav"><button class="on"><span>🏠</span>Beranda</button><button><span>📅</span>Kalender</button><button><span>🌳</span>Pohonku</button><button><span>🏡</span>Kebun</button><button><span>☰</span>Lainnya</button></nav>
+<script>
+const MON=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],N=[31,28,31,30,31,30,31,31,30,31,30,31];
+const done={0:31,1:26,2:16};let h="";
+for(let m=0;m<12;m++){const f=done[m]||0;let dots="";for(let d=1;d<=N[m];d++){let c="";if(m<2){c=(m==1&&[6,13].includes(d))?"p":(m==1&&d==20?"":"f")}else if(m==2){c=d<=17?(d==5?"p":"f"):d==18?"p t":""}dots+=`<i class="${c}"></i>`}
+h+=`<button class="mo${m==2?" now":""}"><div class="t">${MON[m]}<span>${f}/${N[m]}</span></div><div class="dots">${dots}</div><div class="bar"><i style="width:${f/N[m]*100}%"></i></div></button>`}
+document.getElementById("months").innerHTML=h;
+</script>
+</body></html>
