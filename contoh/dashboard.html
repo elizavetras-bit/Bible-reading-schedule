@@ -98,6 +98,11 @@ a{color:var(--wine)}
 .q .qi{width:46px;height:46px;border-radius:14px;margin:0 auto 8px;display:grid;place-items:center;font-size:23px}
 .c1{background:#e6f3e6}.c2{background:var(--band)}.c3{background:var(--sky)}.c4{background:#fff1d8}.c5{background:#efe8fb}.c6{background:#e3f4f4}.c7{background:#fde3d9}
 body.dark .nav.on,body.dark .btn.pri,body.dark .seg .on,body.dark .wkdays i.f{color:#131722}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,24,36,.35);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}.sheet>div{background:var(--card);color:var(--ink);width:min(440px,100%);border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.12)}
+@media (min-width:861px){.sheet{align-items:center}.sheet>div{border-radius:22px}}
+.sheet h3{font-family:Literata,serif;margin:0 0 6px;font-size:20px}.sheet p{margin:0 0 16px;color:var(--mute)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#263042;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;z-index:70;opacity:0;transition:.2s;pointer-events:none}.toast.on{opacity:1}
 .mnav,.mtop{display:none}
 /* phone */
 @media (max-width:860px){
@@ -155,7 +160,7 @@ body.dark .nav.on,body.dark .btn.pri,body.dark .seg .on,body.dark .wkdays i.f{co
 
   <header class="hdr">
     <span class="tt">Beranda</span>
-    <button class="pill">▶ Musik</button>
+    <button class="pill" id="musD">▶ Musik</button>
     <button class="pill" onclick="document.body.classList.toggle('dark')">🌙 Gelap</button>
     <div class="seg"><button class="on">ID</button><button>EN</button></div>
     <a class="pill tgb" href="#">✈️ Grup Telegram</a>
@@ -246,5 +251,21 @@ const done={0:31,1:26,2:16};let h="";
 for(let m=0;m<12;m++){const f=done[m]||0;let dots="";for(let d=1;d<=N[m];d++){let c="";if(m<2){c=(m==1&&[6,13].includes(d))?"p":(m==1&&d==20?"":"f")}else if(m==2){c=d<=17?(d==5?"p":"f"):d==18?"p t":""}dots+=`<i class="${c}"></i>`}
 h+=`<button class="mo${m==2?" now":""}"><div class="t">${MON[m]}<span>${f}/${N[m]}</span></div><div class="dots">${dots}</div><div class="bar"><i style="width:${f/N[m]*100}%"></i></div></button>`}
 document.getElementById("months").innerHTML=h;
+</script>
+<div class="sheet" id="sh" onclick="if(event.target===this)this.classList.remove('on')"><div><h3 id="shT"></h3><p id="shP"></p><button class="btn pri" style="width:100%;padding:12px" onclick="document.getElementById('sh').classList.remove('on')">Tutup</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const INFO={"Kalender":"Kalender bulanan dengan semua hari, centang, berkat, renungan dan cerita per pasal (sama seperti daftar hari di app sekarang).","Pohonku":"Pohonku: tahap pertumbuhan, album pohon, Buah Roh, kolam doa, domba Mazmur 23, bagikan ke story.","Kebun Komsel":"Kebun komsel: pohon semua anggota, mendoakan teman, kirim buah (ayat penyemangat).","Kebun":"Kebun komsel: pohon semua anggota, mendoakan teman, kirim buah (ayat penyemangat).","Refleksi & Berkat":"Berkat dan refleksi komunitas, Berkatku sebulan, Pokok doa teman, Doa bangsa, Semangat grup, Tanya pemimpin.","Kuis & Pembelajaran":"Ayat hafalan mingguan, kuis 20 soal, urutkan peristiwa, setor hafalan, ayat favorit, renungan harian.","Pencapaian":"Lencana bulanan dan kitab, perayaan 100 hari dan setengah tahun, kartu story, sertifikat tamat.","Pencapaian Saya":"Lencana bulanan dan kitab, perayaan 100 hari dan setengah tahun, kartu story, sertifikat tamat.","Pengaturan":"Pengaturan yang sudah ada: tema terang/gelap, kalender .ics, cadangan data, ganti nama.","Lainnya":"Menu lengkap: Refleksi & Berkat, Kuis & Pembelajaran, Pencapaian, Pengaturan.","Jurnal Doa":"Jurnal doa pribadi (bisa dibagikan ke teman).","Ayat Hafalan":"Ayat hafalan minggu ini (PL + PB) dan setor hafalan.","Renungan":"Renungan harian, terbuka setelah bacaan hari itu tuntas.","Kuis Mingguan":"Kuis 20 soal + urutkan peristiwa, terbuka setelah semua hari di minggu itu tuntas.","Buka bacaan":"Membuka kartu hari ini lengkap dengan link bacaan TB/NIV, video, renungan dan berkat.","Lihat detail":"Detail minggu ini: hari yang sudah dan belum tuntas, ayat hafalan dan kuis minggu ini.","Bagikan":"Membuat kartu story pohon untuk dibagikan.","Akun":"Nama akun, ganti nama, keluar."};
+const sh=(t)=>{const k=Object.keys(INFO).find(k=>t.includes(k));if(!k)return false;document.getElementById('shT').textContent=k;document.getElementById('shP').textContent=INFO[k]+" (Di contoh ini hanya penjelasan; di app uji tombol ini membuka fiturnya langsung.)";document.getElementById('sh').classList.add('on');return true};
+const toast=(m)=>{const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)};
+document.querySelectorAll('.nav,.mnav button').forEach(b=>b.addEventListener('click',()=>{const grp=b.classList.contains('nav')?'.nav':'.mnav button';document.querySelectorAll(grp).forEach(x=>x.classList.remove('on'));b.classList.add('on');const t=b.textContent.trim();if(/Beranda/.test(t)){scrollTo({top:0,behavior:'smooth'});return}if(/^.?\s*Kalender/.test(t)&&t.length<14){document.getElementById('months').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});return}sh(t)}));
+document.querySelectorAll('.q,.today .btn.pri,.btn,.acc').forEach(b=>{if(b.onclick||b.classList.contains('allm'))return;b.addEventListener('click',e=>{const t=b.classList.contains('acc')?'Akun':b.textContent;if(/Ke hari ini/.test(t)){document.querySelector('.mo.now').scrollIntoView({behavior:'smooth',block:'center'});return}if(!sh(t))toast('Contoh tombol')})});
+document.querySelectorAll('.mo').forEach(b=>b.addEventListener('click',()=>{document.getElementById('shT').textContent=b.querySelector('.t').firstChild.textContent+' 2027';document.getElementById('shP').textContent='Membuka kalender bulan ini dengan daftar harinya (seperti tab bulan di app sekarang).';document.getElementById('sh').classList.add('on')}));
+document.querySelectorAll('.rd a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toast('Membuka bacaan di alkitab.sabda.org (TB)')}));
+document.querySelectorAll('.rd').forEach(r=>r.addEventListener('click',()=>{const n=document.querySelectorAll('.rd.ok').length;const st=document.querySelector('.stt');st.textContent=n==4?'Tuntas · 4/4':n==0?'Belum · 0/4':'Sebagian · '+n+'/4'}));
+let play=false;document.querySelectorAll('[aria-label="Putar musik"],#musD').forEach(b=>b.addEventListener('click',()=>{play=!play;document.querySelectorAll('[aria-label="Putar musik"]').forEach(x=>x.textContent=play?'⏸':'▶');const h=document.getElementById('musD');if(h)h.textContent=play?'⏸ Musik':'▶ Musik';toast(play?'Musik diputar (contoh)':'Musik dijeda')}));
+document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.textContent===b.textContent));toast(b.textContent==='EN'?'English (di app uji semua teks berganti)':'Bahasa Indonesia')})));
+document.querySelectorAll('[aria-label="Pengaturan"]').forEach(b=>b.addEventListener('click',()=>sh('Pengaturan')));
+document.querySelectorAll('.tgb').forEach(a=>{a.href='https://t.me/+hLKDgMfQBU43NmNl';a.target='_blank';a.rel='noopener'});
 </script>
 </body></html>
