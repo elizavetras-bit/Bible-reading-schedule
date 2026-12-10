@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Baca Alkitab 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -1005,6 +1005,11 @@ body.dsh.dsig .dsib{display:none!important}
  .gdMini>span{flex:1 1 auto;font-size:14.5px}.gdMini .gdMn{color:var(--gdK);font-weight:600}
  .dsh.gdA:not(.gdX) .gdrow>#dTd{display:none}
 }
+
+/* perf: day cards off screen are not drawn until you scroll near them (same content, much less work on phones) */
+.day:not(.today){content-visibility:auto;contain-intrinsic-size:auto 560px}
+#vvP{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+.ov .sh{max-height:min(92vh,calc(100% - 8px))}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1073,7 +1078,10 @@ const ref=s=>s.split(";").map(p=>{const i=p.indexOf(" ");return BK[p.slice(0,i)]
 const K=["pb","pl","mz","am"];
 const pad=n=>String(n).padStart(2,"0");
 const key=(m,d)=>pad(m+1)+pad(d);
-function reading(m,d){
+/* perf: reading() is pure for a given language, so cache it (called thousands of times per render) */
+const _RDC={};let _RDB=null;
+function reading(m,d){if(_RDB!==BK){for(const z in _RDC)delete _RDC[z];_RDB=BK}const z=m*32+d;return _RDC[z]||(_RDC[z]=reading0(m,d))}
+function reading0(m,d){
   const len=S[m].length,r=S[m][d-1];
   const P=BK.MZM,A=BK.AMS;let mz=null,am=A+" "+d;
   if(d<=30)mz=P+" "+(5*d-4)+"–"+(5*d);
@@ -1083,7 +1091,7 @@ function reading(m,d){
   if(d<=30)raw.mz="MZM "+(m===1&&d===28?"136-150":(5*d-4)+"-"+(5*d));
   return{pb:ref(r[0]),pl:ref(r[1]),mz,am,raw};
 }
-const items=(m,d)=>K.filter(k=>reading(m,d)[k]);
+const _ITC={};const items=(m,d)=>{const z=m*32+d;return _ITC[z]||(_ITC[z]=K.filter(k=>reading(m,d)[k]))};
 let st={};
 try{st=JSON.parse(localStorage.getItem("alkitab2027")||"{}")||{}}catch(e){}
 const now=new Date();
@@ -1302,7 +1310,10 @@ function kbName(u){return u===me?(L==="id"?"Kamu":"You"):(nick[u]||names[u]||(L=
 function kbNoah(){for(let m=0;m<3;m++)for(let d=1;d<=S[m].length;d++)if(dayChapters(m,d).some(c=>c[0]==="KEJ"&&c[1]===9))return[m,d];return null}
 function kbStrip(svg){return svg.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"").replace(/<circle cx="100" cy="100" r="98" fill="url\(#[^)]*sky\)"\/>/,"").replace(/<ellipse cx="100" cy="192"[^>]*\/>/,"").replace(/ clip-path="url\([^)]*\)"/,"").replace(/<path class="tsp"[^>]*\/>/g,"")}
 /* Tata letak kebun: tiap pohon (tajuk + label nama) diberi kotak sendiri yang tidak boleh bertabrakan, tidak di sungai dan tidak menutupi rumah. */
-function kbLayout(M){
+/* perf: the garden layout search is slow with many members; same tree sizes give the same layout, so remember it */
+const _KBL={};
+function kbLayout(M){const z=M.map(m=>(m.dead?"d"+(m.p||0):(m.n||0))).join(",");return _KBL[z]||(_KBL[z]=kbLayout0(M))}
+function kbLayout0(M){
   const RV=[[340,680,800],[420,690,810],[480,700,885],[550,680,840],[620,760,870],[700,790,965]];
   const riv=y=>{let a=RV[0],b=RV[RV.length-1];for(let i=0;i<RV.length-1;i++)if(y>=RV[i][0]&&y<=RV[i+1][0]){a=RV[i];b=RV[i+1];break}const t=b[0]===a[0]?0:Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0])));return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
   /* ukuran gambar pohon per tahap (bagian dari kotak 200x200): lebar, puncak */
@@ -2966,11 +2977,14 @@ D.addEventListener("click",e=>{const g=e.target.closest("[data-pgo]");if(g){cons
   doa:openDoa,wall:openWall,bless:openBless,bmon:()=>openSummary(m),godev:()=>show(m,d),urut:openUrut,fav:()=>openFav(null),past:openPast})[k]?.()});
 /* old entry points now open the page section */
 openBangsa=function(){window.goSec("pray","pNat")};
-const _tp=togPray;togPray=function(k){_tp(k);drawPages()};
-const _ss=saveStudy;saveStudy=function(f){_ss(f);drawPages()};
-const _dw=drawWeek;drawWeek=function(){_dw();drawPages()};
-const _dk=drawKomsel;drawKomsel=function(){_dk();drawPages()};
-const _dd=drawDays;drawDays=function(){_dd();drawPages()};
+/* perf: inside one render() the page is redrawn once at the end instead of after every part */
+let _inR=0,_dpW=false;const dpOnce=()=>{if(_inR){_dpW=true;return}drawPages()};
+const _rnd=render;render=function(){_inR++;try{return _rnd.apply(this,arguments)}finally{_inR--;if(!_inR&&_dpW){_dpW=false;drawPages()}}};
+const _tp=togPray;togPray=function(k){_tp(k);dpOnce()};
+const _ss=saveStudy;saveStudy=function(f){_ss(f);dpOnce()};
+const _dw=drawWeek;drawWeek=function(){_dw();dpOnce()};
+const _dk=drawKomsel;drawKomsel=function(){_dk();dpOnce()};
+const _dd=drawDays;drawDays=function(){_dd();dpOnce()};
 /* v86: write-blessing button inside "Berkatku sebulan" */
 const _os=openSummary;openSummary=function(m){_os(m);if(!me)return;const sh=D.querySelector("#ov .sh"),pk=$("smPick");if(!sh||!pk)return;
  pk.insertAdjacentHTML("afterend",`<button class="btn pri smw" id="smW">✍️ ${I()?"Tulis berkat hari ini":"Write today's blessing"}</button>`);$("smW").onclick=openBless};
@@ -3432,7 +3446,18 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  for(const k in GR)for(const f in GR[k])if(!(c[k]&&c[k][f]))up=true;
  if(up)saveGR();else if(ch){GR=cleanGR(GR);lsSet("alkitabGrow",GR)}if(ch)setTimeout(draw,0)};
 /* bottom menu on phones: some Android installed apps only paint it after a scroll */
-{const fix=()=>{const vv=window.visualViewport;let b=0;if(vv)b=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));D.documentElement.style.setProperty("--vvb",(b>0&&b<120?b:0)+"px")};
+/* v100: on some Android phones the area used for fixed items (bottom menu, pop ups) is taller than the screen,
+   so the bottom menu and the pop up panel sat below the screen. Measure that area with an invisible probe and
+   pin the menu and the pop up to the part of the page you can actually see. */
+{let vvb="";const pr=D.createElement("div");pr.id="vvP";pr.setAttribute("aria-hidden","true");D.body.appendChild(pr);
+ const typing=()=>{const a=D.activeElement;return!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+ const fitOv=()=>{const o=$("ov"),vv=window.visualViewport;if(!o)return;if(o.hidden||!vv||vv.scale>1.05){if(o.style.top)o.style.cssText="";return}
+  const r=pr.getBoundingClientRect(),t=Math.round(vv.offsetTop-r.top),h=Math.round(vv.height);
+  if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
+  o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
+ const fix=()=>{const vv=window.visualViewport;let b=0;if(vv&&vv.scale<=1.05){const r=pr.getBoundingClientRect();b=Math.max(0,Math.round(r.bottom-vv.offsetTop-vv.height));if(typing()&&b<600)b=0}
+  const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}fitOv()};
+ const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  if(window.visualViewport){visualViewport.addEventListener("resize",fix);visualViewport.addEventListener("scroll",fix)}addEventListener("resize",fix);
  const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
  let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(nudge,120)}};
@@ -3453,7 +3478,7 @@ draw();}
 <div class="ov" id="ov" hidden></div><div class="toast" id="toast" hidden role="status"></div>
 <div id="updB" class="updb" hidden role="status"></div>
 <style>.updb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:999px;background:light-dark(#1f2a44,#e8eefc);color:light-dark(#fff,#16203a);font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}.updb button{border:0;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;background:light-dark(#fff,#1f2a44);color:light-dark(#1f2a44,#fff);cursor:pointer}</style>
-<script>/* v99: auto-update. New version is fetched on open, on return to the app and every 30 min; it reloads by itself only when nothing is being typed and no window is open (checkmarks are already saved on the phone). Otherwise a small bar offers "Muat ulang", or it reloads the next time the app is put in the background. */
+<script>/* v101: auto-update. New version is fetched on open, on return to the app and every 30 min; it reloads by itself only when nothing is being typed and no window is open (checkmarks are already saved on the phone). Otherwise a small bar offers "Muat ulang", or it reloads the next time the app is put in the background. */
 (function(){if(!("serviceWorker" in navigator))return;
  const ID=(localStorage.getItem("alkitabLang")||(navigator.language||"").slice(0,2))!=="en",B=()=>document.getElementById("updB");
  const hadCtl=!!navigator.serviceWorker.controller;let ready=false,reg=null;
