@@ -1615,7 +1615,8 @@ function kbStatLine(u){const k=KBA[u];if(!k)return"";const I=I2();return`<p clas
 function smgHead(){const I=I2(),n=new Date(),y=n.getFullYear();
   if(y<2027){const d=Math.ceil((new Date(2027,0,1)-new Date(y,n.getMonth(),n.getDate()))/864e5);return`<div class="sgh"><b>⏳ ${I?d+" hari lagi":d+" days to go"}</b><span>${I?"Semangat menuju 1 Januari 2027! Yuk siap membaca Alkitab bersama.":"Get ready for January 1, 2027! Let's read the Bible together."}</span></div>`}
   if(!inYear)return"";const r=reading(tM,tD),l=K.filter(k=>r[k]).map(k=>esc(r[k])).join(" · ");
-  return`<div class="sgh"><b>📖 ${I?"Semangat membaca hari ini!":"Keep going today!"}</b><span>${l}</span></div>`}
+  const N=S[tM].length,left=N-tD;const hd=tD===1?(I?"🌱 Hari pertama "+MON[tM]+"! Semangat untuk "+(N-1)+" hari ke depan":"🌱 Day one of "+MON[tM]+"! Let's go for the next "+(N-1)+" days"):(I?"📖 Semangat membaca hari ini! Hari ke-"+tD+" dari "+N+(left?" · "+left+" hari lagi bulan ini":" · hari terakhir bulan ini"):"📖 Keep going today! Day "+tD+" of "+N+(left?" · "+left+" days left this month":" · last day of the month"));
+  return`<div class="sgh"><b>${hd}</b><span>${l}</span></div>`}
 let SMG={},SMGT={};
 function myWeekN(w){const a=(w-1)*7+1,b=w===52?365:w*7;let n=0;for(let y=a;y<=b;y++){let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}if(status(m,d)==="f")n++}return n}
 let SMGpub="";function smgPublish(){if(!me||!db)return;const w=weekNow(),v={w,n:myWeekN(w)},j=JSON.stringify(v);if(j===SMGpub)return;SMGpub=j;SMG[me]=v;db.doc("berkat/"+me).set({smg:v},{merge:true}).catch(()=>{SMGpub=""})}
