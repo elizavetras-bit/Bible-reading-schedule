@@ -985,6 +985,7 @@ body.dsh.dsig .dsib{display:none!important}
 .gdSh .gdShG .dch{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.gdSh .gdShG .dch .r{margin-left:auto}.gdSh .gdShG h3{font-size:20px;margin:0}
 .gdSh .gdLater{display:flex;width:100%;justify-content:center;margin-top:14px;min-height:48px}
 @media (max-width:767px){.gdSh .gdShD{margin-right:40px;padding:14px}.gdSh .gdShD .gdT{font-size:18px}}
+@media (max-width:767px){.dsh .dbn{bottom:var(--vvb,0px);transform:translateZ(0);-webkit-transform:translateZ(0)}}
 @media (min-width:768px) and (max-width:1100px){.dsh[data-view=home].gdA .gdrow{grid-template-columns:minmax(0,1fr);grid-template-areas:"done" "grow" "td"}}
 @media (max-width:767px){
  .dsh[data-view=home].gdA .gdrow{display:contents}
@@ -3425,6 +3426,12 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  for(const k in c)for(const f in c[k])if(!(GR[k]&&GR[k][f])){gE(k)[f]=1;ch=true}
  for(const k in GR)for(const f in GR[k])if(!(c[k]&&c[k][f]))up=true;
  if(up)saveGR();else if(ch){GR=cleanGR(GR);lsSet("alkitabGrow",GR)}if(ch)setTimeout(draw,0)};
+/* bottom menu on phones: some Android installed apps only paint it after a scroll */
+{const fix=()=>{const vv=window.visualViewport;let b=0;if(vv)b=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));D.documentElement.style.setProperty("--vvb",(b>0&&b<120?b:0)+"px")};
+ if(window.visualViewport){visualViewport.addEventListener("resize",fix);visualViewport.addEventListener("scroll",fix)}addEventListener("resize",fix);
+ const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
+ let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(nudge,120)}};
+ if(D.readyState==="complete")setTimeout(nudge,300);else addEventListener("load",()=>setTimeout(nudge,300));D.addEventListener("visibilitychange",()=>{if(!D.hidden)setTimeout(nudge,300)})}
 draw();}
 
 }
