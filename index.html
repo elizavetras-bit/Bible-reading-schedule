@@ -795,6 +795,151 @@ body.dsh.dsig .dsib{display:none!important}
 .smw{display:flex;width:100%;justify-content:center;margin:12px 0 4px;min-height:48px}
 .bdg.b2 i{font-size:24px}.bdg.b2.off i{filter:grayscale(1);opacity:.45}.bdg.b2 .b2d{font-size:11px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.bdg.b2.off b{color:var(--mute)}
 .pkf{text-align:center;font-size:56px;line-height:1.1;margin:6px 0}.pkv{font-style:italic;font-size:1.08em;margin:4px 0 8px}
+/* v90: catch-up plan, daily reminder + install, 2027 in review */
+:root{--cuBg:light-dark(#fdf1ec,#2c211c);--cuLn:light-dark(#f2d3c3,#5a3d2e);--cuK:light-dark(#9a4a1c,#f3b48a);--cuO:light-dark(#b0531c,#f0a46f);--cuT:light-dark(#5a3a28,#ead6c9);--cuG:light-dark(#2e7041,#8fd3a2);--cuGb:light-dark(#eef5ec,#1d2b22)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cu{display:none}
+.dsh[data-view=home] .cu.show{display:flex}
+.cu{gap:24px;flex-wrap:wrap;margin:0 0 20px;padding:24px;border-radius:20px;background:var(--cuBg);border:1px solid var(--cuLn);color:var(--ink)}
+.cu .cuL{flex:3 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.cu .cuR{flex:2 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.cu .cuK{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cuK)}
+.cu h2{margin:0;font:700 26px/1.2 Literata,Georgia,serif}
+.cu p{margin:0;font-size:15px;line-height:1.5;color:var(--cuT)}
+.cu fieldset{border:0;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cu .cuOp{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;min-height:44px}
+.cu .cuOp.on{border:2px solid var(--wine);padding:13px}
+.cu .cuOp .cuH{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.cu .cuOp input{width:20px;height:20px;margin:0;accent-color:var(--wine);flex:none}
+.cu .cuOp small{font-size:13px;line-height:1.4;color:var(--mute)}
+.cu .cuRec{align-self:flex-start;padding:2px 9px;border-radius:999px;background:var(--sky);color:light-dark(#3f5878,#c9d6ea);font-size:11.5px;font-weight:700}
+.cu .cuOp:focus-within{outline:2px solid var(--wine);outline-offset:2px}
+.cu .cuPv{padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cu .cuPv>b{display:block;font-size:14.5px;margin-bottom:8px}
+.cu .cuG{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:13.5px}
+.cu .cuG .x{color:var(--cuO);font-weight:700}
+.cu .cuG .ok{color:var(--cuG);font-weight:700}
+.cu .cuG .mu{color:var(--mute)}
+.cu .cuTr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--cuGb);color:var(--cuG);font-size:13.5px;font-weight:600}
+.cu .cuTr svg{flex:none;align-self:flex-start;margin-top:1px}
+.cu .cuB{display:flex;gap:10px;flex-wrap:wrap}
+.cu .cuB .dbt.pri{flex:1 1 auto;width:auto;margin:0;min-height:48px}
+.cu .cuB .dbt.no{background:transparent;border-color:var(--cuLn);color:var(--cuT);min-height:48px}
+.dsh .dtd .cuCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.dsh .dtd .cuH2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:6px 0 8px}
+.dsh .dtd .cuCu .cuH2{color:var(--cuO)}
+.dsh .dtd .cuCu .drw.on .bx{background:var(--cuO);border-color:var(--cuO)}
+.dsh .dtd .cuCu .drw .bx{border-color:var(--cuO)}
+.dsh .dtd .cuCu .cuOk{padding:13px 0;border-top:1px solid var(--line);color:var(--cuG);font-weight:600;font-size:14px}
+.cuInv,.rcH{display:none}
+.dsh[data-view=home] .cuInv.show,.dsh[data-view=home] .rcH.show{display:flex}
+.cuInv,.rcH{align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.cuInv .ic,.rcH .ic{width:44px;height:44px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:22px;flex:none}
+.cuInv>div,.rcH>div{flex:1 1 220px;min-width:0}
+.cuInv b,.rcH b{display:block;font:700 17px Literata,Georgia,serif}
+.cuInv small,.rcH small{display:block;color:var(--mute);font-size:13.5px}
+.cuInv .r,.rcH .r{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:767px){
+ .dsh .cu{order:-2;margin:0;padding:18px 16px;gap:14px;border-radius:18px}
+ .cu .cuL,.cu .cuR{flex-basis:100%}
+ .cu h2{font-size:22px}
+ .cu fieldset{grid-template-columns:minmax(0,1fr)}
+ .cu .cuOp{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:4px 10px}
+ .cu .cuOp .cuH{flex:1 1 auto}
+ .cu .cuOp small{flex-basis:100%;padding-left:30px}
+ .cu .cuRec{order:0;align-self:center}
+ .cu .cuB{flex-direction:column}
+ .cu .cuB .dbt{width:100%;min-height:52px}
+ .dsh .dtd .cuCols{grid-template-columns:minmax(0,1fr)}
+ .dsh .dtd .cuCu{margin-top:10px}
+ .dsh .cuInv,.dsh .rcH{order:1;margin-top:0}
+}
+/* switch */
+.sw{position:relative;flex:none;width:52px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.sw::before{content:"";width:48px;height:28px;border-radius:999px;background:var(--empty);border:1px solid color-mix(in srgb,var(--mute) 45%,var(--line));transition:background .2s}
+.sw::after{content:"";position:absolute;left:5px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]::before{background:var(--wine);border-color:var(--wine)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.sw:focus-visible{outline:2px solid var(--wine);outline-offset:2px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.sw::before,.sw::after{transition:none}}
+/* reminder page */
+.dsh[data-view=rem] .top,.dsh[data-view=rem] .dhome,.dsh[data-view=rem] .dcal,.dsh[data-view=rem] .dkb,.dsh[data-view=rem] .tabs,.dsh[data-view=rem] main,.dsh[data-view=rem] .dch2,.dsh[data-view=rem] .dsib,.dsh[data-view=rem] .cu{display:none!important}
+.dsh[data-view=rem] #dRem{display:block}
+#dRem .rmG{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+#dRem .rmC{display:flex;flex-direction:column;gap:16px;min-width:0}
+#dRem .rmT{display:none}
+#dRem .pc h3{margin-bottom:6px}
+#dRem .rmRow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+#dRem .rmRow:first-of-type{border-top:0}
+#dRem .rmRow>div{flex:1;min-width:0}
+#dRem .rmRow b{display:block;font-size:15.5px}
+#dRem .rmRow small{display:block;color:var(--mute);font-size:13.5px}
+#dRem .rmBig b{font-size:17px}
+#dRem .rmLbl{font-size:13px;font-weight:700;color:var(--mute);margin:4px 0 8px}
+#dRem .rmTm{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:12px}
+#dRem .rmTm button{min-width:76px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer;padding:0 12px}
+#dRem .rmTm button[aria-pressed=true]{border:2px solid var(--wine);background:color-mix(in srgb,var(--wine) 10%,var(--card));color:var(--ink)}
+#dRem .rmTm input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;padding:0 10px}
+#dRem .rmMsg{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--sky);font-size:13.5px;color:var(--ink)}
+#dRem .rmMsg:empty{display:none}
+#dRem .rmNote{font-size:13px;color:var(--mute);margin:10px 0 0}
+#dRem .rmBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+#dRem .rmBtns>*{flex:1 1 180px;justify-content:center;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+#dRem .tx3{background:none;border:0;color:var(--wine);font:600 14px Figtree,sans-serif;padding:0;min-height:44px;cursor:pointer;text-decoration:underline}
+#dRem .ntf{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,30,50,.08)}
+#dRem .ntf img{width:40px;height:40px;border-radius:10px;flex:none}
+#dRem .ntf b{display:block;font-size:14px}
+#dRem .ntf b span{font-weight:500;color:var(--mute)}
+#dRem .ntf p{margin:2px 0 0;font-size:14px;line-height:1.45}
+#dRem .rmIn p{margin:0 0 12px;color:var(--mute);font-size:14px}
+#dRem .rmIn .dbt{width:100%;min-height:48px}
+#dRem .rmIn .ok{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--cuG);min-height:44px}
+#dRem .rmQr{display:flex;gap:16px;align-items:center}
+#dRem .rmQr svg{width:120px;height:120px;flex:none;background:#fff;border-radius:10px;padding:8px;box-sizing:content-box;border:1px solid var(--line)}
+#dRem .rmQr b{display:block;font:700 17px Literata,Georgia,serif;margin-bottom:4px}
+#dRem .rmQr span{font-size:14px;color:var(--mute)}
+#dRem .rmBack{margin:0 0 6px}
+@media (max-width:767px){
+ #dRem .rmG,#dRem .rmC{display:flex;flex-direction:column;gap:14px}
+ #dRem .rmC{display:contents}
+ #dRem .rmPv{order:1}#dRem .rmT{display:block;order:2;font:700 26px Literata,Georgia,serif;margin:4px 0 0}#dRem .rmSet{order:3}#dRem .rmOth{order:4}#dRem .rmIn{order:5}#dRem .rmQr{display:none}
+ #dRem .rmPvH{display:none}
+ #dRem .rmTm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#dRem .rmTm button{min-width:0;padding:0 4px}#dRem .rmTm input{grid-column:1/-1}
+ #dRem .rmPv.pc{background:none;border:0;padding:0}
+}
+/* 2027 in review */
+.rcO{position:fixed;inset:0;z-index:40;background:rgba(15,18,28,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+.rcO[hidden]{display:none}
+.rcD{position:relative;background:var(--bg);color:var(--ink);border-radius:24px;padding:28px;display:flex;gap:28px;max-width:860px;width:100%;max-height:calc(100vh - 48px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.rcD .shx{top:12px;right:12px}
+.rcPv{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center}
+.rcPv canvas{display:block;width:320px;height:auto;border-radius:18px;box-shadow:0 8px 24px rgba(20,30,50,.18)}
+.rcPv.sq canvas{width:340px}
+.rcS{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.rcS h2{margin:0;font:700 28px/1.15 Literata,Georgia,serif;padding-right:40px}
+.rcS p{margin:0;color:var(--mute);font-size:14.5px}
+.rcS .lb{font-size:13px;font-weight:700;color:var(--mute);margin-top:8px}
+.rcS .sz{display:flex;gap:8px}
+.rcS .sz button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Figtree,sans-serif;cursor:pointer}
+.rcS .sz button[aria-pressed=true]{border:2px solid var(--wine);background:color-mix(in srgb,var(--wine) 10%,var(--card))}
+.rcS label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.rcS label input{width:20px;height:20px;margin:0;accent-color:var(--wine)}
+.rcS .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.rcS .bt .dbt{flex:1 1 140px;min-height:48px}
+.rcS .bt .dbt.pri{width:auto;margin:0}
+.rcS .ph{display:none}
+@media (max-width:767px){
+ .rcO{padding:0;background:var(--bg);align-items:stretch}
+ .rcD{border-radius:0;max-height:none;height:100%;flex-direction:column;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:none;max-width:none}
+ .rcPv{flex:1 1 auto;min-height:0;align-items:center;padding-top:44px}
+ .rcPv canvas,.rcPv.sq canvas{max-height:calc(100vh - 230px)!important}
+ .rcPv canvas,.rcPv.sq canvas{width:auto;max-width:100%;max-height:calc(100vh - 190px)}
+ .rcS{flex:none;padding:0}
+ .rcS h2{font-size:20px}
+ .rcS p,.rcS .lb,.rcS .sz,.rcS label,.rcS .dk{display:none}
+ .rcS .ph{display:flex}
+ .rcS .bt{padding-top:0}
+}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2867,6 +3012,249 @@ const _ob=openBadges;openBadges=function(){_ob();if(!me)return;const sh=D.queryS
 const _cc=cardContent;cardContent=function(sel){if(sel&&sel.t==="b2"){const b=BYID[sel.v],a=achState(),x=X();if(b)return{kick:(I()?"LENCANA · ":"BADGE · ")+nm(b).toUpperCase(),big:b[1]+" "+nm(b),sub:ds(b),medal:"★",grid:true,stat:x.statLine(a.full,streakNow())}}return _cc(sel)};
 window.b2Total=()=>TOT;window.b2Earned=earnedN;
 drawAch();setTimeout(check,2500);}
+/* v90: catch-up plan, daily reminder + install app, 2027 in review. Adds new data only (progress.catchup, progress.rem); existing checks and features unchanged. */
+{const D=document,I=()=>L==="id";
+const CX={id:{behind:n=>n+" hari tertinggal",cuH:"Tidak apa-apa. Yuk, menyusul pelan-pelan.",cuP:s=>"Kamu melewatkan "+s+". Pilih rencana, centang yang sudah ada tetap aman.",pick:"Pilih rencana",
+ spread:"Dicicil tiap hari",rec:"Disarankan",spreadS:(d,p)=>"Tambah bacaan "+(p>1?p+" hari":"satu hari")+" yang terlewat setiap hari. Kembali sesuai jadwal "+d+".",
+ wkend:"Susul di akhir pekan",wkendS:"Bacaan yang terlewat dibagi ke Sabtu dan Minggu, paling banyak 3 hari susulan per hari.",fromT:"Lanjut dari hari ini",fromTS:"Tidak ada tambahan. Hari yang terlewat tetap terbuka di Kalender.",
+ next:"Hari-hari berikutnya",todayR:"Bacaan hari ini",back:"Kembali sesuai jadwal",more:n=>"+"+n+" hari lagi",stayOpen:"Hari terlewat tetap terbuka di Kalender",
+ trOk:"Baca hari ini, pohonmu tidak akan layu.",trWilt:"Baca hari ini, pohonmu segar lagi.",trDead:"Tuntaskan bacaan hari ini untuk menanam benih baru.",trPre:"Pohonmu mulai tumbuh 1 Januari 2027.",
+ start:"Mulai rencana menyusul",notNow:"Nanti saja",cuK:d=>"Susulan · "+d,today:n=>"Hari ini · hari ke-"+n,cuDone:"✓ Susulan hari ini selesai",started:"Rencana menyusul dimulai. Semangat!",onTrack:"Kamu kembali sesuai jadwal! 🎉",
+ rem:"Pengingat harian",set:"Pengaturan",remOn:"Ingatkan aku setiap hari",time:"Jam",custom:"Lainnya",only:"Hanya kalau belum membaca",onlyS:"Tidak ada pengingat kalau 4 bacaan hari ini sudah dicentang",eve:"Pengingat malam jam 20:00",eveS:"Pengingat kedua kalau belum membaca",
+ other:"Cara lain",ics:"Tambah ke kalender (.ics)",tg:"Grup Telegram",test:"Coba kirim notifikasi",
+ instP:"Pasang di layar utama",instD:"Pasang di komputer ini",instPS:"Buka seperti aplikasi, dapat pengingat, dan tetap bisa dibaca tanpa internet.",instDS:"Terbuka di jendela sendiri, mengirim pengingat, dan bisa dipakai tanpa internet.",inst:"Pasang aplikasi",installed:"Sudah terpasang di perangkat ini",
+ ios:"iPhone: ketuk Bagikan, lalu “Tambah ke Layar Utama”. Notifikasi di iPhone hanya berfungsi setelah dipasang ke Layar Utama.",edge:"Chrome atau Edge: kamu juga bisa klik ikon pasang di kolom alamat.",noPrompt:"Buka menu browser, lalu pilih “Pasang aplikasi” atau “Tambah ke layar utama”.",
+ pvD:"Contoh di komputermu",qrT:"Di HP juga",qrS:"Pindai untuk membuka di HP, lalu pasang di layar utama.",
+ nBody:(n,b)=>"Hari "+n+" · "+b+". Pohonmu menunggu.",nTest:"Ini contoh notifikasi. Pengingat sudah siap 🌱",
+ howNote:"Pengingat muncul dari aplikasi ini saat terbuka atau berjalan di latar (paling lancar setelah dipasang). Untuk pengingat yang pasti setiap hari, tambahkan juga ke kalender.",
+ mDenied:"Notifikasi diblokir. Izinkan notifikasi untuk situs ini di pengaturan browser, lalu nyalakan lagi.",mNoSup:"Browser ini belum bisa menampilkan notifikasi. Pakai “Tambah ke kalender” supaya tetap diingatkan.",mIos:"Di iPhone, pasang dulu ke Layar Utama (Bagikan › Tambah ke Layar Utama), buka dari sana, lalu nyalakan pengingat.",mOn:t=>"Pengingat menyala, setiap hari jam "+t+".",
+ invT:"Mau diingatkan setiap hari?",invS:"Pilih jam yang pas, dan kami ingatkan kalau kamu belum membaca.",invB:"Atur pengingat",
+ rcT:"Rangkuman 2027-mu",rcS:"Setahun membaca, berdoa, dan bertumbuh bersama kelompokmu. Bagikan, atau simpan sebagai kenangan.",size:"Ukuran",story:"Story 9:16",square:"Kotak 1:1",showOn:"Tampilkan di kartu",myName:"Namaku",favV:"Ayat favorit",grp:"Kebun komsel",
+ dl:"Unduh gambar",copy:"Salin link",share:"Bagikan",save:"Simpan gambar",copied:"Link disalin",
+ yr:n=>n?"Tahun "+n+" bersama Firman":"Tahunku bersama Firman",chap:"pasal dibaca",books:"kitab selesai",streak:"hari beruntun terpanjang",mem:"ayat dihafal",treeY:"Pohonku sepanjang tahun",withG:n=>"Bersama kebun komsel · "+n+" teman",
+ rcHT:"Rangkuman 2027-mu sudah siap ✨",rcHS:"Lihat perjalanan setahunmu bersama Firman dan bagikan kartunya.",rcHB:"Lihat rangkuman",rcM:"Rangkuman 2027"},
+en:{behind:n=>n+" days behind",cuH:"It's okay. Let's catch up gently.",cuP:s=>"You missed "+s+". Pick a plan, and your checkmarks so far stay safe.",pick:"Choose a plan",
+ spread:"Spread it out",rec:"Recommended",spreadS:(d,p)=>"Read "+(p>1?p+" missed days":"one missed day")+" extra each day. Back on track by "+d+".",
+ wkend:"Catch up on weekends",wkendS:"Missed days go to Saturdays and Sundays, at most 3 catch-up days per day.",fromT:"Continue from today",fromTS:"Nothing extra. Missed days stay open in Calendar to read any time.",
+ next:"Your next days",todayR:"Today's reading",back:"Back on track",more:n=>"+"+n+" more days",stayOpen:"Missed days stay open in Calendar",
+ trOk:"Read today and your tree won't wilt.",trWilt:"Read today and your tree perks up again.",trDead:"Finish today's reading to plant a new seed.",trPre:"Your tree starts growing on 1 January 2027.",
+ start:"Start catch-up plan",notNow:"Not now",cuK:d=>"Catch-up · "+d,today:n=>"Today · day "+n,cuDone:"✓ Today's catch-up is done",started:"Catch-up plan started. You can do it!",onTrack:"You're back on track! 🎉",
+ rem:"Daily reminder",set:"Settings",remOn:"Remind me every day",time:"Time",custom:"Custom",only:"Only if I haven't read yet",onlyS:"No reminder once today's 4 readings are checked",eve:"Evening nudge at 20:00",eveS:"A second reminder if still not read",
+ other:"Other ways",ics:"Add to calendar (.ics)",tg:"Telegram group",test:"Send a test notification",
+ instP:"Add to your home screen",instD:"Install on this computer",instPS:"Open it like an app, get reminders, and read even without internet.",instDS:"Opens in its own window, sends reminders, and works without internet.",inst:"Install app",installed:"Installed on this device",
+ ios:"iPhone: tap Share, then “Add to Home Screen”. Notifications on iPhone only work after adding it to the Home Screen.",edge:"Chrome or Edge: you can also click the install icon in the address bar.",noPrompt:"Open your browser menu and choose “Install app” or “Add to Home screen”.",
+ pvD:"Preview on your computer",qrT:"On your phone too",qrS:"Scan to open on your phone and add it to the home screen.",
+ nBody:(n,b)=>"Day "+n+" · "+b+". Your tree is waiting.",nTest:"This is a sample notification. Your reminder is ready 🌱",
+ howNote:"Reminders come from this app while it is open or running in the background (most reliable once installed). For a reminder that always arrives, also add it to your calendar.",
+ mDenied:"Notifications are blocked. Allow notifications for this site in your browser settings, then turn it on again.",mNoSup:"This browser can't show notifications. Use “Add to calendar” to still get reminded.",mIos:"On iPhone, first add the app to your Home Screen (Share › Add to Home Screen), open it from there, then turn on reminders.",mOn:t=>"Reminder is on, every day at "+t+".",
+ invT:"Want a daily reminder?",invS:"Pick a time that suits you, and we'll remind you if you haven't read yet.",invB:"Set a reminder",
+ rcT:"Your 2027 in review",rcS:"A year of reading, praying and growing with your group. Share it, or keep it as a memory.",size:"Size",story:"Story 9:16",square:"Square 1:1",showOn:"Show on the card",myName:"My name",favV:"Favourite verse",grp:"Group garden",
+ dl:"Download image",copy:"Copy link",share:"Share",save:"Save image",copied:"Link copied",
+ yr:n=>n?n+"'s year in the Word":"My year in the Word",chap:"chapters read",books:"books finished",streak:"longest streak (days)",mem:"verses memorised",treeY:"My tree through the year",withG:n=>"With my group garden · "+n+(n===1?" friend":" friends"),
+ rcHT:"Your 2027 in review is ready ✨",rcHS:"See your year in the Word and share the card.",rcHB:"Open my review",rcM:"2027 in review"}};
+const C=()=>CX[I()?"id":"en"];
+const TY=inYear?doy(tM,tD):0;
+const mdOf=y=>{let m=0,d=y;while(m<11&&d>S[m].length){d-=S[m].length;m++}return[m,d]};
+const dShort=y=>{const[m,d]=mdOf(y);return d+" "+MS[m]};
+const wdShort=y=>{const[m,d]=mdOf(y);return WD[new Date(2027,m,d).getDay()].slice(0,3)+" "+d+(m!==mdOf(TY)[0]?" "+MS[m]:"")};
+const fullOf=y=>{const[m,d]=mdOf(y);return status(m,d)==="f"};
+function ranges(list){const r=[];list.forEach(y=>{const l=r[r.length-1];if(l&&y===l[1]+1&&mdOf(y)[0]===mdOf(l[0])[0])l[1]=y;else r.push([y,y])});
+ return r.map(([a,b])=>{if(a===b)return dShort(a);const[m1,d1]=mdOf(a),[,d2]=mdOf(b);return d1+"–"+d2+" "+MS[m1]})}
+function rangeText(list){const r=ranges(list);if(r.length<=3)return r.join(", ");return r.slice(0,3).join(", ")+(I()?" dan "+(r.length-3)+" lagi":" and "+(r.length-3)+" more")}
+/* ---------- 1. Catch-up plan ---------- */
+let CU=lsGet("alkitabCatchup",null);
+const cleanCU=o=>{if(!o||typeof o!=="object"||!["spread","weekend","today"].includes(o.mode))return null;const list=Array.isArray(o.list)?o.list.filter(y=>Number.isInteger(y)&&y>=1&&y<=365):[];const asg={};
+ if(o.asg&&typeof o.asg==="object")for(const k in o.asg)if(+k>=1&&+k<=365&&Array.isArray(o.asg[k]))asg[k]=o.asg[k].filter(y=>Number.isInteger(y)&&y>=1&&y<=365);return{mode:o.mode,list,asg,start:+o.start||0,at:+o.at||0,back:+o.back||0,done:o.done?1:0}};
+CU=cleanCU(CU);
+let PICK="spread";
+const saveCU=()=>{lsSet("alkitabCatchup",CU);if(me&&ref2)ref2.set({catchup:CU},{mergeFields:["catchup"]}).catch(()=>{})};
+function missed(){const out=[];for(let y=1;y<TY;y++)if(!fullOf(y))out.push(y);return out}
+function makePlan(mode,list){const asg={},n=list.length;let back=TY;const put=(day,y)=>{(asg[day]=asg[day]||[]).push(y)};
+ if(mode==="spread"){const left=365-TY+1,per=Math.max(1,Math.ceil(n/left));list.forEach((y,i)=>put(TY+Math.floor(i/per),y));back=TY+Math.ceil(n/per)}
+ else if(mode==="weekend"){const[m,d]=mdOf(TY),wd=new Date(2027,m,d).getDay();let first=wd===6?TY:wd===0?TY-1:TY+6-wd;const days=[];
+  for(let s=first;days.length*3<n&&s<=365;s+=7){if(s>=TY)days.push(s);if(s+1<=365)days.push(s+1)}
+  const per=Math.max(3,Math.ceil(n/Math.max(1,days.length)));list.forEach((y,i)=>put(days[Math.min(days.length-1,Math.floor(i/per))]||TY,y));const last=Math.max(...Object.keys(asg).map(Number));back=last+1}
+ return{mode,list:list.slice(),asg,start:TY,at:Date.now(),back,done:0}}
+function cuToday(){if(!CU||CU.mode==="today"||!inYear)return[];const out=[];for(const k in CU.asg)if(+k<=TY)CU.asg[k].forEach(y=>{if(!fullOf(y)||(+k===TY))out.push(y)});return[...new Set(out)].sort((a,b)=>a-b)}
+function cuShow(){if(!inYear||TY<3)return false;const ms=missed();if(ms.length<2)return false;const cov=new Set(CU?CU.list:[]);if(!ms.some(y=>!cov.has(y)))return false;return lsGet("alkitabCuNN",0)!==TY}
+function treeNote(){const x=C();if(!inYear)return x.trPre;const t=TRS||treeState();return t.dead?x.trDead:treeMode(t)?x.trWilt:x.trOk}
+const LEAF='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8"/><path d="M12 14c-4 0-7-3-7-6.5S8 2 12 2s7 2 7 5.5S16 14 12 14z"/></svg>';
+const CLOCK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function preview(mode,ms){const x=C(),p=makePlan(mode,ms),rows=[];
+ if(mode==="today"){rows.push([wdShort(TY),esc(x.todayR)]);rows.push(["",`<span class="mu">${esc(x.stayOpen)}</span>`]);return rows}
+ const days=Object.keys(p.asg).map(Number).sort((a,b)=>a-b);
+ if(mode==="weekend"&&days[0]>TY)rows.push([wdShort(TY),esc(x.todayR)]);
+ days.slice(0,3).forEach(dy=>rows.push([wdShort(dy),`${esc(x.todayR)} <span class="x">+ ${esc(ranges(p.asg[dy]).join(", "))}</span>`]));
+ if(days.length>3)rows.push(["",`<span class="mu">${esc(x.more(days.length-3))}</span>`]);
+ if(p.back>365)rows.push([`<span class="ok">${esc(wdShort(365))}</span>`,`<span class="ok">${esc(I()?"Semua terkejar":"All caught up")}</span>`]);else rows.push([`<span class="ok">${esc(wdShort(p.back))}</span>`,`<span class="ok">${esc(x.back)}</span>`]);
+ return rows}
+function drawCU(){let el=$("cuCard");if(!el){el=D.createElement("section");el.className="cu dhome";el.id="cuCard";el.setAttribute("aria-labelledby","cuH");const top=D.querySelector("#dMn>.top");if(!top)return;top.before(el)}
+ const on=cuShow();el.classList.toggle("show",on);if(!on){el.innerHTML="";return}
+ const x=C(),ms=missed(),n=ms.length,sp=makePlan("spread",ms);
+ const opt=(v,t,s,rec)=>`<label class="cuOp${PICK===v?" on":""}"><span class="cuH"><input type="radio" name="cuP" value="${v}"${PICK===v?" checked":""}>${esc(t)}</span>${rec?`<span class="cuRec">${esc(x.rec)}</span>`:""}<small>${esc(s)}</small></label>`;
+ const keep=D.activeElement&&D.activeElement.name==="cuP"?D.activeElement.value:null;
+ el.innerHTML=`<div class="cuL"><div class="cuK">${CLOCK}${esc(x.behind(n))}</div><h2 id="cuH">${esc(x.cuH)}</h2><p>${esc(x.cuP(rangeText(ms)))}</p>
+ <fieldset><legend class="sr">${esc(x.pick)}</legend>${opt("spread",x.spread,x.spreadS(sp.back<=365?dShort(sp.back):"31 "+MS[11],Math.max(1,Math.ceil(n/(365-TY+1)))),1)}${opt("weekend",x.wkend,x.wkendS)}${opt("today",x.fromT,x.fromTS)}</fieldset></div>
+ <div class="cuR"><div class="cuPv"><b>${esc(x.next)}</b><div class="cuG">${preview(PICK,ms).map(([a,b])=>`<b>${a&&a[0]==="<"?a:esc(a)}</b><span>${b}</span>`).join("")}</div></div>
+ <p class="cuTr">${LEAF}${esc(treeNote())}</p>
+ <div class="cuB"><button class="dbt pri" id="cuGo">${esc(x.start)}</button><button class="dbt no" id="cuNo">${esc(x.notNow)}</button></div></div>`;
+ if(keep){const r=el.querySelector(`input[value="${keep}"]`);if(r)r.focus()}
+ el.querySelectorAll("input[name=cuP]").forEach(r=>r.onchange=()=>{PICK=r.value;drawCU()});
+ $("cuGo").onclick=()=>{CU=makePlan(PICK,missed());lsSet("alkitabCuNN",0);saveCU();toastMsg(x.started);redraw();const td=$("dTd");if(td&&PICK!=="today")td.scrollIntoView({behavior:"smooth",block:"start"})};
+ $("cuNo").onclick=()=>{lsSet("alkitabCuNN",TY);redraw()}}
+function drawCuRows(){const td=$("dTd");if(!td)return;const old=td.querySelector(".cuCols");if(old){old.querySelectorAll(".cuTo>.drw").forEach(r=>old.before(r));old.remove()}
+ const list=cuToday();if(!list.length)return;const x=C();
+ if(CU&&!CU.done&&CU.list.length&&CU.list.every(fullOf)){CU.done=1;saveCU();setTimeout(()=>toastMsg(x.onTrack),300)}
+ const rows=[...td.querySelectorAll(":scope>.drw")];if(!rows.length)return;
+ const box=D.createElement("div");box.className="cuCols";box.innerHTML=`<div class="cuTo"><div class="cuH2">${esc(x.today(TY))}</div></div><div class="cuCu"></div>`;
+ rows[0].before(box);rows.forEach(r=>box.firstChild.appendChild(r));
+ let h="";const open=list.filter(y=>!fullOf(y));
+ list.forEach(y=>{const[m,d]=mdOf(y),r=reading(m,d),v=st[key(m,d)]||"";if(fullOf(y)&&open.length)return;
+  h+=`<div class="cuH2">${esc(x.cuK(dShort(y)))}</div>`+K.map(k=>r[k]?`<div class="drw${v.includes(k)?" on":""}"><button class="chk" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}" aria-label="${esc(x.cuK(dShort(y))+" · "+LBL[k]+": "+r[k])}"><i class="bx"></i></button><div class="dx"><small>${esc(LBL[k])}</small><b>${esc(r[k])}</b></div><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${esc(X2read())}</a></div>`:"").join("")});
+ if(!open.length)h+=`<div class="cuOk">${esc(x.cuDone)}</div>`;
+ box.lastChild.innerHTML=h}
+const X2read=()=>{const a=$("dTd")&&$("dTd").querySelector(".drw a");return a?a.textContent:(I()?"Baca ›":"Read ›")};
+/* ---------- 2. Daily reminder + install ---------- */
+const REMDEF={on:false,t:"06:00",only:true,eve:false};
+let REM={...REMDEF,...lsGet("alkitabRem",{})};
+const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.at=+o.at||0}return r};
+REM=cleanRem(REM);
+const saveRem=()=>{REM.at=Date.now();lsSet("alkitabRem",REM);if(me&&ref2)ref2.set({rem:REM},{mergeFields:["rem"]}).catch(()=>{});remState()};
+let remMsg="",DIP=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isStand=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e;if(D.body.dataset.view==="rem")drawRem()});
+addEventListener("appinstalled",()=>{DIP=null;if(D.body.dataset.view==="rem")drawRem()});
+const BKN=code=>(BK[code]||code);
+function dayBooks(m,d){const r=reading(m,d).raw;return K.filter(k=>r[k]).map(k=>{const p=r[k].split(";")[0];return BKN(p.slice(0,p.indexOf(" ")))}).join(", ")}
+function nBody(m,d){return C().nBody(doy(m,d),dayBooks(m,d))}
+const realToday=()=>{const n=new Date();return n.getFullYear()===2027?[n.getMonth(),n.getDate()]:null};
+async function remState(){try{if(!("caches" in window))return;const n=new Date(),days={};for(let i=0;i<8;i++){const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);if(t.getFullYear()!==2027)continue;const m=t.getMonth(),d=t.getDate();days[t.getFullYear()+"-"+pad(m+1)+"-"+pad(d)]={b:nBody(m,d),r:status(m,d)==="f"}}
+ const c=await caches.open("alkitab-rem");await c.put("./rem-state.json",new Response(JSON.stringify({...REM,title:T.title,days}),{headers:{"Content-Type":"application/json"}}))}catch(e){}}
+async function notify(body,tag){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(T.title,{body,tag,icon:"icon-192.png",badge:"icon-192.png",data:{url:"./"}})}catch(e){try{new Notification(T.title,{body,tag,icon:"icon-192.png"})}catch(_){}}}
+const mins=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)};
+function remTick(){if(!REM.on||!("Notification" in window)||Notification.permission!=="granted")return;const td=realToday();if(!td)return;const[m,d]=td,n=new Date(),nm=n.getHours()*60+n.getMinutes(),ds="2027-"+pad(m+1)+"-"+pad(d),read=status(m,d)==="f";
+ const sent=lsGet("alkitabRemSent",{});const slots=[["a",REM.t,!REM.only||!read]];if(REM.eve&&mins(REM.t)<mins("20:00"))slots.push(["e","20:00",!read]);
+ slots.forEach(([s,t,want])=>{const a=mins(t);if(nm>=a&&nm<a+180&&sent[s]!==ds){sent[s]=ds;lsSet("alkitabRemSent",sent);if(want)notify(nBody(m,d),"alkitab-"+ds+"-"+s)}})}
+setInterval(remTick,30000);D.addEventListener("visibilitychange",()=>{if(D.visibilityState==="visible")remTick();else remState()});setTimeout(()=>{remTick();remState()},4000);
+async function regSync(){try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync){const p=await navigator.permissions.query({name:"periodic-background-sync"}).catch(()=>null);if(!p||p.state==="granted")await reg.periodicSync.register("alkitab-rem",{minInterval:60*60*1000})}}catch(e){}}
+async function setOn(on){const x=C();remMsg="";
+ if(on){if(!("Notification" in window)){remMsg=isIOS&&!isStand()?x.mIos:x.mNoSup;REM.on=false;saveRem();drawRem();return}
+  let p=Notification.permission;if(p==="default"){try{p=await Notification.requestPermission()}catch(e){p="denied"}}
+  if(p!=="granted"){REM.on=false;remMsg=x.mDenied;saveRem();drawRem();return}
+  REM.on=true;remMsg=x.mOn(REM.t);saveRem();regSync()}
+ else{REM.on=false;saveRem();try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.unregister("alkitab-rem")}catch(e){}}
+ drawRem();redraw()}
+const QRP="M0 0h7v1h-7zM11 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM15 1h2v1h-2zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h3v1h-3zM18 2h2v1h-2zM21 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM15 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM12 4h1v1h-1zM14 4h4v1h-4zM19 4h3v1h-3zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM13 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM16 7h1v1h-1zM20 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM13 8h1v1h-1zM16 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h5v1h-5zM3 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h3v1h-3zM16 9h1v1h-1zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h1v1h-1zM3 10h6v1h-6zM10 10h6v1h-6zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h2v1h-2zM28 10h1v1h-1zM30 10h1v1h-1zM0 11h1v1h-1zM2 11h3v1h-3zM7 11h2v1h-2zM11 11h3v1h-3zM15 11h1v1h-1zM20 11h2v1h-2zM23 11h3v1h-3zM28 11h5v1h-5zM0 12h1v1h-1zM4 12h5v1h-5zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h2v1h-2zM19 12h1v1h-1zM22 12h3v1h-3zM27 12h3v1h-3zM31 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h3v1h-3zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h4v1h-4zM23 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM3 14h1v1h-1zM5 14h3v1h-3zM9 14h2v1h-2zM14 14h3v1h-3zM21 14h2v1h-2zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h2v1h-2zM4 15h1v1h-1zM7 15h3v1h-3zM13 15h3v1h-3zM18 15h1v1h-1zM21 15h2v1h-2zM24 15h3v1h-3zM28 15h3v1h-3zM0 16h1v1h-1zM6 16h3v1h-3zM12 16h4v1h-4zM17 16h3v1h-3zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM30 16h1v1h-1zM32 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h5v1h-5zM13 17h2v1h-2zM16 17h4v1h-4zM21 17h3v1h-3zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM1 18h1v1h-1zM4 18h3v1h-3zM8 18h6v1h-6zM15 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h4v1h-4zM30 18h2v1h-2zM3 19h1v1h-1zM7 19h1v1h-1zM13 19h4v1h-4zM18 19h2v1h-2zM21 19h2v1h-2zM24 19h2v1h-2zM27 19h5v1h-5zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM13 20h3v1h-3zM17 20h1v1h-1zM23 20h3v1h-3zM27 20h3v1h-3zM32 20h1v1h-1zM0 21h2v1h-2zM4 21h2v1h-2zM7 21h4v1h-4zM12 21h1v1h-1zM14 21h8v1h-8zM23 21h1v1h-1zM25 21h2v1h-2zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h5v1h-5zM10 22h1v1h-1zM17 22h1v1h-1zM20 22h3v1h-3zM25 22h1v1h-1zM27 22h2v1h-2zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h2v1h-2zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h2v1h-2zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM21 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h3v1h-3zM0 24h1v1h-1zM4 24h3v1h-3zM14 24h1v1h-1zM16 24h2v1h-2zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h3v1h-3zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM13 26h1v1h-1zM15 26h2v1h-2zM20 26h5v1h-5zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM13 27h1v1h-1zM15 27h1v1h-1zM21 27h4v1h-4zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h2v1h-2zM17 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM13 29h3v1h-3zM18 29h5v1h-5zM24 29h2v1h-2zM28 29h1v1h-1zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM15 30h3v1h-3zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h2v1h-2zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h3v1h-3zM17 32h1v1h-1zM22 32h3v1h-3zM26 32h2v1h-2zM31 32h1v1h-1z";
+function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.className="pgw";el.id="dRem";$("dMn").appendChild(el)}
+ if(D.body.dataset.view!=="rem"){return}
+ const x=C(),phone=innerWidth<768,[m0,d0]=realToday()||[0,1],sw=(id,on,lbl)=>`<button class="sw" role="switch" id="${id}" aria-checked="${on}" aria-label="${esc(lbl)}"></button>`;
+ const pre=REM.t===("06:00")||REM.t==="12:00"||REM.t==="20:00";
+ const inst=isStand()?`<div class="ok">✓ ${esc(x.installed)}</div>`:(isIOS?`<p style="margin:0">${esc(x.ios)}</p>`:`<button class="dbt pri" id="rmI">${esc(x.inst)}</button><p class="rmNote" id="rmIN">${esc(phone?(DIP?"":x.noPrompt):x.edge)}</p>`);
+ el.setAttribute("aria-label",x.rem);
+ el.innerHTML=`<button class="pback rmBack" id="rmBk">‹ ${esc(x.set)}</button><div class="rmG"><div class="rmC">
+ <h2 class="rmT">${esc(x.rem)}</h2>
+ <div class="pc rmSet"><div class="rmRow rmBig"><div><b id="rmOnL">${esc(x.remOn)}</b></div>${sw("rmOn",REM.on,x.remOn)}</div>
+  <div class="${REM.on?"":"off"}"><div class="rmLbl" id="rmTL">${esc(x.time)}</div><div class="rmTm" role="group" aria-labelledby="rmTL">${["06:00","12:00","20:00"].map(t=>`<button data-rt="${t}" aria-pressed="${REM.t===t}">${t}</button>`).join("")}<button data-rt="c" aria-pressed="${!pre}">${esc(x.custom)}</button>${pre?"":`<input type="time" id="rmCt" value="${esc(REM.t)}" aria-label="${esc(x.custom)}">`}</div>
+  <div class="rmRow"><div><b>${esc(x.only)}</b><small>${esc(x.onlyS)}</small></div>${sw("rmOnly",REM.only,x.only)}</div>
+  <div class="rmRow"><div><b>${esc(x.eve)}</b><small>${esc(x.eveS)}</small></div>${sw("rmEve",REM.eve,x.eve)}</div></div>
+  <p class="rmMsg" role="status">${esc(remMsg)}</p>
+  ${REM.on?`<button class="tx3" id="rmTest">${esc(x.test)}</button>`:""}
+  <p class="rmNote">${esc(x.howNote)}</p></div>
+ <div class="pc rmOth"><h3>${esc(x.other)}</h3><div class="rmBtns"><button class="dbt" id="rmIcs">📅 ${esc(x.ics)}</button><a class="dbt" href="https://t.me/+hLKDgMfQBU43NmNl" target="_blank" rel="noopener">✈️ ${esc(x.tg)}</a></div></div>
+ </div><div class="rmC">
+ <div class="pc rmPv"><h3 class="rmPvH">${esc(x.pvD)}</h3><div class="ntf"><img src="icon-192.png" alt=""><div><b>${esc(T.title)} <span>· ${esc(REM.t)}</span></b><p>${esc(nBody(m0,d0))}</p></div></div></div>
+ <div class="pc rmIn"><h3>${esc(phone?x.instP:x.instD)}</h3><p>${esc(phone?x.instPS:x.instDS)}</p>${inst}</div>
+ <div class="pc rmQr"><svg viewBox="-2 -2 37 37" role="img" aria-label="QR code: ${esc(APPURL)}"><path d="${QRP}" fill="#1b2230"/></svg><div><b>${esc(x.qrT)}</b><span>${esc(x.qrS)}</span></div></div>
+ </div></div>`;
+ $("rmBk").onclick=()=>{window.setView("home");openSettings()};
+ $("rmOn").onclick=()=>setOn(!REM.on);
+ $("rmOnly").onclick=()=>{REM.only=!REM.only;saveRem();drawRem();$("rmOnly").focus()};
+ $("rmEve").onclick=()=>{REM.eve=!REM.eve;saveRem();drawRem();$("rmEve").focus()};
+ el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{const v=b.dataset.rt;if(v==="c"){REM.t=REM.t==="06:00"?"07:00":REM.t==="12:00"?"13:00":REM.t==="20:00"?"21:00":REM.t;saveRem();drawRem();const i=$("rmCt");if(i)i.focus();return}REM.t=v;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(v);drawRem();const nb=el.querySelector(`[data-rt="${v}"]`);if(nb)nb.focus()});
+ const ct=$("rmCt");if(ct)ct.onchange=()=>{if(/^\d\d:\d\d$/.test(ct.value)){REM.t=ct.value;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(REM.t);drawRem()}};
+ if($("rmTest"))$("rmTest").onclick=()=>notify(x.nTest,"alkitab-test");
+ $("rmIcs").onclick=()=>dlFile("pengingat-baca-alkitab-2027.ics",icsText(L,REM.t),"text/calendar");
+ const ib=$("rmI");if(ib)ib.onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;drawRem()}else{const n=$("rmIN");if(n){n.textContent=x.noPrompt;n.focus&&n.setAttribute("tabindex","-1")}}}}
+window.openRem=()=>{if(!me){askLogin();return}closeSheet();window.setView("rem");scrollTo({top:0})};
+function drawInv(){let el=$("cuInv");const row=D.querySelector("#dMn>.dhome.drow");if(!row)return;
+ if(!el){el=D.createElement("section");el.className="cuInv dhome dcd";el.id="cuInv";row.after(el)}
+ const any=Object.keys(st).some(k=>{const m=+k.slice(0,2)-1,d=+k.slice(2);return m>=0&&m<12&&status(m,d)==="f"});
+ const on=!!me&&any&&!REM.on&&!lsGet("alkitabRemInv",0);el.classList.toggle("show",on);if(!on){el.innerHTML="";return}
+ const x=C();el.innerHTML=`<span class="ic" aria-hidden="true">🔔</span><div><b>${esc(x.invT)}</b><small>${esc(x.invS)}</small></div><div class="r"><button class="dbt pri" id="invGo" style="width:auto;margin:0;min-height:44px">${esc(x.invB)}</button><button class="dbt" id="invNo">${esc(x.notNow)}</button></div>`;
+ $("invGo").onclick=window.openRem;$("invNo").onclick=()=>{lsSet("alkitabRemInv",1);drawInv()}}
+const _os=openSettings;openSettings=function(){_os();const sh=D.querySelector("#ov .sh h3");if(!sh)return;const x=C();sh.insertAdjacentHTML("afterend",`<button class="btn" id="stRem" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:4px 0 10px;border-radius:12px"><span>🔔 ${esc(x.rem)} · ${esc(x.inst)}</span><span aria-hidden="true">›</span></button>`);$("stRem").onclick=window.openRem};
+/* ---------- 3. 2027 in review ---------- */
+function recapData(){const ch=new Set();let best=0,run=0;
+ S.forEach((md,m)=>md.forEach((_,i)=>{const d=i+1,v=st[key(m,d)]||"",r=reading(m,d).raw;K.forEach(k=>{if(r[k]&&v.includes(k))chaptersOf(r[k]).forEach(([b,c])=>{if(k==="pb"||k==="pl")ch.add(b+"|"+c);else ch.add(b+"|"+c)})});
+  if(status(m,d)==="f"){run++;if(run>best)best=run}else run=0}));
+ const hw=Object.keys(HF).filter(w=>HF[w]).map(Number).sort((a,b)=>a-b);
+ let fv=null;if(FAV.length){const cnt={};FAV.forEach(f=>{const r=f.b+" "+f.c+(f.v?":"+f.v:"");cnt[r]=(cnt[r]||0)+1});let br=null;FAV.forEach(f=>{const r=f.b+" "+f.c+(f.v?":"+f.v:"");if(!br||cnt[r]>cnt[br])br=r});fv=vText(br)}
+ if(!fv&&hw.length){const i=(hw[hw.length-1]-1)*2+1;if(WK[i])fv=vText(WK[i][0],i)}
+ const nm=(nick[me]||names[me]||"").trim();
+ return{chap:ch.size,books:achState().books.size,streak:best,mem:hw.length*2,fv,name:nm.length>18?nm.split(" ")[0]:nm,friends:Object.keys(KBA).filter(u=>u!==me).length}}
+function vText(raw,idx){if(idx==null)idx=WK.findIndex(w=>w[0]===raw);const i=raw.indexOf(" "),b=raw.slice(0,i),rest=raw.slice(i+1);
+ let lbl=(BK[b]||b)+" "+rest.replace(/-/g,"–");if(idx>=0){const w=WK[idx];if(L==="en"&&w[1])lbl=(BK[w[1].split(" ")[0]]||"")+" "+w[1].slice(w[1].indexOf(" ")+1).replace(/-/g,"–");if(L==="id"&&typeof VLBL_ID!=="undefined"&&VLBL_ID[idx])lbl=VLBL_ID[idx];if(L==="en")lbl=lbl.replace(/^Psalms /,"Psalm ");return{t:(L==="id"?VTB:VNIV)[idx],r:lbl}}
+ if(L==="en")lbl=lbl.replace(/^Psalms (\d+:)/,"Psalm $1");return{t:"",r:lbl}}
+let RC={sz:"story",nm:true,fv:true,gr:true},RCI=null,RCF=null;
+function treeImgs(){if(RCI)return RCI;const fr=albumFrames();RCI=Promise.all(fr.map((t,i)=>new Promise(res=>{if(!t)return res(null);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(albumSvg(t,"rc"+i).replace("<svg ",'<svg width="200" height="200" '))})));return RCI}
+function rr2(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrapL(g,t,maxW){const ws=String(t).split(" "),out=[];let l="";ws.forEach(w=>{const s=l?l+" "+w:w;if(g.measureText(s).width>maxW&&l){out.push(l);l=w}else l=s});if(l)out.push(l);return out}
+async function drawRecap(cv){const sq=RC.sz==="square",W=1080,H=sq?1080:1920,x=C(),dt=recapData(),imgs=await treeImgs();try{await D.fonts.ready}catch(e){}
+ cv.width=W;cv.height=H;const g=cv.getContext("2d"),SER="Literata, Georgia, serif",SAN="Figtree, system-ui, sans-serif";
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#fde9f0");bg.addColorStop(.55,"#f4f1fb");bg.addColorStop(1,"#e6f0fc");g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.fillStyle="rgba(224,127,163,.12)";g.beginPath();g.arc(W-60,90,230,0,7);g.fill();g.fillStyle="rgba(79,125,181,.10)";g.beginPath();g.arc(40,H-120,260,0,7);g.fill();
+ const P=sq?64:84;let y=sq?96:150;
+ g.fillStyle="#b4456f";g.font=`700 ${sq?26:30}px ${SAN}`;g.textBaseline="alphabetic";g.fillText((T.title).toUpperCase(),P,y);y+=sq?66:90;
+ g.fillStyle="#1f2a3a";g.font=`700 ${sq?58:76}px ${SER}`;const tl=wrapL(g,x.yr(RC.nm?dt.name:""),W-2*P);tl.slice(0,2).forEach(l=>{g.fillText(l,P,y);y+=sq?66:88});y+=sq?6:20;
+ const stats=[[dt.chap.toLocaleString(I()?"id-ID":"en-GB"),x.chap],[dt.books,x.books],[dt.streak,x.streak],[dt.mem,x.mem]];
+ const cols=sq?4:2,gap=sq?16:24,tw=(W-2*P-gap*(cols-1))/cols,th=sq?150:200;
+ stats.forEach(([v,l],i)=>{const cx=P+(i%cols)*(tw+gap),cy=y+Math.floor(i/cols)*(th+gap);g.fillStyle="rgba(255,255,255,.85)";rr2(g,cx,cy,tw,th,28);g.fill();
+  g.fillStyle="#4f7db5";g.font=`700 ${sq?52:76}px ${SER}`;g.fillText(String(v),cx+(sq?24:34),cy+(sq?72:100));g.fillStyle="#4a5568";g.font=`600 ${sq?21:28}px ${SAN}`;wrapL(g,l,tw-(sq?40:60)).slice(0,2).forEach((s,k)=>g.fillText(s,cx+(sq?24:34),cy+(sq?106:146)+k*(sq?24:34)))});
+ y+=Math.ceil(4/cols)*(th+gap)+(sq?8:20);
+ if(RC.fv&&dt.fv){g.font=`italic 500 ${sq?30:40}px ${SER}`;const ln=dt.fv.t?wrapL(g,"“"+dt.fv.t+"”",W-2*P-80).slice(0,sq?3:5):[];const bh=(sq?70:96)+ln.length*(sq?40:54)+(sq?56:76);
+  g.fillStyle="#ffffff";rr2(g,P,y,W-2*P,bh,32);g.fill();g.fillStyle="#b4456f";g.font=`700 ${sq?20:26}px ${SAN}`;g.fillText(x.favV.toUpperCase(),P+40,y+(sq?44:60));
+  g.fillStyle="#1f2a3a";g.font=`italic 500 ${sq?30:40}px ${SER}`;let yy=y+(sq?44:60)+(sq?44:60);if(ln.length){ln.forEach(l=>{g.fillText(l,P+40,yy);yy+=sq?40:54})}else{g.font=`700 ${sq?38:52}px ${SER}`;g.fillText(dt.fv.r,P+40,yy);yy+=sq?40:54}
+  if(ln.length){g.fillStyle="#4f7db5";g.font=`700 ${sq?24:30}px ${SAN}`;g.fillText(dt.fv.r,P+40,yy+(sq?0:4))}y+=bh+(sq?24:34)}
+ g.fillStyle="#1f2a3a";g.font=`700 ${sq?28:36}px ${SER}`;g.fillText(x.treeY,P,y+(sq?28:36));y+=sq?46:62;
+ const per=sq?12:6,ts=(W-2*P-(per-1)*(sq?8:18))/per;imgs.forEach((im,i)=>{const cx=P+(i%per)*(ts+(sq?8:18)),cy=y+Math.floor(i/per)*(ts+(sq?30:50));
+  if(im)g.drawImage(im,cx,cy,ts,ts);else{g.fillStyle="rgba(255,255,255,.7)";g.beginPath();g.arc(cx+ts/2,cy+ts/2,ts/2-2,0,7);g.fill()}
+  g.fillStyle="#5f6b7a";g.font=`600 ${sq?15:22}px ${SAN}`;g.textAlign="center";g.fillText(MS[i],cx+ts/2,cy+ts+(sq?20:32));g.textAlign="left"});
+ y+=Math.ceil(12/per)*(ts+(sq?30:50))+(sq?10:24);
+ if(RC.gr&&dt.friends>0){g.fillStyle="#2e7041";g.font=`700 ${sq?26:34}px ${SAN}`;g.fillText("🏡 "+x.withG(dt.friends),P,y+(sq?20:30))}
+ g.fillStyle="#5f6b7a";g.font=`600 ${sq?20:26}px ${SAN}`;g.fillText(APPURL.split("/")[0]+"/Bible-reading-schedule",P,H-(sq?44:70));}
+function closeRecap(){const o=$("rcO");if(!o)return;o.hidden=true;o.innerHTML="";D.body.style.overflow="";if(RCF&&RCF.focus)RCF.focus()}
+async function openRecap(){if(!me){askLogin();return}closeSheet();RCF=D.activeElement;RCI=null;const x=C();let o=$("rcO");if(!o){o=D.createElement("div");o.className="rcO";o.id="rcO";D.body.appendChild(o);o.addEventListener("click",e=>{if(e.target===o)closeRecap()})}
+ o.innerHTML=`<div class="rcD" role="dialog" aria-modal="true" aria-labelledby="rcH"><button class="shx" id="rcX" aria-label="${esc(X().close)}">×</button><div class="rcPv" id="rcPv"><canvas id="rcC" role="img" aria-label="${esc(x.rcT)}"></canvas></div>
+ <div class="rcS"><h2 id="rcH">${esc(x.rcT)}</h2><p>${esc(x.rcS)}</p><div class="lb" id="rcSzL">${esc(x.size)}</div><div class="sz" role="group" aria-labelledby="rcSzL"><button data-sz="story" aria-pressed="${RC.sz==="story"}">${esc(x.story)}</button><button data-sz="square" aria-pressed="${RC.sz==="square"}">${esc(x.square)}</button></div>
+ <div class="lb">${esc(x.showOn)}</div><label><input type="checkbox" data-o="nm"${RC.nm?" checked":""}>${esc(x.myName)}</label><label><input type="checkbox" data-o="fv"${RC.fv?" checked":""}>${esc(x.favV)}</label><label><input type="checkbox" data-o="gr"${RC.gr?" checked":""}>${esc(x.grp)}</label>
+ <div class="bt dk"><button class="dbt pri" id="rcDl">⬇ ${esc(x.dl)}</button><button class="dbt" id="rcCp">🔗 ${esc(x.copy)}</button></div>
+ <div class="bt ph"><button class="dbt pri" id="rcSh">📤 ${esc(x.share)}</button><button class="dbt" id="rcSv">⬇ ${esc(x.save)}</button></div></div></div>`;
+ o.hidden=false;D.body.style.overflow="hidden";const cv=$("rcC");if(innerWidth<768)RC.sz="story";
+ const redrawC=async()=>{$("rcPv").classList.toggle("sq",RC.sz==="square");await drawRecap(cv)};
+ $("rcX").onclick=closeRecap;$("rcX").focus();
+ o.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{RC.sz=b.dataset.sz;o.querySelectorAll("[data-sz]").forEach(z=>z.setAttribute("aria-pressed",z===b));redrawC()});
+ o.querySelectorAll("[data-o]").forEach(c=>c.onchange=()=>{RC[c.dataset.o]=c.checked;redrawC()});
+ const fname=()=>"rangkuman-2027"+(RC.sz==="square"?"-kotak":"")+".png";
+ $("rcDl").onclick=e=>saveCanvas(cv,fname(),e.currentTarget);$("rcSv").onclick=e=>saveCanvas(cv,fname(),e.currentTarget);
+ $("rcCp").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("https://"+APPURL+"/");const t=b.textContent;b.textContent="✓ "+x.copied;setTimeout(()=>b.textContent=t,2000)}catch(_){toastMsg("https://"+APPURL+"/")}};
+ $("rcSh").onclick=async e=>{const b=e.currentTarget;cv.toBlob(async bl=>{const f=new File([bl],fname(),{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:x.rcT,text:"https://"+APPURL+"/"});else if(navigator.share)await navigator.share({title:x.rcT,url:"https://"+APPURL+"/"});else saveCanvas(cv,fname(),b)}catch(_){}},"image/png")};
+ await redrawC()}
+window.openRecap=openRecap;
+D.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=$("rcO");if(o&&!o.hidden){e.stopImmediatePropagation();closeRecap()}}},true);
+D.addEventListener("keydown",e=>{const o=$("rcO");if(e.key!=="Tab"||!o||o.hidden)return;const f=[...o.querySelectorAll("button,input,[href]")].filter(z=>z.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}});
+function drawRcHome(){let el=$("rcHome");const row=D.querySelector("#dMn>.dhome.drow");if(!row)return;if(!el){el=D.createElement("section");el.className="rcH dhome dcd";el.id="rcHome";row.after(el)}
+ const on=!!me&&inYear&&tM===11&&tD>=25;el.classList.toggle("show",on);if(!on){el.innerHTML="";return}const x=C();
+ el.innerHTML=`<span class="ic" aria-hidden="true">✨</span><div><b>${esc(x.rcHT)}</b><small>${esc(x.rcHS)}</small></div><div class="r"><button class="dbt pri" id="rcHGo" style="width:auto;margin:0;min-height:44px">${esc(x.rcHB)}</button></div>`;$("rcHGo").onclick=openRecap}
+/* Achievements menu gets the review */
+const _sh=sheet;sheet=function(h){_sh(h);const mn=D.querySelector("#ov .dmnu");if(mn&&mn.querySelector('[data-dm="album"]')&&!mn.querySelector("[data-rcp]")){mn.insertAdjacentHTML("beforeend",`<button data-rcp><span>✨</span>${esc(C().rcM)}</button>`);mn.querySelector("[data-rcp]").onclick=openRecap}};
+/* cloud sync of the two new fields */
+const _mq2=mergeQuizCloud;mergeQuizCloud=function(d){_mq2(d);if(!d)return;const c=cleanCU(d.catchup);if(c&&(!CU||c.at>CU.at)){CU=c;lsSet("alkitabCatchup",CU)}else if(CU&&(!c||CU.at>c.at))saveCU();
+ const r=d.rem&&typeof d.rem==="object"?cleanRem(d.rem):null;if(r&&(r.at||0)>(REM.at||0)){REM=r;lsSet("alkitabRem",REM);remState()}setTimeout(redraw,0)};
+/* hook into the dashboard redraw */
+function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
+const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();redraw()};
+redraw();}
+
 }
 </script>
 
