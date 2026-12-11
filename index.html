@@ -1185,6 +1185,61 @@ body.dsh.dsig .dsib{display:none!important}
 .vHwS{display:flex;flex-wrap:wrap;gap:4px 12px;flex-basis:100%;font-size:13px;color:var(--ink)}.vHwS span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media(min-width:768px){#dMy .vG{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 @media(max-width:767px){#dMy .vWV{display:block;order:1;border-radius:18px}#dMy .vHopes{order:2}#dMy .vPpl{order:3}#dMy .vLet{order:4}#dMy .vHist{order:5}}
+/* v120 Settings page */
+.dsh[data-view=set] .top,.dsh[data-view=set] .dhome,.dsh[data-view=set] .dcal,.dsh[data-view=set] .dkb,.dsh[data-view=set] .tabs,.dsh[data-view=set] main,.dsh[data-view=set] .dch2,.dsh[data-view=set] .dsib,.dsh[data-view=set] .cu{display:none!important}
+.dsh[data-view=set] #dSet{display:block}
+#dSet{--red:light-dark(#b3261e,#ffb4ab);--okG:light-dark(#2e7041,#8fd6a3)}
+#dSet .stH{display:none;font:700 26px Literata,Georgia,serif;margin:0 0 14px}
+#dSet .stP{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin:0 0 20px}
+#dSet .stAv{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:var(--band);color:var(--wine);font:700 22px Figtree,sans-serif;display:grid;place-items:center}
+#dSet .stP .t{flex:1;min-width:0}
+#dSet .stP b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dSet .stP small{display:block;font-size:13.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dSet .stEd{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}
+#dSet .stCols{display:flex;flex-direction:column;gap:20px}
+#dSet .stCol{display:flex;flex-direction:column;gap:20px;min-width:0}
+@media(min-width:900px){#dSet .stCols{flex-direction:row;align-items:flex-start}#dSet .stCol{flex:1 1 0}}
+#dSet h2.stK{margin:0 0 8px 4px;font:700 13px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#dSet .stC{padding:2px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+#dSet .stR{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-top:1px solid var(--line);width:100%;box-sizing:border-box}
+#dSet .stC>.stR:first-child,#dSet .stC>:first-child{border-top:0}
+#dSet button.stR,#dSet a.stR,#dSet label.stR{background:none;border-left:0;border-right:0;border-bottom:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;text-decoration:none;margin:0}
+#dSet .stR .t{flex:1;min-width:0;display:block}
+#dSet .stR .t>b{display:block;font-size:15.5px;font-weight:600}
+#dSet .stR .t>small{display:block;font-size:13.5px;color:var(--mute);margin-top:2px;line-height:1.35}
+#dSet .stR .tb{flex:1;min-width:0;display:block;background:none;border:0;padding:0;margin:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:44px}
+#dSet .stR .tb>b{display:block;font-size:15.5px;font-weight:600}
+#dSet .stR .tb>small{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+#dSet .stA{font-size:20px;line-height:1;color:var(--mute);flex:none}
+#dSet .stVal{font-size:14px;color:var(--mute);flex:none}
+#dSet .stOk{font-size:14px;font-weight:700;color:var(--okG);flex:none}
+#dSet .stNo{font-size:14px;font-weight:700;color:var(--mute);flex:none}
+#dSet .stRed .t>b{color:var(--red)}
+#dSet .stBtn{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}
+#dSet .stBl{padding:12px 0;border-top:1px solid var(--line)}
+#dSet .stBl:first-child{border-top:0}
+#dSet .stL{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
+#dSet .seg{display:grid;gap:4px;padding:4px;border-radius:12px;background:var(--soft,var(--empty))}
+#dSet .seg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 14px Figtree,sans-serif;cursor:pointer;padding:0 6px}
+#dSet .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14),inset 0 0 0 1.5px color-mix(in srgb,var(--wine) 70%,transparent)}
+#dSet .seg button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
+#dSet .seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dSet .seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dSet .segS{width:132px;flex:none}
+#dSet .stHint{font-size:13px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#dSet .stHint input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;padding:0 8px}
+#dSet .stTech{font-size:12px;color:var(--mute);margin:8px 4px 0;word-break:break-word}
+#dSet .stSoon{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sky,var(--empty));color:var(--ink);margin-left:6px;vertical-align:1px}
+#dSet .stR[aria-disabled=true] .t>b{color:var(--mute)}
+@media(max-width:767px){#dSet .stH{display:block}}
+.stSh .stR{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-top:1px solid var(--line)}
+.stSh .stR:first-of-type{border-top:0}
+.stSh .stR .t{flex:1;min-width:0}.stSh .stR .t b{display:block;font-size:15.5px}.stSh .stR .t small{display:block;color:var(--mute);font-size:13.5px}
+.stSh .stDel{background:light-dark(#b3261e,#ffb4ab)!important;color:light-dark(#fff,#3b0907)!important;border-color:transparent!important}
+.stSh .stDel:disabled{opacity:.45;cursor:not-allowed}
+.stSh input.stTy{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 17px Figtree,sans-serif;letter-spacing:.08em;padding:0 12px;margin:6px 0 10px}
+.stSh ol{padding-left:20px;line-height:1.55;margin:6px 0 0}.stSh ol li{margin:0 0 8px}
+body.novid a[href*="youtube.com/watch"],body.novid a[href*="youtube.com/results"],body.novid a[href*="bibleproject.com/videos"],body.novid a[href*="stream.mux.com"]{display:none!important}
 </style>
 <script>try{if(localStorage.getItem("alkitabWasIn")==="1"){document.documentElement.classList.add("aw");setTimeout(()=>document.documentElement.classList.remove("aw"),5000)}}catch(e){}try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1474,7 +1529,7 @@ function cleanBuah(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.to==="stri
 function cleanPetik(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.f==="string").slice(-30).map(e=>({f:e.f.slice(0,80),a:Math.round(+e.a)||0,m:Math.max(0,Math.round(+e.m)||0)})):[]}
 function kbMine(){const t=treeState();const b=achState().books.size;const tf=inYear&&status(tM,tD)==="f";const q=myOpts(t);return{n:t.n,g:t.gap,p:t.prev,b,t:tf?1:0,a:TODN(),o:{nm:q.nm||"",sh:q.sh||0,fl:q.fl||0,fi:q.fi||0,fg:q.fg||0,q:q.lush?1:0,f:q.ff?FFE:0},s:myStreak(),al:albumFrames().map(f=>f?[f.n,f.gap,f.prev,f.dead?1:0].join("."):"").join(";")}}
 function myStreak(){if(!inYear&&now.getFullYear()<2027)return 0;let sm=inYear?tM:11,sd=inYear?tD:S[11].length,k=0;if(inYear&&status(sm,sd)!=="f"){sd--;if(sd<1){sm--;sd=sm>=0?S[sm].length:0}}while(sm>=0&&status(sm,sd)==="f"){k++;sd--;if(sd<1){sm--;if(sm>=0)sd=S[sm].length}}return k}
-function kbPublish(){if(!me||!db)return;clearTimeout(KBt);KBt=setTimeout(()=>{const k=kbMine(),j=JSON.stringify(k);if(j===KBpub)return;KBpub=j;KBA[me]=k;const body={kebun:k};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{merge:true}).catch(()=>{KBpub=""})},1500)}
+function kbPublish(){if(!me||!db)return;clearTimeout(KBt);KBt=setTimeout(()=>{const k=kbMine(),j=JSON.stringify(k);if(j===KBpub)return;KBpub=j;KBA[me]=k;if(window.shareOK&&!shareOK("t"))return;const body={kebun:k};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{merge:true}).catch(()=>{KBpub=""})},1500)}
 function kbNow(x){if(!x)return null;const today=TODN(),y0=dnum(new Date(2027,0,1));let g=x.g,n=x.n,p=x.p,dead=false;
   /* sebelum 2027 kebun belum dihitung: tidak ada layu/mati; data lama sebelum 2027 dianggap mulai dari nol */
   if(today<y0)return{n:0,g:0,p:0,dead:false,b:x.b,td:false,act:today-x.a<=14,o:x.o||{},ag:today-x.a};
@@ -1639,8 +1694,9 @@ function vidUrl(raw){const p=raw.split(";")[0],i=p.indexOf(" "),b=p.slice(0,i),c
   const pick=l=>{let v=l[0][1];for(const [f,x] of l)if(c>=f)v=x;return v};
   const vi=L==="id"?pick(VID_ID[b]):"";if(vi[0]==="!")return"https://stream.mux.com/"+vi.slice(1)+"/1080p.mp4";if(vi[0]==="?")return"https://www.youtube.com/results?search_query="+encodeURIComponent("BibleProject Indonesia Ringkasan "+vi.slice(1));
   return L==="id"?"https://www.youtube.com/watch?v="+vi:"https://bibleproject.com/videos/"+pick(VID_EN[b])+"/";}
+var TRP=(()=>{try{return localStorage.getItem("alkitabTr")||""}catch(e){return""}})();
 function passUrl(raw){const parts=raw.split(";").map(p=>{const i=p.indexOf(" ");return{b:p.slice(0,i),r:p.slice(i+1).replace(/[ab]/g,"")}});
-  if(L==="id")return"https://alkitab.sabda.org/passage.php?version=tb&passage="+encodeURIComponent(parts.map(x=>SAB[x.b]+" "+x.r).join(";"));
+  if((TRP||(L==="id"?"tb":"niv"))==="tb")return"https://alkitab.sabda.org/passage.php?version=tb&passage="+encodeURIComponent(parts.map(x=>SAB[x.b]+" "+x.r).join(";"));
   return"https://www.biblegateway.com/passage/?version=NIV&search="+encodeURIComponent(parts.map(x=>BKS.en[x.b]+" "+x.r).join("; "));}
 function render(){drawYear();stats();drawTabs();drawDays();drawAch();drawReaders();drawWeek();if(typeof V68!=="undefined"){drawKomsel();drawTanyaAdm()}if(typeof drawAdmin==="function")drawAdmin()}
 let db=null,ref2=null,timer=null;
@@ -1996,7 +2052,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest&&e.
 function readCount(kk){if(!me||!seenOn)return 0;let c=0;for(const u in SEEN)if(SEEN[u]&&SEEN[u][kk])c++;return c}
 function drawReaders(){const el=$("stR");if(!el)return;if(!me||!seenOn||!inYear){el.hidden=true;return}el.hidden=false;$("sRead").textContent=readCount(key(tM,tD))}
 let seenT=null;
-function saveSeen(){if(!me||!db||!seenOn)return;clearTimeout(seenT);const u=me;seenT=setTimeout(()=>{const d={};for(const k in st)if(st[k])d[k]=1;SEEN[u]=d;drawReaders();db.doc("seen/"+u).set({d,at:Date.now()}).catch(()=>{})},800)}
+function saveSeen(){if(!me||!db||!seenOn)return;if(window.shareOK&&!shareOK("s"))return;clearTimeout(seenT);const u=me;seenT=setTimeout(()=>{const d={};for(const k in st)if(st[k])d[k]=1;SEEN[u]=d;drawReaders();db.doc("seen/"+u).set({d,at:Date.now()}).catch(()=>{})},800)}
 let unsubR=null,unsubS=null;
 function subSocial(u){
   if(unsubR){unsubR();unsubR=null}if(unsubS){unsubS();unsubS=null}
@@ -2433,7 +2489,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
   if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
   if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);subSocial(u);subReports(u);drawDays();drawAch();
-  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};nn[d.id]=b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);PETA[d.id]=cleanPetik(b.petik);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
+  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};const hd=b.hide&&typeof b.hide==="object"?b.hide:{};if(d.id===me&&window.shrSync)shrSync(hd);nn[d.id]=d.id!==me&&hd.b?{}:b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=d.id!==me&&hd.t?null:cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else if(d.id!==me||!hd.t)delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);PETA[d.id]=cleanPetik(b.petik);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
     const snap=await ref2.get();const cloud=snap.exists?snap.data().checks:null;if(snap.exists&&typeof V68!=="undefined")mergeNew(snap.data());if(typeof V68!=="undefined")subLead(u);if(snap.exists&&typeof mergeQuizCloud==="function")mergeQuizCloud(snap.data());else if(typeof saveQuizCloud==="function"&&(Object.keys(QZ).length||Object.keys(HF).length))saveQuizCloud();
@@ -2445,7 +2501,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
 /* ==== v68: 12 fitur baru (offline, tampilan, tamat kitab, kolase, besok, backup, profil, kalender, semangat grup, diskusi, tanya pemimpin, doa bangsa) ==== */
 const I2=()=>L==="id";
 /* --- 2. Tampilan: terang / ikut HP / gelap / sesuai jam --- */
-let THM=lsGet("alkitabTheme",{m:"auto",a:"19:00",b:"05:30"});if(!THM||typeof THM!=="object")THM={m:"auto",a:"19:00",b:"05:30"};
+let THM=lsGet("alkitabTheme",{m:"auto",a:"19:00",b:"05:00"});if(!THM||typeof THM!=="object")THM={m:"auto",a:"19:00",b:"05:00"};
 const hm=s=>{const p=String(s||"0:0").split(":");return(+p[0]||0)*60+(+p[1]||0)};
 function themeNow(){if(THM.m==="light"||THM.m==="dark")return THM.m;if(THM.m==="time"){const d=new Date(),n=d.getHours()*60+d.getMinutes(),a=hm(THM.a),b=hm(THM.b);return(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}return""}
 function applyTheme(){const t=themeNow(),r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme;const dk=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=dk?"#2a1e28":"#fde9f0"}
@@ -2639,25 +2695,7 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-ks]");if(k
   const nx=e.target.closest("[data-nxt]");if(nx){const[m,d]=nx.dataset.nxt.split("|").map(Number);show(m,d);return}
   if(e.target.closest("#setBtn"))openSettings()});
 /* --- Pengaturan: tampilan, profil, kalender, backup, offline --- */
-function openSettings(){const I=I2(),h=lsGet("alkitabMyBk",[]),ct=lsGet("alkitabIcsT","06:00");const md=[["light",I?"☀️ Terang":"☀️ Light"],["auto",I?"📱 Ikut HP":"📱 Phone"],["dark",I?"🌙 Gelap":"🌙 Dark"],["time",I?"🕖 Sesuai jam":"🕖 By time"]];
-  const gcal="https://calendar.google.com/calendar/r?cid="+encodeURIComponent("webcal://"+APPURL+"/jadwal-2027-"+L+".ics");
-  sheet(`<h3>⚙️ ${I?"Pengaturan":"Settings"}</h3>
-  <details class="stg" open><summary>🌙 ${I?"Tampilan":"Appearance"}</summary><div class="chips" id="thP">${md.map(([v,l])=>`<button class="chip" data-th="${v}" aria-pressed="${THM.m===v}">${l}</button>`).join("")}</div>
-  <div class="row2 thT" ${THM.m==="time"?"":"hidden"}><span class="shs">${I?"Gelap dari":"Dark from"}</span><input type="time" id="thA" value="${esc(THM.a)}"><span class="shs">${I?"sampai":"until"}</span><input type="time" id="thB" value="${esc(THM.b)}"></div></details>
-  ${me?`<details class="stg"><summary>👤 ${I?"Profil":"Profile"}</summary><button class="btn" data-prof="${esc(me)}">${PROF.ic} ${I?"Lihat & ubah profil":"View & edit profile"}</button></details>`:""}
-  <details class="stg"><summary>📅 ${I?"Masukkan jadwal ke kalender":"Add the plan to your calendar"}</summary><p class="shs">${I?"Bacaan tiap hari muncul di kalender HP. Pengingatnya dari kalender sendiri dan bisa dihapus kapan saja.":"Each day's reading shows in your calendar. Reminders come from your own calendar and can be removed any time."}</p>
-  <div class="shb"><a class="btn pri" href="${gcal}" target="_blank" rel="noopener">${I?"Tambah ke Google Kalender":"Add to Google Calendar"}</a><a class="btn" href="webcal://${APPURL}/jadwal-2027-${L}.ics">${I?"Kalender iPhone/lainnya":"iPhone / other calendar"}</a></div>
-  <div class="row2" style="margin-top:8px"><span class="shs">${I?"Atau unduh file dengan pengingat jam":"Or download a file with a reminder at"}</span><input type="time" id="icT" value="${esc(ct)}"><button class="btn" id="icD">⬇ .ics</button></div></details>
-  <details class="stg"><summary>💾 ${I?"Backup":"Backup"}</summary><p class="shs">${I?"Data tersimpan di akun"+(me?"":" (setelah masuk)")+" dan di HP. Selain itu, salinan otomatis dibuat di HP ini tiap 7 hari.":"Data is saved to your account"+(me?"":" (after sign-in)")+" and this phone. A copy is also made on this phone every 7 days."}</p>
-  ${h.length?h.map((b,i)=>`<div class="bkr"><span>${fmtD(b.at)} · ${Object.keys(b.checks||{}).length} ${I?"hari dicentang":"days checked"}</span><button class="tx2" data-bkr="${i}">${I?"Pulihkan":"Restore"}</button></div>`).join(""):`<p class="shs">${I?"Belum ada salinan otomatis.":"No automatic copy yet."}</p>`}
-  <div class="shb" style="margin-top:6px"><button class="btn" id="bkD">⬇ ${I?"Unduh file backup":"Download backup"}</button><label class="btn">⬆ ${I?"Pulihkan dari file":"Restore from file"}<input type="file" id="bkF" accept="application/json,.json" hidden></label></div><p class="shs" style="margin-top:6px">${I?"Memulihkan hanya menambahkan centang dan catatan yang hilang, tidak menghapus apa pun.":"Restoring only adds back missing checks and notes; nothing is deleted."}</p></details>
-  <details class="stg"><summary>📴 ${I?"Tanpa internet":"Offline"}</summary><p class="shs">${I?"Setelah dibuka sekali, jadwal, centang, renungan dan kuis tetap bisa dipakai tanpa internet. Perubahan dikirim otomatis saat online. Link baca TB dan video tetap butuh internet.":"After opening once, the plan, checks, devotions and quiz work without internet. Changes sync automatically when online. TB/NIV reading links and videos still need internet."}</p></details>`);
-  $("thP").onclick=e=>{const b=e.target.closest("[data-th]");if(!b)return;THM.m=b.dataset.th;lsSet("alkitabTheme",THM);applyTheme();$("thP").querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelector(".thT").hidden=THM.m!=="time"};
-  const tc=()=>{THM.a=$("thA").value||"19:00";THM.b=$("thB").value||"05:30";lsSet("alkitabTheme",THM);applyTheme()};$("thA").onchange=tc;$("thB").onchange=tc;
-  $("icD").onclick=()=>{const t=$("icT").value||"06:00";lsSet("alkitabIcsT",t);dlFile("jadwal-baca-alkitab-2027.ics",icsText(L,t),"text/calendar")};
-  $("bkD").onclick=()=>dlFile("backup-saya-alkitab-2027-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(myBackup()),"application/json");
-  $("bkF").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{let ok=false;try{ok=restoreBk(JSON.parse(t))}catch(_){}toastMsg(ok?(I?"Backup dipulihkan":"Backup restored"):(I?"File tidak dikenali":"File not recognised"));if(ok)closeSheet()})};
-  $("ov").querySelectorAll("[data-bkr]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=I?"Yakin? Ketuk lagi":"Sure? Tap again";return}restoreBk(h[+b.dataset.bkr]);closeSheet();toastMsg(I?"Backup dipulihkan":"Backup restored")})}
+function openSettings(){if(window.goSettings)goSettings()}
 function drawTanyaAdm(){let b=$("tqAdm");if(!owner&&!isLead()){if(b)b.remove();return}if(!b){b=document.createElement("button");b.id="tqAdm";b.className="btn alt";$("acct").appendChild(b);b.onclick=openTanyaAdmin}b.textContent="📮 "+(I2()?"Pertanyaan anggota":"Members' questions")}
 function newSnap(d,b){if(b.profil)PRA[d]=cleanProf(b.profil);else delete PRA[d];SMG[d]=b.smg&&typeof b.smg==="object"?{w:+b.smg.w||0,n:+b.smg.n||0}:SMG[d];if(!b.smg)delete SMG[d];SMGT[d]=cleanSmgt(b.smgt);BGA[d]=cleanBg(b.bangsa);BGWA[d]=cleanBgW(b.bangsaW);const j=cleanJwb(b.jawab);if(Object.keys(j).length)JWB[d]=j;else delete JWB[d]}
 function mergeNew(p){if(!p)return;if(Array.isArray(p.tanya)){const m=new Map();p.tanya.forEach(q=>{if(q&&q.id)m.set(q.id,q)});TANYA.forEach(q=>{if(!m.has(q.id))m.set(q.id,q)});TANYA=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,30);lsSet("alkitabTanya",TANYA)}
@@ -2770,7 +2808,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  $("dSb").innerHTML=logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER;
  const mp=$("mus").getAttribute("aria-pressed")==="true";
  $("dTb").innerHTML=logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`;
- bn.innerHTML=BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join("");
+ bn.innerHTML=BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join("");
  $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.berkat:view==="kuis"?x.kuis:x.home;
  dk.innerHTML=isDark()?SUN:MOON;dk.setAttribute("aria-label",isDark()?x.light:x.dark);dk.setAttribute("aria-pressed",isDark());
  $("mus").setAttribute("aria-label",x.music);
@@ -3453,7 +3491,7 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  <div class="pc rmIn"><h3>${esc(phone?x.instP:x.instD)}</h3><p>${esc(phone?x.instPS:x.instDS)}</p>${inst}</div>
  <div class="pc rmQr"><svg viewBox="-2 -2 37 37" role="img" aria-label="QR code: ${esc(APPURL)}"><path d="${QRP}" fill="#1b2230"/></svg><div><b>${esc(x.qrT)}</b><span>${esc(x.qrS)}</span></div></div>
  </div></div>`;
- $("rmBk").onclick=()=>{window.setView("home");openSettings()};
+ $("rmBk").onclick=()=>openSettings();
  $("rmOn").onclick=()=>setOn(!REM.on);
  $("rmKa").onclick=()=>{REM.ka=!REM.ka;saveRem();drawRem();$("rmKa").focus()};
  el.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{const k=b.dataset.kt,g=KGRP[k]||[k],off=REM.kx.includes(k);REM.kx=off?REM.kx.filter(z=>!g.includes(z)):[...new Set([...REM.kx,...g])];saveRem();drawRem();const nb=el.querySelector(`[data-kt="${k}"]`);if(nb)nb.focus()});
@@ -3478,7 +3516,7 @@ function drawInv(){let el=$("cuInv");const row=D.querySelector("#dMn>.dhome.drow
  const on=!!me&&any&&!REM.on&&!lsGet("alkitabRemInv",0)&&!drawNt();el.classList.toggle("show",on);if(!on){el.innerHTML="";return}
  const x=C();el.innerHTML=`<span class="ic" aria-hidden="true">🔔</span><div><b>${esc(x.invT)}</b><small>${esc(x.invS)}</small></div><div class="r"><button class="dbt pri" id="invGo" style="width:auto;margin:0;min-height:44px">${esc(x.invB)}</button><button class="dbt" id="invNo">${esc(x.notNow)}</button></div>`;
  $("invGo").onclick=window.openRem;$("invNo").onclick=()=>{lsSet("alkitabRemInv",1);drawInv()}}
-const _os=openSettings;openSettings=function(){_os();const sh=D.querySelector("#ov .sh h3");if(!sh)return;const x=C();sh.insertAdjacentHTML("afterend",`<button class="btn" id="stRem" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:4px 0 10px;border-radius:12px"><span>🔔 ${esc(x.rem)} · ${esc(x.inst)}</span><span aria-hidden="true">›</span></button>`);$("stRem").onclick=window.openRem};
+window.remSetOn=setOn;window.remGet=()=>REM;window.remTxt=()=>C();
 /* ---------- 3. 2027 in review ---------- */
 function recapData(){const ch=new Set();let best=0,run=0;
  S.forEach((md,m)=>md.forEach((_,i)=>{const d=i+1,v=st[key(m,d)]||"",r=reading(m,d).raw;K.forEach(k=>{if(r[k]&&v.includes(k))chaptersOf(r[k]).forEach(([b,c])=>{if(k==="pb"||k==="pl")ch.add(b+"|"+c);else ch.add(b+"|"+c)})});
@@ -4019,11 +4057,156 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-{const APPV="v119";const _os9=openSettings;openSettings=function(){const r=_os9.apply(this,arguments);try{const sh=D.querySelector("#ov .sh");if(sh&&!sh.querySelector("#appV")){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";
- const p=D.createElement("p");p.id="appV";p.style.cssText="margin:18px 0 0;font-size:12px;color:var(--mute);text-align:center";
- p.textContent=(L==="id"?"Versi ":"Version ")+APPV+" · "+innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(matchMedia("(display-mode: standalone)").matches?"app":"web");sh.appendChild(p);
- if(window.caches)caches.keys().then(k=>{const c=k.find(n=>/^alkitab2027-/.test(n));if(c)p.textContent+=" · sw "+c.replace("alkitab2027-","")}).catch(()=>{})}}catch(e){}return r}}
+window.APPV="v120";
 }
+/* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
+{const D=document,I=()=>L==="id";
+const SX={id:{set:"Pengaturan",edit:"Ubah",grp:"Kelompokku",grpN:"Kebun komsel",grpS:n=>n+" anggota · satu kelompok untuk semua pengguna app",grpOff:"Kamu sedang tidak tampil di kelompok",inv:"Undang teman",invS:"Bagikan link app",chg:"Ganti atau keluar dari kelompok",remCal:"Pengingat & kalender",rem:"Pengingat harian",remS:(t,o)=>t+(o?" · hanya kalau belum membaca":" · setiap hari"),remOff:"Mati · ketuk untuk atur jam",cal:"Masukkan jadwal ke kalender",calS:"Google Kalender, iPhone, atau file .ics",inst:"Pasang app",instS:"Buka seperti app, tetap jalan tanpa internet",instOk:"Terpasang ✓",look:"Tampilan & bahasa",theme:"Tema",th:{light:"Terang",dark:"Gelap",auto:"Ikuti perangkat",time:"Otomatis"},autoH:"Otomatis: gelap dari",to:"sampai",lang:"Bahasa",read:"Bacaan",tr:"Terjemahan utama",trS:"Dipakai untuk link Baca",vid:"Tampilkan link video",vidS:"Link video BibleProject di tiap bacaan",mus:"Musik latar",musS:"Amazing Grace, lembut",priv:"Privasi",pin:"PIN My 2027",pinS:"Kunci halaman visi · aktif setelah enkripsi Visiku diterapkan",soon:"Segera",pinT:"PIN My 2027 bisa dipasang setelah enkripsi Visiku diterapkan.",see:"Yang dilihat kelompokku",seeS:"Pohon, status baca, berkat",bk:"Backup & offline",bkT:"Backup",bkS:t=>"Salinan terakhir: "+t+" · juga tersimpan di akunmu",bkNone:"belum ada",dl:"Unduh",rs:"Pulihkan dari file",rsS:"Hanya menambahkan data yang hilang",off:"Offline",offS:"Siap dipakai tanpa internet",offN:"Buka app sekali saat online",ready:"Siap ✓",notR:"Belum siap",help:"Bantuan",how:"Cara memakai",contact:"Hubungi kami",contactS:"Grup Telegram",ver:"Versi",acc:"Akun",out:"Keluar",del:"Hapus akun & data",delS:"Tidak bisa dibatalkan",
+ calP:"Bacaan tiap hari muncul di kalender perangkatmu. Pengingatnya dari kalender sendiri dan bisa dihapus kapan saja.",gcal:"Tambah ke Google Kalender",ical:"Kalender iPhone/lainnya",icsL:"Atau unduh file dengan pengingat jam",
+ instH:"Cara memasang app",instIos:"Di iPhone/iPad: buka di Safari, ketuk tombol Bagikan, lalu pilih “Tambahkan ke Layar Utama”.",instAnd:"Di Android: buka menu ⋮ di Chrome, lalu pilih “Instal aplikasi” atau “Tambahkan ke layar utama”.",instDesk:"Di komputer: klik ikon pasang di ujung kanan kolom alamat (Chrome/Edge).",
+ seeH:"Yang dilihat kelompokku",seeP:"Pilih apa yang boleh dilihat anggota lain. Bisa diubah kapan saja.",seeT:"Pohonku di kebun komsel",seeTS:"Pohonmu tampil di kebun bersama",seeSt:"Status baca",seeStS:"Ikut dihitung di “pembaca hari ini”",seeB:"Berkat",seeBS:"Berkat yang kamu tulis tampil untuk kelompok",seeNote:"Kalau dimatikan, pohon dan status baca berhenti dikirim. Berkat tetap tersimpan di akunmu tapi tidak ditampilkan ke teman.",
+ chgH:"Ganti atau keluar dari kelompok",chgP:"Saat ini app memakai satu kelompok untuk semua pengguna (Kebun komsel), jadi belum ada kelompok lain untuk dipilih. Kalau keluar, pohon, status baca dan berkatmu tidak tampil lagi untuk anggota lain. Data pribadimu tetap aman.",leave:"Keluar dari kelompok",leaveY:"Yakin? Ketuk lagi",rejoin:"Gabung lagi",left:"Kamu sudah keluar dari kelompok",joined:"Kamu tampil lagi di kelompok",
+ invT:"Yuk baca seluruh Alkitab bersama di 2027! Gratis:",copied:"Link disalin",
+ rsH:"Pulihkan dari file",rsP:"Memulihkan hanya menambahkan centang dan catatan yang hilang, tidak menghapus apa pun.",rsAuto:"Salinan otomatis di perangkat ini (tiap 7 hari)",rsNone:"Belum ada salinan otomatis.",days:"hari dicentang",restore:"Pulihkan",sure:"Yakin? Ketuk lagi",pick:"Pilih file backup",restored:"Backup dipulihkan",bad:"File tidak dikenali",
+ howH:"Cara memakai",how1:"Centang 4 bacaan setiap hari: PB, PL, Mazmur, dan Amsal. Ketuk “Baca” untuk membuka teksnya.",how2:"Lihat semua hari di Kalender. Hari yang terlewat bisa dikejar kapan saja.",how3:"Setelah bacaan tuntas, renungan dan “Tahukah kamu” hari itu terbuka.",how4:"Pohonmu tumbuh setiap hari tuntas dan tampil di Kebun komsel bersama teman.",how5:"Tulis berkat dan pokok doa di halaman Doa, lalu doakan bangsa Indonesia.",how6:"Hafalkan 2 ayat setiap minggu dan ikuti kuis mingguan.",how7:"Nyalakan pengingat harian di Pengaturan supaya tidak lupa.",
+ outD:"Kamu sudah keluar",delH:"Hapus akun & data",delP:"Ini menghapus permanen semua datamu dari server dan dari perangkat ini: centang bacaan, berkat, doa, catatan, pohon dan kebun, My 2027, skor kuis, pengaturan, dan akunmu.",delP2:"Tidak bisa dibatalkan. Kalau mau menyimpan salinan, unduh backup dulu.",delBk:"Unduh backup dulu",cancel:"Batal",next:"Lanjut",delTy:"Ketik DELETE untuk mengonfirmasi",delGo:"Hapus permanen",delRun:"Menghapus…",delNet:"Perlu internet untuk menghapus akun.",delFail:"Gagal menghapus. Coba lagi.",delDone:"Akun dan datamu sudah dihapus.",delAuth:"Masuk ulang dengan Google diperlukan untuk menghapus akun."},
+en:{set:"Settings",edit:"Edit",grp:"My group",grpN:"Kebun komsel",grpS:n=>n+" members · one group for everyone using the app",grpOff:"You're currently hidden from the group",inv:"Invite friends",invS:"Share the app link",chg:"Change or leave group",remCal:"Reminders & calendar",rem:"Daily reminder",remS:(t,o)=>t+(o?" · only if not read yet":" · every day"),remOff:"Off · tap to set the time",cal:"Add plan to calendar",calS:"Google Calendar, iPhone, or .ics file",inst:"Install app",instS:"Open like an app, works offline",instOk:"Installed ✓",look:"Appearance & language",theme:"Theme",th:{light:"Light",dark:"Dark",auto:"System",time:"Auto"},autoH:"Auto: dark from",to:"to",lang:"Language",read:"Reading",tr:"Default translation",trS:"Used for Read links",vid:"Show video links",vidS:"BibleProject video link on each reading",mus:"Background music",musS:"Amazing Grace, soft",priv:"Privacy",pin:"My 2027 PIN",pinS:"Lock your vision page · available once My vision encryption is in place",soon:"Soon",pinT:"The My 2027 PIN can be set up once My vision encryption is in place.",see:"What my group sees",seeS:"Tree, reading status, blessings",bk:"Backup & offline",bkT:"Backup",bkS:t=>"Last copy: "+t+" · also saved to your account",bkNone:"not yet",dl:"Download",rs:"Restore from file",rsS:"Only adds back missing data",off:"Offline",offS:"Ready to use without internet",offN:"Open the app once while online",ready:"Ready ✓",notR:"Not ready",help:"Help",how:"How to use",contact:"Contact us",contactS:"Telegram group",ver:"Version",acc:"Account",out:"Sign out",del:"Delete account & data",delS:"Cannot be undone",
+ calP:"Each day's reading shows in your device's calendar. Reminders come from your own calendar and can be removed any time.",gcal:"Add to Google Calendar",ical:"iPhone / other calendar",icsL:"Or download a file with a reminder at",
+ instH:"How to install the app",instIos:"On iPhone/iPad: open in Safari, tap Share, then choose “Add to Home Screen”.",instAnd:"On Android: open the ⋮ menu in Chrome, then choose “Install app” or “Add to Home screen”.",instDesk:"On a computer: click the install icon at the right end of the address bar (Chrome/Edge).",
+ seeH:"What my group sees",seeP:"Choose what other members can see. You can change this any time.",seeT:"My tree in the group garden",seeTS:"Your tree shows in the shared garden",seeSt:"Reading status",seeStS:"Counted in “readers today”",seeB:"Blessings",seeBS:"Blessings you write are shown to the group",seeNote:"When off, your tree and reading status stop being sent. Blessings stay saved in your account but are not shown to friends.",
+ chgH:"Change or leave group",chgP:"Right now the app uses one group for everyone (Kebun komsel), so there is no other group to pick yet. If you leave, your tree, reading status and blessings are no longer shown to other members. Your personal data stays safe.",leave:"Leave group",leaveY:"Sure? Tap again",rejoin:"Join again",left:"You've left the group",joined:"You're visible in the group again",
+ invT:"Let's read the whole Bible together in 2027! Free:",copied:"Link copied",
+ rsH:"Restore from file",rsP:"Restoring only adds back missing checks and notes; nothing is deleted.",rsAuto:"Automatic copies on this device (every 7 days)",rsNone:"No automatic copy yet.",days:"days checked",restore:"Restore",sure:"Sure? Tap again",pick:"Choose backup file",restored:"Backup restored",bad:"File not recognised",
+ howH:"How to use",how1:"Tick the 4 readings each day: NT, OT, Psalms and Proverbs. Tap “Read” to open the text.",how2:"See every day on the Calendar. Missed days can be caught up any time.",how3:"Once the reading is done, that day's devotion and “Did you know” unlock.",how4:"Your tree grows with every completed day and shows in the group garden with friends.",how5:"Write blessings and prayer requests on the Pray page, and pray for Indonesia.",how6:"Memorise 2 verses each week and take the weekly quiz.",how7:"Turn on the daily reminder in Settings so you don't forget.",
+ outD:"You're signed out",delH:"Delete account & data",delP:"This permanently deletes all your data from the server and from this device: reading checks, blessings, prayers, notes, tree and garden, My 2027, quiz scores, settings, and your account.",delP2:"This cannot be undone. To keep a copy, download a backup first.",delBk:"Download backup first",cancel:"Cancel",next:"Continue",delTy:"Type DELETE to confirm",delGo:"Delete permanently",delRun:"Deleting…",delNet:"You need internet to delete your account.",delFail:"Couldn't delete. Please try again.",delDone:"Your account and data have been deleted.",delAuth:"Signing in again with Google is needed to delete the account."}};
+const X=()=>SX[I()?"id":"en"];
+/* what my group sees */
+const SHD={t:1,s:1,b:1};let SHR={...SHD,...lsGet("alkitabShare",{})};
+window.shareOK=k=>SHR[k]!==0;
+window.shrSync=h=>{const n={t:h.t?0:1,s:h.s?0:1,b:h.b?0:1};if(n.t!==SHR.t||n.s!==SHR.s||n.b!==SHR.b){SHR=n;lsSet("alkitabShare",SHR);if(D.body.dataset.view==="set")drawSet()}};
+async function setShare(n){const was={...SHR};SHR={...SHR,...n};lsSet("alkitabShare",SHR);if(!me||!db)return;const hide={t:SHR.t?0:1,s:SHR.s?0:1,b:SHR.b?0:1},body={hide};
+ if(!SHR.t&&was.t)body.kebun=firebase.firestore.FieldValue.delete();
+ try{await db.doc("berkat/"+me).set(body,{merge:true})}catch(e){}
+ if(SHR.t&&!was.t){KBpub="";kbPublish()}
+ if(!SHR.s&&was.s){try{await db.doc("seen/"+me).delete()}catch(e){}delete SEEN[me];drawReaders()}
+ if(SHR.s&&!was.s)saveSeen();
+ try{render()}catch(e){}}
+/* video links + translation */
+let VOFF=!!lsGet("alkitabVidOff",0);D.body.classList.toggle("novid",VOFF);
+const trNow=()=>TRP||(L==="id"?"tb":"niv");
+/* install prompt (kept here too; the reminder page keeps its own copy) */
+let DIP2=null;addEventListener("beforeinstallprompt",e=>{DIP2=e});addEventListener("appinstalled",()=>{DIP2=null;if(D.body.dataset.view==="set")drawSet()});
+const stand=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let OFFR=null;async function offCheck(){let ok=false;try{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&window.caches){const ks=await caches.keys(),c=ks.find(k=>/^alkitab2027-/.test(k));if(c){const m=await(await caches.open(c)).match("./index.html")||await(await caches.open(c)).match("./");ok=!!m}}}catch(e){}
+ if(ok!==OFFR){OFFR=ok;const el=$("stOffV");if(el){el.className=ok?"stOk":"stNo";el.textContent=ok?X().ready:X().notR}const s=$("stOffS");if(s)s.textContent=ok?X().offS:X().offN}}
+let VTAP=0,VT0=0,TECH=false;
+const sw=(id,on,lbl)=>`<button class="sw" role="switch" id="${id}" aria-checked="${!!on}" aria-label="${esc(lbl)}"></button>`;
+const row=(o)=>{const inner=`<span class="t"><b>${esc(o.t)}</b>${o.s?`<small${o.sid?` id="${o.sid}"`:""}>${esc(o.s)}</small>`:""}</span>${o.r||`<span class="stA" aria-hidden="true">›</span>`}`;
+ if(o.href)return`<a class="stR${o.cl?" "+o.cl:""}" href="${o.href}" target="_blank" rel="noopener"${o.id?` id="${o.id}"`:""}>${inner}</a>`;
+ if(o.div)return`<div class="stR${o.cl?" "+o.cl:""}"${o.id?` id="${o.id}"`:""}${o.dis?' aria-disabled="true"':""}>${inner}</div>`;
+ return`<button class="stR${o.cl?" "+o.cl:""}"${o.id?` id="${o.id}"`:""}${o.dis?' aria-disabled="true"':""}>${inner}</button>`};
+const sec=(id,t,body)=>`<section aria-labelledby="${id}"><h2 class="stK" id="${id}">${esc(t)}</h2><div class="stC">${body}</div></section>`;
+function lastCopy(){const h=lsGet("alkitabMyBk",[]),a=Math.max(h[0]?+h[0].at||0:0,+lsGet("alkitabBkDl",0)||0);return a?fmtD(a):X().bkNone}
+function techLine(){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";return innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(stand()?"app":"web")}
+function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.className="pgw";el.id="dSet";$("dMn").appendChild(el)}
+ if(D.body.dataset.view!=="set"){if(el.innerHTML)el.innerHTML="";return}
+ if(!me){el.innerHTML="";return}
+ const x=X(),u=auth&&auth.currentUser,nm=who(me)||"",em=(u&&u.email)||"",R=window.remGet?remGet():{on:false,t:"06:00",only:true};
+ const mp=$("mus")&&$("mus").getAttribute("aria-pressed")==="true",grpN=Object.keys(notes||{}).length||1,allOff=!SHR.t&&!SHR.s&&!SHR.b;
+ const ver=String(window.APPV||"").replace(/^v/,"");
+ el.setAttribute("aria-label",x.set);
+ const left=
+  sec("stK1",x.grp,row({id:"stGrp",t:x.grpN,s:allOff?x.grpOff:x.grpS(grpN)})+row({id:"stInv",t:x.inv,s:x.invS})+row({id:"stChg",t:x.chg}))+
+  sec("stK2",x.remCal,`<div class="stR"><button class="tb" id="stRemT"><b>${esc(x.rem)}</b><small>${esc(R.on?x.remS(R.t,R.only):x.remOff)}</small></button>${sw("stRem",R.on,x.rem)}</div>`+row({id:"stCal",t:x.cal,s:x.calS})+row({id:"stInst",t:x.inst,s:x.instS,r:stand()?`<span class="stOk">${esc(x.instOk)}</span>`:""}))+
+  sec("stK3",x.look,`<div class="stBl"><span class="stL" id="stThL">${esc(x.theme)}</span><div class="seg seg4" role="group" aria-labelledby="stThL">${["light","dark","auto","time"].map(m=>`<button data-sth="${m}" aria-pressed="${THM.m===m}">${esc(x.th[m])}</button>`).join("")}</div>
+   <p class="stHint">${THM.m==="time"?`<label for="stTa">${esc(x.autoH)}</label><input type="time" id="stTa" value="${esc(THM.a)}"><label for="stTb">${esc(x.to)}</label><input type="time" id="stTb" value="${esc(THM.b)}">`:`${esc(x.autoH)} ${esc(THM.a)} ${esc(x.to)} ${esc(THM.b)}`}</p></div>
+   <div class="stBl"><span class="stL" id="stLgL">${esc(x.lang)}</span><div class="seg seg2" role="group" aria-labelledby="stLgL"><button data-lang="id" aria-pressed="${L==="id"}">Bahasa Indonesia</button><button data-lang="en" aria-pressed="${L==="en"}">English</button></div></div>`)+
+  sec("stK4",x.read,`<div class="stR"><span class="t"><b id="stTrL">${esc(x.tr)}</b><small>${esc(x.trS)}</small></span><div class="seg seg2 segS" role="group" aria-labelledby="stTrL"><button data-str="tb" aria-pressed="${trNow()==="tb"}">TB</button><button data-str="niv" aria-pressed="${trNow()==="niv"}">NIV</button></div></div>`+
+   row({div:1,t:x.vid,s:x.vidS,r:sw("stVid",!VOFF,x.vid)})+row({div:1,t:x.mus,s:x.musS,r:sw("stMus",mp,x.mus)}));
+ const right=
+  sec("stK5",x.priv,row({id:"stPin",dis:1,t:x.pin,s:x.pinS,r:`<span class="stSoon">${esc(x.soon)}</span>`})+row({id:"stSee",t:x.see,s:x.seeS}))+
+  sec("stK6",x.bk,row({div:1,t:x.bkT,s:x.bkS(lastCopy()),r:`<button class="stBtn" id="stDl">⬇ ${esc(x.dl)}</button>`})+row({id:"stRs",t:x.rs,s:x.rsS})+row({div:1,t:x.off,s:OFFR?x.offS:x.offN,sid:"stOffS",r:`<span id="stOffV" class="${OFFR?"stOk":"stNo"}">${esc(OFFR?x.ready:OFFR===false?x.notR:"…")}</span>`}))+
+  sec("stK7",x.help,row({id:"stHow",t:x.how})+row({href:"https://t.me/+hLKDgMfQBU43NmNl",t:x.contact,s:x.contactS})+row({id:"stVer",t:x.ver,r:`<span class="stVal">${esc(ver)}</span>`}))+(TECH?`<p class="stTech" id="stTech">${esc(window.APPV+" · "+techLine())}</p>`:"")+
+  sec("stK8",x.acc,row({id:"stOut",t:x.out})+row({id:"stDel",t:x.del,s:x.delS,cl:"stRed"}));
+ el.innerHTML=`<h2 class="stH">${esc(x.set)}</h2><section class="stP" aria-label="${I()?"Profil":"Profile"}"><span class="stAv" aria-hidden="true">${esc((nm||"?").trim().charAt(0).toUpperCase())}</span><span class="t"><b>${esc(nm)}</b>${em?`<small>${esc(em)}</small>`:""}</span><button class="stEd" id="stEdit">${esc(x.edit)}</button></section><div class="stCols"><div class="stCol">${left}</div><div class="stCol">${right}</div></div>`;
+ if(TECH&&window.caches)caches.keys().then(k=>{const c=k.find(n=>/^alkitab2027-/.test(n)),t=$("stTech");if(c&&t&&!/ sw /.test(t.textContent))t.textContent+=" · sw "+c.replace("alkitab2027-","")}).catch(()=>{});
+ offCheck();
+ /* wiring */
+ $("stEdit").onclick=()=>openProfile(me);
+ $("stGrp").onclick=()=>openKebun();
+ $("stInv").onclick=invite;$("stChg").onclick=openChg;
+ $("stRemT").onclick=()=>window.openRem&&openRem();
+ $("stRem").onclick=async()=>{if(!window.remSetOn)return;const on=!remGet().on;if(on){window.openRem&&openRem();setTimeout(()=>{const b=$("rmOn");if(b&&!remGet().on)b.click()},60)}else{await remSetOn(false);drawSet();const b=$("stRem");if(b)b.focus()}};
+ $("stCal").onclick=openCal;$("stInst").onclick=install;
+ el.querySelectorAll("[data-sth]").forEach(b=>b.onclick=()=>{THM.m=b.dataset.sth;lsSet("alkitabTheme",THM);applyTheme();if(window.drawDash)drawDash();drawSet();const n=el.querySelector(`[data-sth="${THM.m}"]`);if(n)n.focus()});
+ const tc=()=>{THM.a=($("stTa")&&$("stTa").value)||"19:00";THM.b=($("stTb")&&$("stTb").value)||"05:00";lsSet("alkitabTheme",THM);applyTheme()};if($("stTa")){$("stTa").onchange=tc;$("stTb").onchange=tc}
+ el.querySelectorAll("[data-str]").forEach(b=>b.onclick=()=>{TRP=b.dataset.str;try{localStorage.setItem("alkitabTr",TRP)}catch(e){}render();if(window.drawDash)drawDash();drawSet();const n=el.querySelector(`[data-str="${TRP}"]`);if(n)n.focus()});
+ $("stVid").onclick=()=>{VOFF=!VOFF;lsSet("alkitabVidOff",VOFF?1:0);D.body.classList.toggle("novid",VOFF);drawSet();$("stVid").focus()};
+ $("stMus").onclick=()=>{$("mus").click();setTimeout(()=>{drawSet();if(window.drawDash)drawDash();const b=$("stMus");if(b)b.focus()},30)};
+ $("stPin").onclick=()=>toastMsg(x.pinT);
+ $("stSee").onclick=openSee;
+ $("stDl").onclick=()=>{dlFile("backup-saya-alkitab-2027-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(myBackup()),"application/json");lsSet("alkitabBkDl",Date.now());drawSet()};
+ $("stRs").onclick=openRs;$("stHow").onclick=openHow;
+ $("stVer").onclick=()=>{const n=Date.now();VTAP=n-VT0<1500?VTAP+1:1;VT0=n;if(VTAP>=5){VTAP=0;TECH=!TECH;drawSet();const v=$("stVer");if(v)v.focus()}};
+ $("stOut").onclick=async()=>{try{await auth.signOut()}catch(e){}window.setView("home");scrollTo(0,0);toastMsg(x.outD)};
+ $("stDel").onclick=openDel}
+function invite(){const x=X(),url="https://"+APPURL+"/",t=x.invT;if(navigator.share){navigator.share({title:T.title,text:t,url}).catch(()=>{});return}
+ try{navigator.clipboard.writeText(t+" "+url).then(()=>toastMsg(x.copied),()=>toastMsg(url))}catch(e){toastMsg(url)}}
+function openChg(){const x=X(),off=!SHR.t&&!SHR.s&&!SHR.b;sheet(`<div class="stSh"><h3>${esc(x.chgH)}</h3><p class="shs">${esc(x.chgP)}</p><div class="shb"><button class="btn${off?" pri":""}" id="stLv">${esc(off?x.rejoin:x.leave)}</button><button class="btn" id="stLvC">${esc(x.cancel)}</button></div></div>`);
+ $("stLvC").onclick=closeSheet;
+ $("stLv").onclick=async()=>{const b=$("stLv");if(!off&&!b.dataset.ok){b.dataset.ok=1;b.textContent=x.leaveY;return}b.disabled=true;await setShare(off?{t:1,s:1,b:1}:{t:0,s:0,b:0});closeSheet();toastMsg(off?x.joined:x.left);drawSet()}}
+function openSee(){const x=X(),r=(id,k,t,s)=>`<div class="stR"><div class="t"><b id="${id}L">${esc(t)}</b><small>${esc(s)}</small></div><button class="sw" role="switch" id="${id}" data-shk="${k}" aria-checked="${SHR[k]!==0}" aria-labelledby="${id}L"></button></div>`;
+ sheet(`<div class="stSh"><h3>${esc(x.seeH)}</h3><p class="shs">${esc(x.seeP)}</p>${r("stShT","t",x.seeT,x.seeTS)}${r("stShS","s",x.seeSt,x.seeStS)}${r("stShB","b",x.seeB,x.seeBS)}<p class="shs" style="margin-top:10px">${esc(x.seeNote)}</p></div>`);
+ $("ov").querySelectorAll("[data-shk]").forEach(b=>b.onclick=async()=>{const k=b.dataset.shk,v=SHR[k]===0?1:0;b.setAttribute("aria-checked",!!v);await setShare({[k]:v});drawSet()})}
+function openCal(){const x=X(),ct=lsGet("alkitabIcsT","06:00"),gcal="https://calendar.google.com/calendar/r?cid="+encodeURIComponent("webcal://"+APPURL+"/jadwal-2027-"+L+".ics");
+ sheet(`<div class="stSh"><h3>📅 ${esc(x.cal)}</h3><p class="shs">${esc(x.calP)}</p><div class="shb"><a class="btn pri" href="${gcal}" target="_blank" rel="noopener">${esc(x.gcal)}</a><a class="btn" href="webcal://${APPURL}/jadwal-2027-${L}.ics">${esc(x.ical)}</a></div>
+ <div class="row2" style="margin-top:10px"><label class="shs" for="icT">${esc(x.icsL)}</label><input type="time" id="icT" value="${esc(ct)}"><button class="btn" id="icD">⬇ .ics</button></div></div>`);
+ $("icD").onclick=()=>{const t=$("icT").value||"06:00";lsSet("alkitabIcsT",t);dlFile("jadwal-baca-alkitab-2027.ics",icsText(L,t),"text/calendar")}}
+async function install(){const x=X();if(stand())return;if(DIP2){const e=DIP2;DIP2=null;try{e.prompt();await e.userChoice}catch(_){}drawSet();return}
+ sheet(`<div class="stSh"><h3>📲 ${esc(x.instH)}</h3><p>${esc(ios()?x.instIos:innerWidth<768?x.instAnd:x.instDesk)}</p>${ios()?"":`<p class="shs">${esc(innerWidth<768?x.instDesk:x.instAnd)}</p>`}</div>`)}
+function openRs(){const x=X(),h=lsGet("alkitabMyBk",[]);
+ sheet(`<div class="stSh"><h3>⬆ ${esc(x.rsH)}</h3><p class="shs">${esc(x.rsP)}</p><p class="stL" style="margin:12px 0 4px;font-weight:700">${esc(x.rsAuto)}</p>${h.length?h.map((b,i)=>`<div class="bkr"><span>${fmtD(b.at)} · ${Object.keys(b.checks||{}).length} ${esc(x.days)}</span><button class="tx2" data-bkr="${i}">${esc(x.restore)}</button></div>`).join(""):`<p class="shs">${esc(x.rsNone)}</p>`}
+ <div class="shb" style="margin-top:10px"><label class="btn pri">⬆ ${esc(x.pick)}<input type="file" id="bkF" accept="application/json,.json" hidden></label></div></div>`);
+ $("bkF").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{let ok=false;try{ok=restoreBk(JSON.parse(t))}catch(_){}toastMsg(ok?x.restored:x.bad);if(ok)closeSheet()})};
+ $("ov").querySelectorAll("[data-bkr]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent=x.sure;return}restoreBk(h[+b.dataset.bkr]);closeSheet();toastMsg(x.restored)})}
+function openHow(){const x=X();sheet(`<div class="stSh"><h3>💡 ${esc(x.howH)}</h3><ol>${[1,2,3,4,5,6,7].map(i=>`<li>${esc(x["how"+i])}</li>`).join("")}</ol></div>`)}
+/* delete account & data: 2 steps, typed DELETE */
+function openDel(){const x=X();
+ sheet(`<div class="stSh"><h3 style="color:light-dark(#b3261e,#ffb4ab)">${esc(x.delH)}</h3><p>${esc(x.delP)}</p><p class="shs">${esc(x.delP2)}</p><div class="shb"><button class="btn" id="stDbk">⬇ ${esc(x.delBk)}</button></div><div class="shb" style="margin-top:12px"><button class="btn" id="stDc">${esc(x.cancel)}</button><button class="btn stDel" id="stDn">${esc(x.next)}</button></div></div>`);
+ $("stDbk").onclick=()=>{dlFile("backup-saya-alkitab-2027-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(myBackup()),"application/json");lsSet("alkitabBkDl",Date.now())};
+ $("stDc").onclick=closeSheet;$("stDn").onclick=delStep2}
+function delStep2(){const x=X();
+ sheet(`<div class="stSh"><h3 style="color:light-dark(#b3261e,#ffb4ab)">${esc(x.delH)}</h3><label for="stTy" class="shs">${esc(x.delTy)}</label><input class="stTy" id="stTy" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="stDm"><p class="sterr" id="stDm" role="status"></p><div class="shb"><button class="btn" id="stDc2">${esc(x.cancel)}</button><button class="btn stDel" id="stDg" disabled>${esc(x.delGo)}</button></div></div>`);
+ const i=$("stTy"),g=$("stDg");i.focus();i.oninput=()=>{g.disabled=i.value.trim()!=="DELETE"};
+ $("stDc2").onclick=closeSheet;
+ g.onclick=async()=>{if(i.value.trim()!=="DELETE")return;const m=$("stDm");if(!navigator.onLine){m.textContent=x.delNet;return}g.disabled=true;i.disabled=true;$("stDc2").disabled=true;g.textContent=x.delRun;
+  try{await delAll()}catch(e){console.error(e);m.textContent=e&&e.code==="auth/popup-closed-by-user"||e&&e.code==="auth/cancelled-popup-request"?x.delAuth:x.delFail;g.textContent=x.delGo;g.disabled=false;i.disabled=false;$("stDc2").disabled=false;if(e&&e.stopped)setTimeout(()=>location.reload(),2500)}}}
+async function delAll(){const u=auth&&auth.currentUser;if(!u||!db)throw new Error("no user");
+ /* Firebase needs a recent sign-in to delete an account: ask now, while the tap still counts as a user action */
+ const last=Date.parse(u.metadata&&u.metadata.lastSignInTime||"")||0;if(Date.now()-last>4*60*1000)await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+ const uid=u.uid;
+ /* stop everything that writes, so nothing is re-created while deleting */
+ try{if(unsub)unsub()}catch(e){}unsub=null;try{if(unsubR)unsubR();if(unsubS)unsubS()}catch(e){}unsubR=unsubS=null;
+ clearTimeout(timer);clearTimeout(KBt);clearTimeout(seenT);ref2=null;me=null;canW=false;
+ try{const own=async c=>{try{const s=await db.collection(c).where("u","==",uid).get();await Promise.all(s.docs.map(d=>d.ref.delete().catch(()=>{})))}catch(e){}};
+  await own("resp");await own("report");await own("tanya");
+  await Promise.all(["seen/","berkat/","progress/"].map(p=>db.doc(p+uid).delete()))}
+ catch(e){e.stopped=true;throw e}
+ try{await u.delete()}catch(e){try{await auth.signOut()}catch(_){}}
+ try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&k!=="alkitabLang").forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{if(window.caches)await caches.delete("alkitab-rem")}catch(e){}
+ try{await db.terminate();await db.clearPersistence()}catch(e){}
+ try{sessionStorage.setItem("alkitabDel","1")}catch(e){}
+ location.replace(location.pathname)}
+try{if(sessionStorage.getItem("alkitabDel")){sessionStorage.removeItem("alkitabDel");setTimeout(()=>toastMsg(X().delDone),800)}}catch(e){}
+/* page plumbing */
+window.goSettings=()=>{if(!me){askLogin();return}closeSheet();if(D.body.dataset.view==="set")drawSet();else window.setView("set");scrollTo({top:0})};
+const _dpS=window.drawPages;window.drawPages=function(){if(_dpS)_dpS();try{drawSet();if(D.body.dataset.view==="set"){const h=$("dHt");if(h&&h.textContent!==X().set)h.textContent=X().set}}catch(e){console.error(e)}};
+D.addEventListener("click",e=>{if(e.target.closest("[data-lang]")&&D.body.dataset.view==="set")setTimeout(drawSet,0)});
+addEventListener("online",offCheck);
+if(auth)auth.onAuthStateChanged(u=>{if(!u&&D.body.dataset.view==="set")window.setView("home");else if(D.body.dataset.view==="set")drawSet()});
+drawSet();}
 }
 </script>
 
