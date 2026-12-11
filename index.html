@@ -1029,7 +1029,8 @@ html.aw .ntb{visibility:hidden}
 .gdSh .gdShG .dch{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}.gdSh .gdShG .dch .r{margin-left:auto}.gdSh .gdShG h3{font-size:20px;margin:0}
 .gdSh .gdLater{display:flex;width:100%;justify-content:center;margin-top:14px;min-height:48px}
 @media (max-width:767px){.gdSh .gdShD{margin-right:40px;padding:14px}.gdSh .gdShD .gdT{font-size:18px}}
-@media (max-width:767px){.dsh .dbn{bottom:var(--vvb,0px);transform:translateZ(0);-webkit-transform:translateZ(0)}}
+/* v132: no forced layer on the bottom menu (Chrome Android could leave its tap area behind at the top of the page) */
+@media (max-width:767px){.dsh .dbn{bottom:var(--vvb,0px)}}
 @media (min-width:768px) and (max-width:1100px){.dsh[data-view=home].gdA .gdrow{grid-template-columns:minmax(0,1fr);grid-template-areas:"done" "grow" "td"}}
 @media (max-width:767px){
  .dsh[data-view=home].gdA .gdrow{display:contents}
@@ -3847,8 +3848,8 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
   if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
   o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
  /* v103: measure the bottom menu itself (the probe could read a wrong height on some phones and lift the menu to the middle) */
- const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0}
-  const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}fitOv()};
+ const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0;/* v132: only the installed app needs the lift; in a Chrome tab the browser places the menu itself */if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))b=0}
+  const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv);if(nav)void nav.getBoundingClientRect()}fitOv()};
  const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  /* v116: move the menu only once scrolling has stopped and no finger is on the screen. Moving it during a scroll made it jump away
     on some phones, so taps landed on the page instead of the menu. */
@@ -4181,7 +4182,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v131";
+window.APPV="v132";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
