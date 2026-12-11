@@ -776,6 +776,103 @@ body.dsh.dsig .dsib{display:none!important}
 }
 @media (min-width:768px){.pgw .pgh h2{display:none}}
 @media (max-width:767px){.pgw .pc{padding:16px;border-radius:18px}.pgw .pgh h2{font-size:22px}}
+/* v138 Doa page: 4 tabs */
+#dPray{--pcard:var(--card-c,var(--card));--ptint:var(--tint,var(--band));--pacc:var(--accent,var(--wine));--pdark:var(--accent-dark,var(--wine));--pon:var(--on-accent,#fff);--pok:light-dark(#2E7D4F,#8fd3a8);--pokb:light-dark(#E7F3EB,#1f3a2a)}
+#dPray .pgg{display:none}
+#dPray .ptop{margin:0 0 12px}#dPray .ptop p{font-size:13.5px}
+#dPray .ptnh{display:none}
+#dPray .ptt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:var(--pcard);border:1px solid var(--line)}
+#dPray .ptt button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 13.5px Figtree,sans-serif;cursor:pointer;padding:0 4px;min-width:0}
+#dPray .ptt button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dPray .ptt button[aria-selected=true]{background:var(--pdark);color:var(--pon);font-weight:700}
+#dPray .ptb{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--pacc);color:var(--pon);font-size:11px;font-weight:700;flex:none}
+#dPray .ptt button[aria-selected=true] .ptb{background:var(--pon);color:var(--pdark)}
+#dPray .ptm,#dPray .ptp,#dPray .pta,#dPray .pta>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+#dPray .ptp[hidden],#dPray .pta>div[hidden]{display:none}
+#dPray .ptm{margin-top:12px}
+#dPray .pc{background:var(--pcard);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0;scroll-margin-top:72px;box-sizing:border-box;width:100%;text-align:left;color:var(--ink);font:inherit}
+#dPray .plog{margin:0}
+#dPray .pk{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--pacc)}
+#dPray .pnat{background:linear-gradient(160deg,var(--ptint),var(--pcard) 70%)}
+#dPray .pnt{font:700 19px Literata,Georgia,serif;margin:6px 0 4px;color:var(--pdark)}
+#dPray .pnx{margin:0;font-size:14px;line-height:1.5}
+#dPray .pvr{margin:6px 0 12px;font-size:12.5px;font-style:italic;color:var(--mute)}
+#dPray .pft{margin:0;font-size:12px;color:var(--mute);text-align:center}
+#dPray .pnat .pft{margin-top:8px}
+#dPray .prw{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:56px}
+#dPray .prw div{flex:1;min-width:0}#dPray .prw b{display:block;font-size:14.5px;color:var(--pdark)}#dPray .prw small{display:block;font-size:12px;color:var(--mute)}
+#dPray .pic{width:36px;height:36px;border-radius:10px;background:var(--ptint);display:grid;place-items:center;flex:none;font-size:17px}
+#dPray .ch{margin-left:auto;color:var(--mute);font-size:20px;flex:none}
+#dPray #pThemes h3{margin:0 0 10px;font:700 15.5px Figtree,sans-serif;color:var(--pdark)}
+#dPray .pthw h4,#dPray .pta h4{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--mute)}
+#dPray .pthc{display:flex;gap:4px}
+#dPray .pthc button{flex:1 1 0;min-width:0;height:36px;border-radius:10px;border:0;background:var(--ptint);color:var(--pdark);font:500 12px Figtree,sans-serif;cursor:pointer;padding:0}
+#dPray .pthc button.td{font-weight:700;box-shadow:inset 0 0 0 2px var(--pacc)}
+#dPray .pthc button.on{background:var(--pacc);color:var(--pon);font-weight:700}
+#dPray .pths{margin:8px 2px 0;font-size:13px;line-height:1.4}
+#dPray .pnh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#dPray .pnh h3{flex:1 1 auto;margin:0;font:700 15.5px Figtree,sans-serif;color:var(--pdark)}#dPray .pnh small{font-size:12px;color:var(--mute)}
+#dPray .pif{border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;align-self:center}
+#dPray .psrc{margin:6px 0 0;font-size:12px;color:var(--mute)}
+#dPray .pls{display:flex;flex-direction:column}
+.pev2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:10px 0;cursor:pointer;min-height:44px}
+.pls .pev2:first-child{border-top:0}.pev2 b{font-size:14px}.pev2 small{grid-column:1;font-size:12px;color:var(--mute)}.pev2 .ch{grid-row:1/span 2;grid-column:2;color:var(--mute);font-size:20px}
+.pnsh .pls{display:flex;flex-direction:column;margin:8px 0}
+#dPray .ptx{align-self:flex-start;border:0;background:none;color:var(--pacc);font:600 13.5px Figtree,sans-serif;cursor:pointer;padding:8px 2px;min-height:40px}
+#dPray .pfc{display:flex;gap:6px;flex-wrap:wrap}
+#dPray .pfc button{border:1px solid var(--line);background:var(--pcard);color:var(--pdark);border-radius:999px;padding:0 14px;min-height:36px;font:500 13px Figtree,sans-serif;cursor:pointer}
+#dPray .pfc button[aria-pressed=true]{background:var(--pdark);border-color:var(--pdark);color:var(--pon);font-weight:700}
+#dPray .pfc span{opacity:.8;margin-left:2px}
+#dPray .plst{padding-top:2px;padding-bottom:2px}
+#dPray .pdr{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;padding:12px 0;cursor:pointer;min-height:48px}
+#dPray .pdr:first-child,#dPray .pfq:first-child,#dPray .pbi:first-child{border-top:0}
+#dPray .pdr>span:nth-child(2){flex:1;min-width:0}#dPray .pdr b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dPray .pdr small{display:block;font-size:12px;color:var(--mute)}#dPray .pdr small.ok{color:var(--pok)}
+#dPray .dot{width:10px;height:10px;border-radius:999px;background:var(--pacc);flex:none}#dPray .dot.ok{background:var(--pok)}
+#dPray .pemp{margin:0;font-size:13px;color:var(--mute);text-align:center;padding:8px}
+#dPray .pemc{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}#dPray .pemc p{margin:0;font-size:14px;color:var(--mute)}
+#dPray .pfrw{display:flex;flex-direction:column;gap:12px;scroll-margin-top:72px}
+#dPray .pmn{display:flex;flex-direction:column;gap:12px;scroll-margin-top:72px}
+#dPray .pfab{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;pointer-events:none;z-index:5;margin-top:-4px}
+#dPray .pfb{pointer-events:auto;width:56px;height:56px;border-radius:999px;border:0;background:var(--pdark);color:var(--pon);font:400 30px/1 Figtree,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+#dPray .pfq{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+#dPray .pfq .av{width:34px;height:34px;border-radius:999px;background:var(--ptint);color:var(--pacc);font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+#dPray .pfx{flex:1;min-width:0}#dPray .pfx span{display:block;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+#dPray .pnm{border:0;background:none;padding:0;font:700 13.5px Figtree,sans-serif;color:var(--ink);cursor:pointer;text-align:left;min-height:24px}#dPray .pnm:hover{text-decoration:underline}
+#dPray .pdk{flex:none;border:0;border-radius:999px;padding:0 12px;min-height:36px;background:var(--ptint);color:var(--pdark);font:700 12.5px Figtree,sans-serif;cursor:pointer;align-self:center}
+#dPray .pdk.ok{background:var(--pokb);color:var(--pok)}
+#dPray .pst.ok{flex:none;font-size:12px;font-weight:700;color:var(--pok);align-self:center}
+#dPray .padd{display:flex;align-items:center;gap:10px;border-style:dashed;cursor:pointer;font-weight:600;font-size:14px;color:var(--pdark);min-height:52px}
+#dPray .pen2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dPray .pmb{padding:10px 12px;cursor:pointer;min-height:56px}#dPray .pmb b{display:block;font-size:13.5px;color:var(--pdark)}#dPray .pmb small{display:block;font-size:12px;color:var(--mute)}
+#dPray .pbc{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,var(--ptint),var(--pcard) 70%)}#dPray .pbc div{flex:1;min-width:0}
+#dPray .pbn{display:block;font:700 30px/1.1 Literata,Georgia,serif;color:var(--pdark)}#dPray .pbc small{font-size:12.5px;color:var(--mute)}
+#dPray .pbq{text-align:left;margin:0 2px}
+#dPray .pbi{padding:11px 0;border-top:1px solid var(--line)}#dPray .pbi b{font-size:11.5px;color:var(--pacc)}#dPray .pbi p{margin:2px 0 0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+#dPray .psm{display:grid;grid-template-columns:1fr 1fr;gap:8px}#dPray .psm div{padding:10px;border-radius:12px;background:var(--ptint)}#dPray .psm b{display:block;font-size:20px;color:var(--pacc)}#dPray .psm small{font-size:11.5px;color:var(--mute)}
+#dPray .pta .plst{padding:0}
+#dPray #vPrayC{margin:0}
+.pdsh #pdS{width:100%}.pdsh .pdb{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:767px){
+ #dPray .ptn{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:0 -14px;padding:6px 14px;background:linear-gradient(var(--bg-top,var(--bg)) 70%,transparent)}
+ #dPray .ptm{margin-top:6px;padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media (min-width:768px){
+ #dPray{max-width:none}
+ #dPray .ptop h2{display:none}
+ #dPray .ptl{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ #dPray .ptn{position:sticky;top:0;z-index:6;padding:6px 0;background:var(--bg-top,var(--bg))}
+ #dPray .ptm{margin-top:0}
+ #dPray .pfab{bottom:16px}
+}
+@media (min-width:1024px){
+ #dPray .ptop{display:none}
+ #dPray .ptl{grid-template-columns:minmax(160px,200px) minmax(0,1fr) minmax(260px,320px);align-items:start}
+ #dPray .ptn{position:sticky;top:16px;background:none;padding:0}
+ #dPray .ptnh{display:block;margin:0 0 14px}#dPray .ptnh h2{display:block;font:700 24px Literata,Georgia,serif;margin:0 0 2px;color:var(--pdark)}#dPray .ptnh p{margin:0;font-size:13px;color:var(--mute)}
+ #dPray .ptt{display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:none;border-radius:0}
+ #dPray .ptt button{justify-content:space-between;min-height:46px;padding:0 14px;border-radius:14px;font-size:14.5px}
+ #dPray .ptt button[aria-selected=false]:hover{background:var(--ptint)}
+ #dPray .pta{position:sticky;top:16px}
+}
 .dlg{display:none}
 @media (max-width:767px){.dsh .dtb .dlg{display:flex;flex:none;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
  .dsh .dtb .dlg button{min-width:38px;height:38px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--ink);font:700 13px Figtree,sans-serif;cursor:pointer;padding:0 8px}
@@ -2682,7 +2779,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
 acct(null);setLog(null);
 /* v130: data pribadi di HP ini milik satu akun (alkitabOwner). Masuk dengan akun lain = hapus data pribadi lokal akun sebelumnya dulu; keluar = hapus data pribadi lokal (tetap aman di akun). Jadi data satu akun tidak pernah tercampur ke akun lain. */
-const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabColor","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i"]);
+const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabColor","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i","alkitabDoaTab"]);
 let LSOK=false;
 if(auth)auth.onAuthStateChanged(async u=>{
   if(u){let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
@@ -3018,7 +3115,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  const mp=$("mus").getAttribute("aria-pressed")==="true";
  setH($("dTb"),logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`);
  setH(bn,BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join(""));
- $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.berkat:view==="kuis"?x.kuis:x.home;
+ $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.pray:view==="kuis"?x.kuis:x.home;
  dk.innerHTML=isDark()?SUN:MOON;dk.setAttribute("aria-label",isDark()?x.light:x.dark);dk.setAttribute("aria-pressed",isDark());
  $("mus").setAttribute("aria-label",x.music);
  const bgOn=$("bgBtn").getAttribute("aria-pressed")==="true";
@@ -3154,7 +3251,7 @@ const stepI=(n,dead)=>dead?-1:n>=240?5:n>=100?4:n>=30?3:n>=7?2:n>=1?1:0;
 const stepper=(n,dead)=>{const k=stepI(n,dead);return`<div class="pstep" aria-hidden="true">${P().steps.map((s,i)=>`<div class="${i===k?"on":""}"><i></i>${esc(s)}</div>`).join("")}</div>`};
 const avc=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))|0;return"a"+(Math.abs(h)%4)};
 const ini=s=>(String(s||"?").trim()[0]||"?").toUpperCase();
-const rohBlock=(n,dead,k)=>{const x=P();const nx=!dead&&k<9?(k+1)*40-n:0;return`<section class="pfr"><div class="ph2"><h4>${esc(x.roh)}</h4><span>${esc(x.of9(k))} · <a href="${passUrl("GAL 5:22-23")}" target="_blank" rel="noopener">Gal 5:22–23</a></span></div><p>${esc(dead?x.rohDead:k<9?x.rohIn(ROH[k][I()?0:1],nx):x.rohAll)}</p><div class="prg">${ROH.map((r,i)=>`<span class="${i<k?"on":""}">${i<k?r[2]+" ":""}${esc(I()?r[0]:r[1])}</span>`).join("")}</div></section>`};
+const rohBlock=(n,dead,k)=>{const x=P();const nx=!dead&&k<9?(k+1)*40-n:0;return`<section class="pfq"><div class="ph2"><h4>${esc(x.roh)}</h4><span>${esc(x.of9(k))} · <a href="${passUrl("GAL 5:22-23")}" target="_blank" rel="noopener">Gal 5:22–23</a></span></div><p>${esc(dead?x.rohDead:k<9?x.rohIn(ROH[k][I()?0:1],nx):x.rohAll)}</p><div class="prg">${ROH.map((r,i)=>`<span class="${i<k?"on":""}">${i<k?r[2]+" ":""}${esc(I()?r[0]:r[1])}</span>`).join("")}</div></section>`};
 const albumBlock=(fr,mk,title,play)=>{const x=P(),M=ALM();return`<section class="psec"><div class="palh"><h4>${esc(title)}</h4><span>${esc(x.albumS)}</span></div><div class="palb">${fr.map((f,i)=>`<div>${f?mk(f,i):`<span class="ph"></span>`}${M[i]}</div>`).join("")}</div>${play&&fr.some(Boolean)?`<div class="pact"><button class="pbtn" id="alPlay">▶ ${esc(x.play)}</button></div>`:""}</section>`};
 /* ===== My tree ===== */
 openTree=function(){if(!me){askLogin();return}const t=TRS,x=trLines(t),p=P(),id=I(),o=myOpts(t),k=o.roh||0;
@@ -3322,35 +3419,106 @@ function newsWeek(){if(!DBW)return null;const t=ymd();return dbwNow()||DBW.filte
 const ago=s=>(Date.now()-new Date(s+"T00:00:00").getTime())/864e5;
 function natToggle(){if(!me){askLogin();return}const[m,d]=today(),k=key(m,d),b=bgFor(m,d);if(BGMY[k])delete BGMY[k];else BGMY[k]=1;const ks=Object.keys(BGMY).sort().slice(-14),o={};ks.forEach(z=>o[z]=1);BGMY=o;lsSet("alkitabBangsa",BGMY);BGA[me]=BGMY;if(db)db.doc("berkat/"+me).set({bangsa:BGMY},{merge:true}).catch(()=>{});drawKomsel();drawPages();
  if(BGMY[k]){if(window.b2Mark)b2Mark("nat");openStory({t:"bangsa",b,m,d},I()?"Terima kasih sudah berdoa untuk bangsa Indonesia":"Thank you for praying for Indonesia")}}
-function prayHtml(){const q=Q(),x=PT(),[m,d]=today(),k=key(m,d),b=bgFor(m,d),on=!!(me&&BGMY[k]),n=bgCount(k);
- const fl=me?wallList():[],fo=fl.filter(e=>!e.a);
- let h=`<div class="pgh"><h2>${esc(q.pT)}</h2><p>${esc(q.pS)}</p><div class="pgc"><button data-pgo="pNat">${FL} ${esc(q.cN)}</button><button data-pgo="pMine">🙏 ${esc(q.cM)}</button><button data-pgo="pFr">👥 ${esc(q.cF)}${fo.length?` <span class="pgn" aria-label="${fo.length}">${fo.length}</span>`:""}</button><button data-pgo="pBless">💗 ${esc(q.cB)}</button></div></div>`;
- if(!me)h+=`<div class="plog"><span>${esc(q.logB)}</span><button class="pb pri" data-login>${esc(q.login)}</button></div>`;
- h+=`<div class="pgg">`;
- /* 1. nation today */
- h+=`<section class="pc pnat" id="pNat" aria-labelledby="pNatH"><span class="pk">${FL} ${esc(q.natK)}</span><p class="pm">${esc(dLbl(m,d))}</p><h3 class="pnt" id="pNatH">${esc(I()?b.ttl[0]:b.ttl[1])}</h3><p style="margin:0">${esc(I()?b.x[0]:b.x[1])}</p><p class="pm" style="margin-top:6px">📖 ${refLink(b.ref)}</p>
- <div class="pnr"><button class="pb ${on?"ok":"pri"}" data-pa="nat" aria-pressed="${on}">🙏 ${esc(on?q.prayedOk:q.prayed)}</button><button class="pib2" data-pa="natsh" aria-label="${esc(q.share)}">📤</button></div>${n?`<p class="pm" style="margin-top:8px">🙏 ${esc(q.frN(n))}</p>`:""}</section>`;
- /* 2. weekly prayer news */
- const w=newsWeek();
- if(w){const wl=dbwL(w),old=ago(w.to||w.from)>14,isNew=!!dbwNow()&&lsGet("alkitabDbwSeen","")!==w.id;if(NEWSOPEN===null)NEWSOPEN=isNew;
-  h+=`<section class="pc" id="pNews"><details class="pnw" ${NEWSOPEN?"open":""}><summary><div><h3>🗞️ ${esc(q.nwT)}</h3><p class="pm">${old?`<span class="pold">${esc(q.old)}</span> `:""}${esc(q.nwU(fmtD(new Date(w.from+"T00:00:00")),wl.ev.length))}${isNew?` <span class="pgn">${I()?"baru":"new"}</span>`:""}</p></div></summary>
-  <div class="pnl">${wl.ev.map((e,i)=>`<button class="pev" data-pa="ev" data-i="${i}"><b>${esc(e.e||"")} ${esc(e.t||"")}</b><span>${esc(e.d||"")}</span>${e.r?`<i>📖 ${esc(refLbl(e.r))}</i>`:""}</button>`).join("")}</div>
-  <div class="pnf">${w.src?`<p class="pm">${esc(q.src)}: ${esc(w.src)}</p>`:`<span style="flex:1"></span>`}<button class="pb" data-pa="newssh">📤 ${esc(q.share)}</button></div></details></section>`}
- else h+=`<section class="pc" id="pNews"><h3>🗞️ ${esc(q.nwT)}</h3><p class="pm" style="margin-top:6px">${esc(q.nwNone)}</p></section>`;
- /* 3. my prayer journal */
- const nd=DOA.length,na=DOA.filter(e=>e.a).length,lt=DOA[0];
- h+=`<section class="pc" id="pMine"><div class="pgch"><h3>📓 ${esc(q.mT)}</h3>${nd?`<button class="pln r" data-pa="doa">${esc(q.mAll)}</button>`:""}</div>${nd?`<p class="pm">${esc(q.mC(nd,na))}</p><div class="psn"><p>${esc(lt.x)}</p></div><p class="pm">${esc(lt.p?q.mPub:q.mPriv)}</p>`:`<p class="pm">${esc(q.mNone)}</p>`}<button class="pb pri w" style="margin-top:12px" data-pa="doa">✍️ ${esc(q.mW)}</button></section>`;
- /* 4. friends' prayers */
- h+=`<section class="pc" id="pFr"><div class="pgch"><h3>👥 ${esc(q.fT)}</h3>${fl.length?`<button class="pln r" data-pa="wall">${esc(q.fAll(fl.length))}</button>`:""}</div>`+(fo.length?`<div class="pfl">${fo.slice(0,4).map(e=>{const nm=(nick[e.o]||names[e.o]||T.someone).slice(0,40),kk=e.o+"~"+e.id,p=!!(DIDA[me]||{})[kk];return`<div class="pgfi"><span class="av" aria-hidden="true">${ini(nm)}</span><div><b>${esc(nm)}</b><span>${esc(e.x)}</span></div><button class="pb ${p?"ok":""}" data-fpray="${esc(kk)}" aria-pressed="${p}" aria-label="${esc((p?q.fPrayed:q.fPray)+" · "+nm)}">🙏 ${esc(p?q.fPrayed:q.fPray)}</button></div>`}).join("")}</div>`:`<p class="pm">${esc(q.fNone)}</p>`)+`</section>`;
- /* 5. blessings */
- const kk=key(m,d),mine=me?Object.keys(notes[me]||{}).filter(z=>z.startsWith(kk+"-")).length:0,mon=me&&typeof myMonth==="function"?myMonth(m).length:0;
- h+=`<section class="pc" id="pBless"><div class="pgch"><h3>💗 ${esc(q.bT)}</h3><button class="pln r" data-pa="bmon">📖 ${esc(q.bMon(mon))}</button></div><p style="margin:0">${esc(q.bQ)}</p>${mine?`<p class="pm" style="margin-top:4px">✓ ${esc(q.bMine(mine))}</p>`:""}<button class="pb pri w" style="margin-top:12px" data-pa="bless">✍️ ${esc(q.bW)}</button></section>`;
- /* 6. encouragement + ask a leader */
- let nw=0;if(me){const seen=+lsGet("alkitabSmgSeen",0);for(const u in SMGT)if(u!==me)for(const e of SMGT[u])if(e.at>seen&&(e.to==="*"||e.to===me))nw++}
- h+=`<section class="pen" id="pEnc"><button class="pbx2" data-ks="smg"><span class="ic" aria-hidden="true">🤝</span><div><b>${esc(q.smg)}${nw?` <span class="pgn">${nw}</span>`:""}</b><small>${esc(q.smgS)}</small></div><span class="ch" aria-hidden="true">›</span></button><button class="pbx2" data-ks="tq"><span class="ic" aria-hidden="true">📮</span><div><b>${esc(q.tq)}</b><small>${esc(q.tqS)}</small></div><span class="ch" aria-hidden="true">›</span></button></section>`;
- /* 7. daily themes */
- h+=`<section class="pc" id="pThemes"><h3 style="margin-bottom:10px">${FL} ${esc(q.thT)}</h3><ul class="pth">${[1,2,3,4,5,6,0].map(i=>`<li class="${i===b.wd?"on":""}"${i===b.wd?' aria-current="date"':""}><b>${esc(WD[i].slice(0,3))}</b><span>${esc(I()?BGS[i][1][0]:BGS[i][1][1])}</span></li>`).join("")}</ul></section>`;
+/* v138 Doa page: 4 tabs (Hari ini · Doaku · Teman · Berkat). Same data, sheets and handlers as before; only the layout changed. */
+const PX2={id:{t:"Doa",s:"Berdoa, bersyukur, saling menguatkan",tabs:["Hari ini","Doaku","Teman","Berkat"],tabsL:"Bagian halaman Doa",
+ natK:w=>"Doa untuk bangsa · "+w,pray:"Saya sudah berdoa",prayed:"✓ Sudah berdoa hari ini",frN:n=>n+" teman sudah berdoa hari ini",
+ nwT:"Kabar doa minggu ini",nwRow:(n,d)=>n+" topik · diperbarui "+d,nwNone:"Kabar baru muncul setiap Jumat",old:"Pokok doa lama",nw:"baru",src:"Sumber",srcL:"Lihat sumber",
+ thT:"Tema minggu ini",thTD:"Tema doa minggu ini",
+ fAll:"Semua",fOpen:"Didoakan",fAns:"Dijawab",stOpen:"Didoakan",stAns:"Dijawab",priv:"🔒 Hanya kamu yang bisa melihat jurnal doamu",mNone:"Belum ada doa. Ketuk + untuk menulis doa pertamamu.",mNoneF:"Belum ada doa di sini.",mW:"Tulis doa",
+ dT:"Doaku",dSave:"Simpan",dAns:"🙌 Tandai dijawab",dUn:"Batal dijawab",dDel:"Hapus",dDelOk:"Yakin hapus?",dSince:"Ditulis",
+ frShare:"Bagikan permintaan doa",frNone:"Belum ada permintaan doa teman.",fPray:"Doakan",fPrayed:"🙏 Didoakan",frAns:"Dijawab 🙌",
+ smg:"💌 Kirim semangat",smgS:"ke teman",tq:"❓ Tanya pemimpin",tqS:"tentang bacaan",
+ bN:m=>"berkat di bulan "+m,bW:"Tulis berkat",bQ:"Apa yang Tuhan tunjukkan lewat bacaan hari ini?",bNone:"Belum ada berkat. Tulis satu hal yang Tuhan tunjukkan hari ini.",bGrp:"📖 Berkat komsel bulan ini",
+ sum:"Ringkasan",sStr:"hari berdoa beruntun",sNew:"permintaan teman baru",rec:"Doa teman terbaru",
+ mon:["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"]},
+en:{t:"Pray",s:"Pray, give thanks, encourage each other",tabs:["Today","Mine","Friends","Blessings"],tabsL:"Prayer page sections",
+ natK:w=>"Pray for Indonesia · "+w,pray:"I prayed",prayed:"✓ Prayed today",frN:n=>n+(n>1?" friends":" friend")+" prayed today",
+ nwT:"This week's prayer news",nwRow:(n,d)=>n+" topic"+(n===1?"":"s")+" · updated "+d,nwNone:"New topics arrive every Friday",old:"Older topics",nw:"new",src:"Source",srcL:"Show source",
+ thT:"This week's themes",thTD:"This week's prayer themes",
+ fAll:"All",fOpen:"Praying",fAns:"Answered",stOpen:"Praying",stAns:"Answered",priv:"🔒 Only you can see your prayer journal",mNone:"No prayers yet. Tap + to write your first one.",mNoneF:"No prayers here yet.",mW:"Write a prayer",
+ dT:"My prayer",dSave:"Save",dAns:"🙌 Mark answered",dUn:"Not answered yet",dDel:"Delete",dDelOk:"Sure? Delete",dSince:"Written",
+ frShare:"Share a prayer request",frNone:"No prayer requests from friends yet.",fPray:"Pray",fPrayed:"🙏 Prayed",frAns:"Answered 🙌",
+ smg:"💌 Send encouragement",smgS:"to a friend",tq:"❓ Ask a leader",tqS:"about the reading",
+ bN:m=>"blessing"+" in "+m,bW:"Write a blessing",bQ:"What did God show you in today's reading?",bNone:"No blessings yet. Write one thing God showed you today.",bGrp:"📖 Group blessings this month",
+ sum:"Summary",sStr:"days praying in a row",sNew:"new friend requests",rec:"Latest friend prayers",
+ mon:["January","February","March","April","May","June","July","August","September","October","November","December"]}};
+const P2=()=>PX2[L];
+const PTABS=["hari","doaku","teman","berkat"];
+let PTAB=lsGet("alkitabDoaTab","hari");if(!PTABS.includes(PTAB))PTAB="hari";
+let DFIL="all",THSEL=null,SRCOPEN=false;
+const DESK=matchMedia("(min-width:1024px)"),TAB2=matchMedia("(min-width:768px)");
+const shortD=t=>{const x=new Date(t);return x.getDate()+" "+MS[x.getMonth()]};
+function frOpen(){if(!me)return[];const dd=DIDA[me]||{};return wallList().filter(e=>!e.a&&!dd[e.o+"~"+e.id])}
+function prayStreak(){const[m,d]=today(),BM={...((me&&BGA[me])||{}),...BGMY};const t=new Date(2027,m,d);let n=0;if(!BM[key(m,d)])t.setDate(t.getDate()-1);while(t.getFullYear()===2027&&BM[key(t.getMonth(),t.getDate())]){n++;t.setDate(t.getDate()-1)}return n}
+function myBless(){if(!me)return[];const ns=notes[me]||{},out=[];for(const nk in ns){const n=ns[nk];if(!n||typeof n.t!=="string")continue;const kk=nk.slice(0,4),m=+kk.slice(0,2)-1,d=+kk.slice(2);if(!(m>=0&&m<12&&d>0))continue;out.push({nk,m,d,t:n.t,at:+n.at||0})}return out.sort((a,b)=>(b.m-a.m)||(b.d-a.d)||(b.at-a.at))}
+const avB=(u,nm)=>`<span class="av" aria-hidden="true">${ini(nm)}</span>`;
+function frRow(e,q){const nm=(nick[e.o]||names[e.o]||T.someone).slice(0,40),kk=e.o+"~"+e.id,p=!!(DIDA[me]||{})[kk];
+ return`<div class="pfq">${avB(e.o,nm)}<div class="pfx"><button class="pnm" data-pa="mem" data-u="${esc(e.o)}">${esc(nm)}</button><span>${esc(e.x)}</span></div>${e.a?`<span class="pst ok">${esc(q.frAns)}</span>`:`<button class="pdk${p?" ok":""}" data-fpray="${esc(kk)}" aria-pressed="${p}" aria-label="${esc((p?q.fPrayed:q.fPray)+" · "+nm)}">${esc(p?q.fPrayed:q.fPray)}</button>`}</div>`}
+function natCard(q,m,d,b,on,n){return`<section class="pc pnat" id="pNat" aria-labelledby="pNatH"><span class="pk">${FL} ${esc(q.natK(WD[b.wd]))}</span><h3 class="pnt" id="pNatH">${esc(I()?b.ttl[0]:b.ttl[1])}</h3><p class="pnx">${esc(I()?b.x[0]:b.x[1])}</p><p class="pvr">📖 ${refLink(b.ref)}</p>
+ <button class="pb ${on?"ok":"pri"} w" data-pa="nat" aria-pressed="${on}">${esc(on?q.prayed:q.pray)}</button>${n?`<p class="pft">${esc(q.frN(n))}</p>`:""}</section>`}
+function newsBlock(q,desk){const w=newsWeek();
+ if(!w)return`<section class="pc prw" id="pNews"><span class="pic" aria-hidden="true">🗞️</span><div><b>${esc(q.nwT)}</b><small>${esc(q.nwNone)}</small></div></section>`;
+ const wl=dbwL(w),old=ago(w.to||w.from)>14,isNew=!!dbwNow()&&lsGet("alkitabDbwSeen","")!==w.id,sub=(old?q.old+" · ":"")+q.nwRow(wl.ev.length,fmtD(new Date(w.from+"T00:00:00")));
+ if(!desk)return`<button class="pc prw" id="pNews" data-pa="news"><span class="pic" aria-hidden="true">🗞️</span><div><b>${esc(q.nwT)}${isNew?` <span class="pgn">${esc(q.nw)}</span>`:""}</b><small>${esc(sub)}</small></div><span class="ch" aria-hidden="true">›</span></button>`;
+ return`<section class="pc" id="pNews"><div class="pnh"><h3>🗞️ ${esc(q.nwT)}</h3><small>${esc(sub)}</small>${w.src?`<button class="pif" data-pa="src" aria-expanded="${SRCOPEN}" aria-label="${esc(q.srcL)}">ⓘ</button>`:""}</div>
+ ${w.src&&SRCOPEN?`<p class="psrc">${esc(q.src)}: ${esc(w.src)}</p>`:""}<div class="pls">${wl.ev.map((e,i)=>`<button class="pev2" data-pa="ev" data-i="${i}"><b>${esc(e.e||"")} ${esc(e.t||"")}</b>${e.r?`<small>${esc(refLbl(e.r))}</small>`:""}<span class="ch" aria-hidden="true">›</span></button>`).join("")}</div>
+ <button class="ptx" data-pa="newssh">📤 ${esc(Q().share)}</button></section>`}
+function openNews(){const w=newsWeek();if(!w)return;const q=P2(),wl=dbwL(w);lsSet("alkitabDbwSeen",w.id);
+ sheet(`<div class="pnsh"><h3>🗞️ ${esc(q.nwT)}</h3><p class="shs">${esc(wl.label||"")}</p><div class="pls">${wl.ev.map((e,i)=>`<button class="pev2" data-pa="ev" data-i="${i}"><b>${esc(e.e||"")} ${esc(e.t||"")}</b><small>${esc(e.d||"")}${e.r?" · "+esc(refLbl(e.r)):""}</small><span class="ch" aria-hidden="true">›</span></button>`).join("")}</div>${w.src?`<p class="dbs">${esc(q.src)}: ${esc(w.src)}</p>`:""}<div class="shb"><button class="btn" data-pa="newssh">📤 ${esc(Q().share)}</button></div></div>`);
+ drawPages()}
+function themeChips(q,b,desk){const s=THSEL==null?b.wd:THSEL,t=BGS[s];
+ const ch=`<div class="pthc" role="group" aria-label="${esc(desk?q.thTD:q.thT)}">${[1,2,3,4,5,6,0].map(i=>`<button data-pth="${i}" class="${i===b.wd?"td ":""}${i===s?"on":""}" aria-pressed="${i===s}"${i===b.wd?' aria-current="date"':""}>${esc(WD[i].slice(0,3))}</button>`).join("")}</div><p class="pths"><b>${esc(WD[s])}:</b> ${esc(I()?t[1][0]:t[1][1])}</p>`;
+ return desk?`<section class="pc" id="pThemes"><h3>${esc(q.thTD)}</h3>${ch}</section>`:`<section class="pthw" id="pThemes"><h4>${esc(q.thT)}</h4>${ch}</section>`}
+function doaRow(e,q){return`<button class="pdr" data-pa="doa1" data-id="${esc(e.id)}"><i class="dot${e.a?" ok":""}" aria-hidden="true"></i><span><b>${esc(e.x)}</b><small class="${e.a?"ok":""}">${esc(e.a?q.stAns+" · "+shortD(e.a):q.stOpen+" · "+shortD(e.t))}</small></span><span class="ch" aria-hidden="true">›</span></button>`}
+function encBlock(q){let nw=0;if(me){const seen=+lsGet("alkitabSmgSeen",0);for(const u in SMGT)if(u!==me)for(const e of SMGT[u])if(e.at>seen&&(e.to==="*"||e.to===me))nw++}
+ return`<div class="pen2" id="pEnc"><button class="pc pmb" data-ks="smg"><b>${esc(q.smg)}${nw?` <span class="pgn">${nw}</span>`:""}</b><small>${esc(q.smgS)}</small></button><button class="pc pmb" data-ks="tq"><b>${esc(q.tq)}</b><small>${esc(q.tqS)}</small></button></div>`}
+function prayHtml(){const q=P2(),[m,d]=today(),k=key(m,d),b=bgFor(m,d),on=!!(me&&BGMY[k]),n=bgCount(k),desk=DESK.matches,tab2=TAB2.matches;
+ const fl=me?wallList():[],fo=frOpen(),tb=PTAB,hid=t=>t.split(" ").includes(tb)?"":" hidden";
+ const tabs=PTABS.map((t,i)=>`<button role="tab" id="ptab-${t}" data-ptab="${t}" aria-selected="${t===tb}" aria-controls="ptp-${t}" tabindex="${t===tb?0:-1}"><span>${esc(q.tabs[i])}</span>${t==="teman"&&fo.length?`<span class="ptb" aria-label="${fo.length}">${fo.length}</span>`:""}</button>`).join("");
+ let h=`<div class="pgh ptop"><h2>${esc(q.t)}</h2><p>${esc(q.s)}</p></div><div class="ptl"><div class="ptn"><div class="ptnh"><h2>${esc(q.t)}</h2><p>${esc(q.s)}</p></div><div class="ptt" role="tablist" aria-label="${esc(q.tabsL)}">${tabs}</div></div><div class="ptm">`;
+ if(!me)h+=`<div class="plog"><span>${esc(Q().logB)}</span><button class="pb pri" data-login>${esc(Q().login)}</button></div>`;
+ /* Hari ini */
+ h+=`<div class="ptp" id="ptp-hari" role="tabpanel" aria-labelledby="ptab-hari" data-ptp="hari"${hid("hari")}>`+natCard(q,m,d,b,on,n)+newsBlock(q,desk)+themeChips(q,b,desk)+`<div class="pgg"></div></div>`;
+ /* Doaku */
+ const nA=DOA.filter(e=>e.a).length,nO=DOA.length-nA,ls=DOA.filter(e=>DFIL==="all"||(DFIL==="ans"?e.a:!e.a));
+ h+=`<div class="ptp" id="ptp-doaku" role="tabpanel" aria-labelledby="ptab-doaku" data-ptp="doaku"${hid("doaku")}><section id="pMine" class="pmn">`+(DOA.length?`<div class="pfc" role="group">${[["all",q.fAll,DOA.length],["open",q.fOpen,nO],["ans",q.fAns,nA]].map(([f,l,c])=>`<button data-pf="${f}" aria-pressed="${DFIL===f}">${esc(l)} <span>${c}</span></button>`).join("")}</div>`+(ls.length?`<div class="pc plst">${ls.map(e=>doaRow(e,q)).join("")}</div>`:`<p class="pemp">${esc(q.mNoneF)}</p>`):`<div class="pc pemc"><p>${esc(q.mNone)}</p></div>`)+`<p class="pft">${esc(q.priv)}</p><div class="pfab"><button class="pfb" data-pa="doanew" aria-label="${esc(q.mW)}" title="${esc(q.mW)}">+</button></div></section></div>`;
+ /* Teman */
+ h+=`<div class="ptp" id="ptp-teman" role="tabpanel" aria-labelledby="ptab-teman" data-ptp="teman"${hid("teman")}><section id="pFr" class="pfrw">${fl.length?`<div class="pc plst">${fl.slice(0,30).map(e=>frRow(e,q)).join("")}</div>`:`<div class="pc pemc"><p>${esc(q.frNone)}</p></div>`}<button class="pc padd" data-pa="doashare"><span aria-hidden="true">＋</span>${esc(q.frShare)}</button></section>${desk?"":encBlock(q)}</div>`;
+ /* Berkat */
+ const mb=myBless(),mon=mb.filter(z=>z.m===m).length;
+ h+=`<div class="ptp" id="ptp-berkat" role="tabpanel" aria-labelledby="ptab-berkat" data-ptp="berkat"${hid("berkat")}><section id="pBless" class="pbl"><div class="pc pbc"><div><b class="pbn">${mon}</b><small>${esc(q.bN(q.mon[m]))}</small></div><button class="pb pri" data-pa="bless">✍️ ${esc(q.bW)}</button></div><p class="pft pbq">${esc(q.bQ)}</p>`+
+  (mb.length?`<div class="pc plst">${mb.slice(0,30).map(z=>`<div class="pbi"><b>${z.d} ${esc(MS[z.m])}</b><p>${esc(z.t)}</p></div>`).join("")}</div>`:`<div class="pc pemc"><p>${esc(q.bNone)}</p><button class="pb" data-pa="bless">✍️ ${esc(q.bW)}</button></div>`)+
+  `<button class="ptx" data-pa="bmon">${esc(q.bGrp)} ›</button></section></div>`;
+ h+=`</div>`;
+ /* right column (tablet: under the main column) */
+ if(tab2){h+=`<aside class="pta"><div data-ptp="hari doaku berkat"${hid("hari doaku berkat")}><section class="pc"><h4>${esc(q.sum)}</h4><div class="psm"><div><b>${prayStreak()}</b><small>${esc(q.sStr)}</small></div><div><b>${fo.length}</b><small>${esc(q.sNew)}</small></div></div></section>`+
+  `<section class="pc"><h4>${esc(q.rec)}</h4>${fl.length?`<div class="plst">${fl.slice(0,3).map(e=>frRow(e,q)).join("")}</div>`:`<p class="pemp">${esc(q.frNone)}</p>`}</section></div>`+(desk?`<div data-ptp="teman"${hid("teman")}>${encBlock(q)}</div>`:"")+`</aside>`}
  return h+`</div>`}
+function setPTab(t,keep){if(!PTABS.includes(t))return;PTAB=t;lsSet("alkitabDoaTab",t);const pg=$("dPray");if(!pg)return;
+ pg.querySelectorAll("[data-ptp]").forEach(el=>el.hidden=!el.dataset.ptp.split(" ").includes(t));
+ pg.querySelectorAll("[data-ptab]").forEach(b=>{const on=b.dataset.ptab===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ if(!keep){const tl=pg.querySelector(".ptl");if(tl&&tl.getBoundingClientRect().top<0)scrollTo({top:0})}}
+window.setPrayTab=setPTab;
+/* a link into a section that sits on another tab (bell, Home, old menu entries) opens that tab first */
+{const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){try{const p=this.closest&&this.closest("#dPray [data-ptp]");if(p&&p.hidden){const want=p.dataset.ptp.split(" ")[0];setPTab(want,true)}}catch(_){}return _siv.apply(this,arguments)}}
+function doaSheet(e,pub){const q=P2(),x=PT(),isNew=!e;let P=isNew?!!pub:!!e.p;
+ sheet(`<div class="pdsh"><h3>${esc(isNew?q.mW:q.dT)}</h3>${isNew?`<p class="shs">🔒 ${x.doaSub}</p>`:`<p class="shs">${esc(q.dSince)} ${fmtD(e.t)}${e.a?" · "+esc(q.stAns)+" "+fmtD(e.a):""}</p>`}
+ <div class="frm"><textarea id="pdX" maxlength="500" placeholder="${x.doaPh}">${isNew?"":esc(e.x)}</textarea><div class="dpt" role="group"><button type="button" data-pdp="0" aria-pressed="${!P}">${x.dPriv}</button><button type="button" data-pdp="1" aria-pressed="${P}">${x.dPub}</button></div>${!isNew&&e.p?prayNames(me,e.id):""}${isNew?"":dupHtml(e,x)}<button class="btn pri" id="pdS">${esc(q.dSave)}</button></div>
+ ${isNew?"":`<div class="shb pdb"><button class="btn alt" data-doaok="${esc(e.id)}">${esc(e.a?q.dUn:q.dAns)}</button><button class="btn alt" id="pdD">${esc(q.dDel)}</button></div>`}</div>`);
+ const o=$("ov");o.querySelectorAll("[data-pdp]").forEach(bt=>bt.onclick=()=>{P=bt.dataset.pdp==="1";o.querySelectorAll("[data-pdp]").forEach(z=>z.setAttribute("aria-pressed",z===bt))});
+ if(isNew)setTimeout(()=>{const t=$("pdX");if(t)t.focus()},80);
+ $("pdS").onclick=()=>{const v=($("pdX").value||"").trim().slice(0,500);if(!v){$("pdX").focus();return}
+  if(isNew){const n={id:nid2(),t:Date.now(),x:v,a:0};if(P)n.p=1;DOA.unshift(n);DFIL="all"}else{const en=DOA.find(f=>f.id===e.id);if(en){en.x=v;if(P)en.p=1;else delete en.p}}
+  saveStudy("doa");closeSheet();drawPages()};
+ const dl=$("pdD");if(dl)dl.onclick=()=>{if(dl.dataset.ok!=="1"){dl.dataset.ok="1";dl.textContent=q.dDelOk;return}DOA=DOA.filter(f=>f.id!==e.id);saveStudy("doa");closeSheet();drawPages()}}
+D.addEventListener("click",e=>{const t=e.target.closest("#dPray [data-ptab]");if(t){setPTab(t.dataset.ptab);drawPages();return}
+ const f=e.target.closest("#dPray [data-pf]");if(f){DFIL=f.dataset.pf;drawPages();return}
+ const th=e.target.closest("#dPray [data-pth]");if(th){THSEL=+th.dataset.pth;drawPages();return}});
+D.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("#dPray [data-ptab]");if(!t||!/^Arrow(Left|Right|Up|Down)$|^Home$|^End$/.test(e.key))return;e.preventDefault();let i=PTABS.indexOf(t.dataset.ptab);i=e.key==="Home"?0:e.key==="End"?3:(i+(/Right|Down/.test(e.key)?1:3))%4;setPTab(PTABS[i]);drawPages();const n=$("ptab-"+PTABS[i]);if(n)n.focus()});
+[DESK,TAB2].forEach(mq=>{const f=()=>{if(D.body.dataset.view==="pray")drawPages()};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f)});
+/* #doa, #doa/teman … opens the Doa page on that tab (from a notification or Home) */
+function prayHash(){const m=/^#doa(?:\/(\w+))?$/.exec(location.hash||"");if(!m)return;const t=PTABS.includes(m[1])?m[1]:{today:"hari",mine:"doaku",friends:"teman",blessings:"berkat"}[m[1]];if(t)setPTab(t,true);try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}window.setView("pray");scrollTo({top:0});drawPages()}
+addEventListener("hashchange",prayHash);setTimeout(prayHash,0);
 function learnHtml(){const q=Q(),x=PT(),wx=WXT(),[m,d]=today(),id=key(m,d),w=weekNow();
  let h=`<div class="pgh"><h2>${esc(q.lT)}</h2><p>${esc(q.lS(w,wRange(w)))}</p><div class="pgc"><button data-pgo="pDev">💭 ${esc(q.cD)}</button><button data-pgo="pVer">📜 ${esc(q.cV)}</button><button data-pgo="pQuiz">❓ ${esc(q.cQ)}</button><button data-pgo="pFav">⭐ ${esc(q.cFv)}</button></div></div>`;
  if(!me)h+=`<div class="plog"><span>${esc(q.logL)}</span><button class="pb pri" data-login>${esc(q.login)}</button></div>`;
@@ -3411,8 +3579,10 @@ D.addEventListener("click",e=>{const g=e.target.closest("[data-pgo]");if(g){cons
  const fp=e.target.closest("[data-fpray]");if(fp){if(!me){askLogin();return}togPray(fp.dataset.fpray);return}
  const a=e.target.closest("[data-pa]");if(!a)return;const k=a.dataset.pa,[m,d]=today();
  if(k==="gonat"){window.goSec("pray","pNat");return}
- if(!me&&k!=="ev"){askLogin();return}
- ({nat:natToggle,natsh:()=>openStory({t:"bangsa",b:bgFor(m,d),m,d}),ev:()=>openEv(+a.dataset.i),newssh:()=>{const w=newsWeek();if(w)openStory({t:"bangsa",w})},
+ if(!me&&!["ev","news","src"].includes(k)){askLogin();return}
+ ({news:openNews,src:()=>{SRCOPEN=!SRCOPEN;drawPages()},mem:()=>{if(window.kbOpenMember)window.kbOpenMember(a.dataset.u);else openProfile(a.dataset.u)},
+  doa1:()=>{const en=DOA.find(f=>f.id===a.dataset.id);if(en)doaSheet(en)},doanew:()=>doaSheet(null,false),doashare:()=>doaSheet(null,true),
+  nat:natToggle,natsh:()=>openStory({t:"bangsa",b:bgFor(m,d),m,d}),ev:()=>openEv(+a.dataset.i),newssh:()=>{const w=newsWeek();if(w)openStory({t:"bangsa",w})},
   doa:openDoa,wall:openWall,bless:openBless,bmon:()=>openSummary(m),godev:()=>show(m,d),urut:openUrut,fav:()=>openFav(null),past:openPast})[k]?.()});
 /* old entry points now open the page section */
 openBangsa=function(){window.goSec("pray","pNat")};
@@ -4332,7 +4502,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v137";
+window.APPV="v138";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
