@@ -3502,7 +3502,7 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  if($("rmTest"))$("rmTest").onclick=async()=>{notify(x.nTest,"alkitab-test");if(await pushSync(true)){remMsg=x.pushTest;const m=el.querySelector(".rmMsg");if(m)m.textContent=remMsg}};
  $("rmIcs").onclick=()=>dlFile("pengingat-baca-alkitab-2027.ics",icsText(L,REM.t),"text/calendar");
  const ib=$("rmI");if(ib)ib.onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;drawRem()}else{const n=$("rmIN");if(n){n.textContent=x.noPrompt;n.focus&&n.setAttribute("tabindex","-1")}}}}
-window.openRem=()=>{if(!me){askLogin();return}closeSheet();window.setView("rem");scrollTo({top:0})};
+window.openRem=()=>{if(!me){askLogin();return}const o=$("ov"),was=o&&!o.hidden;closeSheet();const go=()=>{window.setView("rem");scrollTo({top:0})};was?setTimeout(go,300):go()};
 function drawNt(){let el=$("ntInv");const row=D.querySelector("#dMn>.dhome.drow");if(!row)return false;
  if(!el){el=D.createElement("section");el.className="cuInv dhome dcd";el.id="ntInv";row.after(el)}
  const ios=isIOS&&!isStand(),can="Notification" in window&&Notification.permission==="default";
@@ -3594,11 +3594,11 @@ function drawBell(){const seen=+lsGet("alkitabAktSeen",0)||0,n=AKT.filter(e=>e&&
  [["dTb","[data-disp]","dAkt","dib"],["dHd","#dAcc","dAkt2","dpl akh"]].forEach(([pid,rs,id,cl])=>{const par=$(pid);if(!par)return;let b=$(id);if(!me){if(b)b.remove();return}
   if(!b){const ref=par.querySelector(rs);if(!ref)return;b=D.createElement("button");b.className=cl+" akbell";b.id=id;ref.before(b)}
   b.setAttribute("aria-label",x.aktT+(n?" ("+n+")":""));b.innerHTML=`<span aria-hidden="true" style="font-size:18px;line-height:1">🔔</span>${n?`<span class="akd" aria-hidden="true">${n>9?"9+":n}</span>`:""}`;b.onclick=openAkt})}
-async function openAkt(){if(!me){askLogin();return}try{if(ref2){const s=await ref2.get();if(s.exists&&Array.isArray(s.data().akt))AKT=s.data().akt}}catch(e){}
+async function openAkt(fresh){if(!me){askLogin();return}if(!fresh&&ref2){Promise.race([ref2.get(),new Promise((_,j)=>setTimeout(j,8000))]).then(s=>{if(s&&s.exists&&Array.isArray(s.data().akt)&&JSON.stringify(s.data().akt)!==JSON.stringify(AKT)){AKT=s.data().akt;drawBell();if(!$("ov").hidden&&$("aktKb"))openAkt(1)}}).catch(()=>{})}
  const x=C(),l=AKT.filter(e=>e&&aktLine(e)).slice().reverse();lsSet("alkitabAktSeen",AKT.reduce((m,e)=>Math.max(m,+e.at||0),0));drawBell();
  const fmt=t=>{try{return new Date(t).toLocaleString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
  sheet(`<h3>🔔 ${esc(x.aktT)}</h3>${l.length?`<ul class="akl">${l.map(e=>`<li><span>${esc(aktLine(e))}</span><small>${esc(fmt(e.at))}</small></li>`).join("")}</ul>`:`<p class="akn">${esc(x.aktNone)}</p>`}<div class="akb"><button class="btn pri" id="aktKb">🏡 ${esc(x.aktKb)}</button><button class="btn" id="aktSet">⚙️ ${esc(x.aktSet)}</button></div>`);
- $("aktKb").onclick=()=>{closeSheet();openKebun()};$("aktSet").onclick=window.openRem}
+ $("aktKb").onclick=()=>{closeSheet();setTimeout(openKebun,300)};$("aktSet").onclick=window.openRem}
 /* hook into the dashboard redraw */
 function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();drawBell();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();redraw()};
