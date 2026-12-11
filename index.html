@@ -1823,7 +1823,9 @@ const MOT=[
 let motIdx=-1;
 function nextMot(){let last=-1;try{last=+localStorage.getItem("alkitabMot")}catch(e){}let i;do{i=Math.floor(Math.random()*MOT.length)}while(MOT.length>1&&(i===last||i===motIdx));motIdx=i;try{localStorage.setItem("alkitabMot",i)}catch(e){}return i}
 function motText(){const m=MOT[motIdx<0?nextMot():motIdx];return[L==="id"?m[0]:m[1],m[2].replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–")]}
-async function drawCard(cv,sel){
+/* v118: kartu story digambar ulang lebih ringkas (judul lebih kecil, teks pokok doa lebih pendek) sampai tidak ada yang menabrak tulisan alamat di bawah. */
+async function drawCard(cv,sel){for(let lv=0;lv<7;lv++){const y=await drawCard1(cv,sel,lv);if(y<=1920-165)return}}
+async function drawCard1(cv,sel,lv){
   try{await Promise.all([document.fonts.load("700 80px Literata"),document.fonts.load("600 40px Figtree"),document.fonts.load("400 40px Figtree")])}catch(e){}
   const c=DS[design],W=1080,H=1920;cv.width=W;cv.height=H;const g=cv.getContext("2d"),k=cardContent(sel);
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c.bg[0]);gr.addColorStop(1,c.bg[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -1832,7 +1834,7 @@ async function drawCard(cv,sel){
   g.fillStyle=c.b;g.font="700 36px Figtree, sans-serif";g.textBaseline="alphabetic";g.fillText(k.kick,X0,y);y+=40;
   g.fillStyle=c.a;g.fillRect(X0,y,120,8);y+=110;
   if(k.medal){g.fillStyle=c.b;g.beginPath();g.arc(X0+90,y+40,90,0,7);g.fill();g.fillStyle="#fff";g.font="700 110px Literata, Georgia, serif";g.textAlign="center";g.fillText(k.medal,X0+90,y+78);g.textAlign="left";y+=230}
-  g.fillStyle=c.ink;g.font="700 112px Literata, Georgia, serif";y=wrapText(g,k.big,X0,y,MW,124);y+=10;
+  {const bf=[112,112,100,92,84,84,84][lv];g.fillStyle=c.ink;g.font="700 "+bf+"px Literata, Georgia, serif";y=wrapText(g,k.big,X0,y,MW,Math.round(bf*1.1))}y+=10;
   g.fillStyle=c.mute;g.font="500 46px Figtree, sans-serif";y=wrapText(g,k.sub,X0,y,MW,62);y+=40;
   if(k.tree){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(trArt(TRS,"cv"))});const na=(k.ach||[]).length,sz=Math.max(300,Math.min(620,H-250-y-(na?na*96+80:0)-(na>=3?0:250)));try{g.drawImage(im,(W-sz)/2,y,sz,sz)}catch(_){}y+=sz+30;
     if(na){g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText(L==="id"?"KENAPA POHONKU SEPERTI INI":"WHY MY TREE LOOKS LIKE THIS",X0,y+30);y+=58;
@@ -1840,8 +1842,8 @@ async function drawCard(cv,sel){
         const fit=(t,f,w)=>{g.font=f;if(g.measureText(t).width<=w)return t;while(t.length>4&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"};
         g.fillStyle=c.ink;g.fillText(fit(a1,"700 34px Figtree, sans-serif",MW-120),X0+92,y+39);g.fillStyle=c.mute;g.fillText(fit("→ "+a2,"500 28px Figtree, sans-serif",MW-120),X0+92,y+73);y+=96});y+=34}}
   if(k.topics){g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText(L==="id"?"POKOK DOAKU":"MY PRAYER TOPICS",X0,y+10);y+=40;
-    const many=k.topics.length>2,wrapL=(txt,f,mx)=>{g.font=f;const ln=[];let cur="";for(const w of String(txt||"").split(" ")){const t=cur?cur+" "+w:w;if(g.measureText(t).width>MW-130&&cur){ln.push(cur);cur=w}else cur=t}if(cur)ln.push(cur);if(ln.length>mx){ln.length=mx;ln[mx-1]=ln[mx-1].replace(/\s*\S*$/,"")+"…"}return ln};
-    k.topics.forEach(([ic,t1,t2,vt,vr])=>{const ln=wrapL(t2,"500 32px Figtree, sans-serif",many?1:4),vl=vt?wrapL("“"+vt+"”","italic 600 30px Literata, Georgia, serif",many?2:5):[];
+    const many=k.topics.length>2||lv>=1,wrapL=(txt,f,mx)=>{if(!mx)return[];g.font=f;const ln=[];let cur="";for(const w of String(txt||"").split(" ")){const t=cur?cur+" "+w:w;if(g.measureText(t).width>MW-130&&cur){ln.push(cur);cur=w}else cur=t}if(cur)ln.push(cur);if(ln.length>mx){ln.length=mx;ln[mx-1]=ln[mx-1].replace(/\s*\S*$/,"")+"…"}return ln};
+    (lv>=6?k.topics.slice(0,3):k.topics).forEach(([ic,t1,t2,vt,vr])=>{const ln=wrapL(t2,"500 32px Figtree, sans-serif",lv>=4?0:many?1:4),vl=vt?wrapL("“"+vt+"”","italic 600 30px Literata, Georgia, serif",lv>=5?0:lv>=3?1:many?2:5):[];
       const h=76+ln.length*42+(vt?vl.length*40+56:0);rr(g,X0,y,MW,h,24);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();
       g.font="48px sans-serif";g.fillStyle=c.ink;g.fillText(ic,X0+26,y+66);g.font="700 40px Figtree, sans-serif";g.fillStyle=c.ink;g.fillText(t1.length>32?t1.slice(0,31)+"…":t1,X0+104,y+58);
       g.fillStyle=c.mute;g.font="500 32px Figtree, sans-serif";ln.forEach((l,i)=>g.fillText(l,X0+104,y+102+i*42));
@@ -1851,13 +1853,13 @@ async function drawCard(cv,sel){
       g.fillStyle=on?c.a:c.e;rr(g,X0+30,y+39,50,50,12);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(X0+42,y+64);g.lineTo(X0+53,y+76);g.lineTo(X0+70,y+52);g.stroke()}
       g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.fillText(lb,X0+110,y+52);g.fillStyle=c.ink;g.font="700 44px Figtree, sans-serif";g.fillText(tx.length>34?tx.slice(0,33)+"…":tx,X0+110,y+102);y+=146});y+=20}
   if(!(k.ach&&k.ach.length>=3)&&!(k.topics&&!k.verse)&&!(k.optVerse&&y>H-480)){const [mt,mr]=k.verse||motText();g.font="italic 600 46px Literata, Georgia, serif";const lines=[];{const ws=mt.split(" ");let ln="";for(const w of ws){const t=ln?ln+" "+w:w;if(g.measureText(t).width>MW-80&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln)}
-    const bh=lines.length*62+110;if(k.url)y=Math.max(y,640);rr(g,X0,y,MW,bh,28);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.fillStyle=c.b;g.fillRect(X0,y+24,8,bh-48);
-    g.fillStyle=c.ink;g.font="italic 600 46px Literata, Georgia, serif";lines.forEach((l,i)=>g.fillText(l,X0+44,y+70+i*62));g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText("— "+mr,X0+44,y+70+lines.length*62+8);y+=bh+40}
+    const bh=lines.length*62+110;if(k.url)y=Math.max(y,640);if(!(k.optVerse&&y+bh>1920-165)){rr(g,X0,y,MW,bh,28);g.fillStyle=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.6)";g.fill();g.fillStyle=c.b;g.fillRect(X0,y+24,8,bh-48);
+    g.fillStyle=c.ink;g.font="italic 600 46px Literata, Georgia, serif";lines.forEach((l,i)=>g.fillText(l,X0+44,y+70+i*62));g.fillStyle=c.b;g.font="700 34px Figtree, sans-serif";g.fillText("— "+mr,X0+44,y+70+lines.length*62+8);y+=bh+40}}
   if(k.grid){const room=(H-200-(k.stat?70:0))-y;const gw=Math.min(MW,room/12*31);if(gw>=420){y=Math.max(y,H-200-(k.stat?70:0)-gw/31*12);y=miniGrid(g,c,X0+(MW-gw)/2,y,gw)+30}}
   if(k.stat){g.fillStyle=c.ink;g.font="600 40px Figtree, sans-serif";g.fillText(k.stat,X0,y+20);y+=60}
-  if(k.url){y=Math.max(y+40,H-520);g.fillStyle=c.ink;g.font="500 44px Figtree, sans-serif";y=wrapText(g,k.foot,X0,y,MW,60);rr(g,X0,y,MW,120,60);g.fillStyle=c.a;g.fill();g.fillStyle="#fff";g.font="700 38px Figtree, sans-serif";g.textAlign="center";g.fillText(APPURL,W/2,y+74);g.textAlign="left"}
+  if(k.url){y=Math.max(y+40,H-520);g.fillStyle=c.ink;g.font="500 44px Figtree, sans-serif";y=wrapText(g,k.foot,X0,y,MW,60);rr(g,X0,y,MW,120,60);g.fillStyle=c.a;g.fill();g.fillStyle="#fff";g.font="700 38px Figtree, sans-serif";g.textAlign="center";g.fillText(APPURL,W/2,y+74);g.textAlign="left";y+=120}
   g.fillStyle=c.mute;g.font="600 34px Figtree, sans-serif";g.textAlign="center";g.fillText(k.url?(L==="id"?"Gratis · Baca Alkitab 2027":"Free · Bible Reading 2027"):APPURL,W/2,H-110);g.textAlign="left";
-}
+  return y}
 async function shareCanvas(cv,name,btn){
   const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob)return;
   const file=new File([blob],name,{type:"image/png"});
