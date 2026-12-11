@@ -2216,10 +2216,12 @@ let DPA={},DIDA={},DOAPUB=false;
 function cleanDoaP(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.id==="string"&&e.id.length<40&&typeof e.x==="string").slice(0,40).map(e=>({id:e.id,t:+e.t||0,x:e.x.slice(0,500),a:+e.a||0})):[]}
 function cleanDid(x){const o={};if(x&&typeof x==="object")for(const k in x)if(k.length<120&&Number.isFinite(+x[k]))o[k]=+x[k];return o}
 function pubDoa(){if(!me||!db)return;const pub=DOA.filter(e=>e.p).slice(0,40).map(e=>({id:e.id,t:e.t,x:e.x,a:e.a||0}));if(JSON.stringify(pub)===JSON.stringify(DPA[me]||[]))return;DPA[me]=pub;const body={doaP:pub};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{mergeFields:Object.keys(body)}).catch(()=>{})}
+function prayWho(o,id){const k=o+"~"+id,r=[];for(const u in DIDA)if(u!==o&&DIDA[u][k])r.push(u===me?(L==="id"?"kamu":"you"):(nick[u]||names[u]||T.someone).slice(0,40));return r}
+function prayNames(o,id){const w=prayWho(o,id);return w.length?`<span class="wpc">🙏 ${L==="id"?"Didoakan oleh":"Prayed for by"} ${w.map(n=>"<b>"+esc(n)+"</b>").join(", ")}</span>`:""}
 function prayN(o,id){const k=o+"~"+id;let n=0;for(const u in DIDA)if(u!==o&&DIDA[u][k])n++;return n}
 function wallList(){const out=[],old=Date.now()-60*864e5;for(const u in DPA){if(u===me)continue;for(const e of DPA[u])if(!e.a||e.a>old)out.push({...e,o:u})}return out.sort((a,b)=>(!!a.a-!!b.a)||b.t-a.t)}
 function wallItem(e,x){const nm=(nick[e.o]||names[e.o]||T.someone).slice(0,40),k=e.o+"~"+e.id,on=!!(DIDA[me]||{})[k],n=prayN(e.o,e.id);
-  return`<div class="wpi${e.a?" ok":""}"><div class="wpm"><span class="wpa" aria-hidden="true">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</span><b>${esc(nm)}</b><span class="wpd">${fmtD(e.t)}</span></div><p>${esc(e.x)}</p><div class="wpf">${e.a?`<span class="wpok">${x.wAns}</span>`:`<button class="wpb${on?" on":""}" data-pray="${esc(k)}" aria-pressed="${on}">🙏 ${on?x.wPrayed:x.wPray}</button>`}${n?`<span class="wpc">${x.dPrayN(n)}</span>`:""}</div></div>`}
+  return`<div class="wpi${e.a?" ok":""}"><div class="wpm"><span class="wpa" aria-hidden="true">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</span><b>${esc(nm)}</b><span class="wpd">${fmtD(e.t)}</span></div><p>${esc(e.x)}</p><div class="wpf">${e.a?`<span class="wpok">${x.wAns}</span>`:`<button class="wpb${on?" on":""}" data-pray="${esc(k)}" aria-pressed="${on}">🙏 ${on?x.wPrayed:x.wPray}</button>`}${prayNames(e.o,e.id)}</div></div>`}
 function wallHtml(){if(!me)return"";const x=PT(),l=wallList(),open=l.filter(e=>!e.a).length;
   const av=[...new Set(l.filter(e=>!e.a).map(e=>e.o))].slice(0,3).map(u=>`<span class="wpa">${esc(((nick[u]||names[u]||"?").trim().charAt(0)||"?").toUpperCase())}</span>`).join(""),f=l.find(e=>!e.a)||l[0];
   const mini=`<button class="wpmini" data-wall="1"><span class="wpav">${av||'<span class="wpa">🙏</span>'}</span><span class="wpmt"><b>🙏 ${x.wT}${open?` <span class="wprn">${open}</span>`:""}</b><span>${f?esc((nick[f.o]||names[f.o]||T.someone).slice(0,20)+": "+f.x):x.wNone}</span></span><span class="wpch" aria-hidden="true">›</span></button>`;
@@ -2272,7 +2274,7 @@ function doaDup(id){const o=[];for(const u in DPA)if(u!==me&&(DPA[u]||[]).some(f
 function dupHtml(e,x){const o=doaDup(e.id);if(!o.length)return"";const I=L==="id",nm=o.map(n=>"<b>"+esc(n)+"</b>").join(", ");
   return`<div class="dpdup"><p>⚠️ ${I?"Doa ini juga ada di akun "+nm+". Sepertinya tertukar karena pernah masuk di HP yang sama.":"This prayer is also in "+nm+"'s account. It was probably mixed up after signing in on the same phone."}</p><button class="btn alt" data-doanot="${esc(e.id)}">${I?"Bukan doaku, hapus dari jurnalku":"Not mine, remove from my journal"}</button><small>${I?"Doa di akun "+o.map(esc).join(", ")+" tidak ikut terhapus.":"It stays in "+o.map(esc).join(", ")+"'s account."}</small></div>`}
 function openDoa(){if(!me){askLogin();return}WALLOPEN=false;const x=PT(),open=DOA.filter(e=>!e.a),done=DOA.filter(e=>e.a);
-  const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p>${dupHtml(e,x)}<div class="dpc"><button class="rfc" data-doapub="${esc(e.id)}" aria-label="${e.p?x.dPub:x.dPriv}">${e.p?x.dPub:x.dPriv}</button>${e.p&&prayN(me,e.id)?`<span class="wpc">${x.dPrayN(prayN(me,e.id))}</span>`:""}</div><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
+  const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p>${dupHtml(e,x)}<div class="dpc"><button class="rfc" data-doapub="${esc(e.id)}" aria-label="${e.p?x.dPub:x.dPriv}">${e.p?x.dPub:x.dPriv}</button>${e.p?prayNames(me,e.id):""}</div><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
   sheet(`<h3>${x.doaT}</h3><p class="shs">🔒 ${x.doaSub}${me?"":" "+x.local}</p><div class="frm"><textarea id="dyX" maxlength="500" placeholder="${x.doaPh}"></textarea><div class="dpt" role="group"><button type="button" data-dpt="0" aria-pressed="${!DOAPUB}">${x.dPriv}</button><button type="button" data-dpt="1" aria-pressed="${DOAPUB}">${x.dPub}</button></div><button class="btn" id="dyA">${x.doaAdd}</button></div>`+
     (DOA.length?`<h4 class="sta">${x.doaOpen} (${open.length})</h4>${open.map(it).join("")}<h4 class="sta">${x.doaDone} (${done.length})</h4>${done.map(it).join("")}`:`<p class="shs">${x.doaNone}</p>`));
   $("dyA").onclick=()=>{const v=$("dyX").value.trim();if(!v)return;const e={id:nid2(),t:Date.now(),x:v.slice(0,500),a:0};if(DOAPUB)e.p=1;DOAPUB=false;DOA.unshift(e);saveStudy("doa");openDoa()}}
@@ -2526,15 +2528,17 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login(
 document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
 acct(null);setLog(null);
-/* v130: data pribadi di HP ini milik satu akun (alkitabOwner). Masuk dengan akun lain = hapus data pribadi lokal akun sebelumnya dulu, supaya tidak tercampur ke akun baru. */
-const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner"]);
+/* v130: data pribadi di HP ini milik satu akun (alkitabOwner). Masuk dengan akun lain = hapus data pribadi lokal akun sebelumnya dulu; keluar = hapus data pribadi lokal (tetap aman di akun). Jadi data satu akun tidak pernah tercampur ke akun lain. */
+const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i"]);
 let LSOK=false;
 if(auth)auth.onAuthStateChanged(async u=>{
   if(u){let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
     if(prev&&prev!==u.uid){try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&!OWNKEEP.has(k)).forEach(k=>localStorage.removeItem(k));localStorage.setItem("alkitabOwner",u.uid)}catch(_){}window.__ownSw=1;location.reload();return}
     LSOK=prev===u.uid;try{localStorage.setItem("alkitabOwner",u.uid)}catch(_){}
     if(!LSOK){DOA=[];FAV=[];lsSet("alkitabDoa",DOA);lsSet("alkitabFav",FAV)}}
-  else{DOA=[];FAV=[];lsSet("alkitabDoa",DOA);lsSet("alkitabFav",FAV)}
+  else{let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
+    if(prev){try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&!OWNKEEP.has(k)).forEach(k=>localStorage.removeItem(k));localStorage.removeItem("alkitabOwner")}catch(_){}window.__ownSw=1;location.reload();return}
+    DOA=[];FAV=[];lsSet("alkitabDoa",DOA);lsSet("alkitabFav",FAV)}
   acct(u);setLog(u,1);if(unsub){unsub();unsub=null}
   if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
