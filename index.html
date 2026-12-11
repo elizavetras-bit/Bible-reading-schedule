@@ -241,7 +241,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .urc.on{border-color:var(--wine);background:var(--band)}.urn{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--line);font:700 14px Figtree,sans-serif;color:var(--wine)}
 .urc.on .urn{background:var(--wine);border:0;color:var(--bg)}.urc.ok{border-color:#3f9a6b}.urc.ok .urn{background:#3f9a6b}.urc.no{border-color:#d0566b}.urc.no .urn{background:#d0566b}.urc:disabled{cursor:default}
 .urr{min-height:1em;font-weight:600;margin:4px 0 8px}#urCheck:disabled{opacity:.45}
-.kbsv{cursor:zoom-in}.kbzh{margin:-4px 0 6px;font-size:12.5px;color:var(--mute);text-align:center}
+.kbsv{cursor:zoom-in}.kbzh{margin:6px 0 8px;font-size:12.5px;color:var(--mute);text-align:center}
 .kbz{position:fixed;inset:0;z-index:9999;background:#12162a;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;isolation:isolate}
 .kbzs{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
 .kbzp{position:absolute;border-radius:10px;overflow:hidden;background:#dfeaf5}.kbzp img{width:100%;height:100%;display:block}.kbzi{position:absolute;transform-origin:50% 50%;pointer-events:none}
@@ -640,7 +640,7 @@ body.dsh.dsig .dsib{display:none!important}
 .kbsv::-webkit-scrollbar{display:none}
 .kbin{position:relative;min-width:720px}
 /* v123: on phones the whole garden fits the screen width (no sideways scrolling), and the garden panel fills the screen */
-@media (max-width:767px){.kbin{min-width:0}.kbsv{overflow-x:hidden}.ov .sh.shw{height:100%;max-height:100%;border-radius:0}}
+@media (max-width:767px){.kbin{min-width:0}.kbsv{overflow:hidden}.kbsv.kbzz{overflow:auto}.ov .sh.shw{height:100%;max-height:100%;border-radius:0}}
 .kbin>svg{width:100%;min-width:0!important}
 .kbov{position:absolute;inset:0;pointer-events:none}
 .kbm{position:absolute;pointer-events:auto;border:0;background:transparent;border-radius:16px;cursor:pointer;padding:0;transition:background .15s,box-shadow .15s,transform .15s}
@@ -3023,7 +3023,7 @@ openKebun=function(){if(!me){askLogin();return}const x=P(),id=I(),M=kbMembers(),
  const info=(id?["Setiap anggota punya satu pohon. Makin setia membaca, makin besar pohonnya.","Sungai mengalir kalau semua anggota aktif sudah tuntas hari ini.","Burung datang bersarang setelah 50 hari.","Kebun ikut kalender gereja: salju di Adven dan Natal, kelopak bunga di Paskah.","Pohon teman layu? Buka pohonnya lalu ketuk Doakan, awan doa muncul di atas pohonnya.","Setiap berkat yang kamu tulis minggu ini menjadi kupu-kupu.","Petik satu buah sehari dari pohonmu untuk dikirim ke teman, dan satu buah sehari dari pohon teman untuk dirimu sendiri.","Rumahmu bertambah bata setiap satu kitab selesai. 66 kitab, rumahnya jadi.","Langit kebun ikut jam di HP: pagi, siang, senja, malam.","Pelangi muncul seminggu setelah kamu membaca kisah Nuh.","Hujan berkat turun kalau semua anggota menulis berkat di hari yang sama.","Ketuk pohon atau nama teman untuk melihat pohonnya."]:["Each member has one tree. The more faithfully you read, the bigger it grows.","The river flows when every active member has finished today.","Birds build a nest after 50 days.","The garden follows the church calendar: snow at Advent and Christmas, petals at Easter.","A friend's tree wilting? Open it and tap Pray, and a prayer cloud appears over it.","Each blessing you write this week becomes a butterfly.","Pick one fruit a day from your tree to send to a friend, and one a day from a friend's tree for yourself.","Your house gains bricks with each book finished. 66 books and it's complete.","The sky follows your phone's clock: morning, midday, dusk, night.","A rainbow appears for a week after you read the story of Noah.","Blessing rain falls when every member writes a blessing on the same day.","Tap a friend's tree or name to see their tree."]);
  sheet(`<div class="phd"><div><h3>${esc(x.gT)}</h3><p class="psub">${esc(sub)}</p></div><button class="pib" id="gInf" aria-label="${esc(x.gInfo)}" aria-expanded="false" aria-controls="gInfo">${IINFO}</button></div>
  <div class="pgi" id="gInfo"><ol>${info.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
- <div class="kbwrap"><div class="kbsv"><div class="kbin">${svg}<div class="kbov">${ov}</div></div></div><button class="kbzbtn" id="kbZm" aria-label="${esc(x.zoom)}">${IZM}</button></div>
+ <div class="kbwrap"><div class="kbsv"><div class="kbin">${svg}<div class="kbov">${ov}</div></div></div></div><p class="kbzh">${id?"Cubit gambar dengan dua jari untuk memperbesar":"Pinch the picture with two fingers to zoom"}</p>
  <div class="pbr"><button class="pbtn" id="kbShot">📸 ${esc(x.shareP)}</button><button class="pbtn" id="kbSave">⬇ ${esc(x.saveP)}</button></div>
  <div class="pbx"><div><b>${rd} / ${M.length}</b><small>${esc(x.readT)}</small></div><div class="bl"><b>${wr} / ${M.length}</b><small>${esc(x.wroteT)}</small></div><div><b>${(()=>{const[bm,bd]=bgDay(),bk=key(bm,bd);return M.filter(q=>q.u===me||q.u==="_me"?!!BGMY[bk]:!!(BGA[q.u]||{})[bk]).length})()} / ${M.length}</b><small>${esc(id?"mendoakan bangsa Indonesia hari ini":"prayed for Indonesia today")}</small></div></div>
  ${prMe.length?`<p class="kbn">🙏 ${esc(prMe.map(kbName).join(", "))} ${id?"mendoakan pohonmu.":"prayed for your tree."}</p>`:""}
@@ -3034,8 +3034,15 @@ openKebun=function(){if(!me){askLogin();return}const x=P(),id=I(),M=kbMembers(),
  ${M.length<2?`<p class="shs">${id?"Belum ada anggota lain di kebun. Pohon teman muncul setelah mereka membuka app.":"No other members yet. Friends' trees appear after they open the app."}</p>`:""}
  ${!myT.dead&&myT.n<7?`<div class="pnote"><span aria-hidden="true">🍎</span>${esc(x.fruitN)}</div>`:!myT.dead&&!canPickFrom()?`<div class="pnote"><span aria-hidden="true">🍎</span>${esc(x.fruitT)}</div>`:""}`);
  const sh=$("ov").querySelector(".sh");if(sh)sh.classList.add("shw");kbShotBind();
- const zv=D.querySelector(".kbsv");zv.removeAttribute("role");zv.removeAttribute("tabindex");zv.onkeydown=null;zv.onclick=e=>{if(e.target.closest("[data-kbm]"))return;openKbZoom()};
- $("kbZm").onclick=openKbZoom;
+ const zv=D.querySelector(".kbsv");zv.removeAttribute("role");zv.removeAttribute("tabindex");zv.onkeydown=null;zv.onclick=null;
+ /* v126: no full screen view (Liz: "cuma bisa dicubit aja"). Pinch inside the garden box makes the picture really wider (no CSS transform) and the box scrolls. */
+ {const ki=zv.querySelector(".kbin"),P=new Map();let d0=0,s0=1,sc=1,bw=0,bh=0,cx=0,cy=0;
+  const setSc=(n,px,py)=>{if(!bw){bw=zv.clientWidth;bh=zv.clientHeight;zv.style.height=bh+"px"}n=Math.max(1,Math.min(3,n));const r=zv.getBoundingClientRect(),ox=px-r.left,oy=py-r.top,fx=(zv.scrollLeft+ox)/(bw*sc),fy=(zv.scrollTop+oy)/(bh*sc);sc=n;
+   ki.style.width=(bw*sc)+"px";ki.style.minWidth=(bw*sc)+"px";zv.classList.toggle("kbzz",sc>1.01);zv.scrollLeft=fx*bw*sc-ox;zv.scrollTop=fy*bh*sc-oy};
+  zv.addEventListener("touchstart",e=>{if(e.touches.length===2){const[a,b]=e.touches;d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);s0=sc}},{passive:true});
+  zv.addEventListener("touchmove",e=>{if(e.touches.length===2&&d0){e.preventDefault();const[a,b]=e.touches,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);setSc(s0*d/d0,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)}},{passive:false});
+  zv.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0},{passive:true});
+  zv.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();setSc(sc*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY)},{passive:false})}
  $("gInf").onclick=()=>{const g=$("gInfo"),o=g.classList.toggle("on");$("gInf").setAttribute("aria-expanded",o)};
  if(zv.scrollWidth>zv.clientWidth)zv.scrollLeft=(zv.scrollWidth-zv.clientWidth)/2};
 /* zoom: member buttons stay clickable; a drag is not a click */
@@ -4066,7 +4073,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v125";
+window.APPV="v126";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
