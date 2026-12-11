@@ -3606,7 +3606,7 @@ const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem
 /* friends' activity inbox: progress/{uid}.akt written by the server (scripts/activity.mjs) */
 let AKT=[];
 const aktLine=e=>{const a=C().akl,w=e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend,f=a[e.ty];return f?f(w,e.x||""):""};
-function drawBell(){const seen=+lsGet("alkitabAktSeen",0)||0,n=AKT.filter(e=>e&&e.at>seen).length,x=C();
+function drawBell(){/* v127: Liz removed the bell from the top menu */["dAkt","dAkt2"].forEach(i=>{const b=$(i);if(b)b.remove()});return;const seen=+lsGet("alkitabAktSeen",0)||0,n=AKT.filter(e=>e&&e.at>seen).length,x=C();
  [["dTb","[data-disp]","dAkt","dib"],["dHd","#dAcc","dAkt2","dpl akh"]].forEach(([pid,rs,id,cl])=>{const par=$(pid);if(!par)return;let b=$(id);if(!me){if(b)b.remove();return}
   if(!b){const ref=par.querySelector(rs);if(!ref)return;b=D.createElement("button");b.className=cl+" akbell";b.id=id;ref.before(b)}
   b.setAttribute("aria-label",x.aktT+(n?" ("+n+")":""));b.innerHTML=`<span aria-hidden="true" style="font-size:18px;line-height:1">🔔</span>${n?`<span class="akd" aria-hidden="true">${n>9?"9+":n}</span>`:""}`;b.onclick=openAkt})}
@@ -4073,7 +4073,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v126";
+window.APPV="v127";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
