@@ -130,7 +130,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .ach{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .abtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Figtree,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
 .abtn small{color:var(--mute);font-weight:500}
-.ov{position:fixed;inset:0;background:rgba(20,24,36,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov{position:fixed;inset:0;background:rgba(20,24,36,.45);z-index:25;display:flex;align-items:flex-end;justify-content:center}
 .ov[hidden]{display:none}
 .sh{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px));position:relative}
 @media(min-width:700px){.ov{align-items:center}.sh{border-radius:18px}}
@@ -1956,10 +1956,12 @@ function openKbZoom(){const src=document.querySelector(".kbsv svg");if(!src)retu
   const lim=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0,w=inner.offsetWidth*sc,h=inner.offsetHeight*sc,bw=rot?h:w,bh=rot?w:h,mx=Math.max(0,(bw-W)/2),my=Math.max(0,(bh-H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))};
   const ap=()=>{lim();inner.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) rotate(${r}deg) scale(${sc})`};
   const zoom=(k)=>{sc=Math.max(1,Math.min(3,sc*k));if(sc===1){tx=0;ty=0}ap()};
-  fit();ap();const onR=()=>{fit();ap()};addEventListener("resize",onR);
+  /* v124: pin the full screen layer to the part of the screen you can see (on some phones the fixed area is taller than the screen, so the garden sat half below it) */
+  const pin=()=>{const vv=window.visualViewport,pr=document.getElementById("vvP");if(!vv||!pr||vv.scale>1.05){o.style.top="";o.style.height="";o.style.bottom="";return}const b=pr.getBoundingClientRect(),t=Math.round(vv.offsetTop-b.top),h=Math.round(vv.height);if(Math.abs(t)<2&&Math.abs(b.height-h)<2){o.style.top="";o.style.height="";o.style.bottom="";return}o.style.top=t+"px";o.style.bottom="auto";o.style.height=h+"px"};
+  pin();fit();ap();const onR=()=>{pin();fit();ap()};addEventListener("resize",onR);if(window.visualViewport)visualViewport.addEventListener("resize",onR);
   /* v117: hide the panel under the full screen garden. On Liz's phone the panel was painted over the garden (only a strip above it showed). */
   const ovE=document.getElementById("ov");if(ovE)ovE.style.visibility="hidden";
-  const close=()=>{removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove();if(ovE&&!document.querySelector(".kbz"))ovE.style.visibility=""};
+  const close=()=>{removeEventListener("resize",onR);if(window.visualViewport)visualViewport.removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove();if(ovE&&!document.querySelector(".kbz"))ovE.style.visibility=""};
   const onK=e=>{if(e.key==="Escape")close()};addEventListener("keydown",onK);
   o.querySelector(".kbzb").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;if(z==="x")close();else if(z==="in")zoom(1.4);else if(z==="out")zoom(1/1.4);else{r=(r+90)%360;sc=1;tx=0;ty=0;fit();ap()}};
   const P=new Map();let d0=0,s0=1,last=0;
@@ -4061,7 +4063,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v123";
+window.APPV="v124";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
