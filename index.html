@@ -779,10 +779,13 @@ body.dsh.dsig .dsib{display:none!important}
 /* v138 Doa page: 4 tabs */
 #dPray{--pcard:var(--card-c,var(--card));--ptint:var(--tint,var(--band));--pacc:var(--accent,var(--wine));--pdark:var(--accent-dark,var(--wine));--pon:var(--on-accent,#fff);--pok:light-dark(#2E7D4F,#8fd3a8);--pokb:light-dark(#E7F3EB,#1f3a2a)}
 #dPray .pgg{display:none}
+#dPray{width:100%;min-width:0;box-sizing:border-box}#dPray .ptl,#dPray .ptm,#dPray .ptp,#dPray .pta,#dPray section{min-width:0;max-width:100%}
+#dPray p,#dPray b,#dPray small,#dPray h3,#dPray h4{overflow-wrap:anywhere}
 #dPray .ptop{margin:0 0 12px}#dPray .ptop p{font-size:13.5px}
 #dPray .ptnh{display:none}
 #dPray .ptt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:var(--pcard);border:1px solid var(--line)}
-#dPray .ptt button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 13.5px Figtree,sans-serif;cursor:pointer;padding:0 4px;min-width:0}
+#dPray .ptt button{display:flex;align-items:center;justify-content:center;gap:3px;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 13.5px Figtree,sans-serif;cursor:pointer;padding:0 2px;min-width:0;overflow:hidden}
+@media (max-width:380px){#dPray .ptt button{font-size:12.5px}#dPray .ptb{min-width:16px;height:16px;font-size:10px;padding:0 4px}}
 #dPray .ptt button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dPray .ptt button[aria-selected=true]{background:var(--pdark);color:var(--pon);font-weight:700}
 #dPray .ptb{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--pacc);color:var(--pon);font-size:11px;font-weight:700;flex:none}
@@ -4502,7 +4505,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v138";
+window.APPV="v139";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
