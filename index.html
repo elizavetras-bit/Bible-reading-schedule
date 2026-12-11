@@ -770,9 +770,6 @@ body.dsh.dsig .dsib{display:none!important}
  #dPray .pgg{grid-template-areas:"nat nat nat nat thm thm" "news news news news news news" "mine mine mine fr fr fr" "bless bless bless enc enc enc"}
  #pNat{grid-area:nat;align-self:stretch}#pThemes{grid-area:thm}#pNews{grid-area:news}#pMine{grid-area:mine}#pFr{grid-area:fr}#pBless{grid-area:bless}#pEnc{grid-area:enc}
  #pNews .pnl{grid-template-columns:repeat(3,minmax(0,1fr))}
- #dLearn .pgg{grid-template-areas:"dev dev dev dev dyk dyk" "dev dev dev dev fav fav" "ver ver ver qz qz qz" "past past past past past past"}
- #pDev{grid-area:dev;align-self:stretch}#pDyk{grid-area:dyk}#pFav{grid-area:fav}#pVer{grid-area:ver;align-self:stretch}#pQuiz{grid-area:qz;align-self:stretch}#pPast{grid-area:past}
- #pVer .pvv{grid-template-columns:1fr 1fr}
 }
 @media (min-width:768px){.pgw .pgh h2{display:none}}
 @media (max-width:767px){.pgw .pc{padding:16px;border-radius:18px}.pgw .pgh h2{font-size:22px}}
@@ -875,6 +872,76 @@ body.dsh.dsig .dsib{display:none!important}
  #dPray .ptt button{justify-content:space-between;min-height:46px;padding:0 14px;border-radius:14px;font-size:14.5px}
  #dPray .ptt button[aria-selected=false]:hover{background:var(--ptint)}
  #dPray .pta{position:sticky;top:16px}
+}
+/* v140 Kuis & Pembelajaran: week picker + 3 tabs */
+#dLearn{--pcard:var(--card-c,var(--card));--ptint:var(--tint,var(--band));--pacc:var(--accent,var(--wine));--pdark:var(--accent-dark,var(--wine));--pon:var(--on-accent,#fff);--pok:light-dark(#2E7D4F,#8fd3a8);--pokb:light-dark(#E7F3EB,#1f3a2a)}
+#dLearn .ll,#dLearn .lmain,#dLearn .ltp,#dLearn .lside,#dLearn .lnav{display:flex;flex-direction:column;gap:12px;min-width:0}
+#dLearn .ltp[hidden]{display:none}
+#dLearn .lti{margin:0;font:700 22px Literata,Georgia,serif;color:var(--pdark)}
+#dLearn .lwp{display:flex;align-items:center;gap:8px}
+#dLearn .lwb{width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--pcard);color:var(--pdark);font:600 20px/1 Figtree,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+#dLearn .lwb:disabled{color:light-dark(#b9bfca,#4f566a);cursor:not-allowed;background:transparent}
+#dLearn .lwt{flex:1;min-width:0;text-align:center}#dLearn .lwt b{display:block;font-size:15px;color:var(--pdark)}#dLearn .lwt small{display:block;font-size:12px;color:var(--mute)}
+#dLearn .ltt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:var(--pcard);border:1px solid var(--line)}
+#dLearn .ltt button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 14px Figtree,sans-serif;cursor:pointer;padding:0 4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dLearn .ltt button[aria-selected=true]{background:var(--pdark);color:var(--pon);font-weight:700}
+#dLearn .lc{background:var(--pcard);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0;box-sizing:border-box;width:100%;min-width:0;color:var(--ink)}
+#dLearn .plog{margin:0}
+#dLearn .lk{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pacc)}
+#dLearn .lhd{display:flex;align-items:baseline;gap:8px;margin:0 2px}#dLearn .lhd h3{flex:1;margin:0;font:700 14.5px Figtree,sans-serif;color:var(--pdark)}#dLearn .lhd span{font-size:12.5px;color:var(--mute)}
+#dLearn .lvh{display:flex;align-items:center;gap:8px;min-height:24px}#dLearn .lvh .lk{flex:1}
+#dLearn .lok{border:0;background:var(--pokb);color:var(--pok);font:700 12px Figtree,sans-serif;border-radius:999px;padding:0 10px;min-height:32px;cursor:pointer}
+#dLearn .lref{display:inline-block;margin-top:4px;font:700 17px Literata,Georgia,serif;color:var(--pdark);text-decoration:none}#dLearn .lref:hover{text-decoration:underline}
+#dLearn .lvt{margin:4px 0 0;font:400 14.5px/1.55 Literata,Georgia,serif;color:var(--ink)}
+#dLearn .lpri,#dLearn .lsoft{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font:700 14px Figtree,sans-serif;cursor:pointer;padding:0 16px;text-decoration:none;box-sizing:border-box}
+#dLearn .lpri{min-height:46px;border:0;background:var(--pdark);color:var(--pon)}
+#dLearn .lsoft{min-height:40px;border:0;background:var(--ptint);color:var(--pdark);font-size:13.5px}
+#dLearn .lvc .lsoft{margin-top:10px}
+#dLearn .w{width:100%}
+#dLearn .ltx{align-self:center;border:0;background:none;color:var(--pacc);font:600 13.5px Figtree,sans-serif;cursor:pointer;min-height:40px;padding:0 8px;margin-top:4px}
+#dLearn .lqz{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--ptint),var(--pcard) 70%)}
+#dLearn .lh{margin:4px 0 0;font:700 18px Literata,Georgia,serif;color:var(--pdark)}
+#dLearn .lbar{display:flex;gap:4px;margin:10px 0 0}#dLearn .lbar i{flex:1 1 0;height:8px;border-radius:999px;background:light-dark(#e7dde2,#3a3f52)}#dLearn .lbar i.f{background:var(--pacc)}#dLearn .lbar i.p{background:color-mix(in srgb,var(--pacc) 40%,light-dark(#e7dde2,#3a3f52))}
+#dLearn .lm{margin:6px 0 0;font-size:12.5px;color:var(--mute);line-height:1.45}
+#dLearn .lqz .lpri{margin-top:12px}
+#dLearn .lsc{display:flex;align-items:baseline;gap:10px;margin-top:6px}#dLearn .lsc b{font:700 34px/1 Literata,Georgia,serif;color:var(--pdark)}#dLearn .lsc b small{font-size:18px;color:var(--mute)}#dLearn .lsc span{font-size:13px;color:var(--mute)}
+#dLearn .lur{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}#dLearn .lur div{flex:1;min-width:0}#dLearn .lur b{display:block;font-size:13.5px;color:var(--pdark)}#dLearn .lur small{display:block;font-size:11.5px;color:var(--mute)}#dLearn .lur .lm{margin:0}
+#dLearn .lt{margin:0;font:700 13.5px Figtree,sans-serif;color:var(--pdark)}
+#dLearn .lrow{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px}#dLearn .lrow span{flex:1;color:var(--mute)}#dLearn .lrow b{color:var(--pdark);font-size:15px}
+#dLearn .lnote{margin:0;font-size:11.5px;color:var(--mute);text-align:center}
+#dLearn .lce{text-align:center;margin:0}
+#dLearn .lfl{padding:2px 14px}
+#dLearn .lfr{display:flex;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:10px 0;cursor:pointer;min-height:48px}
+#dLearn .lfr:first-child{border-top:0}
+#dLearn .lst{color:light-dark(#b8901a,#e3c15a)}
+#dLearn .lfx{flex:1;min-width:0}#dLearn .lfh{display:flex;align-items:baseline;gap:8px}#dLearn .lfh b{flex:1;font-size:13.5px;color:var(--pdark)}#dLearn .lfh small{font-size:11px;color:var(--mute);flex:none}
+#dLearn .lfn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}#dLearn .lfn.m{color:var(--mute)}
+#dLearn .lcopy{margin:4px 0 0;font-size:10.5px;line-height:1.4;color:var(--mute);text-align:center}
+#dLearn .lside .lc{display:flex;flex-direction:column}
+#dLearn .lah{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:32px}#dLearn .lah b{flex:1;font-size:14px;color:var(--pdark)}#dLearn .lah span{font-size:12px;color:var(--mute)}#dLearn .lah .lac{font-weight:700;color:var(--pacc);font-size:13px}
+#dLearn .lfa{margin:6px 0 0;font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dLearn .lwl{display:flex;flex-direction:column;margin-top:4px;max-height:280px;overflow:auto}
+#dLearn .lwr{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:12.5px;text-align:left;padding:8px 6px;cursor:pointer;min-height:40px;border-radius:0}
+#dLearn .lwr:first-child{border-top:0}#dLearn .lwr span{flex:1;min-width:0}#dLearn .lwr small{color:var(--mute);font-size:11.5px;flex:none}
+#dLearn .lwr.on{background:var(--ptint);border-radius:10px;font-weight:700}#dLearn .lwr:disabled{cursor:default;opacity:.75}
+.lans ol{padding-left:22px;margin:8px 0}.lans li{margin:0 0 12px}.lans li p{margin:0 0 3px}.lans li b{color:light-dark(#2E7D4F,#8fd3a8);font-size:14px}
+.lfs .shb{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:767px){
+ #dLearn .lnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:0 -14px;padding:6px 14px 8px;background:linear-gradient(var(--bg-top,var(--bg)) 80%,transparent)}
+ #dLearn{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media (min-width:768px){
+ #dLearn{max-width:none}
+ #dLearn .ll{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ #dLearn .lcm,#dLearn .lti{display:none}
+}
+@media (min-width:1024px){
+ #dLearn .ll{grid-template-columns:240px minmax(0,1fr) 340px;align-items:start;gap:24px}
+ #dLearn .lnav{position:sticky;top:16px}
+ #dLearn .ltt{display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:none;border-radius:0;margin-top:6px}
+ #dLearn .ltt button{text-align:left;min-height:46px;padding:0 14px;border-radius:14px;font-size:14.5px}
+ #dLearn .ltt button[aria-selected=false]:hover{background:var(--ptint)}
+ #dLearn .lside{position:sticky;top:16px}
 }
 .dlg{display:none}
 @media (max-width:767px){.dsh .dtb .dlg{display:flex;flex:none;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
@@ -2782,7 +2849,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
 acct(null);setLog(null);
 /* v130: data pribadi di HP ini milik satu akun (alkitabOwner). Masuk dengan akun lain = hapus data pribadi lokal akun sebelumnya dulu; keluar = hapus data pribadi lokal (tetap aman di akun). Jadi data satu akun tidak pernah tercampur ke akun lain. */
-const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabColor","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i","alkitabDoaTab"]);
+const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabColor","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i","alkitabDoaTab","alkitabBelajarTab"]);
 let LSOK=false;
 if(auth)auth.onAuthStateChanged(async u=>{
   if(u){let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
@@ -3045,7 +3112,7 @@ const ACT={
  sum:()=>openSummary(inYear?tM:cur),wall:()=>goSec("pray","pFr"),bg:()=>goSec("pray","pNat"),smg:()=>goSec("pray","pEnc"),tq:()=>goSec("pray","pEnc"),
  bk:()=>goSec("pray","pBless"),doa:()=>goSec("pray","pMine"),fav:()=>goSec("kuis","pFav"),
  hafal:()=>goSec("kuis","pVer"),quiz:()=>goSec("kuis","pQuiz"),setor:()=>openSetor(wNow()),
- rn:()=>goSec("kuis","pDev"),
+ rn:()=>window.goRn(),
  badge:()=>clk("openBadges"),story:()=>clk("openStory"),cert:()=>clk("openCert"),album:()=>openTree(),ach:()=>clk("openBadges"),
  berkat:()=>{setView("pray");scrollTo({top:0})},
  kuis:()=>{setView("kuis");scrollTo({top:0})},
@@ -3053,6 +3120,8 @@ const ACT={
  my27:()=>{if(window.goMy27)goMy27();else setView("my27")},
  more:()=>menu("more",["my27","tree","kuis","achM","set"])};
 const goSec=(v,id,sub)=>{setView(v);setTimeout(()=>{const e=$(id);if(e){const dt=e.querySelector("details");if(dt)dt.open=true;/* v129: glow only the exact box when a section holds several */goEl(sub&&e.querySelector(sub)||e,"start")}},60)};window.goSec=goSec;
+/* v140: renungan lives in the Calendar day detail (under the readings) */
+window.goRn=(m,d)=>{if(m==null){[m,d]=inYear?[tM,tD]:(now.getFullYear()>2027?[11,31]:[0,1])}if(window.cgGo)window.cgGo(m,d,"card");else setView("cal");setTimeout(()=>{const e=document.querySelector("#days .rnb,#days .cdl,#days .rnl");if(e)goEl(e,"center")},450)};
 const MI={my27:"🧭",tree:"🌳",pray:"🙏",bk:"💗",sum:"📖",wall:"🙏",bg:window.FLAGSVG||"🏳️",smg:"🤝",tq:"📮",doa:"🙏",fav:"⭐",hafal:"📜",quiz:"❓",setor:"🎥",rn:"💭",badge:"🏅",story:"📸",cert:"📜",album:"🌳",berkat:"💗",kuis:"🧠",achM:"🏅",set:"⚙️"};
 function menu(t,ks2){const x=X2();sheet(`<h2 style="margin:0 0 4px">${MI[t==="ach"?"achM":t]||"☰"} ${esc(x[t]||x.more)}</h2><div class="dmnu">${ks2.map(k=>`<button data-dm="${k}"><span>${MI[k]}</span>${esc(x.m[k]||x[k==="achM"?"ach":k])}${(()=>{const q=D.querySelector(`#ksl [data-ks="${k}"] .ksn`);return q?` <span class="ksn">${esc(q.textContent)}</span>`:""})()}</button>`).join("")}</div>`);
  D.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const k=b.dataset.dm;closeSheet();ACT[k]()})}
@@ -3522,40 +3591,114 @@ D.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("#dP
 /* #doa, #doa/teman … opens the Doa page on that tab (from a notification or Home) */
 function prayHash(){const m=/^#doa(?:\/(\w+))?$/.exec(location.hash||"");if(!m)return;const t=PTABS.includes(m[1])?m[1]:{today:"hari",mine:"doaku",friends:"teman",blessings:"berkat"}[m[1]];if(t)setPTab(t,true);try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}window.setView("pray");scrollTo({top:0});drawPages()}
 addEventListener("hashchange",prayHash);setTimeout(prayHash,0);
-function learnHtml(){const q=Q(),x=PT(),wx=WXT(),[m,d]=today(),id=key(m,d),w=weekNow();
- let h=`<div class="pgh"><h2>${esc(q.lT)}</h2><p>${esc(q.lS(w,wRange(w)))}</p><div class="pgc"><button data-pgo="pDev">💭 ${esc(q.cD)}</button><button data-pgo="pVer">📜 ${esc(q.cV)}</button><button data-pgo="pQuiz">❓ ${esc(q.cQ)}</button><button data-pgo="pFav">⭐ ${esc(q.cFv)}</button></div></div>`;
- if(!me)h+=`<div class="plog"><span>${esc(q.logL)}</span><button class="pb pri" data-login>${esc(q.login)}</button></div>`;
- h+=`<div class="pgg">`;
- /* devotion */
- if(!PJ)loadPJ().then(()=>{if(PJ)drawPages()});
- const n=PJ&&PJ.rn&&PJ.rn[id],cr=getCR();let ttl="";
- if(n){const r=n[0],bk=r.slice(0,r.indexOf(" ")),c=parseInt(r.slice(r.indexOf(" ")+1));const s=cr&&cr.b[bk]&&cr.b[bk][c-1];ttl=s?(s[1]+" "+(I()?s[2]:s[3])):refLbl(r)}
- const arr=now.getFullYear()>2027||(inYear&&(m<tM||(m===tM&&d<=tD))),it=items(m,d),v=st[id]||"",rd=it.filter(z=>v.includes(z)).length,open=me&&n&&arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id)));
- h+=`<section class="pc" id="pDev"><span class="pk">💭 ${esc(q.dK)} · ${esc(dLbl(m,d))}</span>${ttl?`<h3 class="pnt">${esc(ttl)}</h3>`:""}`;
- if(!me)h+=`<p class="pm">🔒 ${esc(q.dLog)}</p><button class="pb pri" style="margin-top:10px" data-login>${esc(q.login)}</button>`;
- else if(open)h+=`<div class="pdv"><p><b>📖 ${esc(x.rnV)}</b> ${refLink(n[0])}</p><p><b>💭 ${esc(x.rf)}</b> ${esc(I()?n[1]:n[4])}</p>${n[7]?`<p><b>❓ ${esc(x.rnQ)}</b> ${esc(I()?n[7]:n[8])}</p>`:""}<p><b>👣 ${esc(x.rnS)}</b> ${esc(I()?n[2]:n[5])}</p><p><b>🙏 ${esc(x.rnD)}</b> <i>${esc(I()?n[3]:n[6])}</i></p></div>`;
- else h+=`<p style="margin:4px 0 0">🔒 ${esc(arr?q.dLock:q.dDate)}</p><div class="pprg" role="progressbar" aria-valuemin="0" aria-valuemax="${it.length}" aria-valuenow="${rd}" aria-label="${esc(q.dOf(rd,it.length))}"><i style="width:${Math.round(rd/it.length*100)}%"></i></div><p class="pm">${esc(q.dOf(rd,it.length))}</p><button class="pb pri" style="margin-top:10px" data-pa="godev">📖 ${esc(q.dGo)}</button>`;
- h+=`</section>`;
- /* did you know */
- const rf=PJ&&PJ.rf[id];
- const fo=arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id)));
- h+=`<section class="pdk" id="pDyk"><b>💡 ${esc(q.yT)}</b>${me?(!fo?`<p class="pm">🔒 ${esc(arr?q.yLock:q.yDate)}</p>`:rf?`<p>${esc(I()?rf[2]:rf[3])}</p>`:`<p class="pm">…</p>`):`<p class="pm">🔒 ${esc(q.yLog)}</p>`}</section>`;
- /* memory verses */
- const vs=[0,1].map(k=>{const i=(w-1)*2+k,dd=WK[i],ref=L==="en"&&dd[1]?dd[1]:dd[0];let label=L==="id"&&VLBL_ID[i]?VLBL_ID[i]:ref.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")label=label.replace(/^Psalms /,"Psalm ");
-  return`<div class="pvi"><span class="pk">${esc(k?wx.nt:wx.ot)}</span><b><a href="${passUrl(ref)}" target="_blank" rel="noopener">${esc(label)}</a></b><blockquote>${esc((L==="id"?VTB:VNIV)[i])}</blockquote></div>`}).join("");
+/* v140 Kuis & Pembelajaran: week picker ‹ › + 3 tabs (Hafalan · Kuis · Favorit). Renungan and Tahukah kamu? now live only in the Calendar day detail.
+   Same data and handlers as before (HF/alkitabHafal, QZ, SV setor, FAV, urut); new: per-verse memorised marks HV (alkitabHafalV + progress.hafalV) for "x dari 2". */
+const LX={id:{t:"Kuis & Pembelajaran",wk:w=>"Minggu "+w,prev:"Minggu sebelumnya",next:"Minggu berikutnya",nextL:"Minggu berikutnya belum mulai",tabs:["Hafalan","Kuis","Favorit"],tabsL:"Bagian Kuis & Pembelajaran",
+ vT:"Ayat hafalan minggu ini",vN:n=>n+" dari 2",ot:"Perjanjian Lama",nt:"Perjanjian Baru",mark:"Tandai sudah hafal",done:"✓ Sudah hafal",undo:"Batalkan tanda sudah hafal",rec:"🎙 Rekam hafalan",recOk:"🎙 Rekaman hafalan ✓",
+ qK:"Kuis mingguan · 20 soal",qLock:"🔒 Terbuka setelah 7 hari dibaca",qOf:(n,t,r)=>n+" dari "+t+" hari selesai"+(r?" · "+r+" hari lagi":""),qGo:"Lanjut bacaan hari ini",qOpen:"Kuis sudah terbuka!",qStart:"Mulai kuis (20 soal)",
+ qScore:"Nilai kamu",qAns:"Lihat jawaban",qRe:"Ulangi kuis",qOld:n=>"Nilai lama (kuis 10 soal): "+n+"/10",
+ uT:"🧩 Urutkan peristiwa",uS:"Bonus, terbuka bersama kuis",uP:"Main ›",uOk:"Selesai ✓",
+ lwT:"Nilai minggu lalu",lwNone:"Belum ada. Nilai kuis tiap minggu akan muncul di sini.",lwNo:w=>"Minggu "+w+": belum ikut kuis.",lwS:(w,n)=>"Minggu "+w,
+ note:"🌳 Nilai 20/20 membuat daun pohonmu lebih lebat selama seminggu",
+ fT:"Ayat favorit",fN:n=>n+" tersimpan",fE:"Ketuk ☆ di bacaan harian untuk menyimpan ayat",fTap:"Ketuk untuk membaca ayat lengkap",fRead:"Baca ayat lengkap ›",fDel:"Hapus dari favorit",fDelOk:"Yakin hapus?",fSaved:"Disimpan",
+ log:"Masuk untuk menandai hafalan, ikut kuis, dan menyimpan ayat favorit.",login:"Masuk",
+ sQ:"Kuis mingguan",sLock:n=>"🔒 "+n+" hari lagi",sOpen:"Terbuka",sF:"Ayat favorit",sFNone:"Belum ada ayat favorit.",sW:"Minggu",run:"sedang berjalan",fin:"selesai",finS:n=>"selesai · "+n+"/20",notYet:"belum mulai",
+ ansT:"Jawaban kuis",ansS:w=>"Minggu "+w+" · jawaban yang benar ditandai ✓",ld:"Memuat…",ldErr:"Jawaban gagal dimuat. Periksa internet lalu coba lagi."},
+en:{t:"Quiz & Learning",wk:w=>"Week "+w,prev:"Previous week",next:"Next week",nextL:"Next week hasn't started",tabs:["Memory","Quiz","Favourites"],tabsL:"Quiz & Learning sections",
+ vT:"This week's memory verses",vN:n=>n+" of 2",ot:"Old Testament",nt:"New Testament",mark:"Mark as memorised",done:"✓ Memorised",undo:"Undo memorised",rec:"🎙 Record a recitation",recOk:"🎙 Recitation sent ✓",
+ qK:"Weekly quiz · 20 questions",qLock:"🔒 Opens after 7 days are read",qOf:(n,t,r)=>n+" of "+t+" days done"+(r?" · "+r+" to go":""),qGo:"Continue today's reading",qOpen:"The quiz is open!",qStart:"Start quiz (20 questions)",
+ qScore:"Your score",qAns:"See answers",qRe:"Retake quiz",qOld:n=>"Old score (10-question quiz): "+n+"/10",
+ uT:"🧩 Order the events",uS:"Bonus, opens with the quiz",uP:"Play ›",uOk:"Solved ✓",
+ lwT:"Last week's score",lwNone:"Nothing yet. Each week's quiz score will show here.",lwNo:w=>"Week "+w+": no quiz taken.",lwS:(w,n)=>"Week "+w,
+ note:"🌳 A 20/20 score makes your tree's leaves fuller for a week",
+ fT:"Favourite verses",fN:n=>n+" saved",fE:"Tap ☆ in the daily reading to save a verse",fTap:"Tap to read the full verse",fRead:"Read the full verse ›",fDel:"Remove from favourites",fDelOk:"Sure? Remove",fSaved:"Saved",
+ log:"Sign in to mark memory verses, take quizzes and save favourite verses.",login:"Sign in",
+ sQ:"Weekly quiz",sLock:n=>"🔒 "+n+" day"+(n===1?"":"s")+" to go",sOpen:"Open",sF:"Favourite verses",sFNone:"No favourite verses yet.",sW:"Weeks",run:"in progress",fin:"done",finS:n=>"done · "+n+"/20",notYet:"not started",
+ ansT:"Quiz answers",ansS:w=>"Week "+w+" · correct answers marked ✓",ld:"Loading…",ldErr:"Could not load the answers. Check your connection and try again."}};
+const LQ=()=>LX[L];
+const LTABS=["hafalan","kuis","favorit"];
+let LTAB=lsGet("alkitabBelajarTab","hafalan");if(!LTABS.includes(LTAB))LTAB="hafalan";
+let LW=null,HV=lsGet("alkitabHafalV",{});
+const lwMax=()=>now.getFullYear()>2027?52:weekNow();
+const lwSel=()=>{const mx=lwMax();return Math.max(1,Math.min(mx,LW||mx))};
+const wLong=w=>wRange(w)+" 2027";
+/* per-verse memorised marks: HF[w] = both verses (old data), HV[w] = "0" | "1" when only one is marked */
+const hvOn=(w,k)=>!!HF[w]||HV[w]===String(k);
+const hvN=w=>HF[w]?2:(HV[w]==="0"||HV[w]==="1"?1:0);
+function saveHV(){lsSet("alkitabHafalV",HV);if(ref2)ref2.set({hafalV:HV},{mergeFields:["hafalV"]}).catch(()=>{})}
+{const _mq=mergeQuizCloud;mergeQuizCloud=function(d){try{const h=d&&d.hafalV;if(h&&typeof h==="object"){for(const w in h){const v=String(h[w]);if((v==="0"||v==="1")&&!(w in HV))HV[w]=v}lsSet("alkitabHafalV",HV)}}catch(_){}return _mq.apply(this,arguments)}}
+/* the old weekly-card handler toggles HF[w]; set HF so that toggle lands on the wanted value (keeps the Home "grow deeper" tick in sync) */
+D.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#dLearn [data-hv]");if(!b||!me)return;const w=b.dataset.hafal,k=+b.dataset.hv;
+ const on=[hvOn(w,0),hvOn(w,1)];on[k]=!on[k];const both=on[0]&&on[1];
+ if(both||(!on[0]&&!on[1]))delete HV[w];else HV[w]=on[0]?"0":"1";saveHV();
+ if(both)delete HF[w];else HF[w]=1},true);
+function lBars(w){const a=(w-1)*7+1,t=w===52?8:7;return Array.from({length:t},(_,i)=>{const[mm,dd]=md2(a+i),s=status(mm,dd);return`<i class="${s}" title="${esc(dLbl(mm,dd))}"></i>`}).join("")}
+function lHead(q,w,mx){return`<div class="lwp"><button class="lwb" data-lw="-1" aria-label="${esc(q.prev)}"${w<=1?" disabled":""}>‹</button><div class="lwt" aria-live="polite"><b>${esc(q.wk(w))}</b><small>${esc(wLong(w))}</small></div><button class="lwb" data-lw="1" aria-label="${esc(w>=mx&&w<52?q.nextL:q.next)}"${w>=mx?" disabled":""}>›</button></div>`}
+function lVerse(q,wx,w,k){const i=(w-1)*2+k,dd=WK[i];if(!dd)return"";const ref=L==="en"&&dd[1]?dd[1]:dd[0];let label=L==="id"&&VLBL_ID[i]?VLBL_ID[i]:ref.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")label=label.replace(/^Psalms /,"Psalm ");
+ const on=hvOn(w,k);
+ return`<div class="lc lvc"><div class="lvh"><span class="lk">${esc(k?q.nt:q.ot)}</span>${on?`<button class="lok" data-hafal="${w}" data-hv="${k}" aria-pressed="true" aria-label="${esc(q.undo)}" title="${esc(q.undo)}">${esc(q.done)}</button>`:""}</div><a class="lref" href="${passUrl(ref)}" target="_blank" rel="noopener">${esc(label)}</a><p class="lvt">${esc((L==="id"?VTB:VNIV)[i])}</p>${on?"":`<button class="lsoft w" data-hafal="${w}" data-hv="${k}" aria-pressed="false">${esc(q.mark)}</button>`}</div>`}
+function lQuiz(q,w){const[rn,rt]=weekRead(w),qo=rn>=rt,best=QZ[w],ur=lsGet("alkitabUrut",{})[w];
+ let h=`<section class="lc lqz"><span class="lk">${esc(q.qK)}</span>`;
+ if(!qo)h+=`<h3 class="lh">${esc(q.qLock)}</h3><div class="lbar" aria-hidden="true">${lBars(w)}</div><p class="lm">${esc(q.qOf(rn,rt,rt-rn))}</p><button class="lpri w" data-pa="godev">${esc(q.qGo)}</button>`;
+ else if(best!=null)h+=`<div class="lsc"><b>${best}<small>/20</small></b><span>${esc(q.qScore)}</span></div><button class="lpri w" data-la="ans" data-w="${w}">${esc(q.qAns)}</button><button class="ltx" data-quiz="${w}">${esc(q.qRe)}</button>`;
+ else h+=`<h3 class="lh">${esc(q.qOpen)}</h3><div class="lbar" aria-hidden="true">${lBars(w)}</div><button class="lpri w" data-quiz="${w}">${esc(q.qStart)}</button>`;
+ if(QO[w]!=null)h+=`<p class="lm">${esc(q.qOld(QO[w]))}</p>`;
+ h+=`<div class="lur"><div><b>${esc(q.uT)}</b><small>${esc(q.uS)}</small></div>${qo?`<button class="lsoft" data-la="urut" data-w="${w}">${esc(ur?q.uOk:q.uP)}</button>`:`<span class="lm" aria-label="🔒">🔒</span>`}</div></section>`;
+ const pw=w-1;let lw;
+ if(pw<1)lw=`<p class="lm">${esc(q.lwNone)}</p>`;
+ else if(QZ[pw]!=null)lw=`<div class="lrow"><span>${esc(q.lwS(pw))} · ${esc(wRange(pw))}</span><b>${QZ[pw]}/20</b></div>`;
+ else if(QO[pw]!=null)lw=`<div class="lrow"><span>${esc(q.lwS(pw))} · ${esc(wRange(pw))}</span><b>${QO[pw]}/10</b></div>`;
+ else lw=`<p class="lm">${esc(q.lwNo(pw))}</p>`;
+ return h+`<section class="lc"><h4 class="lt">${esc(q.lwT)}</h4>${lw}</section><p class="lnote">${esc(q.note)}</p>`}
+const favRef=f=>f.b+" "+f.c+(f.v?":"+f.v:"");
+function lFav(q){if(!me)return`<p class="lm lce">${esc(q.fE)}</p>`;
+ return(FAV.length?`<section class="lc lfl">${FAV.map(f=>`<button class="lfr" data-lfav="${esc(f.id)}"><span class="lst" aria-hidden="true">★</span><span class="lfx"><span class="lfh"><b>${esc(refLbl(favRef(f)))}</b><small>${esc(shortD(f.t))}</small></span><span class="lfn${f.n?"":" m"}">${esc(f.n||q.fTap)}</span></span></button>`).join("")}</section>`:"")+`<p class="lm lce">${esc(q.fE)}</p>`}
+function lAside(q,w,mx){const[rn,rt]=weekRead(w),qo=rn>=rt,best=QZ[w];
+ let h=`<section class="lc"><button class="lah" data-ltab="kuis"><b>${esc(q.sQ)}</b><span>${esc(best!=null?best+"/20":qo?q.sOpen:q.sLock(rt-rn))}</span></button><div class="lbar" aria-hidden="true">${lBars(w)}</div><p class="lm">${esc(q.qOf(rn,rt,0))}</p></section>`;
+ const f=me&&FAV[0];
+ h+=`<section class="lc"><button class="lah" data-ltab="favorit"><b>${esc(q.sF)}</b><span class="lac">${me?FAV.length:0} ›</span></button>${f?`<p class="lfa"><span class="lst" aria-hidden="true">★</span> <b>${esc(refLbl(favRef(f)))}</b>${f.n?" — "+esc(f.n):""}</p>`:`<p class="lm">${esc(q.sFNone)}</p>`}</section>`;
+ const cw=now.getFullYear()>2027?53:weekNow(),top=Math.min(52,mx+1);let rows="";
+ for(let i=top;i>=1;i--){const st=i>mx?q.notYet:QZ[i]!=null?q.finS(QZ[i]):i<cw?q.fin:q.run;
+  rows+=`<button class="lwr${i===w?" on":""}" ${i>mx?"disabled":`data-lwg="${i}"`}${i===w?' aria-current="true"':""}><span>${esc(q.wk(i))} · ${esc(wRange(i))}</span><small>${esc(st)}</small></button>`}
+ h+=`<section class="lc"><h4 class="lt">${esc(q.sW)}</h4><div class="lwl">${rows}</div></section>`;
+ return h}
+function learnHtml(){const q=LQ(),wx=WXT(),mx=lwMax(),w=lwSel(),tb=LTAB,desk=DESK.matches,tab2=TAB2.matches,hid=t=>t===tb?"":" hidden";
+ const tabs=LTABS.map((t,i)=>`<button role="tab" id="ltab-${t}" data-ltab="${t}" aria-selected="${t===tb}" aria-controls="${{hafalan:"pVer",kuis:"pQuiz",favorit:"pFav"}[t]}" tabindex="${t===tb?0:-1}">${esc(q.tabs[i])}</button>`).join("");
+ let h=`<div class="ll"><div class="lnav"><h2 class="lti">${esc(q.t)}</h2>${lHead(q,w,mx)}<div class="ltt" role="tablist" aria-label="${esc(q.tabsL)}">${tabs}</div></div><div class="lmain">`;
+ if(!me)h+=`<div class="plog"><span>${esc(q.log)}</span><button class="pb pri" data-login>${esc(q.login)}</button></div>`;
  const sv=me&&SV[w];
- h+=`<section class="pc" id="pVer"><h3>📜 ${esc(q.vT)}</h3><div class="pvv">${vs}</div><div class="pvb"><button class="pb ${HF[w]?"ok":""}" data-hafal="${w}" aria-pressed="${!!HF[w]}">${HF[w]?"✓ ":"☐ "}${esc(wx.hafal)}</button><button class="pb" data-setor="${w}">${esc(sv?q.recOk:q.rec)}</button></div><p class="pcp">${esc(wx.copy)}</p></section>`;
- /* quiz + order the events */
- const[rn,rt]=weekRead(w),qo=rn>=rt,best=QZ[w],a=(w-1)*7+1,ur=lsGet("alkitabUrut",{})[w];
- const bars=Array.from({length:rt},(_,i)=>{const[mm,dd]=md2(a+i),s=status(mm,dd);return`<i class="${s}" title="${esc(dLbl(mm,dd))}"></i>`}).join("");
- h+=`<section class="pc" id="pQuiz"><div class="pgch"><h3>❓ ${esc(q.qT)}</h3>${best!=null?`<span class="pm r">${esc(q.qBest(best))}</span>`:QO[w]!=null?`<span class="pm r">${esc(q.oldS(QO[w]))}</span>`:""}</div><div class="pqb" aria-hidden="true">${bars}</div><p class="pm">${esc(qo?q.qOpenS:q.qLockS(rn))}</p>
- <button class="pb ${qo?"pri":""} w" style="margin-top:10px" data-quiz="${w}" ${qo?"":"disabled"}>${esc(qo?(best!=null?q.qRe:q.qBtn):"🔒 "+q.qBtnL(rt-rn))}</button>
- <div class="pur"><span aria-hidden="true" style="font-size:22px">🧩</span><div><b>${esc(q.uT)}</b><small>${esc(q.uS)}</small></div>${qo?`<button class="pb" data-pa="urut">${esc(ur?q.uOk:q.uP)}</button>`:`<span class="pm">${esc(q.uL)}</span>`}</div><p class="pgnote">🌳 ${esc(q.qNote)}</p></section>`;
- /* favourites */
- h+=`<section class="pc" id="pFav"><div class="pgch"><h3>⭐ ${esc(q.fvT)}</h3><span class="pm">${esc(q.fvN(FAV.length))}</span>${me?`<button class="pln r" data-pa="fav">${esc(q.fvM)}</button>`:""}</div>${FAV.length?`<div class="pfv">${FAV.slice(0,3).map(f=>`<div>⭐ ${refLink(f.b+" "+f.c+(f.v?":"+f.v:""))}${f.n?`<small>${esc(f.n)}</small>`:""}</div>`).join("")}</div>`:`<p class="pm">${esc(q.fvE)}</p>`}</section>`;
- /* past weeks */
- h+=`<section class="pc" id="pPast"><button class="prow" data-pa="past"><span aria-hidden="true" style="font-size:22px">🗂️</span><div><b>${esc(q.ppT)}</b><small>${esc(q.ppS)}</small></div><span class="ch" aria-hidden="true">›</span></button></section>`;
+ h+=`<div class="ltp" id="pVer" role="tabpanel" aria-labelledby="ltab-hafalan" data-ltp="hafalan"${hid("hafalan")}><div class="lhd"><h3>${esc(q.vT)}</h3><span>${esc(q.vN(hvN(w)))}</span></div>${lVerse(q,wx,w,0)}${lVerse(q,wx,w,1)}<button class="lpri w" data-setor="${w}">${esc(sv?q.recOk:q.rec)}</button></div>`;
+ h+=`<div class="ltp" id="pQuiz" role="tabpanel" aria-labelledby="ltab-kuis" data-ltp="kuis"${hid("kuis")}>${lQuiz(q,w)}</div>`;
+ h+=`<div class="ltp" id="pFav" role="tabpanel" aria-labelledby="ltab-favorit" data-ltp="favorit"${hid("favorit")}><div class="lhd"><h3>${esc(q.fT)}</h3><span>${esc(q.fN(me?FAV.length:0))}</span></div>${lFav(q)}</div>`;
+ h+=`<p class="lcopy lcm">${esc(wx.copy)}</p></div>`;
+ if(tab2)h+=`<aside class="lside">${lAside(q,w,mx)}<p class="lcopy">${esc(wx.copy)}</p></aside>`;
  return h+`</div>`}
+function setLTab(t,keep){if(!LTABS.includes(t))return;LTAB=t;lsSet("alkitabBelajarTab",t);const pg=$("dLearn");if(!pg)return;
+ pg.querySelectorAll("[data-ltp]").forEach(el=>el.hidden=el.dataset.ltp!==t);
+ pg.querySelectorAll(".ltt [data-ltab]").forEach(b=>{const on=b.dataset.ltab===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ if(!keep){const tl=pg.querySelector(".ll");if(tl&&tl.getBoundingClientRect().top<0)scrollTo({top:0})}}
+window.setLearnTab=setLTab;
+{const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){try{const p=this.closest&&this.closest("#dLearn [data-ltp]");if(p&&p.hidden)setLTab(p.dataset.ltp,true)}catch(_){}return _siv.apply(this,arguments)}}
+/* coming back to the page starts on the current week */
+{let lv=D.body.dataset.view;new MutationObserver(()=>{const v=D.body.dataset.view;if(v==="kuis"&&lv!=="kuis")LW=null;lv=v}).observe(D.body,{attributes:true,attributeFilter:["data-view"]})}
+function openUrutW(w){if(!me){askLogin();return}if(!quizOpen(w))return;sheet(`<p class="shs">${esc(WXT().wkTitle(w))}</p><div class="ur" id="ur"></div>`);drawUrut(w)}
+async function openAns(w){if(!me){askLogin();return}const q=LQ();sheet(`<h3>${esc(q.ansT)}</h3><p class="shs">${esc(q.ld)}</p>`);
+ let qs;try{qs=(await loadQuiz())[w-1]}catch(e){sheet(`<h3>${esc(q.ansT)}</h3><p class="shs">${esc(q.ldErr)}</p>`);return}if(!qs)return;
+ sheet(`<div class="lans"><h3>${esc(q.ansT)}</h3><p class="shs">${esc(q.ansS(w))}${QZ[w]!=null?" · "+QZ[w]+"/20":""}</p><ol>${qs.map(z=>`<li><p>${esc(L==="id"?z[0]:z[1])}</p><b>✓ ${esc((L==="id"?z[2]:z[3])[0])}</b></li>`).join("")}</ol><div class="shb"><button class="btn alt" data-quiz="${w}">${esc(q.qRe)}</button></div></div>`)}
+function openFav1(id){const f=FAV.find(z=>z.id===id);if(!f)return;const q=LQ(),r=favRef(f);
+ sheet(`<div class="lfs"><h3>★ ${esc(refLbl(r))}</h3><p class="shs">${esc(q.fSaved)} ${fmtD(f.t)}</p>${f.n?`<p class="fvn">${esc(f.n)}</p>`:""}<div class="shb"><a class="btn pri" href="${passUrl(r)}" target="_blank" rel="noopener">${esc(q.fRead)}</a><button class="btn alt" id="lfD">${esc(q.fDel)}</button></div></div>`);
+ const b=$("lfD");b.onclick=()=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent=q.fDelOk;return}FAV=FAV.filter(z=>z.id!==id);saveStudy("fav");closeSheet();drawPages()}}
+D.addEventListener("click",e=>{const pg=e.target.closest&&e.target.closest("#dLearn");if(!pg)return;
+ const t=e.target.closest("[data-ltab]");if(t){setLTab(t.dataset.ltab);drawPages();return}
+ const n=e.target.closest("[data-lw]");if(n){const mx=lwMax();LW=Math.max(1,Math.min(mx,lwSel()+ +n.dataset.lw));drawPages();return}
+ const g=e.target.closest("[data-lwg]");if(g){LW=+g.dataset.lwg;drawPages();return}
+ const fv=e.target.closest("[data-lfav]");if(fv){openFav1(fv.dataset.lfav);return}
+ const a=e.target.closest("[data-la]");if(a){if(!me){askLogin();return}const w=+a.dataset.w;if(a.dataset.la==="ans")openAns(w);else if(a.dataset.la==="urut")openUrutW(w);return}});
+D.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("#dLearn [data-ltab][role=tab]");if(!t||!/^Arrow(Left|Right|Up|Down)$|^Home$|^End$/.test(e.key))return;e.preventDefault();let i=LTABS.indexOf(t.dataset.ltab);i=e.key==="Home"?0:e.key==="End"?2:(i+(/Right|Down/.test(e.key)?1:2))%3;setLTab(LTABS[i]);drawPages();const b=$("ltab-"+LTABS[i]);if(b)b.focus()});
+[DESK,TAB2].forEach(mq=>{const f=()=>{if(D.body.dataset.view==="kuis")drawPages()};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f)});
+/* #belajar, #belajar/kuis … opens this page on that tab */
+function learnHash(){const m=/^#belajar(?:\/(\w+))?$/.exec(location.hash||"");if(!m)return;const t=LTABS.includes(m[1])?m[1]:{memory:"hafalan",quiz:"kuis",favourites:"favorit",favorites:"favorit"}[m[1]];if(t)setLTab(t,true);try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}window.setView("kuis");scrollTo({top:0});drawPages()}
+addEventListener("hashchange",learnHash);setTimeout(learnHash,0);
 function openEv(i){const w=newsWeek();if(!w)return;const q=Q(),wl=dbwL(w),e=wl.ev[i];if(!e)return;
  sheet(`<div class="pnd"><p class="shs">🗞️ ${esc(q.nwT)} · ${esc(wl.label||"")}</p><h3>${esc(e.e||"")} ${esc(e.t||"")}</h3><p>${esc(e.d||"")}</p>${(e.p||[]).length?`<h4>🙏 ${esc(q.pts)}</h4><ul>${e.p.map(z=>`<li>${esc(z)}</li>`).join("")}</ul>`:""}${e.r?`<p class="shs">📖 ${refLink(e.r)}${e.v?": "+esc(e.v):""}</p>`:""}${w.src?`<p class="dbs">${esc(q.src)}: ${esc(w.src)}</p>`:""}<div class="shb"><button class="btn" id="evSh">📤 ${esc(q.share)}</button></div></div>`);
  $("evSh").onclick=()=>openStory({t:"bangsa",w})}
@@ -4129,7 +4272,7 @@ D.addEventListener("click",ev=>{const b=ev.target.closest("[data-gd]");if(b){con
   if(a==="tree"){openTree();return}
   if(!me){askLogin();return}
   if(a==="story"){const[m,d]=gDay();openStory({t:"day",m,d});return}
-  if(a==="rn"){mark("rn");window.goSec("kuis","pDev")}
+  if(a==="rn"){mark("rn");const[gm,gd]=gDay();window.goRn(gm,gd)}
   else if(a==="bk")openBless();
   else if(a==="bg")window.goSec("pray","pNat");
   else if(a==="hf")window.goSec("kuis","pVer");
@@ -4505,7 +4648,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v139";
+window.APPV="v140";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
