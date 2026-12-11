@@ -243,7 +243,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .kbsv{cursor:zoom-in}.kbzh{margin:-4px 0 6px;font-size:12.5px;color:var(--mute);text-align:center}
 .kbz{position:fixed;inset:0;z-index:9999;background:rgba(18,22,34,.94);display:flex;flex-direction:column}
 .kbzs{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
-.kbzi{position:absolute;left:50%;top:50%;transform-origin:50% 50%}.kbzi svg{width:100%;height:100%;display:block;border-radius:10px}
+.kbzi{position:absolute;left:50%;top:50%;transform-origin:50% 50%;border-radius:10px}.kbzi svg,.kbzi canvas{width:100%;height:100%;display:block;border-radius:10px}
 .kbzb{display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .kbzb button{border:0;border-radius:999px;background:#fff;color:#4f7db5;font:700 15px Figtree,sans-serif;min-width:48px;min-height:44px;padding:0 16px;cursor:pointer}
 .kbsb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.kbsb .btn{flex:1 1 auto}
@@ -1877,6 +1877,12 @@ function openKbZoom(){const src=document.querySelector(".kbsv svg");if(!src)retu
   const o=document.createElement("div");o.className="kbz";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
   o.innerHTML=`<div class="kbzs"><div class="kbzi"></div></div><div class="kbzb"><button data-z="rot">⟳ ${id?"Putar":"Rotate"}</button><button data-z="out" aria-label="${id?"Perkecil":"Zoom out"}">－</button><button data-z="in" aria-label="${id?"Perbesar":"Zoom in"}">＋</button><button data-z="x">✕ ${id?"Tutup":"Close"}</button></div>`;
   const inner=o.querySelector(".kbzi"),stage=o.querySelector(".kbzs");const c=src.cloneNode(true);c.removeAttribute("style");inner.appendChild(c);document.body.appendChild(o);
+  /* v116: phones could not paint the live garden SVG once rotated and enlarged (only a strip showed). Show a still picture of it instead; the live SVG stays only as a fallback. */
+  {c.style.visibility="hidden";inner.style.background="#dfeaf5";const k=c.cloneNode(true);k.removeAttribute("style");k.setAttribute("xmlns","http://www.w3.org/2000/svg");k.setAttribute("width","1200");k.setAttribute("height","620");k.insertAdjacentHTML("afterbegin","<style>text{font-family:Figtree,Roboto,Arial,sans-serif}</style>");
+   const im=new Image(),show=()=>{c.style.visibility="";inner.style.background=""};
+   im.onload=()=>{try{const S=Math.min(2.5,Math.max(2,window.devicePixelRatio||2)),cv=document.createElement("canvas");cv.width=Math.round(1200*S);cv.height=Math.round(620*S);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cv.setAttribute("role","img");if(c.getAttribute("aria-label"))cv.setAttribute("aria-label",c.getAttribute("aria-label"));if(c.parentNode){c.replaceWith(cv);inner.style.background=""}}catch(e){show()}};
+   im.onerror=show;setTimeout(()=>{if(c.parentNode&&!im.complete)show()},4000);
+   im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(k))}
   const AR=620/1200;let r=(innerHeight>innerWidth*1.2)?270:0,sc=1,tx=0,ty=0;
   const fit=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0;const w=rot?Math.min(H,W/AR):Math.min(W,H/AR);inner.style.width=w+"px";inner.style.height=(w*AR)+"px"};
   const lim=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0,w=inner.offsetWidth*sc,h=inner.offsetHeight*sc,bw=rot?h:w,bh=rot?w:h,mx=Math.max(0,(bw-W)/2),my=Math.max(0,(bh-H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))};
@@ -3627,7 +3633,11 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0}
   const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}fitOv()};
  const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
- if(window.visualViewport){visualViewport.addEventListener("resize",fix);visualViewport.addEventListener("scroll",fix)}addEventListener("resize",fix);
+ /* v116: move the menu only once scrolling has stopped and no finger is on the screen. Moving it during a scroll made it jump away
+    on some phones, so taps landed on the page instead of the menu. */
+ let fT=0,touch=0;const later=()=>{clearTimeout(fT);fT=setTimeout(()=>{if(touch)later();else fix()},180)};
+ addEventListener("touchstart",()=>{touch++},{passive:true,capture:true});const tEnd=e=>{touch=e.touches?e.touches.length:0;later()};addEventListener("touchend",tEnd,{passive:true,capture:true});addEventListener("touchcancel",tEnd,{passive:true,capture:true});
+ if(window.visualViewport){visualViewport.addEventListener("resize",later);visualViewport.addEventListener("scroll",later)}addEventListener("resize",later);addEventListener("scrollend",later);
  const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
  let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(nudge,120)}};
  if(D.readyState==="complete")setTimeout(nudge,300);else addEventListener("load",()=>setTimeout(nudge,300));D.addEventListener("visibilitychange",()=>{if(!D.hidden)setTimeout(nudge,300)})}
