@@ -3576,7 +3576,8 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
   const r=pr.getBoundingClientRect(),t=Math.round(vv.offsetTop-r.top),h=Math.round(vv.height);
   if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
   o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
- const fix=()=>{const vv=window.visualViewport;let b=0;if(vv&&vv.scale<=1.05){const r=pr.getBoundingClientRect();b=Math.max(0,Math.round(r.bottom-vv.offsetTop-vv.height));if(typing()&&b<600)b=0}
+ /* v103: measure the bottom menu itself (the probe could read a wrong height on some phones and lift the menu to the middle) */
+ const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0}
   const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}fitOv()};
  const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  if(window.visualViewport){visualViewport.addEventListener("resize",fix);visualViewport.addEventListener("scroll",fix)}addEventListener("resize",fix);
