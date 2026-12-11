@@ -873,7 +873,7 @@ body.dsh.dsig .dsib{display:none!important}
  #dPray .ptt button[aria-selected=false]:hover{background:var(--ptint)}
  #dPray .pta{position:sticky;top:16px}
 }
-/* v139 Kuis & Pembelajaran: week picker + 3 tabs */
+/* v140 Kuis & Pembelajaran: week picker + 3 tabs */
 #dLearn{--pcard:var(--card-c,var(--card));--ptint:var(--tint,var(--band));--pacc:var(--accent,var(--wine));--pdark:var(--accent-dark,var(--wine));--pon:var(--on-accent,#fff);--pok:light-dark(#2E7D4F,#8fd3a8);--pokb:light-dark(#E7F3EB,#1f3a2a)}
 #dLearn .ll,#dLearn .lmain,#dLearn .ltp,#dLearn .lside,#dLearn .lnav{display:flex;flex-direction:column;gap:12px;min-width:0}
 #dLearn .ltp[hidden]{display:none}
@@ -3120,7 +3120,7 @@ const ACT={
  my27:()=>{if(window.goMy27)goMy27();else setView("my27")},
  more:()=>menu("more",["my27","tree","kuis","achM","set"])};
 const goSec=(v,id,sub)=>{setView(v);setTimeout(()=>{const e=$(id);if(e){const dt=e.querySelector("details");if(dt)dt.open=true;/* v129: glow only the exact box when a section holds several */goEl(sub&&e.querySelector(sub)||e,"start")}},60)};window.goSec=goSec;
-/* v139: renungan lives in the Calendar day detail (under the readings) */
+/* v140: renungan lives in the Calendar day detail (under the readings) */
 window.goRn=(m,d)=>{if(m==null){[m,d]=inYear?[tM,tD]:(now.getFullYear()>2027?[11,31]:[0,1])}if(window.cgGo)window.cgGo(m,d,"card");else setView("cal");setTimeout(()=>{const e=document.querySelector("#days .rnb,#days .cdl,#days .rnl");if(e)goEl(e,"center")},450)};
 const MI={my27:"🧭",tree:"🌳",pray:"🙏",bk:"💗",sum:"📖",wall:"🙏",bg:window.FLAGSVG||"🏳️",smg:"🤝",tq:"📮",doa:"🙏",fav:"⭐",hafal:"📜",quiz:"❓",setor:"🎥",rn:"💭",badge:"🏅",story:"📸",cert:"📜",album:"🌳",berkat:"💗",kuis:"🧠",achM:"🏅",set:"⚙️"};
 function menu(t,ks2){const x=X2();sheet(`<h2 style="margin:0 0 4px">${MI[t==="ach"?"achM":t]||"☰"} ${esc(x[t]||x.more)}</h2><div class="dmnu">${ks2.map(k=>`<button data-dm="${k}"><span>${MI[k]}</span>${esc(x.m[k]||x[k==="achM"?"ach":k])}${(()=>{const q=D.querySelector(`#ksl [data-ks="${k}"] .ksn`);return q?` <span class="ksn">${esc(q.textContent)}</span>`:""})()}</button>`).join("")}</div>`);
@@ -3591,7 +3591,7 @@ D.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("#dP
 /* #doa, #doa/teman … opens the Doa page on that tab (from a notification or Home) */
 function prayHash(){const m=/^#doa(?:\/(\w+))?$/.exec(location.hash||"");if(!m)return;const t=PTABS.includes(m[1])?m[1]:{today:"hari",mine:"doaku",friends:"teman",blessings:"berkat"}[m[1]];if(t)setPTab(t,true);try{history.replaceState(history.state,"",location.pathname+location.search)}catch(_){}window.setView("pray");scrollTo({top:0});drawPages()}
 addEventListener("hashchange",prayHash);setTimeout(prayHash,0);
-/* v139 Kuis & Pembelajaran: week picker ‹ › + 3 tabs (Hafalan · Kuis · Favorit). Renungan and Tahukah kamu? now live only in the Calendar day detail.
+/* v140 Kuis & Pembelajaran: week picker ‹ › + 3 tabs (Hafalan · Kuis · Favorit). Renungan and Tahukah kamu? now live only in the Calendar day detail.
    Same data and handlers as before (HF/alkitabHafal, QZ, SV setor, FAV, urut); new: per-verse memorised marks HV (alkitabHafalV + progress.hafalV) for "x dari 2". */
 const LX={id:{t:"Kuis & Pembelajaran",wk:w=>"Minggu "+w,prev:"Minggu sebelumnya",next:"Minggu berikutnya",nextL:"Minggu berikutnya belum mulai",tabs:["Hafalan","Kuis","Favorit"],tabsL:"Bagian Kuis & Pembelajaran",
  vT:"Ayat hafalan minggu ini",vN:n=>n+" dari 2",ot:"Perjanjian Lama",nt:"Perjanjian Baru",mark:"Tandai sudah hafal",done:"✓ Sudah hafal",undo:"Batalkan tanda sudah hafal",rec:"🎙 Rekam hafalan",recOk:"🎙 Rekaman hafalan ✓",
@@ -4648,7 +4648,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v139";
+window.APPV="v140";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
