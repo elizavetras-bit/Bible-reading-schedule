@@ -130,7 +130,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .ach{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .abtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px Figtree,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
 .abtn small{color:var(--mute);font-weight:500}
-.ov{position:fixed;inset:0;background:rgba(20,24,36,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov{position:fixed;inset:0;background:rgba(20,24,36,.45);z-index:25;display:flex;align-items:flex-end;justify-content:center}
 .ov[hidden]{display:none}
 .sh{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px));position:relative}
 @media(min-width:700px){.ov{align-items:center}.sh{border-radius:18px}}
@@ -244,7 +244,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .kbsv{cursor:zoom-in}.kbzh{margin:-4px 0 6px;font-size:12.5px;color:var(--mute);text-align:center}
 .kbz{position:fixed;inset:0;z-index:9999;background:#12162a;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;isolation:isolate}
 .kbzs{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
-.kbzi{position:absolute;left:50%;top:50%;transform-origin:50% 50%;border-radius:10px}.kbzi svg,.kbzi canvas,.kbzi img{width:100%;height:100%;display:block;border-radius:10px}
+.kbzp{position:absolute;border-radius:10px;overflow:hidden;background:#dfeaf5}.kbzp img{width:100%;height:100%;display:block}.kbzi{position:absolute;transform-origin:50% 50%;pointer-events:none}
 .kbzb{display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .kbzb button{border:0;border-radius:999px;background:#fff;color:#4f7db5;font:700 15px Figtree,sans-serif;min-width:48px;min-height:44px;padding:0 16px;cursor:pointer}
 .kbsb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.kbsb .btn{flex:1 1 auto}
@@ -1943,30 +1943,35 @@ function kebunCanvas(){return new Promise((res,rej)=>{const sv=document.querySel
     res(cv)};im.onerror=rej;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(c))})}
 /* Lihat kebun layar penuh: cubit/scroll untuk zoom, geser, ketuk dua kali, tombol putar 90° */
 function openKbZoom(){const src=document.querySelector(".kbsv svg");if(!src)return;const id=L==="id";
+  /* v125: full screen garden without CSS rotate/scale. Liz's phone could not paint a rotated or scaled garden (only a strip at the top showed),
+     so the picture is turned inside the SVG itself and zoom changes its real width and height. Only the invisible tap areas (.kbzi) are rotated. */
   const o=document.createElement("div");o.className="kbz";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-  o.innerHTML=`<div class="kbzs"><div class="kbzi"></div></div><div class="kbzb"><button data-z="rot">⟳ ${id?"Putar":"Rotate"}</button><button data-z="out" aria-label="${id?"Perkecil":"Zoom out"}">－</button><button data-z="in" aria-label="${id?"Perbesar":"Zoom in"}">＋</button><button data-z="x">✕ ${id?"Tutup":"Close"}</button></div>`;
-  const inner=o.querySelector(".kbzi"),stage=o.querySelector(".kbzs");const c=src.cloneNode(true);c.removeAttribute("style");inner.appendChild(c);document.body.appendChild(o);
-  /* v117: phones could not paint the live garden SVG once rotated and enlarged. Show it as a plain picture (img of the SVG); the live SVG stays only as a fallback. */
-  {const k=c.cloneNode(true);k.removeAttribute("style");k.setAttribute("xmlns","http://www.w3.org/2000/svg");k.setAttribute("width","1200");k.setAttribute("height","620");k.insertAdjacentHTML("afterbegin","<style>text{font-family:Figtree,Roboto,Arial,sans-serif}</style>");
-   const im=new Image();im.alt=c.getAttribute("aria-label")||"";im.draggable=false;im.decoding="sync";
-   im.onload=()=>{if(c.parentNode)c.replaceWith(im)};
-   im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(k))}
+  o.innerHTML=`<div class="kbzs"><div class="kbzp"></div><div class="kbzi"></div></div><div class="kbzb"><button data-z="rot">⟳ ${id?"Putar":"Rotate"}</button><button data-z="out" aria-label="${id?"Perkecil":"Zoom out"}">－</button><button data-z="in" aria-label="${id?"Perbesar":"Zoom in"}">＋</button><button data-z="x">✕ ${id?"Tutup":"Close"}</button></div>`;
+  const pic=o.querySelector(".kbzp"),inner=o.querySelector(".kbzi"),stage=o.querySelector(".kbzs");
+  const k=src.cloneNode(true);k.removeAttribute("style");k.setAttribute("xmlns","http://www.w3.org/2000/svg");k.setAttribute("width","1200");k.setAttribute("height","620");k.insertAdjacentHTML("afterbegin","<style>text{font-family:Figtree,Roboto,Arial,sans-serif}</style>");
+  const body=new XMLSerializer().serializeToString(k),URLS={};
+  const urlFor=a=>{if(URLS[a])return URLS[a];const rt=a%180!==0,W0=rt?620:1200,H0=rt?1200:620,T={0:"",90:"translate(620 0) rotate(90)",180:"translate(1200 620) rotate(180)",270:"translate(0 1200) rotate(270)"}[a];
+   return URLS[a]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W0}" height="${H0}" viewBox="0 0 ${W0} ${H0}"><g transform="${T}">${body}</g></svg>`)};
+  const im=new Image();im.alt=src.getAttribute("aria-label")||"";im.draggable=false;pic.appendChild(im);document.body.appendChild(o);
   const AR=620/1200;let r=(innerHeight>innerWidth*1.2)?270:0,sc=1,tx=0,ty=0;
-  const fit=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0;const w=rot?Math.min(H,W/AR):Math.min(W,H/AR);inner.style.width=w+"px";inner.style.height=(w*AR)+"px"};
-  const lim=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0,w=inner.offsetWidth*sc,h=inner.offsetHeight*sc,bw=rot?h:w,bh=rot?w:h,mx=Math.max(0,(bw-W)/2),my=Math.max(0,(bh-H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))};
-  const ap=()=>{lim();inner.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) rotate(${r}deg) scale(${sc})`};
-  const zoom=(k)=>{sc=Math.max(1,Math.min(3,sc*k));if(sc===1){tx=0;ty=0}ap()};
-  fit();ap();const onR=()=>{fit();ap()};addEventListener("resize",onR);
-  /* v117: hide the panel under the full screen garden. On Liz's phone the panel was painted over the garden (only a strip above it showed). */
+  const dims=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0;let dw,dh;if(rot){const w0=Math.min(H,W/AR);dw=w0*AR;dh=w0}else{dw=Math.min(W,H/AR);dh=dw*AR}return{W,H,rot,dw:dw*sc,dh:dh*sc}};
+  const ap=()=>{const d=dims(),mx=Math.max(0,(d.dw-d.W)/2),my=Math.max(0,(d.dh-d.H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));
+   const L0=d.W/2+tx-d.dw/2,T0=d.H/2+ty-d.dh/2;pic.style.cssText=`left:${L0}px;top:${T0}px;width:${d.dw}px;height:${d.dh}px`;
+   const fw=d.rot?d.dh:d.dw,fh=d.rot?d.dw:d.dh;inner.style.cssText=`left:${d.W/2+tx-fw/2}px;top:${d.H/2+ty-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${r}deg)`};
+  const setRot=()=>{im.src=urlFor(r);ap()};
+  const zoom=(f)=>{sc=Math.max(1,Math.min(3,sc*f));if(sc===1){tx=0;ty=0}ap()};
+  /* v124: pin the full screen layer to the part of the screen you can see */
+  const pin=()=>{const vv=window.visualViewport,pr=document.getElementById("vvP");if(!vv||!pr||vv.scale>1.05){o.style.top="";o.style.height="";o.style.bottom="";return}const b=pr.getBoundingClientRect(),t=Math.round(vv.offsetTop-b.top),h=Math.round(vv.height);if(Math.abs(t)<2&&Math.abs(b.height-h)<2){o.style.top="";o.style.height="";o.style.bottom="";return}o.style.top=t+"px";o.style.bottom="auto";o.style.height=h+"px"};
+  pin();setRot();const onR=()=>{pin();ap()};addEventListener("resize",onR);if(window.visualViewport)visualViewport.addEventListener("resize",onR);
   const ovE=document.getElementById("ov");if(ovE)ovE.style.visibility="hidden";
-  const close=()=>{removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove();if(ovE&&!document.querySelector(".kbz"))ovE.style.visibility=""};
+  const close=()=>{removeEventListener("resize",onR);if(window.visualViewport)visualViewport.removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove();if(ovE&&!document.querySelector(".kbz"))ovE.style.visibility=""};
   const onK=e=>{if(e.key==="Escape")close()};addEventListener("keydown",onK);
-  o.querySelector(".kbzb").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;if(z==="x")close();else if(z==="in")zoom(1.4);else if(z==="out")zoom(1/1.4);else{r=(r+90)%360;sc=1;tx=0;ty=0;fit();ap()}};
-  const P=new Map();let d0=0,s0=1,last=0;
+  o.querySelector(".kbzb").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;if(z==="x")close();else if(z==="in")zoom(1.4);else if(z==="out")zoom(1/1.4);else{r=(r+90)%360;sc=1;tx=0;ty=0;setRot()}};
+  const P=new Map();let d0=0,s0=1,last=0,raf=0;const apL=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;ap()})};
   stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);s0=sc}
     const t=Date.now();if(P.size===1&&t-last<300){sc>1?(sc=1,tx=0,ty=0):(sc=2.5);ap();last=0}else last=t});
-  stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p)return;if(P.size===1){tx+=e.clientX-p.x;ty+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;ap()}
-    else if(P.size===2){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d0){sc=Math.max(1,Math.min(3,s0*d/d0));if(sc===1){tx=0;ty=0}ap()}}});
+  stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p)return;if(P.size===1){tx+=e.clientX-p.x;ty+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;apL()}
+    else if(P.size===2){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d0){sc=Math.max(1,Math.min(3,s0*d/d0));if(sc===1){tx=0;ty=0}apL()}}});
   const up=e=>{P.delete(e.pointerId);if(P.size<2)d0=0};stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
   stage.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
   o.querySelector("[data-z=x]").focus()}
@@ -4061,7 +4066,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v123";
+window.APPV="v125";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
