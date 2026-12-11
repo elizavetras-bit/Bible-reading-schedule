@@ -3848,7 +3848,11 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
   if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
   o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
  /* v103: measure the bottom menu itself (the probe could read a wrong height on some phones and lift the menu to the middle) */
- const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0;/* v132: only the installed app needs the lift; in a Chrome tab the browser places the menu itself */if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))b=0}
+ /* v134: on Liz's phone the fixed area is taller than the screen at the top of the page (tap log: menu laid out at y 2406 on a 749 px screen),
+    so the menu looked right but taps went past it. When that happens, or in the installed app, place the menu from the top of the visible screen instead. */
+ const pinTop=(vv,nav)=>{if(!vv||!nav||innerWidth>=768||vv.scale>1.05||typing())return false;const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,tall=pr.getBoundingClientRect().height>vv.height+40;if(!st&&!tall&&!window.__navTop)return false;
+  const t=Math.round(vv.offsetTop+vv.height-nav.offsetHeight)+"px";if(nav.style.top!==t){nav.style.top=t;nav.style.bottom="auto"}return true};
+ const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(pinTop(vv,nav)){if(vvb!=="0px"){vvb="0px";D.documentElement.style.setProperty("--vvb","0px")}fitOv();return}if(nav&&nav.style.top){nav.style.top="";nav.style.bottom=""}if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0;/* v132: only the installed app needs the lift; in a Chrome tab the browser places the menu itself */if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))b=0}
   const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv);if(nav)void nav.getBoundingClientRect()}fitOv()};
  const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  /* v116: move the menu only once scrolling has stopped and no finger is on the screen. Moving it during a scroll made it jump away
@@ -4182,7 +4186,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v133";
+window.APPV="v134";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
