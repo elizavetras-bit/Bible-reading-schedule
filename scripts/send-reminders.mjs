@@ -1,4 +1,4 @@
-// Daily reading reminders via Firebase Cloud Messaging.
+// Daily reading reminders and My 2027 invitations via Firebase Cloud Messaging.
 // Reads progress/{uid}.push (written by the app when a member turns the reminder on)
 // and only writes push.sent / push.on / push.testSent back to the same doc. Checks and other data are never changed.
 import fs from "node:fs";
@@ -15,6 +15,19 @@ const TXT = {
   id: { title: "Baca Alkitab 2027", body: (n, b, l) => `${l}\nHari ${n} · ${b}.`, test: "Ini notifikasi percobaan. Pengingat sudah siap, walaupun aplikasinya tertutup 🌱" },
   en: { title: "Bible Reading 2027", body: (n, b, l) => `${l}\nDay ${n} · ${b}.`, test: "This is a test notification. Your reminder works even when the app is closed 🌱" },
 };
+// My 2027 invitations (Liz, 11 Dec 2026). Sent 19:00–21:00 local (the first one from 14:00), only to members who have not written a vision yet.
+const VIS = {
+  "2026-12-11": { from: 14 * 60, id: "✍️ 3 minggu lagi 2027! Yuk duduk sebentar bersama Tuhan dan tulis visimu di My 2027.", en: "✍️ 3 weeks until 2027! Sit with God for a moment and write your vision in My 2027." },
+  "2026-12-13": { id: "🙏 Sebelum menulis, tanya Tuhan dulu: apa yang Dia mau untuk tahunmu? Lalu tuliskan di My 2027.", en: "🙏 Before you write, ask God first: what does He want for your year? Then write it in My 2027." },
+  "2026-12-20": { id: "📜 \"Tuliskanlah penglihatan itu\" (Hab 2:2). Satu visi saja sudah cukup untuk mulai.", en: "📜 \"Write down the revelation\" (Hab 2:2). One vision is enough to start." },
+  "2026-12-27": { id: "⏳ Tinggal 5 hari lagi menuju 2027. Sudah tulis visimu bersama Tuhan?", en: "⏳ Only 5 days until 2027. Have you written your vision with God?" },
+  "2026-12-31": { id: "🎆 Malam terakhir 2026! Tutup tahun dengan menuliskan visi 2027 bersama Tuhan.", en: "🎆 Last night of 2026! Close the year by writing your 2027 vision with God." },
+};
+const MISI = { id: "🌱 Visimu sudah ada. Mau tambahkan satu misi kecil supaya lebih mudah dijalani?", en: "🌱 Your vision is written. Add one small mission to make it easier to live out?" };
+const MISI_DAYS = new Set(["2026-12-20", "2026-12-27"]);
+const CHECKIN = { id: "🧭 Bulan baru! Lihat lagi visimu di My 2027. Apa yang sudah Tuhan kerjakan bulan lalu?", en: "🧭 New month! Look at your vision in My 2027 again. What has God done in the past month?" };
+const VTITLE = { id: "My 2027", en: "My 2027" };
+const visOf = d => { const v = d.vis && d.vis["2027"]; const h = v && Array.isArray(v.h) ? v.h.filter(x => x && x.t) : []; return { n: h.length, ms: h.some(x => Array.isArray(x.ms) && x.ms.length) }; };
 function localNow(tz) {
   let f;
   try { f = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); }
@@ -27,10 +40,10 @@ const isRead = (checks, mmdd) => {
   const need = +mmdd.slice(2) <= 30 ? ["pb", "pl", "mz", "am"] : ["pb", "pl", "am"];
   return need.every(k => v.includes(k));
 };
-async function send(token, lang, body, tag) {
+async function send(token, lang, body, tag, title, url) {
   await admin.messaging().send({
     token,
-    data: { title: TXT[lang].title, body, tag, url: "./" },
+    data: { title: title || TXT[lang].title, body, tag, url: url || "./" },
     webpush: { headers: { Urgency: "high", TTL: "5400" } },
   });
 }
@@ -45,7 +58,20 @@ for (const doc of snap.docs) {
     if (p.test && Date.now() - p.test < 45 * 60e3 && p.testSent !== p.test) {
       await send(p.token, lang, TXT[lang].test, "alkitab-test"); upd["push.testSent"] = p.test; sent++;
     }
-    if (now.y === "2027" && DAYS.doy[now.mmdd]) {
+    // My 2027 invitations and monthly check-in
+    if (p.vi !== false && (p.sent || {}).v !== now.date) {
+      const vs = visOf(d), inv = VIS[now.date], first = now.y === "2027" && now.mmdd.slice(2) === "01" && now.mmdd !== "0101";
+      let line = null;
+      if (inv && !vs.n) line = inv[lang];
+      else if (inv && MISI_DAYS.has(now.date) && vs.n && !vs.ms) line = MISI[lang];
+      else if (first && vs.n) line = CHECKIN[lang];
+      const from = (inv && inv.from) || 19 * 60;
+      if (line && now.min >= from && now.min < 21 * 60) {
+        await send(p.token, lang, line, `alkitab-vis-${now.date}`, VTITLE[lang], "./?v=my27"); sent++;
+        upd["push.sent.v"] = now.date;
+      }
+    }
+    if (now.y === "2027" && DAYS.doy[now.mmdd] && p.rd !== false) {
       const read = isRead(d.checks, now.mmdd), s = p.sent || {};
       const slots = [["a", p.t || "06:00", !(p.only !== false) || !read]];
       if (p.eve && mins(p.t || "06:00") < mins("20:00")) slots.push(["e", "20:00", !read]);
