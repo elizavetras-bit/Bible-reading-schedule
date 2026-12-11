@@ -235,6 +235,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .wpe{font-size:14px;line-height:1.5;color:var(--mute);margin:8px 0 2px}
 .dpt{display:flex;gap:6px;margin:2px 0}.dpt button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 10px;font:600 13.5px Figtree,sans-serif;cursor:pointer;min-height:36px}.dpt button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--bg)}
 .dpc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.dpdup{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff4d6;color:#5a4300;font-size:.92em}.dpdup p{margin:0 0 8px}.dpdup small{display:block;margin-top:6px;opacity:.8}.dpdup .btn{width:auto}[data-theme=dark] .dpdup{background:#4a3c14;color:#ffe9a8}
 .wq .btn:disabled{opacity:.45;cursor:not-allowed}
 .ur{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}.urh{margin:0 0 4px;font:700 17px Fraunces,Georgia,serif;color:var(--wine)}
 .url{display:grid;gap:8px;margin:10px 0}.urc{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:500 14.5px/1.4 Figtree,sans-serif;cursor:pointer;min-height:46px}
@@ -2266,8 +2267,12 @@ function openFav(dayId){if(!me){askLogin();return}const x=PT();let form="";
   sheet(`<h3>${x.favT}</h3><p class="shs">🔒 ${x.favSub}${me?"":" "+x.local}</p>${form}<div id="fvL">${list}</div>`);
   if(dayId)$("fvS").onclick=()=>{const v=$("fvV").value.trim().replace(/[–—]/g,"-");if(!/^\d{1,3}(-\d{1,3})?$/.test(v)){const e=$("fvE");e.textContent=x.favBad;e.hidden=false;return}const[b,c]=$("fvC").value.split("|");
     FAV.unshift({id:nid2(),t:Date.now(),b,c:+c,v,n:$("fvN").value.trim().slice(0,300)});saveStudy("fav");openFav(null)}}
+/* v130: doa yang id-nya juga ada di doa publik akun lain = tertukar karena login bergantian di HP yang sama */
+function doaDup(id){const o=[];for(const u in DPA)if(u!==me&&(DPA[u]||[]).some(f=>f.id===id))o.push((nick[u]||names[u]||T.someone).slice(0,40));return o}
+function dupHtml(e,x){const o=doaDup(e.id);if(!o.length)return"";const I=L==="id",nm=o.map(n=>"<b>"+esc(n)+"</b>").join(", ");
+  return`<div class="dpdup"><p>⚠️ ${I?"Doa ini juga ada di akun "+nm+". Sepertinya tertukar karena pernah masuk di HP yang sama.":"This prayer is also in "+nm+"'s account. It was probably mixed up after signing in on the same phone."}</p><button class="btn alt" data-doanot="${esc(e.id)}">${I?"Bukan doaku, hapus dari jurnalku":"Not mine, remove from my journal"}</button><small>${I?"Doa di akun "+o.map(esc).join(", ")+" tidak ikut terhapus.":"It stays in "+o.map(esc).join(", ")+"'s account."}</small></div>`}
 function openDoa(){if(!me){askLogin();return}WALLOPEN=false;const x=PT(),open=DOA.filter(e=>!e.a),done=DOA.filter(e=>e.a);
-  const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p><div class="dpc"><button class="rfc" data-doapub="${esc(e.id)}" aria-label="${e.p?x.dPub:x.dPriv}">${e.p?x.dPub:x.dPriv}</button>${e.p&&prayN(me,e.id)?`<span class="wpc">${x.dPrayN(prayN(me,e.id))}</span>`:""}</div><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
+  const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p>${dupHtml(e,x)}<div class="dpc"><button class="rfc" data-doapub="${esc(e.id)}" aria-label="${e.p?x.dPub:x.dPriv}">${e.p?x.dPub:x.dPriv}</button>${e.p&&prayN(me,e.id)?`<span class="wpc">${x.dPrayN(prayN(me,e.id))}</span>`:""}</div><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
   sheet(`<h3>${x.doaT}</h3><p class="shs">🔒 ${x.doaSub}${me?"":" "+x.local}</p><div class="frm"><textarea id="dyX" maxlength="500" placeholder="${x.doaPh}"></textarea><div class="dpt" role="group"><button type="button" data-dpt="0" aria-pressed="${!DOAPUB}">${x.dPriv}</button><button type="button" data-dpt="1" aria-pressed="${DOAPUB}">${x.dPub}</button></div><button class="btn" id="dyA">${x.doaAdd}</button></div>`+
     (DOA.length?`<h4 class="sta">${x.doaOpen} (${open.length})</h4>${open.map(it).join("")}<h4 class="sta">${x.doaDone} (${done.length})</h4>${done.map(it).join("")}`:`<p class="shs">${x.doaNone}</p>`));
   $("dyA").onclick=()=>{const v=$("dyX").value.trim();if(!v)return;const e={id:nid2(),t:Date.now(),x:v.slice(0,500),a:0};if(DOAPUB)e.p=1;DOAPUB=false;DOA.unshift(e);saveStudy("doa");openDoa()}}
@@ -2278,6 +2283,7 @@ document.addEventListener("click",e=>{
   const fd=e.target.closest("[data-favday]");if(fd){openFav(fd.dataset.favday);return}
   const two=(b,fn)=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent=PT().delOk;return}fn()};
   const fx=e.target.closest("[data-favdel]");if(fx){two(fx,()=>{FAV=FAV.filter(f=>f.id!==fx.dataset.favdel);saveStudy("fav");openFav(null)});return}
+  const dn=e.target.closest("[data-doanot]");if(dn){DOA=DOA.filter(f=>f.id!==dn.dataset.doanot);saveStudy("doa");openDoa();return}
   const dx=e.target.closest("[data-doadel]");if(dx){two(dx,()=>{DOA=DOA.filter(f=>f.id!==dx.dataset.doadel);saveStudy("doa");openDoa()});return}
   const dt=e.target.closest("[data-dpt]");if(dt){DOAPUB=dt.dataset.dpt==="1";dt.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===dt));return}
   const dp=e.target.closest("[data-doapub]");if(dp){const en=DOA.find(f=>f.id===dp.dataset.doapub);if(en){if(en.p)delete en.p;else en.p=1;saveStudy("doa");openDoa()}return}
@@ -2520,7 +2526,15 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login(
 document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
 acct(null);setLog(null);
+/* v130: data pribadi di HP ini milik satu akun (alkitabOwner). Masuk dengan akun lain = hapus data pribadi lokal akun sebelumnya dulu, supaya tidak tercampur ke akun baru. */
+const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner"]);
+let LSOK=false;
 if(auth)auth.onAuthStateChanged(async u=>{
+  if(u){let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
+    if(prev&&prev!==u.uid){try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&!OWNKEEP.has(k)).forEach(k=>localStorage.removeItem(k));localStorage.setItem("alkitabOwner",u.uid)}catch(_){}window.__ownSw=1;location.reload();return}
+    LSOK=prev===u.uid;try{localStorage.setItem("alkitabOwner",u.uid)}catch(_){}
+    if(!LSOK){DOA=[];FAV=[];lsSet("alkitabDoa",DOA);lsSet("alkitabFav",FAV)}}
+  else{DOA=[];FAV=[];lsSet("alkitabDoa",DOA);lsSet("alkitabFav",FAV)}
   acct(u);setLog(u,1);if(unsub){unsub();unsub=null}
   if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
@@ -3938,7 +3952,7 @@ function pubShare(){if(!me||!db)return;const y=curY(),o=VIS[y];const on=!!(o&&o.
 /* cloud merge: newest year object wins */
 function mergeCloud(cv){let push=false;if(cv&&typeof cv==="object")for(const y in cv){const c=cleanY(cv[y],y);if(!c||+y<2027||+y>2100)continue;const l=VIS[y];if(!l||c.at>l.at)VIS[y]=c;else if(l.at>c.at)push=true}
  for(const y in VIS)if(!cv||!cv[y])push=true;lsSet("alkitabVis",VIS);if(push&&me&&ref2&&Object.keys(VIS).length)ref2.set({vis:VIS},{mergeFields:["vis"]}).catch(()=>{});pubShare();drawAll()}
-if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(u=>{SYNCED=false;if(!u){drawAll();return}const id=u.uid;setTimeout(()=>{if(me!==id||!db)return;db.collection("progress").doc(id).get().then(s=>{if(me!==id)return;SYNCED=true;mergeCloud(s.exists?(s.data()||{}).vis:null)}).catch(()=>{})},400)});
+if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(u=>{SYNCED=false;if(window.__ownSw)return;if(!u){drawAll();return}const id=u.uid;setTimeout(()=>{if(me!==id||!db)return;db.collection("progress").doc(id).get().then(s=>{if(me!==id)return;SYNCED=true;mergeCloud(s.exists?(s.data()||{}).vis:null)}).catch(()=>{})},400)});
 /* friends' shared word + verse */
 const VISA={};
 if(typeof newSnap==="function"){const _ns=newSnap;newSnap=function(d,b){_ns(d,b);const v=b&&b.visi;if(v&&typeof v==="object"&&typeof v.w==="string")VISA[d]={y:+v.y||0,w:SL(v.w,24),r:SL(v.r,40),t:SL(v.t,400),i:Number.isInteger(v.i)?v.i:-1};else delete VISA[d]}}
@@ -4158,7 +4172,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v129";
+window.APPV="v130";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
