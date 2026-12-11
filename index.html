@@ -1373,6 +1373,55 @@ body.cgon #days .day .scb{min-height:96px}
  .cdh .cgn{width:40px;height:40px}.cdh .cgn:first-child{order:2}.cdh .cdt{order:1}.cdh .cgn:last-child{order:3}
 }
 </style>
+<style id="thc">/* v137 color themes: html[data-color] sets the palette; light-dark() picks the mode. Status colours (green done, red delete, gold verse) and illustrations are not themed. */
+:root[data-color=pink]{--accent:light-dark(#A23D66,#D996B1);--accent-dark:light-dark(#3E2463,#EFD2DE);--bg-top:light-dark(#FBE4EC,#231821);--bg-bottom:light-dark(#FFF8F9,#131418);--tint:light-dark(#F9D9E4,#392432);--card-c:light-dark(#ffffff,#211E26)}
+:root[data-color=lavender]{--accent:light-dark(#6A53A2,#AEA1CE);--accent-dark:light-dark(#2E1F57,#DCD7EA);--bg-top:light-dark(#EAE3F7,#1C1B26);--bg-bottom:light-dark(#FBF9FE,#131418);--tint:light-dark(#E6DCF6,#2C293E);--card-c:light-dark(#ffffff,#1E1F28)}
+:root[data-color=peach]{--accent:light-dark(#A24B32,#DEA491);--accent-dark:light-dark(#5B2A1E,#F1D8D0);--bg-top:light-dark(#FCE3D3,#241B1B);--bg-bottom:light-dark(#FFF8F3,#131418);--tint:light-dark(#FADFCF,#3C2928);--card-c:light-dark(#ffffff,#221F24)}
+:root[data-color=sky]{--accent:light-dark(#2C67A7,#8EB5E1);--accent-dark:light-dark(#1B2F57,#D0DFF1);--bg-top:light-dark(#DDEBF8,#161D28);--bg-bottom:light-dark(#F8FBFE,#131418);--tint:light-dark(#DCE9F7,#1F2D40);--card-c:light-dark(#ffffff,#1C2029)}
+:root[data-color=sage]{--accent:light-dark(#466E54,#A8C7B2);--accent-dark:light-dark(#22382A,#DAE7DE);--bg-top:light-dark(#E6EFE6,#191E1F);--bg-bottom:light-dark(#F9FBF8,#131418);--tint:light-dark(#DDEBDD,#25302E);--card-c:light-dark(#ffffff,#1D2125)}
+:root[data-color=teal]{--accent:light-dark(#1C6E74,#8CDEE3);--accent-dark:light-dark(#123B40,#D0EFF1);--bg-top:light-dark(#DDF0EF,#141E22);--bg-bottom:light-dark(#F7FCFB,#131418);--tint:light-dark(#D3ECEA,#1C3036);--card-c:light-dark(#ffffff,#1B2127)}
+:root[data-color=butter]{--accent:light-dark(#845E11,#E6C789);--accent-dark:light-dark(#4A3510,#F1E6D0);--bg-top:light-dark(#FBF0D6,#221E18);--bg-bottom:light-dark(#FFFCF3,#131418);--tint:light-dark(#F6E6BE,#372F21);--card-c:light-dark(#ffffff,#212123)}
+:root[data-color=coral]{--accent:light-dark(#AB372E,#E1948E);--accent-dark:light-dark(#5A221E,#F1D2D0);--bg-top:light-dark(#FDE3DE,#261B1E);--bg-bottom:light-dark(#FFF8F6,#131418);--tint:light-dark(#FAD6D0,#3F292C);--card-c:light-dark(#ffffff,#221F25)}
+:root[data-color=plum]{--accent:light-dark(#8A3B7A,#D49BC9);--accent-dark:light-dark(#3B1735,#EDD4E8);--bg-top:light-dark(#F3E1EF,#1F1822);--bg-bottom:light-dark(#FDF8FC,#131418);--tint:light-dark(#EED4E8,#312334);--card-c:light-dark(#ffffff,#1F1E26)}
+:root[data-color=stone]{--accent:light-dark(#4F5D73,#AAB5C5);--accent-dark:light-dark(#1F2733,#DBDFE6);--bg-top:light-dark(#E6E9EE,#191B21);--bg-bottom:light-dark(#F9FAFB,#131418);--tint:light-dark(#DDE2E9,#252A33);--card-c:light-dark(#ffffff,#1D2026)}
+:root[data-color]{--text:light-dark(#263042,#eef0f5);--text-muted:light-dark(#4f596e,#aeb5c6);--on-accent:light-dark(#ffffff,#15161a)}
+html[data-color] body,html[data-color] body.dsh{--wine:var(--accent);--ink:var(--text);--mute:var(--text-muted);--band:var(--tint);--bg:var(--bg-bottom);--card:var(--card-c);--gold:var(--accent);
+ --line:color-mix(in srgb,var(--accent) 14%,light-dark(#e1e4ea,#2b2e36));--rose:color-mix(in srgb,var(--accent) 38%,var(--card-c));--empty:color-mix(in srgb,var(--accent) 11%,light-dark(#e3e6eb,#2a2d35));
+ --sky:color-mix(in srgb,var(--accent) 10%,var(--card-c));--soft:color-mix(in srgb,var(--accent) 7%,light-dark(#f3f1ee,#1e2027));--side:color-mix(in srgb,var(--accent) 3%,var(--card-c));
+ --vWa:var(--tint);--vWb:color-mix(in srgb,var(--tint) 60%,var(--card-c));--vWk:var(--accent);--vSw:var(--text-muted);
+ background:var(--bg-bottom) linear-gradient(180deg,var(--bg-top),var(--bg-bottom) 560px) no-repeat}
+/* text on accent-coloured fills */
+html[data-color] :is(.gbx .gl button[aria-pressed=true],.gbtn,.rnlog button,.mus[aria-pressed=true],.wprn,.wpb.on,.ksn,.dsh .dgrp #mus[aria-pressed=true],.dsh .dtb .dib[aria-pressed=true],.pgw .pgn,#dMy .vMc[aria-checked=true]){color:var(--on-accent)}
+/* headings and big buttons use the dark accent */
+html[data-color] :is(.dsh .dbt.pri,.gbtn,.dsh .dsib button,.pbtn.pri,.pgw .pb.pri){background:var(--accent-dark);border-color:var(--accent-dark);color:var(--on-accent)}
+html[data-color] .dsh .top{background:var(--tint)}
+html[data-color] body.dsh :is(h1,h2,h3):not(.sheet *){color:var(--accent-dark)}
+html[data-color] :is(.dsh .dmg i.f,.dsh .dmg i.t.f,.cgtd,.cgx.t,.cglg .t){background:var(--accent);color:var(--on-accent)}
+html[data-color] :is(.cgx.on){box-shadow:inset 0 0 0 2px var(--accent)}
+html[data-color] .cgx.t.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent)}
+html[data-color] .cgwk button{color:var(--accent)}
+html[data-color] :is(.cgx.p i,.cglg .p){background:var(--rose)}
+html[data-color] .dsh .dtd .dkick{color:var(--accent)}
+html[data-color] .dsh .dtd .dst:not(.f){color:var(--accent-dark)}
+html[data-color] :is(.dsh .dwd i:not(.f):not(.t),.cu .cuRec){color:var(--accent-dark)}
+html[data-color] .cdl{background:var(--sky);color:var(--accent-dark)}html[data-color] .cdl .cdlI{color:var(--accent)}html[data-color] .cdl small{color:var(--text-muted)}
+html[data-color] .cbkh{background:var(--tint)}html[data-color] .cbkh b{color:var(--accent-dark)}html[data-color] .cbkh small{color:var(--text-muted)}
+html[data-color] .cbkw{background:var(--accent);color:var(--on-accent)}
+html[data-color] #dMy .vPV cite,html[data-color] .vEnv,html[data-color] .vHc .ic{color:var(--accent)}
+html[data-color] body{--acc:var(--accent)}
+html[data-color] .ov a:not([class]){color:var(--accent)}
+/* settings: colour picker */
+.clg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px 6px;margin-top:8px}
+@media(max-width:700px){.clg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.clg button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--ink);font:500 12px/1.2 Figtree,sans-serif;min-width:0}
+.clg button[aria-checked=true]{font-weight:700}
+.clg .cs{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.clg button[aria-checked=true] .cs{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--sw)}
+.clg .cs b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sw);color:light-dark(#fff,#15161a);font-size:14px;line-height:1;box-shadow:0 0 0 2px var(--card)}
+.clg button:focus-visible{outline:none}.clg button:focus-visible .cs{outline:3px solid var(--ink);outline-offset:5px}
+.clg small{font-size:12px;text-align:center;overflow-wrap:anywhere}
+</style>
+<script>try{window.__CP={"pink":["#A23D66","#FBE4EC","#D996B1","#231821","Pink","Pink"],"lavender":["#6A53A2","#EAE3F7","#AEA1CE","#1C1B26","Lavender","Lavender"],"peach":["#A24B32","#FCE3D3","#DEA491","#241B1B","Peach","Peach"],"sky":["#2C67A7","#DDEBF8","#8EB5E1","#161D28","Biru langit","Sky blue"],"sage":["#466E54","#E6EFE6","#A8C7B2","#191E1F","Sage","Sage"],"teal":["#1C6E74","#DDF0EF","#8CDEE3","#141E22","Toska","Teal"],"butter":["#845E11","#FBF0D6","#E6C789","#221E18","Mentega","Butter"],"coral":["#AB372E","#FDE3DE","#E1948E","#261B1E","Koral","Coral"],"plum":["#8A3B7A","#F3E1EF","#D49BC9","#1F1822","Plum","Plum"],"stone":["#4F5D73","#E6E9EE","#AAB5C5","#191B21","Abu batu","Stone"]};(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}if(!window.__CP[c])c="pink";r.dataset.color=c;var dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;window.colorMeta=function(){var r=document.documentElement,c=window.__CP[r.dataset.color]?r.dataset.color:"pink",dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";var m=document.querySelector("meta[name=theme-color]");if(m)m.content=window.__CP[c][dk?3:1]};window.colorMeta()})()}catch(e){}</script>
 </head><body>
 
 <div class="top"><div class="wrap">
@@ -2633,7 +2682,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
 acct(null);setLog(null);
 /* v130: data pribadi di HP ini milik satu akun (alkitabOwner). Masuk dengan akun lain = hapus data pribadi lokal akun sebelumnya dulu; keluar = hapus data pribadi lokal (tetap aman di akun). Jadi data satu akun tidak pernah tercampur ke akun lain. */
-const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i"]);
+const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabColor","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i"]);
 let LSOK=false;
 if(auth)auth.onAuthStateChanged(async u=>{
   if(u){let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
@@ -2662,7 +2711,7 @@ const I2=()=>L==="id";
 let THM=lsGet("alkitabTheme",{m:"auto",a:"19:00",b:"05:00"});if(!THM||typeof THM!=="object")THM={m:"auto",a:"19:00",b:"05:00"};
 const hm=s=>{const p=String(s||"0:0").split(":");return(+p[0]||0)*60+(+p[1]||0)};
 function themeNow(){if(THM.m==="light"||THM.m==="dark")return THM.m;if(THM.m==="time"){const d=new Date(),n=d.getHours()*60+d.getMinutes(),a=hm(THM.a),b=hm(THM.b);return(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}return""}
-function applyTheme(){const t=themeNow(),r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme;const dk=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=dk?"#2a1e28":"#fde9f0"}
+function applyTheme(){const t=themeNow(),r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme;const dk=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";if(window.colorMeta)colorMeta();else{const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=dk?"#2a1e28":"#fde9f0"}}
 applyTheme();setInterval(applyTheme,60000);
 /* --- 1. Offline --- */
 function drawOff(){const b=$("offB");if(!b)return;const off=!navigator.onLine;b.hidden=!off;b.textContent=off?(I2()?"📴 Sedang offline. Centang, berkat dan catatan tetap tersimpan di HP dan dikirim otomatis saat online lagi.":"📴 You're offline. Checks, blessings and notes are kept on this phone and sent automatically when you're back online."):"";if(off&&$("sync"))$("sync").textContent=I2()?"⏳ Tersimpan di HP, menunggu internet":"⏳ Saved on phone, waiting for internet"}
@@ -4283,7 +4332,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v136";
+window.APPV="v137";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -4340,6 +4389,17 @@ const TLOG=[];{const dsc=e=>e?(e.id?"#"+e.id:e.tagName.toLowerCase()+(e.classNam
   TLOG.push(ev.type.replace("touch","t").replace("pointer","p")+" "+x+","+y+" y"+Math.round(scrollY)+" → "+dsc(ev.target&&ev.target.closest&&ev.target.closest("button,a")||ev.target)+" | nav "+nv+" | vh "+innerHeight+(window.visualViewport?"/"+Math.round(visualViewport.height)+"+"+Math.round(visualViewport.offsetTop):""));if(TLOG.length>9)TLOG.shift()};
  ["touchstart","pointerdown","click"].forEach(t=>addEventListener(t,lg,{capture:true,passive:true}))}
 function techLine(){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";return innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(stand()?"app":"web")}
+/* v137: colour themes (Settings › Appearance). Saved on the device (alkitabColor) and in the account (progress/{uid}.color). */
+const COLK=Object.keys(window.__CP||{pink:1});
+function colorNow(){const c=D.documentElement.dataset.color;return COLK.includes(c)?c:"pink"}
+function applyColor(c){if(!COLK.includes(c))c="pink";D.documentElement.dataset.color=c;try{localStorage.setItem("alkitabColor",c)}catch(e){}if(window.colorMeta)colorMeta()}
+function setColor(c){applyColor(c);if(me&&canW&&db)db.collection("progress").doc(me).set({color:colorNow()},{merge:true}).catch(()=>{})}
+function colorPick(){const P=window.__CP||{},cur=colorNow(),dk=D.documentElement.dataset.mode==="dark",lb=I()?"Warna tema":"Color theme";
+ return`<div class="stBl"><span class="stL" id="stClL">${lb}</span><div class="clg" role="radiogroup" aria-labelledby="stClL">${COLK.map(k=>{const p=P[k],on=k===cur,a=dk?p[2]:p[0],b=dk?p[3]:p[1],n=I()?p[4]:p[5];return`<button role="radio" data-scl="${k}" aria-checked="${on}" tabindex="${on?0:-1}" style="--sw:${a}"><span class="cs" style="background:linear-gradient(135deg,${a} 0 50%,${b} 50% 100%)">${on?'<b aria-hidden="true">✓</b>':""}</span><small>${esc(n)}</small></button>`}).join("")}</div></div>`}
+if(auth)auth.onAuthStateChanged(u=>{if(!u)return;const uid=u.uid;db.collection("progress").doc(uid).get().then(s=>{if(me!==uid)return;const c=s.exists&&s.data()?s.data().color:null;
+ if(typeof c==="string"&&COLK.includes(c)){if(c!==colorNow()){applyColor(c);if(D.body.dataset.view==="set")drawSet()}}
+ else{let l=null;try{l=localStorage.getItem("alkitabColor")}catch(e){}if(l&&COLK.includes(l))db.collection("progress").doc(uid).set({color:l},{merge:true}).catch(()=>{})}}).catch(()=>{})});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{applyTheme();if(D.body.dataset.view==="set")drawSet()})}catch(e){}
 function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.className="pgw";el.id="dSet";$("dMn").appendChild(el)}
  if(D.body.dataset.view!=="set"){if(el.innerHTML)el.innerHTML="";return}
  if(!me){el.innerHTML="";return}
@@ -4352,6 +4412,7 @@ function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.cla
   sec("stK2",x.remCal,`<div class="stR"><button class="tb" id="stRemT"><b>${esc(x.rem)}</b><small>${esc(R.on?x.remS(R.t,R.only):x.remOff)}</small></button>${sw("stRem",R.on,x.rem)}</div>`+row({id:"stCal",t:x.cal,s:x.calS})+row({id:"stInst",t:x.inst,s:x.instS,r:stand()?`<span class="stOk">${esc(x.instOk)}</span>`:""}))+
   sec("stK3",x.look,`<div class="stBl"><span class="stL" id="stThL">${esc(x.theme)}</span><div class="seg seg4" role="group" aria-labelledby="stThL">${["light","dark","auto","time"].map(m=>`<button data-sth="${m}" aria-pressed="${THM.m===m}">${esc(x.th[m])}</button>`).join("")}</div>
    <p class="stHint">${THM.m==="time"?`<label for="stTa">${esc(x.autoH)}</label><input type="time" id="stTa" value="${esc(THM.a)}"><label for="stTb">${esc(x.to)}</label><input type="time" id="stTb" value="${esc(THM.b)}">`:`${esc(x.autoH)} ${esc(THM.a)} ${esc(x.to)} ${esc(THM.b)}`}</p></div>
+   ${colorPick()}
    <div class="stBl"><span class="stL" id="stLgL">${esc(x.lang)}</span><div class="seg seg2" role="group" aria-labelledby="stLgL"><button data-lang="id" aria-pressed="${L==="id"}">Bahasa Indonesia</button><button data-lang="en" aria-pressed="${L==="en"}">English</button></div></div>`)+
   sec("stK4",x.read,`<div class="stR"><span class="t"><b id="stTrL">${esc(x.tr)}</b><small>${esc(x.trS)}</small></span><div class="seg seg2 segS" role="group" aria-labelledby="stTrL"><button data-str="tb" aria-pressed="${trNow()==="tb"}">TB</button><button data-str="niv" aria-pressed="${trNow()==="niv"}">NIV</button></div></div>`+
    row({div:1,t:x.vid,s:x.vidS,r:sw("stVid",!VOFF,x.vid)})+row({div:1,t:x.mus,s:x.musS,r:sw("stMus",mp,x.mus)}));
@@ -4370,6 +4431,8 @@ function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.cla
  $("stRemT").onclick=()=>window.openRem&&openRem();
  $("stRem").onclick=async()=>{if(!window.remSetOn)return;const on=!remGet().on;if(on){window.openRem&&openRem();setTimeout(()=>{const b=$("rmOn");if(b&&!remGet().on)b.click()},60)}else{await remSetOn(false);drawSet();const b=$("stRem");if(b)b.focus()}};
  $("stCal").onclick=openCal;$("stInst").onclick=install;
+ el.querySelectorAll("[data-scl]").forEach(b=>b.onclick=()=>{setColor(b.dataset.scl);el.querySelectorAll("[data-scl]").forEach(o=>{const on=o===b;o.setAttribute("aria-checked",on);o.tabIndex=on?0:-1;o.querySelector(".cs").innerHTML=on?'<b aria-hidden="true">✓</b>':""})});
+ {const g=el.querySelector(".clg");if(g)g.onkeydown=e=>{const k=e.key,bs=[...g.querySelectorAll("button")],i=bs.indexOf(D.activeElement);if(i<0)return;const n=k==="ArrowRight"||k==="ArrowDown"?1:k==="ArrowLeft"||k==="ArrowUp"?-1:0;if(!n)return;e.preventDefault();const t=bs[(i+n+bs.length)%bs.length];t.focus();t.click()}}
  el.querySelectorAll("[data-sth]").forEach(b=>b.onclick=()=>{THM.m=b.dataset.sth;lsSet("alkitabTheme",THM);applyTheme();if(window.drawDash)drawDash();drawSet();const n=el.querySelector(`[data-sth="${THM.m}"]`);if(n)n.focus()});
  const tc=()=>{THM.a=($("stTa")&&$("stTa").value)||"19:00";THM.b=($("stTb")&&$("stTb").value)||"05:00";lsSet("alkitabTheme",THM);applyTheme()};if($("stTa")){$("stTa").onchange=tc;$("stTb").onchange=tc}
  el.querySelectorAll("[data-str]").forEach(b=>b.onclick=()=>{TRP=b.dataset.str;try{localStorage.setItem("alkitabTr",TRP)}catch(e){}render();if(window.drawDash)drawDash();drawSet();const n=el.querySelector(`[data-str="${TRP}"]`);if(n)n.focus()});
