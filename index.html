@@ -1579,17 +1579,17 @@ html[data-color] #dMy .vPV cite,html[data-color] .vEnv,html[data-color] .vHc .ic
 html[data-color] body{--acc:var(--accent)}
 html[data-color] .ov a:not([class]){color:var(--accent)}
 /* settings: colour picker */
-.clg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px 6px;margin-top:8px}
-@media(max-width:700px){.clg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.clg{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:10px 6px;margin-top:8px}
+@media(max-width:700px){.clg{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .clg button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--ink);font:500 12px/1.2 Figtree,sans-serif;min-width:0}
 .clg button[aria-checked=true]{font-weight:700}
 .clg .cs{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .clg button[aria-checked=true] .cs{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--sw)}
 .clg .cs b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sw);color:light-dark(#fff,#15161a);font-size:14px;line-height:1;box-shadow:0 0 0 2px var(--card)}
 .clg button:focus-visible{outline:none}.clg button:focus-visible .cs{outline:3px solid var(--ink);outline-offset:5px}
-.clg small{font-size:12px;text-align:center;overflow-wrap:anywhere}
+.clg small{font-size:12px;text-align:center}@media(max-width:700px){.clg{gap:10px 2px}.clg small{font-size:11.5px;letter-spacing:-.01em}}
 </style>
-<script>try{window.__CP={"pink":["#A23D66","#FBE4EC","#D996B1","#231821","Pink","Pink"],"lavender":["#6A53A2","#EAE3F7","#AEA1CE","#1C1B26","Lavender","Lavender"],"peach":["#A24B32","#FCE3D3","#DEA491","#241B1B","Peach","Peach"],"sky":["#2C67A7","#DDEBF8","#8EB5E1","#161D28","Biru langit","Sky blue"],"sage":["#466E54","#E6EFE6","#A8C7B2","#191E1F","Sage","Sage"],"teal":["#1C6E74","#DDF0EF","#8CDEE3","#141E22","Toska","Teal"],"butter":["#845E11","#FBF0D6","#E6C789","#221E18","Mentega","Butter"],"coral":["#AB372E","#FDE3DE","#E1948E","#261B1E","Koral","Coral"],"plum":["#8A3B7A","#F3E1EF","#D49BC9","#1F1822","Plum","Plum"],"stone":["#4F5D73","#E6E9EE","#AAB5C5","#191B21","Abu batu","Stone"]};(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}if(!window.__CP[c])c="pink";var wi=null;try{wi=localStorage.getItem("alkitabWasIn")}catch(e){}r.dataset.color=wi==="1"?c:"neutral";var dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;window.colorMeta=function(){var r=document.documentElement,c=r.dataset.color,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";var m=document.querySelector("meta[name=theme-color]");if(m)m.content=c==="neutral"?(dk?"#18191C":"#ECEDEF"):window.__CP[window.__CP[c]?c:"pink"][dk?3:1]};window.colorMeta()})()}catch(e){}</script>
+<script>try{window.__CP={"neutral":["#4A4F57","#ECEDEF","#BCC1C9","#18191C","Netral","Neutral"],"pink":["#A23D66","#FBE4EC","#D996B1","#231821","Pink","Pink"],"lavender":["#6A53A2","#EAE3F7","#AEA1CE","#1C1B26","Lavender","Lavender"],"peach":["#A24B32","#FCE3D3","#DEA491","#241B1B","Peach","Peach"],"sky":["#2C67A7","#DDEBF8","#8EB5E1","#161D28","Biru langit","Sky blue"],"sage":["#466E54","#E6EFE6","#A8C7B2","#191E1F","Sage","Sage"],"teal":["#1C6E74","#DDF0EF","#8CDEE3","#141E22","Toska","Teal"],"butter":["#845E11","#FBF0D6","#E6C789","#221E18","Mentega","Butter"],"coral":["#AB372E","#FDE3DE","#E1948E","#261B1E","Koral","Coral"],"plum":["#8A3B7A","#F3E1EF","#D49BC9","#1F1822","Plum","Plum"],"stone":["#4F5D73","#E6E9EE","#AAB5C5","#191B21","Abu batu","Stone"]};(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}if(!window.__CP[c])c="neutral";var wi=null;try{wi=localStorage.getItem("alkitabWasIn")}catch(e){}r.dataset.color=wi==="1"?c:"neutral";var dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;window.colorMeta=function(){var r=document.documentElement,c=r.dataset.color,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";var m=document.querySelector("meta[name=theme-color]");if(m)m.content=window.__CP[window.__CP[c]?c:"neutral"][dk?3:1]};window.colorMeta()})()}catch(e){}</script>
 </head><body>
 
 <div class="top"><div class="wrap">
@@ -4708,11 +4708,11 @@ const TLOG=[];{const dsc=e=>e?(e.id?"#"+e.id:e.tagName.toLowerCase()+(e.classNam
 function techLine(){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";return innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(stand()?"app":"web")}
 /* v137: colour themes (Settings › Appearance). Saved on the device (alkitabColor) and in the account (progress/{uid}.color). */
 const COLK=Object.keys(window.__CP||{pink:1});
-function colorSaved(){let c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}return COLK.includes(c)?c:"pink"}
+function colorSaved(){let c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}return COLK.includes(c)?c:"neutral"}
 function colorNow(){const c=D.documentElement.dataset.color;return COLK.includes(c)?c:colorSaved()}
 /* before login the app is neutral grey; the chosen colour shows once signed in */
 function colorShow(){D.documentElement.dataset.color=me?colorSaved():"neutral";if(window.colorMeta)colorMeta()}
-function applyColor(c){if(!COLK.includes(c))c="pink";D.documentElement.dataset.color=c;try{localStorage.setItem("alkitabColor",c)}catch(e){}if(window.colorMeta)colorMeta()}
+function applyColor(c){if(!COLK.includes(c))c="neutral";D.documentElement.dataset.color=c;try{localStorage.setItem("alkitabColor",c)}catch(e){}if(window.colorMeta)colorMeta()}
 function setColor(c){applyColor(c);if(me&&canW&&db)db.collection("progress").doc(me).set({color:colorNow()},{merge:true}).catch(()=>{})}
 function colorPick(){const P=window.__CP||{},cur=colorNow(),dk=D.documentElement.dataset.mode==="dark",lb=I()?"Warna tema":"Color theme";
  return`<div class="stBl"><span class="stL" id="stClL">${lb}</span><div class="clg" role="radiogroup" aria-labelledby="stClL">${COLK.map(k=>{const p=P[k],on=k===cur,a=dk?p[2]:p[0],b=dk?p[3]:p[1],n=I()?p[4]:p[5];return`<button role="radio" data-scl="${k}" aria-checked="${on}" tabindex="${on?0:-1}" style="--sw:${a}"><span class="cs" style="background:linear-gradient(135deg,${a} 0 50%,${b} 50% 100%)">${on?'<b aria-hidden="true">✓</b>':""}</span><small>${esc(n)}</small></button>`}).join("")}</div></div>`}
