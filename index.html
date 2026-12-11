@@ -241,9 +241,9 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .urc.on .urn{background:var(--wine);border:0;color:var(--bg)}.urc.ok{border-color:#3f9a6b}.urc.ok .urn{background:#3f9a6b}.urc.no{border-color:#d0566b}.urc.no .urn{background:#d0566b}.urc:disabled{cursor:default}
 .urr{min-height:1em;font-weight:600;margin:4px 0 8px}#urCheck:disabled{opacity:.45}
 .kbsv{cursor:zoom-in}.kbzh{margin:-4px 0 6px;font-size:12.5px;color:var(--mute);text-align:center}
-.kbz{position:fixed;inset:0;z-index:9999;background:rgba(18,22,34,.94);display:flex;flex-direction:column}
+.kbz{position:fixed;inset:0;z-index:9999;background:#12162a;display:flex;flex-direction:column;isolation:isolate}
 .kbzs{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
-.kbzi{position:absolute;left:50%;top:50%;transform-origin:50% 50%;border-radius:10px}.kbzi svg,.kbzi canvas{width:100%;height:100%;display:block;border-radius:10px}
+.kbzi{position:absolute;left:50%;top:50%;transform-origin:50% 50%;border-radius:10px}.kbzi svg,.kbzi canvas,.kbzi img{width:100%;height:100%;display:block;border-radius:10px}
 .kbzb{display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .kbzb button{border:0;border-radius:999px;background:#fff;color:#4f7db5;font:700 15px Figtree,sans-serif;min-width:48px;min-height:44px;padding:0 16px;cursor:pointer}
 .kbsb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.kbsb .btn{flex:1 1 auto}
@@ -1879,11 +1879,10 @@ function openKbZoom(){const src=document.querySelector(".kbsv svg");if(!src)retu
   const o=document.createElement("div");o.className="kbz";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
   o.innerHTML=`<div class="kbzs"><div class="kbzi"></div></div><div class="kbzb"><button data-z="rot">⟳ ${id?"Putar":"Rotate"}</button><button data-z="out" aria-label="${id?"Perkecil":"Zoom out"}">－</button><button data-z="in" aria-label="${id?"Perbesar":"Zoom in"}">＋</button><button data-z="x">✕ ${id?"Tutup":"Close"}</button></div>`;
   const inner=o.querySelector(".kbzi"),stage=o.querySelector(".kbzs");const c=src.cloneNode(true);c.removeAttribute("style");inner.appendChild(c);document.body.appendChild(o);
-  /* v116: phones could not paint the live garden SVG once rotated and enlarged (only a strip showed). Show a still picture of it instead; the live SVG stays only as a fallback. */
-  {c.style.visibility="hidden";inner.style.background="#dfeaf5";const k=c.cloneNode(true);k.removeAttribute("style");k.setAttribute("xmlns","http://www.w3.org/2000/svg");k.setAttribute("width","1200");k.setAttribute("height","620");k.insertAdjacentHTML("afterbegin","<style>text{font-family:Figtree,Roboto,Arial,sans-serif}</style>");
-   const im=new Image(),show=()=>{c.style.visibility="";inner.style.background=""};
-   im.onload=()=>{try{const S=Math.min(2.5,Math.max(2,window.devicePixelRatio||2)),cv=document.createElement("canvas");cv.width=Math.round(1200*S);cv.height=Math.round(620*S);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cv.setAttribute("role","img");if(c.getAttribute("aria-label"))cv.setAttribute("aria-label",c.getAttribute("aria-label"));if(c.parentNode){c.replaceWith(cv);inner.style.background=""}}catch(e){show()}};
-   im.onerror=show;setTimeout(()=>{if(c.parentNode&&!im.complete)show()},4000);
+  /* v117: phones could not paint the live garden SVG once rotated and enlarged. Show it as a plain picture (img of the SVG); the live SVG stays only as a fallback. */
+  {const k=c.cloneNode(true);k.removeAttribute("style");k.setAttribute("xmlns","http://www.w3.org/2000/svg");k.setAttribute("width","1200");k.setAttribute("height","620");k.insertAdjacentHTML("afterbegin","<style>text{font-family:Figtree,Roboto,Arial,sans-serif}</style>");
+   const im=new Image();im.alt=c.getAttribute("aria-label")||"";im.draggable=false;im.decoding="sync";
+   im.onload=()=>{if(c.parentNode)c.replaceWith(im)};
    im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(k))}
   const AR=620/1200;let r=(innerHeight>innerWidth*1.2)?270:0,sc=1,tx=0,ty=0;
   const fit=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0;const w=rot?Math.min(H,W/AR):Math.min(W,H/AR);inner.style.width=w+"px";inner.style.height=(w*AR)+"px"};
@@ -1891,7 +1890,9 @@ function openKbZoom(){const src=document.querySelector(".kbsv svg");if(!src)retu
   const ap=()=>{lim();inner.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) rotate(${r}deg) scale(${sc})`};
   const zoom=(k)=>{sc=Math.max(1,Math.min(5,sc*k));if(sc===1){tx=0;ty=0}ap()};
   fit();ap();const onR=()=>{fit();ap()};addEventListener("resize",onR);
-  const close=()=>{removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove()};
+  /* v117: hide the panel under the full screen garden. On Liz's phone the panel was painted over the garden (only a strip above it showed). */
+  const ovE=document.getElementById("ov");if(ovE)ovE.style.visibility="hidden";
+  const close=()=>{removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove();if(ovE&&!document.querySelector(".kbz"))ovE.style.visibility=""};
   const onK=e=>{if(e.key==="Escape")close()};addEventListener("keydown",onK);
   o.querySelector(".kbzb").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;if(z==="x")close();else if(z==="in")zoom(1.4);else if(z==="out")zoom(1/1.4);else{r=r?0:270;sc=1;tx=0;ty=0;fit();ap()}};
   const P=new Map();let d0=0,s0=1,last=0;
@@ -3984,6 +3985,11 @@ drawAll();
 /* language switch redraws */
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
+/* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
+{const APPV="v118";const _os9=openSettings;openSettings=function(){const r=_os9.apply(this,arguments);try{const sh=D.querySelector("#ov .sh");if(sh&&!sh.querySelector("#appV")){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";
+ const p=D.createElement("p");p.id="appV";p.style.cssText="margin:18px 0 0;font-size:12px;color:var(--mute);text-align:center";
+ p.textContent=(L==="id"?"Versi ":"Version ")+APPV+" · "+innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(matchMedia("(display-mode: standalone)").matches?"app":"web");sh.appendChild(p);
+ if(window.caches)caches.keys().then(k=>{const c=k.find(n=>/^alkitab2027-/.test(n));if(c)p.textContent+=" · sw "+c.replace("alkitab2027-","")}).catch(()=>{})}}catch(e){}return r}}
 }
 }
 </script>
