@@ -1116,10 +1116,12 @@ body.dsh.dsig .dsib{display:none!important}
 .vLo{display:grid;gap:8px;margin-top:10px}.vLh{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Figtree,sans-serif;text-align:left;cursor:pointer}
 .vLink h3{margin-top:10px}
 .vLtr{font:500 17px/1.65 Literata,Georgia,serif;white-space:normal;margin-top:8px}
+.vStB{width:100%;min-height:48px;font-size:15px}.vSos{display:flex;gap:8px;flex-wrap:wrap}.vSo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:14px;cursor:pointer}.vSo input{width:20px;height:20px;accent-color:var(--wine)}.vSo.off{opacity:.55;cursor:default}
 .vMem{margin:0 0 12px;padding:12px 16px;border-radius:16px;background:linear-gradient(150deg,var(--vWa),var(--vWb))}.vMem .vK{color:var(--vWk)}.vMem b{display:block;font:700 22px Literata,Georgia,serif}.vMem span{display:block;font-size:14px;color:var(--vSw)}.vMem a{color:var(--wine);font-weight:700}
 @media(max-width:767px){
  .vG{display:flex;flex-direction:column;gap:14px;align-items:stretch}
  .vL,.vR,.vWV{display:contents}
+ .vStB{order:2}
  .vWord{order:1;border-radius:18px}.vVerse{order:2;background:var(--card);border:1px solid var(--line);border-radius:18px}.vHopes{order:3}.vPpl{order:4}.vLet{order:5}
  .vCd{padding:16px;border-radius:18px}
  .vHc{padding:16px;border-radius:18px}.vHc .r{width:100%}.vHc .r .dbt{flex:1}
@@ -3721,7 +3723,8 @@ function pageHtml(){const x=V(),y=pageY(),o=yo(y),ro=archived(y),c=curY();
  const verse=`<section class="vVerse" aria-labelledby="vVK"><span class="vK" id="vVK">${esc(x.verseK)}</span>${v?`${vTxt(v)?`<p class="vQ">“${esc(snip(vTxt(v),120))}”</p>`:""}<div class="vRow"><a href="${vUrl(v)}" target="_blank" rel="noopener" class="vRef">${esc(vLbl(v))}</a>${ro?"":`<button class="vLk" data-va="verse">${esc(x.change)}</button>`}</div>`:`<p class="vM">${esc(x.noV)}</p>${ro?"":`<button class="dbt" data-va="verse">${esc(x.chooseV)}</button>`}`}${ro?"":`<div class="vShV">${swf("b")}</div>`}</section>`;
  const hopes=`<section class="vCd vHopes" aria-labelledby="vHT"><div class="vRow"><h3 id="vHT">${esc(x.hopesT(y))}</h3><span class="vM">${esc(x.of5(o.h.length))}</span></div>${o.h.length?o.h.map(hp=>{const st=lastSt(o,hp.id),an=ansN(o,hp.id);return`<div class="vHp">${catChip(hp.c)}<div class="vHx"><b>${esc(hp.x)}</b>${hWhen(hp)||an?`<small>${esc(hWhen(hp))}${hWhen(hp)&&an?" · ":""}${an?esc(x.ans(an)):""}</small>`:""}${st?`<small class="vSt s-${st}">${esc(x.st[st])}</small>`:""}</div>${ro?"":`<button class="vIc" data-va="hope" data-id="${esc(hp.id)}" aria-label="${esc(x.editH(hp.x))}">${PEN}</button>`}</div>`}).join(""):`<p class="vM">${esc(x.noH)}</p>`}${ro||o.h.length>=5?"":`<button class="vAdd" data-va="hope">${esc(x.addH)}</button>`}<p class="vM vCats">${CATS.map(k=>esc(x.cat[k])).join(" · ")}</p></section>`;
  const ppl=`<section class="vCd vPpl" id="vPpl" aria-labelledby="vPT"><div class="vRow"><h3 id="vPT">${esc(x.pplT)}</h3><span class="vM">${esc(x.alsoP)}</span></div>${o.p.length?"":`<p class="vM">${esc(x.noP)}</p>`}<div class="vChips">${o.p.map((p,i)=>`<span class="vChip">${esc(p)}${ro?"":`<button data-va="rmP" data-i="${i}" aria-label="${esc(x.rmP(p))}">×</button>`}</span>`).join("")}${ro?"":`<button class="vAddC" data-va="addP">${esc(x.addP)}</button>`}</div></section>`;
- h+=`<div class="vG"><div class="vL"><div class="vCd vWV">${word}${verse}</div>${letterCard(o)}</div><div class="vR">${hopes}${ppl}</div></div>`;
+ const stb=filled(o)&&(o.w||o.v||o.h.length)?`<button class="dbt vStB" data-va="story">${esc(SXV().btn)}</button>`:"";
+ h+=`<div class="vG"><div class="vL"><div class="vCd vWV">${word}${verse}</div>${stb}${letterCard(o)}</div><div class="vR">${hopes}${ppl}</div></div>`;
  h+=`<p class="vFoot">${esc(x.foot)}</p>`;
  h+=historyCard(o);
  return h}
@@ -3784,6 +3787,42 @@ function openLetter(){const y=pageY(),o=yo(y);if(!letEdit(o))return;const x=V(),
 function readLetter(y){y=y||pageY();const o=yo(y);if(!o.l||!o.l.x||!letOpen(o))return;const x=V();
  if(!o.ltrO){o.ltrO=Date.now();persist(y)}
  sheet(`<div class="vRead"><p class="shs">✉️ ${esc(x.letT)} · ${esc(fmtL(o.l.st||o.l.up))}</p><div class="vLtr">${esc(o.l.x).replace(/\n/g,"<br>")}</div></div>`);drawAll()}
+/* ---------- share My 2027 as a story picture (9:16). Word + verse on by default; hopes only if ticked; letter and names never ---------- */
+const STO=Object.assign({w:true,v:true,h:false},lsGet("alkitabVisStory",{}));
+const SX2={id:{t:"Bagikan My 2027 jadi story",s:"Pilih apa yang tampil. Surat dan nama yang kamu doakan tidak pernah ikut.",show:"Tampilkan",w:"Kata",v:"Ayat",h:"Harapan",dsg:"Desain",share:"📤 Bagikan ke story",save:"⬇ Simpan gambar",btn:"📸 Bagikan jadi story",kick:y=>"MY "+y,wk:y=>"Satu kata untukku di "+y,hk:"HARAPANKU",none:"Pilih minimal satu yang tampil."},
+ en:{t:"Share My 2027 as a story",s:"Choose what shows. Your letter and the names you pray for are never included.",show:"Show",w:"Word",v:"Verse",h:"Hopes",dsg:"Design",share:"📤 Share to story",save:"⬇ Save image",btn:"📸 Share as a story",kick:y=>"MY "+y,wk:y=>"My one word for "+y,hk:"MY HOPES",none:"Choose at least one thing to show."}};
+const SXV=()=>SX2[I()?"id":"en"];
+async function drawVisStory(cv,y){const o=yo(y),x=SXV(),c=DS[design]||DS.pink,W=1080,H=1920;
+ try{await Promise.all([D.fonts.load("700 80px Literata"),D.fonts.load("600 40px Figtree"),D.fonts.load("italic 600 40px Literata")])}catch(e){}
+ cv.width=W;cv.height=H;const g=cv.getContext("2d"),X0=96,MW=W-2*X0,SER="Literata, Georgia, serif",SAN="Figtree, sans-serif";
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c.bg[0]);gr.addColorStop(1,c.bg[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.globalAlpha=.35;g.fillStyle=c.p;g.beginPath();g.arc(W-60,180,260,0,7);g.fill();g.fillStyle=c.e;g.beginPath();g.arc(80,H-120,220,0,7);g.fill();g.globalAlpha=1;
+ const card=design==="night"?"rgba(255,255,255,.07)":"rgba(255,255,255,.62)";
+ const lines=(t,f,mw,mx)=>{g.font=f;const out=[];let l="";for(const w of String(t||"").split(/\s+/)){const s=l?l+" "+w:w;if(g.measureText(s).width>mw&&l){out.push(l);l=w}else l=s}if(l)out.push(l);if(mx&&out.length>mx){out.length=mx;out[mx-1]=out[mx-1].replace(/\s*\S*$/,"")+"…"}return out};
+ const showW=STO.w&&o.w,showV=STO.v&&o.v,showH=STO.h&&o.h.length;
+ let yy=showH?210:300;g.textBaseline="alphabetic";
+ g.fillStyle=c.b;g.font=`700 36px ${SAN}`;g.fillText(x.kick(y),X0,yy);yy+=40;g.fillStyle=c.a;g.fillRect(X0,yy,120,8);yy+=showH?90:130;
+ if(showW){g.fillStyle=c.mute;g.font=`600 40px ${SAN}`;g.fillText(x.wk(y),X0,yy);yy+=30;let fs=showH?150:190;g.font=`700 ${fs}px ${SER}`;while(g.measureText(o.w).width>MW&&fs>70){fs-=10;g.font=`700 ${fs}px ${SER}`}
+  g.fillStyle=c.ink;yy+=fs*0.95;g.fillText(o.w,X0,yy);yy+=showH?60:90}
+ if(showV){const t=vTxt(o.v),ref=vLbl(o.v),ql=t?lines("“"+t+"”",`italic 600 ${showH?40:46}px ${SER}`,MW-80,showH?4:7):[],lh=showH?54:62,bh=(ql.length?ql.length*lh+30:0)+110;
+  rr(g,X0,yy,MW,bh,28);g.fillStyle=card;g.fill();g.fillStyle=c.b;g.fillRect(X0,yy+24,8,bh-48);
+  let ty=yy+70;if(ql.length){g.fillStyle=c.ink;g.font=`italic 600 ${showH?40:46}px ${SER}`;ql.forEach(l=>{g.fillText(l,X0+44,ty);ty+=lh});ty+=10}
+  g.fillStyle=c.b;g.font=`700 ${ql.length?36:52}px ${SAN}`;g.fillText((ql.length?"— ":"📖 ")+ref,X0+44,ty+(ql.length?0:6));yy+=bh+50}
+ if(showH){g.fillStyle=c.b;g.font=`700 34px ${SAN}`;g.fillText(x.hk,X0,yy);yy+=30;const room=H-220-yy,n=o.h.length,per=Math.min(170,Math.floor(room/n)-16),two=per>=150;
+  o.h.forEach(h=>{const hl=lines(h.x,`700 ${two?38:34}px ${SAN}`,MW-80,two?2:1),hh=(two?66:56)+hl.length*(two?46:40);rr(g,X0,yy,MW,hh,24);g.fillStyle=card;g.fill();
+   g.fillStyle=c.mute;g.font=`700 26px ${SAN}`;g.fillText(V().cat[h.c].toUpperCase()+(hWhen(h)?" · "+hWhen(h):""),X0+36,yy+44);g.fillStyle=c.ink;g.font=`700 ${two?38:34}px ${SAN}`;hl.forEach((l,i)=>g.fillText(l,X0+36,yy+(two?92:84)+i*(two?46:40)));yy+=hh+16})}
+ g.fillStyle=c.mute;g.font=`600 34px ${SAN}`;g.textAlign="center";g.fillText(APPURL,W/2,H-110);g.textAlign="left"}
+function openVisStory(){const y=pageY(),o=yo(y);if(!filled(o))return;const x=SXV(),xs=X();
+ const box=(k,on,dis)=>`<label class="vSo${dis?" off":""}"><input type="checkbox" data-so="${k}"${on&&!dis?" checked":""}${dis?" disabled":""}>${esc(x[k])}</label>`;
+ sheet(`<h3>📸 ${esc(x.t)}</h3><p class="shs">🔒 ${esc(x.s)}</p>
+ <div class="pick"><span>${esc(x.show)}</span><div class="vSos">${box("w",STO.w,!o.w)}${box("v",STO.v,!o.v)}${box("h",STO.h,!o.h.length)}</div></div>
+ <div class="pick"><span>${esc(x.dsg)}</span><div class="chips" id="vsD">${Object.keys(DS).map(v=>`<button class="chip" data-d="${v}" aria-pressed="${v===design}"><i style="background:linear-gradient(${DS[v].bg[0]},${DS[v].b})"></i>${esc(xs.dsg[v])}</button>`).join("")}</div></div>
+ <p class="sterr" id="vsE" hidden>${esc(x.none)}</p><div class="prev"><canvas id="vsC" role="img" aria-label="${esc(x.t)}"></canvas></div>
+ <div class="shb"><button class="btn pri" id="vsS">${esc(x.share)}</button><button class="btn" id="vsV">${esc(x.save)}</button></div>`);
+ const cv=$("vsC"),ok=()=>(STO.w&&o.w)||(STO.v&&o.v)||(STO.h&&o.h.length),re=()=>{const e=$("vsE");e.hidden=!!ok();$("vsS").disabled=$("vsV").disabled=!ok();drawVisStory(cv,y)};re();
+ $("ov").querySelectorAll("[data-so]").forEach(i=>i.onchange=()=>{STO[i.dataset.so]=i.checked;lsSet("alkitabVisStory",STO);re()});
+ $("vsD").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;design=b.dataset.d;try{localStorage.setItem("alkitabDesign",design)}catch(_){}$("vsD").querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",z===b));re()};
+ const fn="my-"+y+".png";$("vsS").onclick=e=>shareCanvas(cv,fn,e.currentTarget);$("vsV").onclick=e=>saveCanvas(cv,fn,e.currentTarget)}
 /* ---------- events on the page ---------- */
 D.addEventListener("click",e=>{const b=e.target.closest("[data-va]");if(!b||!b.closest("#dMy,#visHome,.vHomeW,#vPrayC"))return;const a=b.dataset.va,y=pageY();
  if(a==="word")openWord();else if(a==="verse")openVerse();else if(a==="hope")openHope(b.dataset.id||null);else if(a==="addP")openAddP();else if(a==="letter")openLetter();else if(a==="readL")readLetter();
@@ -3791,7 +3830,8 @@ D.addEventListener("click",e=>{const b=e.target.closest("[data-va]");if(!b||!b.c
  else if(a==="share"){upd(y,o=>o.sh=o.sh?0:1);const s=$("dMy").querySelector('[data-va="share"]');if(s)s.focus()}
  else if(a==="yr"){VY=+b.dataset.y;drawAll();scrollTo({top:0})}
  else if(a==="startNext"){const c=curY();if(!VIS[c]){VIS[c]=blank(c);persist(c)}VY=c;drawAll();scrollTo({top:0})}
- else if(a==="review"){if(window.openRecap)openRecap()}});
+ else if(a==="review"){if(window.openRecap)openRecap()}
+ else if(a==="story")openVisStory()});
 window.goMy27=function(sec){VY=null;setView("my27");scrollTo({top:0});if(sec)setTimeout(()=>{const el=$(sec);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 /* ---------- Home ---------- */
 let CKT={};
