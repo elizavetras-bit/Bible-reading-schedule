@@ -4182,7 +4182,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v132";
+window.APPV="v133";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -4233,6 +4233,11 @@ const row=(o)=>{const inner=`<span class="t"><b>${esc(o.t)}</b>${o.s?`<small${o.
  return`<button class="stR${o.cl?" "+o.cl:""}"${o.id?` id="${o.id}"`:""}${o.dis?' aria-disabled="true"':""}>${inner}</button>`};
 const sec=(id,t,body)=>`<section aria-labelledby="${id}"><h2 class="stK" id="${id}">${esc(t)}</h2><div class="stC">${body}</div></section>`;
 function lastCopy(){const h=lsGet("alkitabMyBk",[]),a=Math.max(h[0]?+h[0].at||0:0,+lsGet("alkitabBkDl",0)||0);return a?fmtD(a):X().bkNone}
+/* v133: tap log for the technical info (tap the version 5 times): the last taps near the bottom of the screen, where they landed and what was under the bottom menu */
+const TLOG=[];{const dsc=e=>e?(e.id?"#"+e.id:e.tagName.toLowerCase()+(e.className&&typeof e.className==="string"?"."+e.className.trim().split(/\s+/).slice(0,2).join("."):"")+(e.dataset&&e.dataset.da?"["+e.dataset.da+"]":"")):"-";
+ const lg=ev=>{const pt=ev.touches&&ev.touches[0]||ev.changedTouches&&ev.changedTouches[0]||ev;const x=Math.round(pt.clientX||0),y=Math.round(pt.clientY||0),n=$("dBn");if(y<innerHeight-140)return;let nv="";if(n){const r=n.getBoundingClientRect();const u=D.elementFromPoint(r.left+r.width/2,r.top+r.height/2);nv=Math.round(r.top)+"-"+Math.round(r.bottom)+" "+dsc(u&&u.closest("button")||u)}
+  TLOG.push(ev.type.replace("touch","t").replace("pointer","p")+" "+x+","+y+" y"+Math.round(scrollY)+" → "+dsc(ev.target&&ev.target.closest&&ev.target.closest("button,a")||ev.target)+" | nav "+nv+" | vh "+innerHeight+(window.visualViewport?"/"+Math.round(visualViewport.height)+"+"+Math.round(visualViewport.offsetTop):""));if(TLOG.length>9)TLOG.shift()};
+ ["touchstart","pointerdown","click"].forEach(t=>addEventListener(t,lg,{capture:true,passive:true}))}
 function techLine(){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";return innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(stand()?"app":"web")}
 function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.className="pgw";el.id="dSet";$("dMn").appendChild(el)}
  if(D.body.dataset.view!=="set"){if(el.innerHTML)el.innerHTML="";return}
@@ -4252,7 +4257,7 @@ function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.cla
  const right=
   sec("stK5",x.priv,row({id:"stPin",dis:1,t:x.pin,s:x.pinS,r:`<span class="stSoon">${esc(x.soon)}</span>`})+row({id:"stSee",t:x.see,s:x.seeS}))+
   sec("stK6",x.bk,row({div:1,t:x.bkT,s:x.bkS(lastCopy()),r:`<button class="stBtn" id="stDl">⬇ ${esc(x.dl)}</button>`})+row({id:"stRs",t:x.rs,s:x.rsS})+row({div:1,t:x.off,s:OFFR?x.offS:x.offN,sid:"stOffS",r:`<span id="stOffV" class="${OFFR?"stOk":"stNo"}">${esc(OFFR?x.ready:OFFR===false?x.notR:"…")}</span>`}))+
-  sec("stK7",x.help,row({id:"stHow",t:x.how})+row({href:"https://t.me/+hLKDgMfQBU43NmNl",t:x.contact,s:x.contactS})+row({id:"stVer",t:x.ver,r:`<span class="stVal">${esc(ver)}</span>`}))+(TECH?`<p class="stTech" id="stTech">${esc(window.APPV+" · "+techLine())}</p>`:"")+
+  sec("stK7",x.help,row({id:"stHow",t:x.how})+row({href:"https://t.me/+hLKDgMfQBU43NmNl",t:x.contact,s:x.contactS})+row({id:"stVer",t:x.ver,r:`<span class="stVal">${esc(ver)}</span>`}))+(TECH?`<p class="stTech" id="stTech">${esc(window.APPV+" · "+techLine())}${TLOG.map(l=>"<br>"+esc(l)).join("")}</p>`:"")+
   sec("stK8",x.acc,row({id:"stOut",t:x.out})+row({id:"stDel",t:x.del,s:x.delS,cl:"stRed"}));
  el.innerHTML=`<h2 class="stH">${esc(x.set)}</h2><section class="stP" aria-label="${I()?"Profil":"Profile"}"><span class="stAv" aria-hidden="true">${esc((nm||"?").trim().charAt(0).toUpperCase())}</span><span class="t"><b>${esc(nm)}</b>${em?`<small>${esc(em)}</small>`:""}</span><button class="stEd" id="stEdit">${esc(x.edit)}</button></section><div class="stCols"><div class="stCol">${left}</div><div class="stCol">${right}</div></div>`;
  if(TECH&&window.caches)caches.keys().then(k=>{const c=k.find(n=>/^alkitab2027-/.test(n)),t=$("stTech");if(c&&t&&!/ sw /.test(t.textContent))t.textContent+=" · sw "+c.replace("alkitab2027-","")}).catch(()=>{});
