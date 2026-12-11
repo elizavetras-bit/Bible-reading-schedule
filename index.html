@@ -1278,6 +1278,101 @@ body.novid a[href*="youtube.com/watch"],body.novid a[href*="youtube.com/results"
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>/* v136 Calendar: month grid + one-day detail */
+body.cgon .tabs,body.cgon main .mhead,body.cgon #dWt,body.cgon #wk,body.cgon .dch2,body.cgon[data-view=cal] .dhd .dgo{display:none!important}
+body.cgon[data-view=cal]:not(.dyr) .dcal{display:none!important}
+body.cgon.dyr[data-view=cal] .dcal{display:block!important}
+.cgw{display:none}
+body.cgon[data-view=cal] .cgw{display:block;margin:0 0 8px}
+.cgh{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.cgt{flex:1;min-width:0}
+.cgt h2{margin:0;font:700 24px/1.2 Literata,Georgia,serif;color:var(--ink)}
+.cgt p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.cgb{display:flex;gap:6px;align-items:center;flex:none}
+.cgn{width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 20px/1 Figtree,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0}
+.cgn:disabled{opacity:.35;cursor:default}
+.cgn.cgy[aria-expanded=true]{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.cgtd{height:40px;padding:0 14px;border-radius:999px;border:0;background:light-dark(#3f6aa0,#9cc0ec);color:light-dark(#fff,#131722);font:700 13.5px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.cgc{display:grid;gap:12px}
+.cgg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.cgwd,.cgm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cgwd{margin-bottom:4px}.cgwd b{font:700 11.5px Figtree,sans-serif;color:var(--mute);text-align:center}.cgwd .l{display:none}
+.cgx{position:relative;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 14.5px Figtree,sans-serif;cursor:pointer;padding:0 0 6px;-webkit-tap-highlight-color:transparent}
+.cgx i{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:999px;background:transparent}
+.cgx.f i{background:light-dark(#3f8f5a,#7fcf98)}.cgx.p i{background:light-dark(#e07fa3,#f2a7c3)}
+.cgx:hover{background:color-mix(in srgb,var(--wine) 9%,transparent)}
+.cgx.on{box-shadow:inset 0 0 0 2px light-dark(#3f6aa0,#9cc0ec)}
+.cgx.t{background:light-dark(#3f6aa0,#9cc0ec);color:light-dark(#fff,#131722);font-weight:800}
+.cgx.t.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px light-dark(#3f6aa0,#9cc0ec)}
+.cgx.t.f i,.cgx.t.p i{background:light-dark(#fff,#131722)}
+.cgx.lk{color:var(--mute)}
+.cgx:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cgx.t:focus-visible{outline-offset:3px}
+.cglg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--mute)}
+.cglg span{display:inline-flex;align-items:center;gap:5px}.cglg i{width:8px;height:8px;border-radius:999px}
+.cglg .f{background:light-dark(#3f8f5a,#7fcf98)}.cglg .p{background:light-dark(#e07fa3,#f2a7c3)}.cglg .t{background:light-dark(#3f6aa0,#9cc0ec)}
+.cgwk{display:none}
+body.cgon #days{display:block;padding-bottom:20px}
+body.cgon #days .day,body.cgon #days .day.today{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);padding:14px;border-radius:18px;margin:0}
+body.cgon #days .day .dn{display:none}
+body.cgon #days .day>*{margin-top:0;margin-bottom:0}
+.cdh{display:flex;align-items:center;gap:8px}
+.cdh .cgn{width:38px;height:38px}
+.cdt{flex:1;min-width:0;text-align:center}
+.cdt h3{margin:0;font:700 18px/1.25 Literata,Georgia,serif;color:var(--ink)}
+.cdt p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.cdt .dtp{display:inline-block;vertical-align:middle;font:700 11px Figtree,sans-serif;font-style:normal;color:light-dark(#9c2f5c,#f2a7c3);background:var(--band);border-radius:999px;padding:2px 8px;margin:0 0 2px 4px}
+body.cgon #days .mlock.cdlk{text-align:center;border-style:solid;padding:14px 14px 24px;margin:0}
+body.cgon #days .mlock.cdlk .cdh{margin-bottom:18px;text-align:left}
+body.cgon #days .rfl{display:flex;flex-direction:column;gap:10px;margin:0;font-size:14px}
+.cdl{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:light-dark(#f3f0fa,#272339);color:light-dark(#3a2e5c,#e6e0ff)}
+.cdl .cdlI{flex:none;color:light-dark(#6e57a8,#c3b5f2)}
+.cdl b,.cdf b{display:block;font-size:14px;font-weight:700}
+.cdl small{display:block;font-size:12.5px;color:light-dark(#4b3f7a,#cfc7ef)}
+body.cgon #days .rnb{background:light-dark(#f3f0fa,#272339);border-color:transparent;border-radius:14px;padding:12px 14px}
+body.cgon #days .rff,.cdf{display:block;padding:12px 14px;border-radius:14px;background:light-dark(#fbf5ea,#2c2618);color:light-dark(#4a3a20,#efe3c8)!important;line-height:1.5}
+body.cgon #days .rff b,.cdf b{color:light-dark(#6b4a12,#f2d39a)!important}
+.cdf small{display:block;font-size:12.5px;color:light-dark(#5c4a26,#e0d2b0);margin-top:2px}
+body.cgon #days .rfcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+body.cgon #days .rfc{min-height:44px;border-radius:12px;text-align:center;color:var(--ink);font-size:13.5px;padding:6px 10px}
+body.cgon #days .dlk{margin:0}
+.cbk{margin:0!important;padding:0!important;border:0!important}
+.cbkh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:light-dark(#fceef3,#2f1f28)}
+.cbkh span{flex:1;min-width:0}
+.cbkh b{display:block;font-size:14px;color:light-dark(#6e2342,#f7c6d8)}
+.cbkh small{display:block;font-size:12.5px;color:light-dark(#7a4a5c,#e3bccb)}
+.cbkw{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:light-dark(#b4456f,#f2a7c3);color:light-dark(#fff,#2a1420);font:700 13px Figtree,sans-serif;cursor:pointer}
+.cbk .bkp{margin-top:8px}
+.cbk .cnt{display:block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+body.cgon #days .day .items{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+body.cgon #days .day .it{border:0;border-radius:0;border-top:1px solid var(--line);min-height:56px;align-items:center}
+body.cgon #days .day .it:first-child{border-top:0}
+body.cgon #days .day .it .chk{flex:0 0 48px;align-self:stretch;align-items:center;padding:0}
+body.cgon #days .day .it .bx{margin-top:0}
+body.cgon #days .day .it .rd{flex-direction:row;align-items:center;gap:8px;padding:6px 6px 6px 0;min-width:0}
+body.cgon #days .day .it .rd>a{flex:1;min-width:0}
+body.cgon #days .day .it .lk{flex:none;flex-wrap:nowrap;gap:0}
+body.cgon #days .day .it .lk a{min-height:44px;display:flex;align-items:center;padding:0 8px;margin:0;white-space:nowrap}
+body.cgon #days .day .it.na{padding:10px 10px 10px 0}body.cgon #days .day .it.na .bx{margin-left:14px}
+body.cgon #days .day .scb{min-height:96px}
+@media(max-width:420px){.cgh{gap:4px}.cgb{gap:4px}.cgt h2{font-size:20px}.cgn{width:36px;height:36px;font-size:18px}.cgtd{height:36px;padding:0 11px;font-size:13px}}
+@media(min-width:900px){
+ .cgt h2{font-size:30px}.cgt p{font-size:14px}
+ .cgn{width:44px;height:44px}.cgtd{height:44px;padding:0 18px;font-size:14px}
+ .cgc{grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+ .cgg{padding:18px;border-radius:20px;position:sticky;top:16px}
+ .cgwd .s{display:none}.cgwd .l{display:inline}.cgwd b{font-size:12px}
+ .cgx{min-height:52px;border-radius:12px;font-size:16px}
+ .cgx i{bottom:7px}
+ .cglg{margin-top:12px;font-size:12.5px}
+ .cgwk{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+ .cgwk span{flex:1}.cgwk b{color:var(--ink)}
+ .cgwk button{border:0;background:none;color:light-dark(#3f6aa0,#9cc0ec);font:700 13.5px Figtree,sans-serif;cursor:pointer;padding:8px 4px;min-height:40px}
+ body.cgon #days .day,body.cgon #days .day.today{padding:20px 22px;border-radius:20px;gap:12px}
+ .cdt{text-align:left}.cdt h3{font-size:22px}.cdt p{font-size:13px}
+ .cdh .cgn{width:40px;height:40px}.cdh .cgn:first-child{order:2}.cdh .cdt{order:1}.cdh .cgn:last-child{order:3}
+}
+</style>
 </head><body>
 
 <div class="top"><div class="wrap">
@@ -1364,6 +1459,8 @@ const now=new Date();
 const inYear=now.getFullYear()===2027;
 const tM=inYear?now.getMonth():-1,tD=inYear?now.getDate():-1;
 let cur=inYear?tM:0;
+/* v136: the Calendar page shows one selected day (grid + detail) */
+let selD=inYear?tD:1;
 const status=(m,d)=>{const it=items(m,d),v=st[key(m,d)]||"";const n=it.filter(k=>v.includes(k)).length;return n===0?"":n===it.length?"f":"p"};
 const $=id=>document.getElementById(id);
 
@@ -1390,7 +1487,8 @@ function drawDays(){
   $("mInfo").textContent=T.minfo(f,S[m].length);
   if(!mOpen(m)){const I=L==="id";$("mInfo").textContent="🔒 "+mLockTxt(m);
     $("days").innerHTML=`<div class="mlock" role="status"><div class="mlI" aria-hidden="true">🔒</div><h3>${mLockTxt(m)}</h3><p>${I?"Bacaan bulan "+MON[m]+" masih disimpan dulu. Pasal-pasalnya akan muncul di sini pada tanggal 1 "+MON[m]+" 2027.":"The "+MON[m]+" readings are kept for later. The chapters will appear here on "+MON[m]+" 1, 2027."}</p><p class="mlS">${I?"Fokus dulu pada bacaan bulan ini, satu hari demi satu hari 🌱":"Focus on this month's readings first, one day at a time 🌱"}</p></div>`;return}
-  $("days").innerHTML=S[m].map((_,i)=>{const d=i+1,r=reading(m,d),v=st[key(m,d)]||"",w=WD[new Date(2027,m,d).getDay()];
+  const sD=Math.min(Math.max(1,selD|0),S[m].length);selD=sD;
+  $("days").innerHTML=S[m].map((_,i)=>{const d=i+1;if(d!==sD)return"";const r=reading(m,d),v=st[key(m,d)]||"",w=WD[new Date(2027,m,d).getDay()];
     return`<div class="day ${status(m,d)==="f"?"done":""} ${m===tM&&d===tD?"today":""}" id="d${key(m,d)}"><div class="dn"><b>${d}</b><span>${w}</span></div><div class="scn" id="s${key(m,d)}" hidden></div><div class="items">`+
     (K.map(k=>r[k]?`<div class="it ${v.includes(k)?"on":""}"><button class="chk" data-k="${k}" data-m="${m}" data-d="${d}" aria-pressed="${v.includes(k)}" aria-label="${LBL[k]}"><i class="bx"></i></button><div class="rd"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener"><small>${LBL[k]}</small><span>${r[k]}</span></a><div class="lk"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${T.read}</a><a href="${vidUrl(r.raw[k])}" target="_blank" rel="noopener">Video ›</a></div></div></div>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>${T.none}</span></div></div>`).join("")+`</div><div class="rfl" id="r${key(m,d)}" hidden></div>`+bkHtml(m,d)+`</div>`)}).join("");
   for(const id in keep){const el=$(id);if(el)el.value=keep[id]}
@@ -2791,7 +2889,7 @@ const goDay=(m,d,sel)=>{show(m,d);setTimeout(()=>{const c=$("d"+key(m,d));let e=
 const ACT={
  home:()=>{setView("home");scrollTo(0,0)},
  cal:()=>{setView("cal");scrollTo(0,0)},
- full:()=>{setView("cal");setTimeout(()=>goEl(innerWidth<768&&$("dCh2")?$("dCh2"):$("dCal")),30)},
+ full:()=>{if(window.cgGo)cgGo(inYear?tM:0,inYear?tD:1,"top");else setView("cal")},
  tree:()=>openTree(),kebun:()=>openKebun(),
  pray:()=>{setView("pray");scrollTo({top:0})},
  set:()=>clk("setBtn"),
@@ -4185,7 +4283,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v135";
+window.APPV="v136";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -4346,6 +4444,99 @@ D.addEventListener("click",e=>{if(e.target.closest("[data-lang]")&&D.body.datase
 addEventListener("online",offCheck);
 if(auth)auth.onAuthStateChanged(u=>{if(!u&&D.body.dataset.view==="set")window.setView("home");else if(D.body.dataset.view==="set")drawSet()});
 drawSet();}
+/* v136 Calendar page: month grid + one-day detail (replaces the long 1–31 list). Same data, same checkboxes, renungan, Tahukah kamu, favorit, jurnal doa, berkat. */
+{const D=document,I=()=>L==="id";
+const GX={id:{prevM:"Bulan sebelumnya",nextM:"Bulan berikutnya",today:"Hari ini",year:"Lihat setahun",prevD:"Hari sebelumnya",nextD:"Hari berikutnya",wdS:["S","S","R","K","J","S","M"],wdL:["Sen","Sel","Rab","Kam","Jum","Sab","Min"],
+  done:"Selesai",part:"Sebagian",info:(f,n)=>f+" dari "+n+" hari selesai",dayN:(n,k,t)=>"Hari ke-"+n+" · "+k+" dari "+t+" selesai",lbl:(d,m)=>d+" "+TX.id.mon[m],isT:"hari ini",of:(k,t)=>k+" dari "+t+" selesai",lk:"terkunci",
+  wk:w=>"Minggu "+w,wkS:"ayat hafalan & kuis",open:"Buka",grid:m=>"Kalender "+TX.id.mon[m]+" 2027",title:(m,d,w)=>w+", "+d+" "+TX.id.mon[m],
+  rnT:"Renungan hari ini",rnL:n=>"Terbuka setelah "+n+" bacaan dicentang",rnD:n=>"Terbuka pada tanggalnya, setelah "+n+" bacaan dicentang",fT:"Tahukah kamu?",
+  bk:n=>"Berkat ("+n+")",bkQ:"Apa yang Tuhan tunjukkan hari ini?",bkW:"Tulis berkat",bkC:"Tutup",lockD:"Bacaan hari ini masih terkunci."},
+ en:{prevM:"Previous month",nextM:"Next month",today:"Today",year:"Year view",prevD:"Previous day",nextD:"Next day",wdS:["M","T","W","T","F","S","S"],wdL:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+  done:"Done",part:"Partly",info:(f,n)=>f+" of "+n+" days done",dayN:(n,k,t)=>"Day "+n+" · "+k+" of "+t+" done",lbl:(d,m)=>TX.en.mon[m]+" "+d,isT:"today",of:(k,t)=>k+" of "+t+" done",lk:"locked",
+  wk:w=>"Week "+w,wkS:"memory verses & quiz",open:"Open",grid:m=>TX.en.mon[m]+" 2027 calendar",title:(m,d,w)=>w+", "+TX.en.mon[m]+" "+d,
+  rnT:"Today's devotion",rnL:n=>"Opens after all "+n+" readings are checked",rnD:n=>"Opens on its date, after all "+n+" readings are checked",fT:"Did you know?",
+  bk:n=>"Blessings ("+n+")",bkQ:"What did God show you today?",bkW:"Write a blessing",bkC:"Close",lockD:"This day's readings are still locked."}};
+const G=()=>GX[I()?"id":"en"];
+const YSVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const LSVG='<svg class="cdlI" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const doy=(m,d)=>Math.round((Date.UTC(2027,m,d)-Date.UTC(2027,0,1))/864e5)+1;
+const wkOf=(m,d)=>Math.min(52,Math.floor((doy(m,d)-1)/7)+1);
+const isPh=()=>innerWidth<900;
+const cnt=(m,d)=>{const it=items(m,d),v=st[key(m,d)]||"";return[it.filter(k=>v.includes(k)).length,it.length]};
+D.body.classList.add("cgon");
+/* skeleton: header + two columns (grid | day) inside main */
+const main=D.querySelector("main"),days=$("days");
+const w=D.createElement("div");w.className="cgw";w.id="cgW";
+w.innerHTML=`<div class="cgh"><div class="cgt"><h2 id="cgT"></h2><p id="cgI"></p></div><div class="cgb"><button class="cgn" id="cgP">‹</button><button class="cgn" id="cgN">›</button><button class="cgtd" id="cgTd"></button><button class="cgn cgy" id="cgY" aria-expanded="false" aria-controls="dCal">${YSVG}</button></div></div><div class="cgc"><section class="cgg" id="cgG"></section><div class="cgd" id="cgD"></div></div>`;
+main.insertBefore(w,main.firstChild);$("cgD").appendChild(days);
+/* move to a day (any month); kind: "top" | "card" | "" */
+function sel(m,d){if(m<0){m=0;d=1}if(m>11){m=11;d=31}d=Math.max(1,Math.min(d,S[m].length));cur=m;selD=d}
+function step(n){const t=new Date(2027,cur,selD+n);if(t.getFullYear()!==2027)return false;sel(t.getMonth(),t.getDate());return true}
+function toCard(){const el=$("days");if(!el)return;const y=el.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:"smooth"})}
+let viaShow=false;
+window.cgGo=function(m,d,kind){viaShow=true;window.setView("cal");sel(m,d);drawDays();if(kind==="top")scrollTo({top:0});else if(kind==="card"){if(isPh())setTimeout(toCard,30);else scrollTo({top:0})}};
+show=function(m,d){if(d)cgGo(m,d,"card");else cgGo(m,m===tM?tD:1,"top")};
+const todayMD=()=>inYear?[tM,tD]:(now.getFullYear()>2027?[11,31]:[0,1]);
+new MutationObserver(()=>{const v=D.body.dataset.view;if(v==="cal"&&!viaShow&&w._v!=="cal"){const[m,d]=todayMD();sel(m,d);drawDays()}viaShow=false;w._v=v}).observe(D.body,{attributes:true,attributeFilter:["data-view"]});w._v=D.body.dataset.view;
+/* grid */
+function drawGrid(){const x=G(),m=cur,len=S[m].length,op=mOpen(m),off=(new Date(2027,m,1).getDay()+6)%7;
+ let f=0;for(let d=1;d<=len;d++)if(status(m,d)==="f")f++;
+ $("cgT").textContent=MON[m]+" 2027";$("cgI").textContent=op?x.info(f,len):"🔒 "+mLockTxt(m);
+ $("cgP").setAttribute("aria-label",x.prevM);$("cgN").setAttribute("aria-label",x.nextM);$("cgP").disabled=m===0;$("cgN").disabled=m===11;
+ $("cgTd").textContent=x.today;$("cgY").setAttribute("aria-label",x.year);$("cgY").setAttribute("aria-expanded",D.body.classList.contains("dyr"));
+ let c="";for(let i=0;i<off;i++)c+='<span class="cge" aria-hidden="true"></span>';
+ for(let d=1;d<=len;d++){const s=op?status(m,d):"",t=m===tM&&d===tD,on=d===selD,[k,n]=cnt(m,d);
+  const al=x.lbl(d,m)+(t?", "+x.isT:"")+", "+(op?x.of(k,n):x.lk+", "+mLockTxt(m));
+  c+=`<button class="cgx${s?" "+s:""}${t?" t":""}${on?" on":""}${op?"":" lk"}" data-cgd="${d}" tabindex="${on?0:-1}" aria-pressed="${on}"${t?' aria-current="date"':""} aria-label="${esc(al)}">${d}<i aria-hidden="true"></i></button>`}
+ const wk=wkOf(m,selD);
+ $("cgG").setAttribute("aria-label",x.grid(m));
+ $("cgG").innerHTML=`<div class="cgwd" aria-hidden="true">${x.wdS.map((s,i)=>`<b><span class="s">${s}</span><span class="l">${x.wdL[i]}</span></b>`).join("")}</div><div class="cgm" role="group" aria-label="${esc(x.grid(m))}">${c}</div><div class="cglg" aria-hidden="true"><span><i class="f"></i>${esc(x.done)}</span><span><i class="p"></i>${esc(x.part)}</span><span><i class="t"></i>${esc(x.today)}</span></div><div class="cgwk"><span><b>${esc(x.wk(wk))}</b> · ${esc(x.wkS)}</span><button data-cgwk="${wk}">${esc(x.open)} ›</button></div>`}
+/* day header inside the detail card */
+function dayHead(){const x=G(),m=cur,d=selD,[k,n]=cnt(m,d),t=m===tM&&d===tD;
+ return`<div class="cdh"><button class="cgn" data-cgs="-1" aria-label="${esc(x.prevD)}"${m===0&&d===1?" disabled":""}>‹</button><div class="cdt"><h3>${esc(x.title(m,d,WD[new Date(2027,m,d).getDay()]))}${t?` <i class="dtp">${esc(x.today)}</i>`:""}</h3><p>${esc(mOpen(m)?x.dayN(doy(m,d),k,n):"🔒 "+mLockTxt(m))}</p></div><button class="cgn" data-cgs="1" aria-label="${esc(x.nextD)}"${m===11&&d===31?" disabled":""}>›</button></div>`}
+const _dd=drawDays;drawDays=function(){const ae=D.activeElement,fg=ae&&ae.closest&&ae.closest("#cgG")?"g":ae&&ae.dataset&&ae.dataset.cgs?"s"+ae.dataset.cgs:"";
+ _dd();try{drawGrid();
+ const card=D.querySelector("#days .day");
+ if(card)card.insertAdjacentHTML("afterbegin",dayHead());
+ else{const lk=D.querySelector("#days .mlock");if(lk){lk.classList.add("cdlk");lk.insertAdjacentHTML("afterbegin",dayHead())}}
+ if(fg==="g"){const b=D.querySelector("#cgG .cgx.on");if(b)b.focus({preventScroll:true})}else if(fg){const b=D.querySelector(`#days [data-cgs="${fg.slice(1)}"]`);if(b&&!b.disabled)b.focus({preventScroll:true})}
+ }catch(e){console.error(e)}};
+/* renungan + Tahukah kamu: clear locked boxes */
+const _rf=rflHtml;rflHtml=function(m,d){let h=_rf(m,d);if(!me||!h)return h;const x=G(),id=key(m,d),n=items(m,d).length;
+ const arr=now.getFullYear()>2027||(inYear&&(m<tM||(m===tM&&d<=tD)));
+ h=h.replace(/<p class="rnl">[\s\S]*?<\/p>/,`<div class="cdl">${LSVG}<span><b>${esc(x.rnT)}</b><small>${esc(arr?x.rnL(n):x.rnD(n))}</small></span></div>`);
+ if(h.indexOf('class="rff"')<0&&PJ&&PJ.rf&&PJ.rf[id])h=h.replace('<div class="rfcs">',`<div class="cdf cdfl"><b>💡 ${esc(x.fT)}</b><small>🔒 ${esc(arr?x.rnL(n):x.rnD(n))}</small></div><div class="rfcs">`);
+ return h};
+/* berkat: count + question + "Tulis berkat"; that day's list shows when there is one */
+bkHtml=function(m,d){if(!shared||!me)return"";const x=G(),kk=key(m,d),list=dayNotes(kk).filter(n=>!isHidden(n)||n.u===me||owner),r=reading(m,d),rc=readCount(kk),o=open.has(kk);
+ let h=`<div class="bk cbk"><div class="cbkh"><span><b>${esc(x.bk(list.length))}</b><small>${esc(x.bkQ)}</small></span>${canW?`<button class="cbkw" data-bk="${kk}" aria-expanded="${o}">${esc(o?x.bkC:x.bkW)}</button>`:""}</div>`;
+ if(list.length||o||!canW){h+=`<div class="bkp">`+list.map(n=>`<div class="note"><b>${esc(who(n.u))}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${me&&n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`).join("");
+  if(canW&&o)h+=`<div class="frm">${nick[me]||names[me]?"":`<input id="nm" placeholder="${T.name}" maxlength="40">`}<select id="sel${kk}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="ta${kk}" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn" data-send="${kk}">${T.send}</button></div>`;
+  else if(!canW)h+=`<div class="ro">${T.ro}</div>`;
+  h+="</div>"}
+ if(rc)h+=`<span class="cnt">${T.readers(rc)}</span>`;
+ return h+"</div>"};
+/* clicks */
+$("cgP").onclick=()=>{if(cur>0){sel(cur-1,cur-1===tM?tD:1);drawDays()}};
+$("cgN").onclick=()=>{if(cur<11){sel(cur+1,cur+1===tM?tD:1);drawDays()}};
+$("cgTd").onclick=()=>{D.body.classList.remove("dyr");const[m,d]=todayMD();sel(m,d);drawDays();const b=D.querySelector("#cgG .cgx.on");if(b)b.focus({preventScroll:true})};
+$("cgY").onclick=()=>{const o=D.body.classList.toggle("dyr");$("cgY").setAttribute("aria-expanded",o);if(o){if(window.drawCal)drawCal();$("dCal").scrollIntoView({block:"start",behavior:"smooth"})}};
+D.addEventListener("click",e=>{
+ const g=e.target.closest("#cgG [data-cgd]");if(g){sel(cur,+g.dataset.cgd);drawDays();const b=D.querySelector("#cgG .cgx.on");if(b)b.focus({preventScroll:true});if(isPh())toCard();return}
+ const s=e.target.closest("[data-cgs]");if(s){if(step(+s.dataset.cgs))drawDays();return}
+ const wb=e.target.closest("[data-cgwk]");if(wb){if(window.goSec)goSec("kuis","pVer");return}
+ const bw=e.target.closest(".cbkw");if(bw){const kk=bw.dataset.bk;setTimeout(()=>{const t=$("ta"+kk);if(t)t.focus({preventScroll:false})},60)}
+});
+/* keyboard: arrows move the selected date */
+$("cgG").addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];let n=k;
+ if(e.key==="Home")n=1-selD;else if(e.key==="End")n=S[cur].length-selD;if(!n||!e.target.closest("[data-cgd]"))return;e.preventDefault();if(step(n))drawDays()});
+/* swipe left/right on the day card (phone) */
+let sx=null,sy=0,st0=0;
+days.addEventListener("touchstart",e=>{const t=e.touches[0];if(e.touches.length!==1||e.target.closest(".scn,input,textarea,select,.frm")){sx=null;return}sx=t.clientX;sy=t.clientY;st0=Date.now()},{passive:true});
+days.addEventListener("touchend",e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-st0<700){if(step(dx<0?1:-1))drawDays()}},{passive:true});
+D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawDays,0)});
+drawDays()}
+
 }
 </script>
 
