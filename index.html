@@ -877,6 +877,35 @@ body.dsh.dsig .dsib{display:none!important}
 #dRem .rmKt button[aria-pressed=true]{background:var(--sky);border-color:var(--acc,#4f7db5);font-weight:600}
 #dRem .rmKt button[aria-pressed=false]{opacity:.6;text-decoration:line-through}
 #dRem .rmKa .off{opacity:.5;pointer-events:none}
+/* v128 notifications bell + panel */
+.ntb{position:relative;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;font:inherit}
+.ntb:focus-visible,.nti:focus-visible,.ntc:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.ntd{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#D6336C;color:#fff;font-size:11px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid var(--card);box-sizing:content-box}
+html.aw .ntb{visibility:hidden}
+.ntsr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ov .sh.ntp{display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--card);max-height:75%;border-radius:24px 24px 0 0}
+.ntp>.shx{display:none}
+.nth{position:relative;display:flex;align-items:center;padding:18px 12px 6px 20px;flex:none;touch-action:none}
+.nthd{position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:999px;background:light-dark(#D9D4CC,#4a5266)}
+.nth h2{margin:0;flex:1 1 auto;font:700 22px/1.2 Literata,Georgia,serif;color:var(--ink)}
+.ntc{width:44px;height:44px;flex:none;border-radius:999px;border:0;background:light-dark(#F3EFE8,#262c3b);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.ntl{overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;padding:0 10px calc(16px + env(safe-area-inset-bottom,0px))}
+.ntg{margin:0;padding:10px 10px 4px;font:700 12px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#5F6B7A,#a9b1c4)}
+.ntu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nti{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nti.un{background:light-dark(#EEF4FB,#1f2b3f)}
+.ntdot{width:8px;height:8px;flex:0 0 8px;border-radius:999px}.nti.un .ntdot{background:light-dark(#2F6DB3,#8fbcf0)}
+.ntic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.c-b{background:light-dark(#E6F1FB,#1c2e44);color:light-dark(#2F6DB3,#8fbcf0)}.c-o{background:light-dark(#FDEDE6,#3a2620);color:light-dark(#C25B3A,#f0a283)}
+.c-p{background:light-dark(#F3F0FA,#2a2540);color:light-dark(#6E57A8,#b9a6ec)}.c-k{background:light-dark(#FCEEF3,#3a2230);color:light-dark(#B4456F,#f09cbc)}
+.c-g{background:light-dark(#EEF5EC,#1e3324);color:light-dark(#2E7041,#8fd3a0)}.c-y{background:light-dark(#FBF5EA,#3a3020);color:light-dark(#A8741C,#e8c070)}
+.ntx{flex:1 1 auto;min-width:0}.ntm{display:block;font-size:14px;line-height:1.35}.ntw{display:block;font-size:12px;margin-top:2px;color:light-dark(#5F6B7A,#a9b1c4)}
+.nte{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 16px 40px}
+.ntec{width:72px;height:72px;border-radius:999px;background:light-dark(#F3EFE8,#262c3b);color:light-dark(#9AA3AE,#7d869a);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.nte b{font-size:16px}.nte p{margin:6px 0 0;font-size:14px;color:light-dark(#5F6B7A,#a9b1c4)}
+@media (min-width:768px){.ov.ntov{background:transparent;display:block}
+ .ov.ntov .sh.ntp{position:absolute;width:380px;max-width:calc(100vw - 24px);max-height:min(480px,calc(100% - 100px));border-radius:20px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(31,42,58,.18)}
+ .ntp .nthd{display:none}.ntp .nth{padding:14px 10px 4px 20px}.ntp .nth h2{font-size:20px}.ntp .ntl{padding-bottom:12px}}
 .akbell{position:relative}.dhd .akh{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}.akbell .akd{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d9534f;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
 .akl{list-style:none;margin:8px 0 14px;padding:0;max-height:60vh;overflow:auto}.akl li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line)}.akl li:first-child{border-top:0}.akl small{color:var(--mut,#6b7280);font-size:12.5px}
 .akn{color:var(--mut,#6b7280);margin:10px 0 16px}.akb{display:flex;gap:8px;flex-wrap:wrap}.akb .btn{flex:1 1 140px;min-height:44px}
@@ -3305,8 +3334,9 @@ const dstr=()=>{const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1
 const wkn=()=>{const n=new Date();return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5+3)/7)};
 const nm=b=>I()?b[2]:b[3],ds=b=>I()?b[4]:b[5];
 function earnedN(){return Object.keys(ST.e).length}
+window.b2List=()=>ALL.filter(b=>ST.e[b[0]]).map(b=>({id:b[0],at:ST.e[b[0]],n:nm(b)}));
 function check(){if(!me)return;const nw=[];ALL.forEach(b=>{if(ST.e[b[0]])return;let r;try{r=b[6]()}catch(_){return}if(r[0]>=r[1]){ST.e[b[0]]=Date.now();nw.push(b)}});
- if(nw.length){save();drawAch();if(window.drawDash)drawDash();if(initDone&&Date.now()-USER<5000){const b=nw[0];setTimeout(()=>{if(typeof confetti==="function")confetti();toast((I()?"Lencana baru: ":"New badge: ")+b[1]+" "+nm(b)+(nw.length>1?(I()?" (+"+(nw.length-1)+" lagi)":" (+"+(nw.length-1)+" more)"):""),()=>openStory({t:"b2",v:b[0]},null,true))},400)}}
+ if(nw.length){save();drawAch();if(window.drawDash)drawDash();if(window.ntDraw)ntDraw();if(initDone&&Date.now()-USER<5000){const b=nw[0];setTimeout(()=>{if(typeof confetti==="function")confetti();toast((I()?"Lencana baru: ":"New badge: ")+b[1]+" "+nm(b)+(nw.length>1?(I()?" (+"+(nw.length-1)+" lagi)":" (+"+(nw.length-1)+" more)"):""),()=>openStory({t:"b2",v:b[0]},null,true))},400)}}
  if(!initDone&&Object.keys(st||{}).length){initDone=true;lsSet("alkitabB2i",1)}}
 window.b2Mark=t=>{USER=Date.now();if(t==="nat"){const w=wkn();if(!ST.nw.includes(w)){ST.nw.push(w);save()}}setTimeout(check,50)};
 /* hooks */
@@ -3606,15 +3636,68 @@ const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem
 /* friends' activity inbox: progress/{uid}.akt written by the server (scripts/activity.mjs) */
 let AKT=[];
 const aktLine=e=>{const a=C().akl,w=e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend,f=a[e.ty];return f?f(w,e.x||""):""};
-function drawBell(){/* v127: Liz removed the bell from the top menu */["dAkt","dAkt2"].forEach(i=>{const b=$(i);if(b)b.remove()});return;const seen=+lsGet("alkitabAktSeen",0)||0,n=AKT.filter(e=>e&&e.at>seen).length,x=C();
- [["dTb","[data-disp]","dAkt","dib"],["dHd","#dAcc","dAkt2","dpl akh"]].forEach(([pid,rs,id,cl])=>{const par=$(pid);if(!par)return;let b=$(id);if(!me){if(b)b.remove();return}
-  if(!b){const ref=par.querySelector(rs);if(!ref)return;b=D.createElement("button");b.className=cl+" akbell";b.id=id;ref.before(b)}
-  b.setAttribute("aria-label",x.aktT+(n?" ("+n+")":""));b.innerHTML=`<span aria-hidden="true" style="font-size:18px;line-height:1">🔔</span>${n?`<span class="akd" aria-hidden="true">${n>9?"9+":n}</span>`:""}`;b.onclick=openAkt})}
-async function openAkt(fresh){if(!me){askLogin();return}if(!fresh&&ref2){Promise.race([ref2.get(),new Promise((_,j)=>setTimeout(j,8000))]).then(s=>{if(s&&s.exists&&Array.isArray(s.data().akt)&&JSON.stringify(s.data().akt)!==JSON.stringify(AKT)){AKT=s.data().akt;drawBell();if(!$("ov").hidden&&$("aktKb"))openAkt(1)}}).catch(()=>{})}
- const x=C(),l=AKT.filter(e=>e&&aktLine(e)).slice().reverse();lsSet("alkitabAktSeen",AKT.reduce((m,e)=>Math.max(m,+e.at||0),0));drawBell();
- const fmt=t=>{try{return new Date(t).toLocaleString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
- sheet(`<h3>🔔 ${esc(x.aktT)}</h3>${l.length?`<ul class="akl">${l.map(e=>`<li><span>${esc(aktLine(e))}</span><small>${esc(fmt(e.at))}</small></li>`).join("")}</ul>`:`<p class="akn">${esc(x.aktNone)}</p>`}<div class="akb"><button class="btn pri" id="aktKb">🏡 ${esc(x.aktKb)}</button><button class="btn" id="aktSet">⚙️ ${esc(x.aktSet)}</button></div>`);
- $("aktKb").onclick=()=>openKebun();$("aktSet").onclick=window.openRem}
+/* v128: notifications-only bell (Liz's spec). Reads the server inbox AKT plus badge and My 2027 check-in items made here. Read state: localStorage alkitabNtRead {s:time,k:[keys]} */
+const NTI={drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',fruit:'<circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1-4 3-4"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',msg:'<path d="M4 5h16v11H8l-4 4z"/>',thumb:'<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 6a2 2 0 0 1-2 1H7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',medal:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>'};
+const nsvg=(k,s)=>`<svg aria-hidden="true" width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==="bell"&&s>30?1.8:2}" stroke-linecap="round" stroke-linejoin="round">${NTI[k]}</svg>`;
+const NTX={id:{t:"Notifikasi",close:"Tutup",today:"Hari ini",yest:"Kemarin",before:"Sebelumnya",none:"Belum ada notifikasi",noneS:"Kabar dari teman akan muncul di sini.",unread:n=>n+" belum dibaca",now:"Baru saja",min:n=>n+" menit lalu",hr:n=>n+" jam lalu",yAt:t=>"Kemarin "+t,
+ siram:w=>`<b>${w}</b> menyiram pohonmu`,petik:w=>`<b>${w}</b> memetik buah dari pohonmu`,buah:w=>`<b>${w}</b> mengirim buah untukmu`,pray:(w,td)=>`<b>${w}</b> mendoakanmu${td?" hari ini":""}`,doa:w=>`<b>${w}</b> mendoakan pokok doamu`,balas:w=>`<b>${w}</b> membalas berkatmu`,minta:w=>`<b>${w}</b> membagikan permintaan doa`,smg:w=>`Kamu mendapat semangat dari <b>${w}</b>`,visi:()=>"Cek bulanan Visiku sudah tersedia",badge:n=>`Kamu mendapat badge <b>${n}</b>`},
+ en:{t:"Notifications",close:"Close",today:"Today",yest:"Yesterday",before:"Earlier",none:"No notifications yet",noneS:"News from friends will show up here.",unread:n=>n+" unread",now:"Just now",min:n=>n+" min ago",hr:n=>n+" h ago",yAt:t=>"Yesterday "+t,
+ siram:w=>`<b>${w}</b> watered your tree`,petik:w=>`<b>${w}</b> picked fruit from your tree`,buah:w=>`<b>${w}</b> sent you fruit`,pray:(w,td)=>`<b>${w}</b> prayed for you${td?" today":""}`,doa:w=>`<b>${w}</b> prayed for your prayer request`,balas:w=>`<b>${w}</b> replied to your blessing`,minta:w=>`<b>${w}</b> shared a prayer request`,smg:w=>`You got encouragement from <b>${w}</b>`,visi:()=>"Your My 2027 monthly check-in is ready",badge:n=>`You earned the badge <b>${n}</b>`}};
+/* type: icon, colour class, where a tap goes */
+const NTY={siram:["drop","b","kb"],petik:["fruit","o","kb"],buah:["fruit","o","kb"],pray:["heart","p","pBless"],doa:["heart","p","pMine"],balas:["msg","k","pBless"],minta:["msg","k","pFr"],smg:["thumb","g","pEnc"],visi:["cal","p","my27"],badge:["medal","y","badge"]};
+const NX=()=>NTX[L==="id"?"id":"en"],DAY=864e5;
+const ntRd=()=>{const r=lsGet("alkitabNtRead",null);if(r&&typeof r==="object")return{s:+r.s||0,k:Array.isArray(r.k)?r.k.slice(-100):[]};return{s:+lsGet("alkitabAktSeen",0)||0,k:[]}};
+function ntItems(){const now=Date.now(),old=now-30*DAY,out=[];
+ for(const e of AKT)if(e&&NTY[e.ty]&&+e.at>old)out.push({k:e.k||e.ty+":"+e.at,ty:e.ty,f:e.f,at:+e.at});
+ try{if(window.b2List)for(const b of window.b2List())if(b.at>old)out.push({k:"b:"+b.id,ty:"badge",n:b.n,at:b.at})}catch(_){}
+ try{const v=window.visiCk&&window.visiCk();if(v&&v.at>old)out.push({k:"v:"+v.y+"-"+v.m,ty:"visi",at:v.at,rd:v.done})}catch(_){}
+ return out.sort((a,b)=>b.at-a.at).slice(0,50)}
+const ntUnread=(e,r)=>!e.rd&&e.at>r.s&&!r.k.includes(e.k);
+function ntMark(all,key){const r=ntRd();if(all)lsSet("alkitabNtRead",{s:Math.max(r.s,...ntItems().map(e=>e.at),0),k:[]});else if(!r.k.includes(key)){r.k.push(key);lsSet("alkitabNtRead",{s:r.s,k:r.k.slice(-100)})}drawBell()}
+function drawBell(){["dAkt","dAkt2"].forEach(i=>{const b=$(i);if(b)b.remove()});const r=ntRd(),n=me?ntItems().filter(e=>ntUnread(e,r)).length:0,x=NX();
+ [["dTb","#dAcc2","dNt2"],["dHd","#dAcc","dNt"]].forEach(([pid,rs,id])=>{const par=$(pid);if(!par)return;let b=$(id);if(!me){if(b)b.remove();return}
+  const ref=par.querySelector(rs);if(!ref)return;if(!b||b.nextElementSibling!==ref){if(b)b.remove();b=D.createElement("button");b.className="ntb";b.id=id;b.type="button";b.setAttribute("aria-haspopup","dialog");b.onclick=()=>openAkt(0,b);ref.before(b)}
+  const al=x.t+(n?", "+x.unread(n):"");if(b.getAttribute("aria-label")!==al)b.setAttribute("aria-label",al);const h=nsvg("bell")+(n?`<span class="ntd" aria-hidden="true">${n>9?"9+":n}</span>`:"");if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}});
+ let lv=$("ntLive");if(!lv){lv=D.createElement("span");lv.id="ntLive";lv.className="ntsr";lv.setAttribute("aria-live","polite");D.body.appendChild(lv)}const lt=me&&n?x.t+": "+x.unread(n):"";if(lv.textContent!==lt)lv.textContent=lt}
+window.ntDraw=drawBell;
+const p2=n=>String(n).padStart(2,"0");
+function ntWhen(t){const x=NX(),now=Date.now(),d=new Date(t),s=(now-t)/1e3,t0=new Date();t0.setHours(0,0,0,0);
+ if(t>=t0.getTime()){if(s<60)return x.now;if(s<3600)return x.min(Math.floor(s/60));return x.hr(Math.floor(s/3600))}
+ if(t>=t0.getTime()-DAY)return x.yAt(p2(d.getHours())+":"+p2(d.getMinutes()));
+ try{return d.toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"})}catch(_){return""}}
+function ntText(e){const x=NX(),a=C().akl,w=esc(e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend),t0=new Date();t0.setHours(0,0,0,0);
+ if(e.ty==="badge")return x.badge(esc(e.n||""));if(e.ty==="visi")return x.visi();return x[e.ty](w,e.at>=t0.getTime())}
+let NTBELL=null,NTT=0;
+function ntGo(e){const tg=NTY[e.ty][2];if(tg==="kb")openKebun();else if(tg==="my27")window.goMy27();else if(tg==="badge")openBadges();else window.goSec("pray",tg)}
+async function openAkt(fresh,bell){if(!me){askLogin();return}
+ if(!fresh&&ref2){Promise.race([ref2.get(),new Promise((_,j)=>setTimeout(j,8000))]).then(s=>{if(s&&s.exists&&Array.isArray(s.data().akt)&&JSON.stringify(s.data().akt)!==JSON.stringify(AKT)){AKT=s.data().akt;drawBell();if(!$("ov").hidden&&$("ntL"))openAkt(1)}}).catch(()=>{})}
+ const x=NX(),r=ntRd(),l=ntItems(),t0=new Date();t0.setHours(0,0,0,0);const T0=t0.getTime();
+ if(bell)NTBELL=bell;else if(!NTBELL)NTBELL=D.querySelector(".ntb");
+ const grp=e=>e.at>=T0?0:e.at>=T0-DAY?1:2,gn=[x.today,x.yest,x.before];let h="",g=-1;
+ l.forEach((e,i)=>{const gi=grp(e);if(gi!==g){if(g>=0)h+="</ul>";g=gi;h+=`<h3 class="ntg" id="ntg${gi}">${esc(gn[gi])}</h3><ul class="ntu" aria-labelledby="ntg${gi}">`}const u=ntUnread(e,r),y=NTY[e.ty];
+  h+=`<li><button type="button" class="nti${u?" un":""}" data-ni="${i}"><span class="ntdot" aria-hidden="true"></span><span class="ntic c-${y[1]}">${nsvg(y[0])}</span><span class="ntx"><span class="ntm">${ntText(e)}</span><span class="ntw">${esc(ntWhen(e.at))}</span></span>${u?`<span class="ntsr">${L==="id"?"belum dibaca":"unread"}</span>`:""}</button></li>`});
+ if(g>=0)h+="</ul>";
+ const body=l.length?h:`<div class="nte"><span class="ntec">${nsvg("bell",32)}</span><b>${esc(x.none)}</b><p>${esc(x.noneS)}</p></div>`;
+ const wasOpen=!$("ov").hidden&&$("ntL");const keep=wasOpen?$("ntL").scrollTop:0;
+ sheet(`<div class="nth"><span class="nthd" aria-hidden="true"></span><h2 id="ntH">${esc(x.t)}</h2><button type="button" class="ntc" aria-label="${esc(x.close)}">×</button></div><div class="ntl" id="ntL">${body}</div>`);
+ const o=$("ov"),sh=o.querySelector(".sh");o.classList.add("ntov");sh.classList.add("ntp");sh.setAttribute("aria-labelledby","ntH");sh.removeAttribute("aria-modal");
+ if(innerWidth>=768&&NTBELL&&NTBELL.isConnected){const b=NTBELL.getBoundingClientRect(),ob=o.getBoundingClientRect();sh.style.top=Math.round(b.bottom-ob.top+8)+"px";sh.style.right=Math.max(12,Math.round(ob.right-b.right-8))+"px";sh.setAttribute("aria-modal","false")}else sh.setAttribute("aria-modal","true");
+ if(keep)$("ntL").scrollTop=keep;
+ sh.querySelector(".ntc").onclick=()=>closeSheet();
+ sh.querySelectorAll("[data-ni]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=l[+b.dataset.ni];if(!e)return;ntMark(0,e.k);clearTimeout(NTT);closeSheet();
+  /* open the page only after the panel's close has landed in history */
+  let done=0;const go=()=>{if(done++)return;removeEventListener("popstate",go);setTimeout(()=>ntGo(e),60)};addEventListener("popstate",go);setTimeout(go,450)});
+ /* swipe down to close (phone): moves with top, no transforms */
+ const hd=sh.querySelector(".nth"),ls=$("ntL");let y0=null,dy=0;
+ const st=ev=>{if(innerWidth>=768)return;if(ev.currentTarget===ls&&ls.scrollTop>0)return;y0=ev.touches[0].clientY;dy=0};
+ const mv=ev=>{if(y0===null)return;dy=ev.touches[0].clientY-y0;if(dy>0){sh.style.top=dy+"px";if(ev.cancelable)ev.preventDefault()}else{sh.style.top="";if(ev.currentTarget===hd)dy=0;else y0=null}};
+ const en=()=>{if(y0===null)return;y0=null;if(dy>80)closeSheet();else sh.style.top="";dy=0};
+ [hd,ls].forEach(z=>{z.addEventListener("touchstart",st,{passive:true});z.addEventListener("touchmove",mv,{passive:false});z.addEventListener("touchend",en);z.addEventListener("touchcancel",en)});
+ if(!wasOpen){const f=sh.querySelector(".ntc");try{f.focus({preventScroll:true})}catch(_){}}
+ clearTimeout(NTT);NTT=setTimeout(()=>{if(!$("ov").hidden&&$("ntL"))ntMark(1)},2000)}
+/* the panel's own classes go when any other pop up opens or it closes; focus goes back to the bell */
+{const _s=sheet;sheet=function(){const o=$("ov");o.classList.remove("ntov");return _s.apply(this,arguments)};
+ const _c=closeSheet;closeSheet=function(){const o=$("ov"),was=o.classList.contains("ntov");o.classList.remove("ntov");clearTimeout(NTT);const r=_c.apply(this,arguments);if(was&&NTBELL&&NTBELL.isConnected&&innerWidth>=768)try{NTBELL.focus({preventScroll:true})}catch(_){}return r}}
 /* hook into the dashboard redraw */
 function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();drawBell();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();redraw()};
@@ -4000,6 +4083,8 @@ D.addEventListener("click",e=>{const b=e.target.closest("[data-va]");if(!b||!b.c
 window.goMy27=function(sec){VY=null;setView("my27");scrollTo({top:0});if(sec)setTimeout(()=>{const el=$(sec);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)};
 /* ---------- Home ---------- */
 let CKT={};
+/* v128: the bell shows the monthly check-in from the 1st (Feb..Dec) */
+window.visiCk=()=>{const n=NOW(),y=n.getFullYear(),o=VIS[curY()];if(y<2027||!o||!actH(o).length||n.getMonth()<1)return null;const m=n.getMonth()+1;return{y,m,at:new Date(y,m-1,1).getTime(),done:!!(o.ck&&o.ck[m])}};
 function homeCards(){const x=V(),n=NOW(),y=n.getFullYear(),c=curY(),o=VIS[c],out=[];
  /* letter day */
  const ly=n.getMonth()===11&&n.getDate()===31?y:(n.getMonth()===0&&n.getDate()<=7?y-1:0);
@@ -4073,7 +4158,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v127";
+window.APPV="v128";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";

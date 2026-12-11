@@ -9,6 +9,7 @@ function todayJkt() {
 }
 const Y0 = dnum(new Date(2027, 0, 1));
 const LIVE = Date.parse("2026-12-11T06:35:00Z");
+const MINTA0 = Date.parse("2026-12-11T12:00:00Z");
 
 export async function collectActivity(db) {
   const [bs, rs] = await Promise.all([db.collection("berkat").get(), db.collection("resp").get()]);
@@ -24,6 +25,8 @@ export async function collectActivity(db) {
     if (d.doaK && typeof d.doaK === "object") for (const t in d.doaK) add(`w:${A}:${t}:${d.doaK[t]}`, "siram", A, t);
     if (Array.isArray(d.petik)) for (const e of d.petik) if (e && e.f) add(`p:${A}:${e.f}:${e.a}`, "petik", A, e.f);
     if (Array.isArray(d.buah)) for (const e of d.buah) if (e && e.to) add(`b:${A}:${e.to}:${e.a}`, "buah", A, e.to, e.r);
+    // new public prayer request (only ones shared after the bell went live, so old ones are not sent)
+    if (Array.isArray(d.doaP)) for (const e of d.doaP) if (e && e.id && +e.t > MINTA0) add(`q:${A}:${e.id}`, "minta", A, "*", "", e.t);
     if (d.didoakan && typeof d.didoakan === "object") for (const k in d.didoakan) { const o = k.split("~")[0]; add(`d:${A}:${k}`, "doa", A, o); }
     if (Array.isArray(d.smgt)) for (const e of d.smgt) if (e && e.id) add(`s:${A}:${e.id}`, "smg", A, e.to && e.to !== "*" ? e.to : "*", String(e.x || "").slice(0, 80), e.at);
     if (d.setor && typeof d.setor === "object") for (const w in d.setor) add(`v:${A}:${w}`, "setor", A, "*", w);
@@ -60,11 +63,11 @@ export async function collectActivity(db) {
     const e = ev.get(k), to = e.to === "*" ? all.filter(u => u !== e.f) : [e.to];
     for (const u of to) (byUser[u] = byUser[u] || []).push({ k, ty: e.ty, f: e.f, x: e.x, at: now });
   }
-  // inbox: keep the newest 40 per member
+  // inbox: keep the newest 50 per member, nothing older than 30 days
   for (const u in byUser) {
     const ref = db.doc("progress/" + u), snap = await ref.get();
     const old = snap.exists && Array.isArray(snap.data().akt) ? snap.data().akt : [];
-    const akt = [...old, ...byUser[u]].slice(-40);
+    const akt = [...old, ...byUser[u]].filter(e => e && +e.at > now - 30 * 864e5).slice(-50);
     await ref.set({ akt }, { mergeFields: ["akt"] });
   }
   await stRef.set({ keys, at: now });
@@ -81,6 +84,7 @@ const T = {
     doa: w => `🤲 ${w} mendoakan pokok doamu`,
     pray: w => `🙏 ${w} mendoakan berkatmu`,
     balas: w => `💬 ${w} membalas berkatmu`,
+    minta: w => `🙏 ${w} membagikan permintaan doa`,
     smg: (w, n, x) => n === 1 && x ? `📣 ${w} di Papan semangat: "${x}"` : `📣 ${w} menulis di Papan semangat`,
     tumbuh: (w, n, x) => n === 1 ? `🌳 Pohon ${w} sudah ${x} hari!` : `🌳 Pohon ${w} naik tingkat`,
     sarang: w => `🪺 Ada sarang burung di pohon ${w}`,
@@ -96,6 +100,7 @@ const T = {
     doa: w => `🤲 ${w} prayed for your prayer request`,
     pray: w => `🙏 ${w} prayed for your blessing`,
     balas: w => `💬 ${w} replied to your blessing`,
+    minta: w => `🙏 ${w} shared a prayer request`,
     smg: (w, n, x) => n === 1 && x ? `📣 ${w} on the Encouragement board: "${x}"` : `📣 ${w} wrote on the Encouragement board`,
     tumbuh: (w, n, x) => n === 1 ? `🌳 ${w}'s tree is ${x} days old!` : `🌳 ${w}'s tree grew`,
     sarang: w => `🪺 A bird's nest appeared in ${w}'s tree`,
