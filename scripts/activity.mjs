@@ -8,6 +8,7 @@ function todayJkt() {
   return dnum(new Date(+p.year, +p.month - 1, +p.day));
 }
 const Y0 = dnum(new Date(2027, 0, 1));
+const LIVE = Date.parse("2026-12-11T06:35:00Z");
 
 export async function collectActivity(db) {
   const [bs, rs] = await Promise.all([db.collection("berkat").get(), db.collection("resp").get()]);
@@ -17,14 +18,14 @@ export async function collectActivity(db) {
   for (const u in M) names[u] = String(M[u].nama || "").trim().slice(0, 40);
   const today = todayJkt();
   const ev = new Map(); // key -> {ty, f, to, x}
-  const add = (k, ty, f, to, x) => { if (to && f !== to) ev.set(k, { ty, f, to, x: x || "" }); };
+  const add = (k, ty, f, to, x, t) => { if (to && f !== to) ev.set(k, { ty, f, to, x: x || "", t: +t || 0 }); };
   for (const A in M) {
     const d = M[A];
     if (d.doaK && typeof d.doaK === "object") for (const t in d.doaK) add(`w:${A}:${t}:${d.doaK[t]}`, "siram", A, t);
     if (Array.isArray(d.petik)) for (const e of d.petik) if (e && e.f) add(`p:${A}:${e.f}:${e.a}`, "petik", A, e.f);
     if (Array.isArray(d.buah)) for (const e of d.buah) if (e && e.to) add(`b:${A}:${e.to}:${e.a}`, "buah", A, e.to, e.r);
     if (d.didoakan && typeof d.didoakan === "object") for (const k in d.didoakan) { const o = k.split("~")[0]; add(`d:${A}:${k}`, "doa", A, o); }
-    if (Array.isArray(d.smgt)) for (const e of d.smgt) if (e && e.id) add(`s:${A}:${e.id}`, "smg", A, e.to && e.to !== "*" ? e.to : "*", String(e.x || "").slice(0, 80));
+    if (Array.isArray(d.smgt)) for (const e of d.smgt) if (e && e.id) add(`s:${A}:${e.id}`, "smg", A, e.to && e.to !== "*" ? e.to : "*", String(e.x || "").slice(0, 80), e.at);
     if (d.setor && typeof d.setor === "object") for (const w in d.setor) add(`v:${A}:${w}`, "setor", A, "*", w);
     const k = d.kebun;
     if (k && typeof k === "object" && k.a >= Y0) {
@@ -39,7 +40,7 @@ export async function collectActivity(db) {
     const r = doc.data() || {};
     if (!r.o || !r.u || r.o === r.u) return;
     if (r.pray) add(`rp:${doc.id}`, "pray", r.u, r.o);
-    if (r.r && typeof r.r === "object") for (const ts in r.r) add(`rr:${doc.id}:${ts}`, "balas", r.u, r.o);
+    if (r.r && typeof r.r === "object") for (const ts in r.r) add(`rr:${doc.id}:${ts}`, "balas", r.u, r.o, "", (r.r[ts] && r.r[ts].at) || ts);
     if (!names[r.u] && r.nama) names[r.u] = String(r.nama).trim().slice(0, 40);
   });
   // river: every active member (published in the last 14 days) finished today
@@ -50,8 +51,9 @@ export async function collectActivity(db) {
 
   const stRef = db.doc("sys/notif"), st = await stRef.get();
   const keys = [...ev.keys()];
-  if (!st.exists) { await stRef.set({ keys, at: Date.now() }); console.log(`activity baseline: ${keys.length} keys`); return { members: Object.keys(M), names, byUser: {} }; }
-  const prev = new Set(st.data().keys || []);
+  // first run: everything counts as already seen, except timestamped activity written after the feature went live
+  const prev = st.exists ? new Set(st.data().keys || []) : new Set(keys.filter(k => !(ev.get(k).t > LIVE)));
+  if (!st.exists) console.log(`activity baseline: ${prev.size} of ${keys.length} keys`);
   const fresh = keys.filter(k => !prev.has(k));
   const byUser = {}, now = Date.now(), all = Object.keys(M);
   for (const k of fresh) {
