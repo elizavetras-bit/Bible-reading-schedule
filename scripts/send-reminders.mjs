@@ -78,7 +78,7 @@ for (const doc of snap.docs) {
     if (p.ka !== false) {
       const kx = Array.isArray(p.kx) ? p.kx : [], last = +p.kLast || 0;
       const all = [...new Map([...(Array.isArray(d.akt) ? d.akt : []), ...(ACT.byUser[doc.id] || [])].filter(e => e && e.k && e.at > last).map(e => [e.k, e])).values()];
-      const items = all.filter(e => !kx.includes(e.ty));
+      const items = all.filter(e => !kx.includes(e.ty) && e.ty !== "minta"); // new prayer requests: bell only, no push
       const n = p.kDay === now.date ? +p.kN || 0 : 0;
       if (items.length && now.min >= 6 * 60 && now.min < 21 * 60 && (n === 0 || (n === 1 && now.min >= 18 * 60))) {
         const b = bundle(items, lang, ACT.names);
