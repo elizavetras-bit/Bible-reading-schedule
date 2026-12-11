@@ -1129,6 +1129,15 @@ body.dsh.dsig .dsib{display:none!important}
 }
 @media(min-width:768px){.vWord .vShW{display:none}.vVerse .vShV{display:block}}
 @media(max-width:767px){.vWord .vShW{display:block}.vVerse .vShV{display:none}}
+/* v104 My 2027 prep */
+#dMy .vPrep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+#dMy .vPrep summary{cursor:pointer;font:700 17px Literata,Georgia,serif;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+#dMy .vPrep summary::-webkit-details-marker{display:none}#dMy .vPrep summary::after{content:"▾";color:var(--mute);transition:transform .2s}#dMy .vPrep:not([open]) summary::after{transform:rotate(-90deg)}
+#dMy .vPQ{font:600 17px/1.4 Literata,Georgia,serif;margin:10px 0 12px}#dMy .vPQ b{color:var(--wine)}
+#dMy .vPG{display:grid;grid-template-columns:1fr 1fr;gap:10px}#dMy .vPG>div{background:var(--sky);border-radius:12px;padding:10px 12px}#dMy .vPG p{margin:4px 0 0;font-size:14.5px;line-height:1.4}
+#dMy .vPV{margin:12px 0 0;padding:2px 0 2px 12px;border-left:4px solid var(--rose);font:italic 600 15.5px/1.45 Literata,Georgia,serif}
+#dMy .vPV cite{display:block;font:700 13.5px Figtree,sans-serif;color:#d0679a;margin-top:4px;font-style:normal}#dMy .vPV small{display:block;font:400 11px/1.35 Figtree,sans-serif;color:var(--mute);margin-top:3px;font-style:normal}
+@media(max-width:420px){#dMy .vPG{grid-template-columns:1fr}}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -3587,7 +3596,8 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
   const r=pr.getBoundingClientRect(),t=Math.round(vv.offsetTop-r.top),h=Math.round(vv.height);
   if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
   o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
- const fix=()=>{const vv=window.visualViewport;let b=0;if(vv&&vv.scale<=1.05){const r=pr.getBoundingClientRect();b=Math.max(0,Math.round(r.bottom-vv.offsetTop-vv.height));if(typing()&&b<600)b=0}
+ /* v103: measure the bottom menu itself (the probe could read a wrong height on some phones and lift the menu to the middle) */
+ const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0}
   const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv)}fitOv()};
  const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  if(window.visualViewport){visualViewport.addEventListener("resize",fix);visualViewport.addEventListener("scroll",fix)}addEventListener("resize",fix);
@@ -3607,7 +3617,7 @@ draw();}
 /* v102 My 2027: personal yearly vision journal. New data only: localStorage alkitabVis + progress/{uid}.vis {"2027":{...}} (owner only);
    word + verse go to berkat/{uid}.visi only while the share switch is on. Existing data and features are not changed. */
 {const D=document,I=()=>L==="id";
-const VX={id:{title:y=>"My "+y,sub:"Visi pribadimu untuk tahun ini",only:"Hanya kamu",onlyD:"Hanya kamu yang bisa melihat halaman ini",
+const VX={id:{title:y=>"My "+y,prep:"Sebelum menulis",prepQ:"Luangkan waktu dengan Tuhan untuk bertanya,",prepQ2:"“Tuhan, apa visi-Mu untukku tahun ini?”",vpK:"🌱 Visi pribadi",vpT:"Untuk keluarga, pekerjaan, studi, dan kesehatanmu.",vrK:"✝️ Visi rohani",vrT:"Kamu mau bertumbuh seperti apa bersama Tuhan?",prepV:"“Tuliskanlah penglihatan itu dan ukirkanlah itu pada loh-loh, supaya orang sambil lalu dapat membacanya.”",prepR:"Habakuk 2:2",prepC:"Dikutip dari ALKITAB (TB) © LAI 1974",sub:"Visi pribadimu untuk tahun ini",only:"Hanya kamu",onlyD:"Hanya kamu yang bisa melihat halaman ini",
  wordK:y=>"Satu kata untuk "+y,wordE:"Pilih satu kata",editW:"Ubah kata tema",share:"Bagikan kata dan ayatku ke kelompok",shareOn:"Tampil di profilmu di Kebun Komsel. Isi lain tetap pribadi.",shareOut:"Dibagikan setelah kamu masuk.",
  verseK:"Ayat tema",change:"Ganti",chooseV:"Pilih ayat",noV:"Belum ada ayat tema.",
  hopesT:y=>"Harapanku untuk "+y,of5:n=>n+" dari 5",addH:"+ Tambah harapan",noH:"Tulis sampai 5 harapan untuk tahun ini.",editH:t=>"Ubah harapan: "+t,
@@ -3630,7 +3640,7 @@ const VX={id:{title:y=>"My "+y,sub:"Visi pribadimu untuk tahun ini",only:"Hanya 
  vH:"Pilih ayat tema",vHaf:"Dari ayat hafalan",vFav:"Dari ayat favorit",vRead:"Dari bacaan hari ini",vType:"Ketik referensi",vBook:"Kitab",vCV:"Pasal:ayat (3:5-6)",vTxt:"Kata-kata ayatnya (opsional, tulis sendiri)",vBad:"Tulis pasal dan ayat, misalnya 3:5-6.",vVer:"Ayat (5-6)",use:"Pakai ayat ini",wk:n=>"Minggu "+n,
  hH:"Harapan",hCat:"Kategori",hTxt:"Harapanku (satu kalimat)",hWhen:"Target bulan (opsional)",hNone:"Tanpa target",hBy:"Sampai",hFrom:"Mulai",hErr:"Tulis harapanmu dulu.",hMonth:"Bulan",
  pH:"Tambah nama",pPh:"Nama",lPh:"Diriku yang terkasih…",saved:"Tersimpan",sv:"✨"},
-en:{title:y=>"My "+y,sub:"Your personal vision for the year",only:"Only you",onlyD:"Only you can see this page",
+en:{title:y=>"My "+y,prep:"Before you write",prepQ:"Take time with God to ask,",prepQ2:"“Lord, what is Your vision for me this year?”",vpK:"🌱 Personal vision",vpT:"For your family, work, studies, and health.",vrK:"✝️ Spiritual vision",vrT:"How do you want to grow with God?",prepV:"“Write down the revelation and make it plain on tablets so that a herald may run with it.”",prepR:"Habakkuk 2:2 (NIV)",prepC:"Scripture taken from the Holy Bible, NIV®. © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.",sub:"Your personal vision for the year",only:"Only you",onlyD:"Only you can see this page",
  wordK:y=>"One word for "+y,wordE:"Choose one word",editW:"Edit word",share:"Share my word and verse with my group",shareOn:"Shown on your profile in Group garden. Everything else stays private.",shareOut:"Shared after you sign in.",
  verseK:"Theme verse",change:"Change",chooseV:"Choose a verse",noV:"No theme verse yet.",
  hopesT:y=>"My hopes for "+y,of5:n=>n+" of 5",addH:"+ Add a hope",noH:"Write up to 5 hopes for this year.",editH:t=>"Edit hope: "+t,
@@ -3722,6 +3732,7 @@ function pageHtml(){const x=V(),y=pageY(),o=yo(y),ro=archived(y),c=curY();
  const yrs=Object.keys(VIS).filter(k=>filled(VIS[k])||+k===c).map(Number).sort();
  if(yrs.length>1)h+=`<div class="vYrs" role="group" aria-label="${I()?"Tahun":"Year"}">${yrs.map(k=>`<button data-va="yr" data-y="${k}" aria-pressed="${k===y}">${k}</button>`).join("")}</div>`;
  if(!me)h+=`<div class="vLoc"><span>${esc(x.local)}</span><button class="dbt pri" data-login>${esc(x.login)}</button></div>`;
+ if(!ro)h+=`<details class="vPrep"${filled(o)?"":" open"}><summary>${esc(x.prep)}</summary><p class="vPQ">${esc(x.prepQ)} <b>${esc(x.prepQ2)}</b></p><div class="vPG"><div><span class="vK">${esc(x.vpK)}</span><p>${esc(x.vpT)}</p></div><div><span class="vK">${esc(x.vrK)}</span><p>${esc(x.vrT)}</p></div></div><blockquote class="vPV">${esc(x.prepV)}<cite>${esc(x.prepR)}</cite><small>${esc(x.prepC)}</small></blockquote></details>`;
  /* after the year: start the next one */
  if(c>2027&&!VIS[c]&&filled(VIS[c-1]))h+=`<section class="vNext"><div><b>${esc(x.next(c))}</b><small>${esc(x.nextS(c-1))}</small></div><div class="r"><button class="dbt pri" data-va="startNext">${esc(x.start(c).replace("my","My"))}</button>${y!==c-1?`<button class="dbt" data-va="yr" data-y="${c-1}">${esc(x.view(c-1))}</button>`:""}</div></section>`;
  if(Date.now()>=dec31(y)&&filled(o))h+=lookBack(o);
