@@ -3,6 +3,7 @@
 // and only writes push.sent / push.on / push.testSent back to the same doc. Checks and other data are never changed.
 import fs from "node:fs";
 import admin from "firebase-admin";
+import { collectActivity, bundle } from "./activity.mjs";
 
 const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!raw) { console.log("No FIREBASE_SERVICE_ACCOUNT; skipping."); process.exit(0); }
@@ -48,6 +49,8 @@ async function send(token, lang, body, tag, title, url) {
   });
 }
 const DEAD = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
+let ACT = { byUser: {}, names: {} };
+try { ACT = await collectActivity(db); } catch (e) { console.error("activity", e && e.message); }
 const snap = await db.collection("progress").where("push.on", "==", true).get();
 let sent = 0, skipped = 0, off = 0;
 for (const doc of snap.docs) {
@@ -69,6 +72,18 @@ for (const doc of snap.docs) {
       if (line && now.min >= from && now.min < 21 * 60) {
         await send(p.token, lang, line, `alkitab-vis-${now.date}`, VTITLE[lang], "./?v=my27"); sent++;
         upd["push.sent.v"] = now.date;
+      }
+    }
+    // friends' garden activity: bundled, at most 2 a day (first one soon, second from 18:00), never 21:00–06:00
+    if (p.ka !== false) {
+      const kx = Array.isArray(p.kx) ? p.kx : [], last = +p.kLast || 0;
+      const all = [...new Map([...(Array.isArray(d.akt) ? d.akt : []), ...(ACT.byUser[doc.id] || [])].filter(e => e && e.k && e.at > last).map(e => [e.k, e])).values()];
+      const items = all.filter(e => !kx.includes(e.ty));
+      const n = p.kDay === now.date ? +p.kN || 0 : 0;
+      if (items.length && now.min >= 6 * 60 && now.min < 21 * 60 && (n === 0 || (n === 1 && now.min >= 18 * 60))) {
+        const b = bundle(items, lang, ACT.names);
+        await send(p.token, lang, b.body, `alkitab-kebun-${now.date}-${n}`, b.title, "./?v=kebun"); sent++;
+        upd["push.kDay"] = now.date; upd["push.kN"] = n + 1; upd["push.kLast"] = Math.max(...all.map(e => e.at));
       }
     }
     if (now.y === "2027" && DAYS.doy[now.mmdd] && p.rd !== false) {

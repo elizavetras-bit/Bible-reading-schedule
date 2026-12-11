@@ -869,6 +869,14 @@ body.dsh.dsig .dsib{display:none!important}
 #dRem .rmC{display:flex;flex-direction:column;gap:16px;min-width:0}
 #dRem .rmT{display:none}
 #dRem .pc h3{margin-bottom:6px}
+#dRem .rmKt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+#dRem .rmKt button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+#dRem .rmKt button[aria-pressed=true]{background:var(--sky);border-color:var(--acc,#4f7db5);font-weight:600}
+#dRem .rmKt button[aria-pressed=false]{opacity:.6;text-decoration:line-through}
+#dRem .rmKa .off{opacity:.5;pointer-events:none}
+.akbell{position:relative}.dhd .akh{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}.akbell .akd{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d9534f;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.akl{list-style:none;margin:8px 0 14px;padding:0;max-height:60vh;overflow:auto}.akl li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line)}.akl li:first-child{border-top:0}.akl small{color:var(--mut,#6b7280);font-size:12.5px}
+.akn{color:var(--mut,#6b7280);margin:10px 0 16px}.akb{display:flex;gap:8px;flex-wrap:wrap}.akb .btn{flex:1 1 140px;min-height:44px}
 #dRem .rmRow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 #dRem .rmRow:first-of-type{border-top:0}
 #dRem .rmRow>div{flex:1;min-width:0}
@@ -902,7 +910,7 @@ body.dsh.dsig .dsib{display:none!important}
 @media (max-width:767px){
  #dRem .rmG,#dRem .rmC{display:flex;flex-direction:column;gap:14px}
  #dRem .rmC{display:contents}
- #dRem .rmPv{order:1}#dRem .rmT{display:block;order:2;font:700 26px Literata,Georgia,serif;margin:4px 0 0}#dRem .rmSet{order:3}#dRem .rmOth{order:4}#dRem .rmIn{order:5}#dRem .rmQr{display:none}
+ #dRem .rmPv{order:1}#dRem .rmT{display:block;order:2;font:700 26px Literata,Georgia,serif;margin:4px 0 0}#dRem .rmSet{order:3}#dRem .rmKa{order:4}#dRem .rmOth{order:4}#dRem .rmIn{order:5}#dRem .rmQr{display:none}
  #dRem .rmPvH{display:none}
  #dRem .rmTm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#dRem .rmTm button{min-width:0;padding:0 4px}#dRem .rmTm input{grid-column:1/-1}
  #dRem .rmPv.pc{background:none;border:0;padding:0}
@@ -3282,8 +3290,12 @@ const CX={id:{behind:n=>n+" hari tertinggal",cuH:"Tidak apa-apa. Yuk, menyusul p
  ios:"iPhone: ketuk Bagikan, lalu “Tambah ke Layar Utama”. Notifikasi di iPhone hanya berfungsi setelah dipasang ke Layar Utama.",edge:"Chrome atau Edge: kamu juga bisa klik ikon pasang di kolom alamat.",noPrompt:"Buka menu browser, lalu pilih “Pasang aplikasi” atau “Tambah ke layar utama”.",
  pvD:"Contoh di komputermu",qrT:"Di HP juga",qrS:"Pindai untuk membuka di HP, lalu pasang di layar utama.",
  nBody:(n,b)=>"Hari "+n+" · "+b+". Pohonmu menunggu.",nTest:"Ini contoh notifikasi. Pengingat sudah siap 🌱",pushTest:"Notifikasi percobaan kedua dikirim lewat server dalam 15–30 menit. Tutup aplikasinya untuk mencoba apakah tetap muncul.",
- howNote:"Pengingat muncul dari aplikasi ini saat terbuka atau berjalan di latar (paling lancar setelah dipasang). Untuk pengingat yang pasti setiap hari, tambahkan juga ke kalender.",
+ howNote:"Setelah kamu mengizinkan notifikasi, pengingat tetap muncul walau aplikasinya tertutup. Mau lebih pasti? Tambahkan juga ke kalender.",
  mDenied:"Notifikasi diblokir. Izinkan notifikasi untuk situs ini di pengaturan browser, lalu nyalakan lagi.",mNoSup:"Browser ini belum bisa menampilkan notifikasi. Pakai “Tambah ke kalender” supaya tetap diingatkan.",mIos:"Di iPhone, pasang dulu ke Layar Utama (Bagikan › Tambah ke Layar Utama), buka dari sana, lalu nyalakan pengingat.",mOn:t=>"Pengingat menyala, setiap hari jam "+t+".",
+ kaT:"Kabar dari teman di kebun",kaS:"Dikirim gabungan, paling banyak 2 kali sehari, tidak pernah antara jam 21.00 dan 06.00.",kaOn:"Kirim kabar dari teman",kaPick:"Jenis kabar",
+ kty:{siram:"💧 Pohonku disiram",petik:"🍇 Buahku dipetik",buah:"🎁 Kiriman buah",doa:"🤲 Doa & balasan",smg:"📣 Papan semangat",tumbuh:"🌳 Pohon teman tumbuh",setor:"🎥 Setor hafalan",sungai:"🌊 Sungai mengalir",layu:"🥀 Pohon teman layu"},
+ aktT:"Kabar dari teman",aktNone:"Belum ada kabar. Saat teman menyiram pohonmu, memetik buahmu, atau mendoakan berkatmu, kabarnya muncul di sini.",aktKb:"Buka kebun",aktSet:"Atur notifikasi",
+ akl:{friend:"Seorang teman",siram:w=>`💧 ${w} menyiram pohonmu dengan doa`,petik:w=>`🍇 ${w} memetik buah dari pohonmu`,buah:(w,x)=>`🎁 ${w} mengirim buah untukmu${x?": "+x:""}`,doa:w=>`🤲 ${w} mendoakan pokok doamu`,pray:w=>`🙏 ${w} mendoakan berkatmu`,balas:w=>`💬 ${w} membalas berkatmu`,smg:(w,x)=>`📣 ${w} di Papan semangat${x?': "'+x+'"':""}`,tumbuh:(w,x)=>`🌳 Pohon ${w} sudah ${x} hari!`,sarang:w=>`🪺 Ada sarang burung di pohon ${w}`,setor:w=>`🎥 ${w} sudah setor hafalan`,sungai:()=>"🌊 Sungai mengalir! Semua sudah selesai bacaan hari ini",layu:w=>`🥀 Pohon ${w} mulai layu. Siram dengan doa?`},
  ntT:"Nyalakan notifikasi?",ntS:"Supaya ajakan dan kabar dari teman-teman masuk ke HP-mu, walau aplikasinya tertutup.",ntB:"🔔 Nyalakan",ntIos:"Di iPhone, pasang dulu aplikasinya ke layar utama, lalu nyalakan notifikasi.",ntIosB:"Lihat caranya",ntOk:"Notifikasi sudah menyala 🌱",ntNo:"Notifikasi diblokir. Kamu bisa menyalakannya di pengaturan browser.",
  invT:"Mau diingatkan setiap hari?",invS:"Pilih jam yang pas, dan kami ingatkan kalau kamu belum membaca.",invB:"Atur pengingat",
  rcT:"Rangkuman 2027-mu",rcS:"Setahun membaca, berdoa, dan bertumbuh bersama kelompokmu. Bagikan, atau simpan sebagai kenangan.",size:"Ukuran",story:"Story 9:16",square:"Kotak 1:1",showOn:"Tampilkan di kartu",myName:"Namaku",favV:"Ayat favorit",grp:"Kebun komsel",
@@ -3302,8 +3314,12 @@ en:{behind:n=>n+" days behind",cuH:"It's okay. Let's catch up gently.",cuP:s=>"Y
  ios:"iPhone: tap Share, then “Add to Home Screen”. Notifications on iPhone only work after adding it to the Home Screen.",edge:"Chrome or Edge: you can also click the install icon in the address bar.",noPrompt:"Open your browser menu and choose “Install app” or “Add to Home screen”.",
  pvD:"Preview on your computer",qrT:"On your phone too",qrS:"Scan to open on your phone and add it to the home screen.",
  nBody:(n,b)=>"Day "+n+" · "+b+". Your tree is waiting.",nTest:"This is a sample notification. Your reminder is ready 🌱",pushTest:"A second test notification will come from the server within 15–30 minutes. Close the app to check it still arrives.",
- howNote:"Reminders come from this app while it is open or running in the background (most reliable once installed). For a reminder that always arrives, also add it to your calendar.",
+ howNote:"Once you allow notifications, reminders arrive even when the app is closed. Want extra certainty? Also add it to your calendar.",
  mDenied:"Notifications are blocked. Allow notifications for this site in your browser settings, then turn it on again.",mNoSup:"This browser can't show notifications. Use “Add to calendar” to still get reminded.",mIos:"On iPhone, first add the app to your Home Screen (Share › Add to Home Screen), open it from there, then turn on reminders.",mOn:t=>"Reminder is on, every day at "+t+".",
+ kaT:"News from friends in the garden",kaS:"Sent together, at most twice a day, never between 21:00 and 06:00.",kaOn:"Send news from friends",kaPick:"Kinds of news",
+ kty:{siram:"💧 My tree watered",petik:"🍇 My fruit picked",buah:"🎁 Fruit sent to me",doa:"🤲 Prayers & replies",smg:"📣 Encouragement board",tumbuh:"🌳 Friends' trees grow",setor:"🎥 Memory verse recited",sungai:"🌊 River flows",layu:"🥀 A friend's tree wilting"},
+ aktT:"News from friends",aktNone:"No news yet. When friends water your tree, pick your fruit or pray for your blessing, it shows up here.",aktKb:"Open garden",aktSet:"Notification settings",
+ akl:{friend:"A friend",siram:w=>`💧 ${w} watered your tree with prayer`,petik:w=>`🍇 ${w} picked fruit from your tree`,buah:(w,x)=>`🎁 ${w} sent you fruit${x?": "+x:""}`,doa:w=>`🤲 ${w} prayed for your prayer request`,pray:w=>`🙏 ${w} prayed for your blessing`,balas:w=>`💬 ${w} replied to your blessing`,smg:(w,x)=>`📣 ${w} on the Encouragement board${x?': "'+x+'"':""}`,tumbuh:(w,x)=>`🌳 ${w}'s tree is ${x} days old!`,sarang:w=>`🪺 A bird's nest appeared in ${w}'s tree`,setor:w=>`🎥 ${w} recited their memory verse`,sungai:()=>"🌊 The river flows! Everyone finished today's reading",layu:w=>`🥀 ${w}'s tree is wilting. Water it with prayer?`},
  ntT:"Turn on notifications?",ntS:"So invitations and news from friends reach your phone, even when the app is closed.",ntB:"🔔 Turn on",ntIos:"On iPhone, add the app to your Home Screen first, then turn on notifications.",ntIosB:"Show me how",ntOk:"Notifications are on 🌱",ntNo:"Notifications are blocked. You can turn them on in your browser settings.",
  invT:"Want a daily reminder?",invS:"Pick a time that suits you, and we'll remind you if you haven't read yet.",invB:"Set a reminder",
  rcT:"Your 2027 in review",rcS:"A year of reading, praying and growing with your group. Share it, or keep it as a memory.",size:"Size",story:"Story 9:16",square:"Square 1:1",showOn:"Show on the card",myName:"My name",favV:"Favourite verse",grp:"Group garden",
@@ -3373,9 +3389,9 @@ function drawCuRows(){const td=$("dTd");if(!td)return;const old=td.querySelector
  box.lastChild.innerHTML=h}
 const X2read=()=>{const a=$("dTd")&&$("dTd").querySelector(".drw a");return a?a.textContent:(I()?"Baca ›":"Read ›")};
 /* ---------- 2. Daily reminder + install ---------- */
-const REMDEF={on:false,t:"06:00",only:true,eve:false};
+const REMDEF={on:false,t:"06:00",only:true,eve:false,ka:true,kx:[]};const KTY=["siram","petik","buah","doa","smg","tumbuh","setor","sungai","layu"],KGRP={doa:["doa","pray","balas"],tumbuh:["tumbuh","sarang"]};
 let REM={...REMDEF,...lsGet("alkitabRem",{})};
-const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.at=+o.at||0}return r};
+const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.ka=o.ka!==false;r.kx=Array.isArray(o.kx)?o.kx.filter(k=>typeof k==="string").slice(0,20):[];r.at=+o.at||0}return r};
 REM=cleanRem(REM);
 const saveRem=()=>{REM.at=Date.now();lsSet("alkitabRem",REM);if(me&&ref2)ref2.set({rem:REM},{mergeFields:["rem"]}).catch(()=>{});remState();if(typeof pushSync==="function")pushSync()};
 let remMsg="",DIP=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -3389,8 +3405,8 @@ function nBody(m,d){const k=pad(m+1)+pad(d),ln=RDJ&&RDJ[I()?"lid":"len"]&&RDJ[I(
 /* real push (arrives when the app is closed): FCM token in progress/{uid}.push; sender = .github/workflows/reminders.yml. Off until VAPID is filled in. */
 const VAPID="BJfzcsHWbZQKXaiOjSrsndwOoEoVbD_oEEWteiu7tMfuMa2DqJtmyU6toBSoLPK0X9K47UjPXO1bgOiRGrM_LEo";let PUSHOK=false;
 function fbMsg(){return new Promise((res,rej)=>{if(window.firebase&&firebase.messaging)return res();const s=D.createElement("script");s.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js";s.onload=()=>res();s.onerror=rej;D.head.appendChild(s)})}
-async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.t","push.tz","push.only","push.eve","push.lang","push.at"];
- const base={on:false,rd:!!REM.on,t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,lang:L,at:Date.now()};
+async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.ka","push.kx","push.t","push.tz","push.only","push.eve","push.lang","push.at"];
+ const base={on:false,rd:!!REM.on,ka:REM.ka!==false,kx:REM.kx||[],t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,lang:L,at:Date.now()};
  try{if("Notification" in window&&Notification.permission==="granted"){await fbMsg();if(firebase.messaging.isSupported&&!(await firebase.messaging.isSupported()))throw 0;
    const reg=await navigator.serviceWorker.ready,token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!token)throw 0;
    base.on=true;base.token=token;f.push("push.token");if(test){base.test=Date.now();f.push("push.test")}}
@@ -3428,6 +3444,8 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
   <p class="rmMsg" role="status">${esc(remMsg)}</p>
   ${REM.on&&owner?`<button class="tx3" id="rmTest">${esc(x.test)}</button>`:""}
   <p class="rmNote">${esc(x.howNote)}</p></div>
+ <div class="pc rmKa"><div class="rmRow rmBig" style="border-top:0"><div><b>${esc(x.kaT)}</b><small>${esc(x.kaS)}</small></div>${sw("rmKa",REM.ka,x.kaOn)}</div>
+  <div class="${REM.ka?"":"off"}"><div class="rmLbl" id="rmKL">${esc(x.kaPick)}</div><div class="rmKt" role="group" aria-labelledby="rmKL">${KTY.map(k=>`<button data-kt="${k}" aria-pressed="${!REM.kx.includes(k)}">${esc(x.kty[k])}</button>`).join("")}</div></div></div>
  <div class="pc rmOth"><h3>${esc(x.other)}</h3><div class="rmBtns"><button class="dbt" id="rmIcs">📅 ${esc(x.ics)}</button><a class="dbt" href="https://t.me/+hLKDgMfQBU43NmNl" target="_blank" rel="noopener">✈️ ${esc(x.tg)}</a></div></div>
  </div><div class="rmC">
  <div class="pc rmPv"><h3 class="rmPvH">${esc(x.pvD)}</h3><div class="ntf"><img src="icon-192.png" alt=""><div><b>${esc(T.title)} <span>· ${esc(REM.t)}</span></b><p>${esc(nBody(m0,d0))}</p></div></div></div>
@@ -3436,6 +3454,8 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  </div></div>`;
  $("rmBk").onclick=()=>{window.setView("home");openSettings()};
  $("rmOn").onclick=()=>setOn(!REM.on);
+ $("rmKa").onclick=()=>{REM.ka=!REM.ka;saveRem();drawRem();$("rmKa").focus()};
+ el.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{const k=b.dataset.kt,g=KGRP[k]||[k],off=REM.kx.includes(k);REM.kx=off?REM.kx.filter(z=>!g.includes(z)):[...new Set([...REM.kx,...g])];saveRem();drawRem();const nb=el.querySelector(`[data-kt="${k}"]`);if(nb)nb.focus()});
  $("rmOnly").onclick=()=>{REM.only=!REM.only;saveRem();drawRem();$("rmOnly").focus()};
  $("rmEve").onclick=()=>{REM.eve=!REM.eve;saveRem();drawRem();$("rmEve").focus()};
  el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{const v=b.dataset.rt;if(v==="c"){REM.t=REM.t==="06:00"?"07:00":REM.t==="12:00"?"13:00":REM.t==="20:00"?"21:00":REM.t;saveRem();drawRem();const i=$("rmCt");if(i)i.focus();return}REM.t=v;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(v);drawRem();const nb=el.querySelector(`[data-rt="${v}"]`);if(nb)nb.focus()});
@@ -3524,12 +3544,24 @@ function drawRcHome(){let el=$("rcHome");const row=D.querySelector("#dMn>.dhome.
 /* Achievements menu gets the review */
 const _sh=sheet;sheet=function(h){_sh(h);const mn=D.querySelector("#ov .dmnu");if(mn&&mn.querySelector('[data-dm="album"]')&&!mn.querySelector("[data-rcp]")){mn.insertAdjacentHTML("beforeend",`<button data-rcp><span>✨</span>${esc(C().rcM)}</button>`);mn.querySelector("[data-rcp]").onclick=openRecap}};
 /* cloud sync of the two new fields */
-const _mq2=mergeQuizCloud;mergeQuizCloud=function(d){_mq2(d);if(!d)return;const c=cleanCU(d.catchup);if(c&&(!CU||c.at>CU.at)){CU=c;lsSet("alkitabCatchup",CU)}else if(CU&&(!c||CU.at>c.at))saveCU();
+const _mq2=mergeQuizCloud;mergeQuizCloud=function(d){_mq2(d);if(!d)return;if(Array.isArray(d.akt))AKT=d.akt;const c=cleanCU(d.catchup);if(c&&(!CU||c.at>CU.at)){CU=c;lsSet("alkitabCatchup",CU)}else if(CU&&(!c||CU.at>c.at))saveCU();
  const r=d.rem&&typeof d.rem==="object"?cleanRem(d.rem):null;if(r&&(r.at||0)>(REM.at||0)){REM=r;lsSet("alkitabRem",REM);remState()}setTimeout(redraw,0)};
 let PSO=0;setInterval(()=>{if(!PSO&&me&&ref2&&VAPID&&"Notification" in window&&Notification.permission==="granted"){PSO=1;pushSync()}},5000);
-const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem"){let n=0;const go=()=>{if(window.goMy27&&(QV!=="rem"||me)){history.replaceState(null,"",location.pathname);QV==="rem"?window.openRem():window.goMy27()}else if(++n<40)setTimeout(go,250)};setTimeout(go,300)}
+const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem"||QV==="kebun"){let n=0;const go=()=>{if(window.goMy27&&(QV==="my27"||me)){history.replaceState(null,"",location.pathname);QV==="rem"?window.openRem():QV==="kebun"?openKebun():window.goMy27()}else if(++n<40)setTimeout(go,250)};setTimeout(go,300)}
+/* friends' activity inbox: progress/{uid}.akt written by the server (scripts/activity.mjs) */
+let AKT=[];
+const aktLine=e=>{const a=C().akl,w=e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend,f=a[e.ty];return f?f(w,e.x||""):""};
+function drawBell(){const seen=+lsGet("alkitabAktSeen",0)||0,n=AKT.filter(e=>e&&e.at>seen).length,x=C();
+ [["dTb","[data-disp]","dAkt","dib"],["dHd","#dAcc","dAkt2","dpl akh"]].forEach(([pid,rs,id,cl])=>{const par=$(pid);if(!par)return;let b=$(id);if(!me){if(b)b.remove();return}
+  if(!b){const ref=par.querySelector(rs);if(!ref)return;b=D.createElement("button");b.className=cl+" akbell";b.id=id;ref.before(b)}
+  b.setAttribute("aria-label",x.aktT+(n?" ("+n+")":""));b.innerHTML=`<span aria-hidden="true" style="font-size:18px;line-height:1">🔔</span>${n?`<span class="akd" aria-hidden="true">${n>9?"9+":n}</span>`:""}`;b.onclick=openAkt})}
+async function openAkt(){if(!me){askLogin();return}try{if(ref2){const s=await ref2.get();if(s.exists&&Array.isArray(s.data().akt))AKT=s.data().akt}}catch(e){}
+ const x=C(),l=AKT.filter(e=>e&&aktLine(e)).slice().reverse();lsSet("alkitabAktSeen",AKT.reduce((m,e)=>Math.max(m,+e.at||0),0));drawBell();
+ const fmt=t=>{try{return new Date(t).toLocaleString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
+ sheet(`<h3>🔔 ${esc(x.aktT)}</h3>${l.length?`<ul class="akl">${l.map(e=>`<li><span>${esc(aktLine(e))}</span><small>${esc(fmt(e.at))}</small></li>`).join("")}</ul>`:`<p class="akn">${esc(x.aktNone)}</p>`}<div class="akb"><button class="btn pri" id="aktKb">🏡 ${esc(x.aktKb)}</button><button class="btn" id="aktSet">⚙️ ${esc(x.aktSet)}</button></div>`);
+ $("aktKb").onclick=()=>{closeSheet();openKebun()};$("aktSet").onclick=window.openRem}
 /* hook into the dashboard redraw */
-function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
+function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();drawBell();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();redraw()};
 redraw();}
 /* v91: after-reading flow on Home. Adds new data only (localStorage alkitabGrow + progress.grow {MMDD:{f,c,rn,bk,bg,hf,sm}}); checks and other features unchanged. */
