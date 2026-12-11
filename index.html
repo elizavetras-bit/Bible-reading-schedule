@@ -3848,17 +3848,16 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
   if(Math.abs(t)<2&&Math.abs(r.height-h)<2){if(o.style.top)o.style.cssText="";return}
   o.style.cssText=`top:${t}px;bottom:auto;height:${h}px`};
  /* v103: measure the bottom menu itself (the probe could read a wrong height on some phones and lift the menu to the middle) */
- /* v134: on Liz's phone the fixed area is taller than the screen at the top of the page (tap log: menu laid out at y 2406 on a 749 px screen),
-    so the menu looked right but taps went past it. When that happens, or in the installed app, place the menu from the top of the visible screen instead. */
- const pinTop=(vv,nav)=>{if(!vv||!nav||innerWidth>=768||vv.scale>1.05||typing())return false;const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,tall=pr.getBoundingClientRect().height>vv.height+40;if(!st&&!tall&&!window.__navTop)return false;
-  const t=Math.round(vv.offsetTop+vv.height-nav.offsetHeight)+"px";if(nav.style.top!==t){nav.style.top=t;nav.style.bottom="auto"}return true};
- const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;if(pinTop(vv,nav)){if(vvb!=="0px"){vvb="0px";D.documentElement.style.setProperty("--vvb","0px")}fitOv();return}if(nav&&nav.style.top){nav.style.top="";nav.style.bottom=""}if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0;/* v132: only the installed app needs the lift; in a Chrome tab the browser places the menu itself */if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))b=0}
+ /* v135: on Liz's phone, after the page jumps to the top the menu can stay laid out far below the screen (tap log: y 2406 on a 749 px screen)
+    while it is still drawn at the bottom, so taps miss it. Only when that is measured, scroll 1 px and back so the phone lays it out again. */
+ let NG=0;const reNav=nav=>{if(!nav||innerWidth>=768)return;const r=nav.getBoundingClientRect();if(r.height>0&&(r.top>innerHeight+20||r.bottom<-20)&&Date.now()-NG>1000){NG=Date.now();const y=scrollY;scrollTo(0,y+1);requestAnimationFrame(()=>scrollTo(0,y))}};
+ const fix=()=>{const vv=window.visualViewport,nav=$("dBn");let b=0;reNav(nav);if(vv&&vv.scale<=1.05&&nav&&innerWidth<768){const r=nav.getBoundingClientRect();if(r.height>0){const cur=parseFloat(vvb)||0;b=Math.max(0,Math.round(cur+r.bottom-(vv.offsetTop+vv.height)));if(b>Math.max(0,innerHeight-vv.height)+80)b=0}if(typing()&&b<600)b=0;/* v132: only the installed app needs the lift; in a Chrome tab the browser places the menu itself */if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))b=0}
   const nv=b+"px";/* only touch the root style when the value changes (this runs on every scroll) */if(nv!==vvb){vvb=nv;D.documentElement.style.setProperty("--vvb",nv);if(nav)void nav.getBoundingClientRect()}fitOv()};
  const _sh4=sheet;sheet=function(){const r=_sh4.apply(this,arguments);fitOv();requestAnimationFrame(fitOv);setTimeout(fitOv,250);return r};
  /* v116: move the menu only once scrolling has stopped and no finger is on the screen. Moving it during a scroll made it jump away
     on some phones, so taps landed on the page instead of the menu. */
  let fT=0,touch=0;const later=()=>{clearTimeout(fT);fT=setTimeout(()=>{if(touch)later();else fix()},180)};
- addEventListener("touchstart",()=>{touch++},{passive:true,capture:true});const tEnd=e=>{touch=e.touches?e.touches.length:0;later()};addEventListener("touchend",tEnd,{passive:true,capture:true});addEventListener("touchcancel",tEnd,{passive:true,capture:true});
+ addEventListener("touchstart",e=>{touch++;const t=e.touches&&e.touches[0];if(t&&t.clientY>innerHeight-140)reNav($("dBn"))},{passive:true,capture:true});const tEnd=e=>{touch=e.touches?e.touches.length:0;later()};addEventListener("touchend",tEnd,{passive:true,capture:true});addEventListener("touchcancel",tEnd,{passive:true,capture:true});
  if(window.visualViewport){visualViewport.addEventListener("resize",later);visualViewport.addEventListener("scroll",later)}addEventListener("resize",later);addEventListener("scrollend",later);
  const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
  let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(fix,120)}};/* v119: no 1px scroll nudge when switching pages (it made the page jump) */
@@ -4186,7 +4185,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v134";
+window.APPV="v135";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
