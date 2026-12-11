@@ -3606,7 +3606,7 @@ draw();}
 /* v102 My 2027: personal yearly vision journal. New data only: localStorage alkitabVis + progress/{uid}.vis {"2027":{...}} (owner only);
    word + verse go to berkat/{uid}.visi only while the share switch is on. Existing data and features are not changed. */
 {const D=document,I=()=>L==="id";
-const VX={id:{title:y=>"My "+y,prep:"Sebelum menulis",prepQ:"Luangkan waktu dengan Tuhan untuk bertanya,",prepQ2:"“Tuhan, apa visi-Mu untukku tahun ini?”",vpK:"🌱 Visi pribadi",vpT:"Untuk keluarga, pekerjaan, studi, dan kesehatanmu.",vrK:"✝️ Visi rohani",vrT:"Kamu mau bertumbuh seperti apa bersama Tuhan?",prepV:"“Tuliskanlah penglihatan itu dan ukirkanlah itu pada loh-loh, supaya orang sambil lalu dapat membacanya.”",prepR:"Habakuk 2:2",prepC:"Dikutip dari ALKITAB (TB) © LAI 1974",sub:"Visi pribadimu untuk tahun ini",only:"Hanya kamu",onlyD:"Hanya kamu yang bisa melihat halaman ini",
+const VX={id:{title:y=>"My "+y,prep:"Sebelum menulis",prepQ:"Luangkan waktu dengan Tuhan untuk bertanya,",prepQ2:"“Tuhan, apa visi-Mu untukku tahun ini?”",vpK:"🌱 Visi pribadi",vpT:"Untuk keluarga, pekerjaan, studi, dan kesehatanmu.",vrK:"✝️ Visi rohani",vrT:"Kamu mau bertumbuh seperti apa bersama Tuhan?",prepV:"“Tuliskanlah penglihatan itu dan ukirkanlah itu pada loh-loh...”",prepR:"Habakuk 2:2",prepC:"Dikutip dari ALKITAB (TB) © LAI 1974",sub:"Visi pribadimu untuk tahun ini",only:"Hanya kamu",onlyD:"Hanya kamu yang bisa melihat halaman ini",
  wordK:y=>"Satu kata untuk "+y,wordE:"Pilih satu kata",editW:"Ubah kata tema",share:"Bagikan kata dan ayatku ke kelompok",shareOn:"Tampil di profilmu di Kebun Komsel. Isi lain tetap pribadi.",shareOut:"Dibagikan setelah kamu masuk.",
  verseK:"Ayat tema",change:"Ganti",chooseV:"Pilih ayat",noV:"Belum ada ayat tema.",
  hopesT:y=>"Harapanku untuk "+y,of5:n=>n+" dari 5",addH:"+ Tambah harapan",noH:"Tulis sampai 5 harapan untuk tahun ini.",editH:t=>"Ubah harapan: "+t,
@@ -3629,7 +3629,7 @@ const VX={id:{title:y=>"My "+y,prep:"Sebelum menulis",prepQ:"Luangkan waktu deng
  vH:"Pilih ayat tema",vHaf:"Dari ayat hafalan",vFav:"Dari ayat favorit",vRead:"Dari bacaan hari ini",vType:"Ketik referensi",vBook:"Kitab",vCV:"Pasal:ayat (3:5-6)",vTxt:"Kata-kata ayatnya (opsional, tulis sendiri)",vBad:"Tulis pasal dan ayat, misalnya 3:5-6.",vVer:"Ayat (5-6)",use:"Pakai ayat ini",wk:n=>"Minggu "+n,
  hH:"Harapan",hCat:"Kategori",hTxt:"Harapanku (satu kalimat)",hWhen:"Target bulan (opsional)",hNone:"Tanpa target",hBy:"Sampai",hFrom:"Mulai",hErr:"Tulis harapanmu dulu.",hMonth:"Bulan",
  pH:"Tambah nama",pPh:"Nama",lPh:"Diriku yang terkasih…",saved:"Tersimpan",sv:"✨"},
-en:{title:y=>"My "+y,prep:"Before you write",prepQ:"Take time with God to ask,",prepQ2:"“Lord, what is Your vision for me this year?”",vpK:"🌱 Personal vision",vpT:"For your family, work, studies, and health.",vrK:"✝️ Spiritual vision",vrT:"How do you want to grow with God?",prepV:"“Write down the revelation and make it plain on tablets so that a herald may run with it.”",prepR:"Habakkuk 2:2 (NIV)",prepC:"Scripture taken from the Holy Bible, NIV®. © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.",sub:"Your personal vision for the year",only:"Only you",onlyD:"Only you can see this page",
+en:{title:y=>"My "+y,prep:"Before you write",prepQ:"Take time with God to ask,",prepQ2:"“Lord, what is Your vision for me this year?”",vpK:"🌱 Personal vision",vpT:"For your family, work, studies, and health.",vrK:"✝️ Spiritual vision",vrT:"How do you want to grow with God?",prepV:"“Write down the revelation and make it plain on tablets...”",prepR:"Habakkuk 2:2 (NIV)",prepC:"Scripture taken from the Holy Bible, NIV®. © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.",sub:"Your personal vision for the year",only:"Only you",onlyD:"Only you can see this page",
  wordK:y=>"One word for "+y,wordE:"Choose one word",editW:"Edit word",share:"Share my word and verse with my group",shareOn:"Shown on your profile in Group garden. Everything else stays private.",shareOut:"Shared after you sign in.",
  verseK:"Theme verse",change:"Change",chooseV:"Choose a verse",noV:"No theme verse yet.",
  hopesT:y=>"My hopes for "+y,of5:n=>n+" of 5",addH:"+ Add a hope",noH:"Write up to 5 hopes for this year.",editH:t=>"Edit hope: "+t,
@@ -3753,21 +3753,14 @@ function openWord(){const y=pageY();if(archived(y))return;const x=V(),o=yo(y);
  $("vwS").onclick=()=>{const v=i.value.trim();if(/\s/.test(v)){const e=$("vwE");e.textContent=x.wordErr;e.hidden=false;return}upd(y,o=>o.w=v?v.charAt(0).toUpperCase()+v.slice(1):"");closeSheet()};
  if($("vwD"))$("vwD").onclick=()=>{upd(y,o=>o.w="");closeSheet()}}
 function openVerse(){const y=pageY();if(archived(y))return;const x=V(),o=yo(y),w=weekNow();
- const hopts=[];for(let i=0;i<WK.length;i++)hopts.push(`<option value="${i}"${o.v&&o.v.i===i?" selected":""}>${esc(x.wk(Math.floor(i/2)+1))} · ${esc(wkLabel(i))}</option>`);
- const tm=inYear?tM:0,td=inYear?tD:1,ch=dayChapters(tm,td);
  sheet(`<h3>📖 ${esc(x.vH)}</h3>
- <div class="vPk"><h4>📜 ${esc(x.vHaf)}</h4><div class="frm"><select id="vpH" aria-label="${esc(x.vHaf)}">${hopts.join("")}</select><p class="vM" id="vpHt"></p><button class="btn pri" data-vp="h">${esc(x.use)}</button></div></div>
  ${FAV.length?`<div class="vPk"><h4>⭐ ${esc(x.vFav)}</h4><div class="vFv">${FAV.slice(0,12).map((f,k)=>`<button class="btn alt" data-vp="f" data-k="${k}">${esc(refLbl(f.b+" "+f.c+(f.v?":"+f.v:"")))}</button>`).join("")}</div></div>`:""}
- <div class="vPk"><h4>📖 ${esc(x.vRead)}</h4><div class="frm"><div class="vTw"><select id="vpR" aria-label="${esc(x.vRead)}">${ch.map(([b,c])=>`<option value="${b}|${c}">${esc(BK[b])} ${c}</option>`).join("")}</select><input id="vpRv" inputmode="numeric" maxlength="9" placeholder="${esc(x.vVer)}" aria-label="${esc(x.vVer)}"></div><button class="btn pri" data-vp="r">${esc(x.use)}</button></div></div>
  <div class="vPk"><h4>⌨️ ${esc(x.vType)}</h4><div class="frm"><div class="vTw"><select id="vpB" aria-label="${esc(x.vBook)}">${ORD.map(b=>`<option value="${b}">${esc(BK[b])}</option>`).join("")}</select><input id="vpC" maxlength="12" placeholder="${esc(x.vCV)}" aria-label="${esc(x.vCV)}"></div><button class="btn pri" data-vp="t">${esc(x.use)}</button></div></div>
  <div class="frm"><label class="shs" for="vpT">${esc(x.vTxt)}</label><textarea id="vpT" maxlength="400">${esc(o.v&&o.v.i<0?o.v.t:"")}</textarea><p class="sterr" id="vpE" hidden></p></div>`);
- const sH=$("vpH");if(!(o.v&&o.v.i>=0))sH.value=String(Math.min(WK.length-1,(w-1)*2));const showH=()=>{$("vpHt").textContent="“"+snip((L==="id"?VTB:VNIV)[+sH.value]||"",140)+"”"};showH();sH.onchange=showH;
  const err=m=>{const e=$("vpE");e.textContent=m;e.hidden=false};
  const set=v=>{upd(y,o=>o.v=v);closeSheet();toastMsg(x.saved)};
  $("ov").querySelectorAll("[data-vp]").forEach(b=>b.onclick=()=>{const t=$("vpT").value.trim().slice(0,400),k=b.dataset.vp;
-  if(k==="h"){const i=+sH.value;set({r:WK[i][0],t:"",s:"hafal",i});return}
   if(k==="f"){const f=FAV[+b.dataset.k];set({r:f.b+" "+f.c+(f.v?":"+f.v:""),t,s:"fav",i:-1});return}
-  if(k==="r"){const[bb,c]=$("vpR").value.split("|"),vv=$("vpRv").value.trim().replace(/[–—]/g,"-");if(vv&&!/^\d{1,3}(-\d{1,3})?$/.test(vv)){err(x.vBad);return}set({r:bb+" "+c+(vv?":"+vv:""),t,s:"read",i:-1});return}
   if(k==="t"){const cv=$("vpC").value.trim().replace(/[–—]/g,"-").replace(/\s+/g,"");if(!/^\d{1,3}(:\d{1,3}(-\d{1,3})?)?$/.test(cv)){err(x.vBad);return}set({r:$("vpB").value+" "+cv,t,s:"own",i:-1})}})}
 function openHope(id){const y=pageY();if(archived(y))return;const x=V(),o=yo(y),hp=id?o.h.find(h=>h.id===id):null;if(!hp&&o.h.length>=5)return;
  let cat=hp?hp.c:"faith";
@@ -3884,7 +3877,7 @@ window.visAll=()=>VIS;
 <div class="ov" id="ov" hidden></div><div class="toast" id="toast" hidden role="status"></div>
 <div id="updB" class="updb" hidden role="status"></div>
 <style>.updb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:999px;background:light-dark(#1f2a44,#e8eefc);color:light-dark(#fff,#16203a);font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}.updb button{border:0;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;background:light-dark(#fff,#1f2a44);color:light-dark(#1f2a44,#fff);cursor:pointer}</style>
-<script>/* v105: auto-update. New version is fetched on open, on return to the app and every 30 min; it reloads by itself only when nothing is being typed and no window is open (checkmarks are already saved on the phone). Otherwise a small bar offers "Muat ulang", or it reloads the next time the app is put in the background. */
+<script>/* v107: auto-update. New version is fetched on open, on return to the app and every 30 min; it reloads by itself only when nothing is being typed and no window is open (checkmarks are already saved on the phone). Otherwise a small bar offers "Muat ulang", or it reloads the next time the app is put in the background. */
 (function(){if(!("serviceWorker" in navigator))return;
  const ID=(localStorage.getItem("alkitabLang")||(navigator.language||"").slice(0,2))!=="en",B=()=>document.getElementById("updB");
  const hadCtl=!!navigator.serviceWorker.controller;let ready=false,reg=null;
