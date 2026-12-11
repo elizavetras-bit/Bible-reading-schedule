@@ -8,6 +8,7 @@ X-WR-TIMEZONE:Asia/Jakarta
 BEGIN:VEVENT
 UID:alkitab2027-id-20270101@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 TRANSP:TRANSPARENT
@@ -19,6 +20,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270102@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 TRANSP:TRANSPARENT
@@ -30,6 +32,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270103@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 TRANSP:TRANSPARENT
@@ -41,6 +44,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270104@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 TRANSP:TRANSPARENT
@@ -52,6 +56,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270105@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 TRANSP:TRANSPARENT
@@ -63,6 +68,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270106@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 TRANSP:TRANSPARENT
@@ -74,6 +80,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270107@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 TRANSP:TRANSPARENT
@@ -85,6 +92,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270108@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 TRANSP:TRANSPARENT
@@ -96,6 +104,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270109@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 TRANSP:TRANSPARENT
@@ -107,6 +116,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270110@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 TRANSP:TRANSPARENT
@@ -118,6 +128,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270111@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 TRANSP:TRANSPARENT
@@ -129,6 +140,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270112@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 TRANSP:TRANSPARENT
@@ -140,6 +152,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270113@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 TRANSP:TRANSPARENT
@@ -151,6 +164,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270114@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 TRANSP:TRANSPARENT
@@ -162,6 +176,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270115@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 TRANSP:TRANSPARENT
@@ -173,6 +188,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270116@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 TRANSP:TRANSPARENT
@@ -184,6 +200,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270117@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 TRANSP:TRANSPARENT
@@ -195,6 +212,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270118@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 TRANSP:TRANSPARENT
@@ -206,6 +224,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270119@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 TRANSP:TRANSPARENT
@@ -217,6 +236,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270120@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 TRANSP:TRANSPARENT
@@ -228,6 +248,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270121@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 TRANSP:TRANSPARENT
@@ -239,6 +260,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270122@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 TRANSP:TRANSPARENT
@@ -250,6 +272,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270123@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 TRANSP:TRANSPARENT
@@ -261,6 +284,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270124@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 TRANSP:TRANSPARENT
@@ -272,6 +296,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270125@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 TRANSP:TRANSPARENT
@@ -283,6 +308,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270126@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 TRANSP:TRANSPARENT
@@ -294,6 +320,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270127@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 TRANSP:TRANSPARENT
@@ -305,6 +332,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270128@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 TRANSP:TRANSPARENT
@@ -316,6 +344,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270129@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 TRANSP:TRANSPARENT
@@ -327,6 +356,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270130@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 TRANSP:TRANSPARENT
@@ -338,6 +368,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270131@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 TRANSP:TRANSPARENT
@@ -349,3674 +380,4008 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270201@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 32
-DESCRIPTION:Matius 21:23-46\nKeluaran 27-28\nMazmur 1-5\nAmsal 1\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270202@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 33
-DESCRIPTION:Matius 22:1-22\nKeluaran 29-30\nMazmur 6-10\nAmsal 2\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270203@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 34
-DESCRIPTION:Matius 22:23-46\nKeluaran 31-33\nMazmur 11-15\nAmsal 3\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270204@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 35
-DESCRIPTION:Matius 23:1-22\nKeluaran 34-36\nMazmur 16-20\nAmsal 4\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270205@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 36
-DESCRIPTION:Matius 23:23-39\nKeluaran 37-38\nMazmur 21-25\nAmsal 5\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270206@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 37
-DESCRIPTION:Matius 24:1-26\nKeluaran 39-40\nMazmur 26-30\nAmsal 6\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270207@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 38
-DESCRIPTION:Matius 24:27-51\nImamat 1-3\nMazmur 31-35\nAmsal 7\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270208@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 39
-DESCRIPTION:Matius 25:1-30\nImamat 4-6\nMazmur 36-40\nAmsal 8\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270209@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 40
-DESCRIPTION:Matius 25:31-46\nImamat 7-9\nMazmur 41-45\nAmsal 9\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270210@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 41
-DESCRIPTION:Matius 26:1-25\nImamat 10-12\nMazmur 46-50\nAmsal 10\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270211@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 42
-DESCRIPTION:Matius 26:26-56\nImamat 13\nMazmur 51-55\nAmsal 11\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270212@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 43
-DESCRIPTION:Matius 26:57-75\nImamat 14\nMazmur 56-60\nAmsal 12\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270213@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 44
-DESCRIPTION:Matius 27:1-31\nImamat 15-17\nMazmur 61-65\nAmsal 13\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270214@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 45
-DESCRIPTION:Matius 27:32-66\nImamat 18-19\nMazmur 66-70\nAmsal 14\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270215@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 46
-DESCRIPTION:Matius 28:1-20\nImamat 20-21\nMazmur 71-75\nAmsal 15\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270216@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270216
 DTEND;VALUE=DATE:20270217
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 47
-DESCRIPTION:Markus 1:1-20\nImamat 22-23\nMazmur 76-80\nAmsal 16\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270217@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 48
-DESCRIPTION:Markus 1:21-45\nImamat 24-25\nMazmur 81-85\nAmsal 17\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270218@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270218
 DTEND;VALUE=DATE:20270219
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 49
-DESCRIPTION:Markus 2\nImamat 26-27\nMazmur 86-90\nAmsal 18\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270219@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 50
-DESCRIPTION:Markus 3:1-19\nBilangan 1-2\nMazmur 91-95\nAmsal 19\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270220@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 51
-DESCRIPTION:Markus 3:20-35\nBilangan 3-4\nMazmur 96-100\nAmsal 20\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270221@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 52
-DESCRIPTION:Markus 4:1-20\nBilangan 5-6\nMazmur 101-105\nAmsal 21\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270222@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 53
-DESCRIPTION:Markus 4:21-41\nBilangan 7\nMazmur 106-110\nAmsal 22\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270223@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 54
-DESCRIPTION:Markus 5:1-20\nBilangan 8-10\nMazmur 111-115\nAmsal 23\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270224@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270225
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 55
-DESCRIPTION:Markus 5:21-43\nBilangan 11-13\nMazmur 116-120\nAmsal 24\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270225@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 56
-DESCRIPTION:Markus 6:1-29\nBilangan 14-15\nMazmur 121-125\nAmsal 25\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270226@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 57
-DESCRIPTION:Markus 6:30-56\nBilangan 16-17\nMazmur 126-130\nAmsal 26\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270227@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 58
-DESCRIPTION:Markus 7:1-23\nBilangan 18-20\nMazmur 131-135\nAmsal 27\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270228@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 59
-DESCRIPTION:Markus 7:24-8:21\nBilangan 21-25\nMazmur 136-150\nAmsal 28-31
- \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Februari 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270301@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 60
-DESCRIPTION:Markus 8:22-38\nBilangan 26-27\nMazmur 1-5\nAmsal 1\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270302@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270302
 DTEND;VALUE=DATE:20270303
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 61
-DESCRIPTION:Markus 9:1-29\nBilangan 28-29\nMazmur 6-10\nAmsal 2\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270303@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270303
 DTEND;VALUE=DATE:20270304
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 62
-DESCRIPTION:Markus 9:30-50\nBilangan 30-31\nMazmur 11-15\nAmsal 3\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270304@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 63
-DESCRIPTION:Markus 10:1-31\nBilangan 32-33\nMazmur 16-20\nAmsal 4\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270305@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 64
-DESCRIPTION:Markus 10:32-52\nBilangan 34-36\nMazmur 21-25\nAmsal 5\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270306@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 65
-DESCRIPTION:Markus 11:1-19\nUlangan 1-2\nMazmur 26-30\nAmsal 6\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270307@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 66
-DESCRIPTION:Markus 11:20-33\nUlangan 3-4\nMazmur 31-35\nAmsal 7\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270308@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 67
-DESCRIPTION:Markus 12:1-27\nUlangan 5-7\nMazmur 36-40\nAmsal 8\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270309@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270309
 DTEND;VALUE=DATE:20270310
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 68
-DESCRIPTION:Markus 12:28-44\nUlangan 8-10\nMazmur 41-45\nAmsal 9\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270310@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 69
-DESCRIPTION:Markus 13:1-13\nUlangan 11-13\nMazmur 46-50\nAmsal 10\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270311@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270312
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 70
-DESCRIPTION:Markus 13:14-37\nUlangan 14-16\nMazmur 51-55\nAmsal 11\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270312@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 71
-DESCRIPTION:Markus 14:1-25\nUlangan 17-19\nMazmur 56-60\nAmsal 12\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270313@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 72
-DESCRIPTION:Markus 14:26-52\nUlangan 20-22\nMazmur 61-65\nAmsal 13\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270314@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 73
-DESCRIPTION:Markus 14:53-72\nUlangan 23-25\nMazmur 66-70\nAmsal 14\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270315@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 74
-DESCRIPTION:Markus 15:1-32\nUlangan 26-27\nMazmur 71-75\nAmsal 15\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270316@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 75
-DESCRIPTION:Markus 15:33-47\nUlangan 28\nMazmur 76-80\nAmsal 16\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270317@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 76
-DESCRIPTION:Markus 16\nUlangan 29-30\nMazmur 81-85\nAmsal 17\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270318@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270318
 DTEND;VALUE=DATE:20270319
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 77
-DESCRIPTION:Lukas 1:1-25\nUlangan 31-32\nMazmur 86-90\nAmsal 18\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270319@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 78
-DESCRIPTION:Lukas 1:26-56\nUlangan 33-34\nMazmur 91-95\nAmsal 19\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270320@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 79
-DESCRIPTION:Lukas 1:57-80\nYosua 1-3\nMazmur 96-100\nAmsal 20\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270321@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 80
-DESCRIPTION:Lukas 2:1-20\nYosua 4-6\nMazmur 101-105\nAmsal 21\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270322@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 81
-DESCRIPTION:Lukas 2:21-52\nYosua 7-8\nMazmur 106-110\nAmsal 22\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270323@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 82
-DESCRIPTION:Lukas 3\nYosua 9-10\nMazmur 111-115\nAmsal 23\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270324@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 83
-DESCRIPTION:Lukas 4:1-30\nYosua 11-13\nMazmur 116-120\nAmsal 24\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270325@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 84
-DESCRIPTION:Lukas 4:31-44\nYosua 14-15\nMazmur 121-125\nAmsal 25\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270326@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 85
-DESCRIPTION:Lukas 5:1-16\nYosua 16-18\nMazmur 126-130\nAmsal 26\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270327@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 86
-DESCRIPTION:Lukas 5:17-39\nYosua 19-20\nMazmur 131-135\nAmsal 27\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270328@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 87
-DESCRIPTION:Lukas 6:1-28\nYosua 21-22\nMazmur 136-140\nAmsal 28\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270329@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 88
-DESCRIPTION:Lukas 6:29-49\nYosua 23-24\nMazmur 141-145\nAmsal 29\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270330@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270330
 DTEND;VALUE=DATE:20270331
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 89
-DESCRIPTION:Lukas 7:1-35\nHakim-hakim 1-2\nMazmur 146-150\nAmsal 30\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270331@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 90
-DESCRIPTION:Lukas 7:36-50\nHakim-hakim 3-5\nAmsal 31\n\nhttps://elizavetr
- as-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Maret 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270401@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 91
-DESCRIPTION:Lukas 8:1-21\nHakim-hakim 6-7\nMazmur 1-5\nAmsal 1\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270402@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 92
-DESCRIPTION:Lukas 8:22-56\nHakim-hakim 8-9\nMazmur 6-10\nAmsal 2\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270403@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 93
-DESCRIPTION:Lukas 9:1-36\nHakim-hakim 10-11\nMazmur 11-15\nAmsal 3\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270404@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 94
-DESCRIPTION:Lukas 9:37-62\nHakim-hakim 12-14\nMazmur 16-20\nAmsal 4\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270405@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 95
-DESCRIPTION:Lukas 10:1-24\nHakim-hakim 15-17\nMazmur 21-25\nAmsal 5\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270406@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270407
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 96
-DESCRIPTION:Lukas 10:25-42\nHakim-hakim 18-19\nMazmur 26-30\nAmsal 6\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270407@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270407
 DTEND;VALUE=DATE:20270408
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 97
-DESCRIPTION:Lukas 11:1-28\nHakim-hakim 20-21\nMazmur 31-35\nAmsal 7\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270408@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270408
 DTEND;VALUE=DATE:20270409
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 98
-DESCRIPTION:Lukas 11:29-54\nRut 1-4\nMazmur 36-40\nAmsal 8\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270409@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 99
-DESCRIPTION:Lukas 12:1-34\n1 Samuel 1-3\nMazmur 41-45\nAmsal 9\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270410@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 100
-DESCRIPTION:Lukas 12:35-59\n1 Samuel 4-6\nMazmur 46-50\nAmsal 10\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270411@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 101
-DESCRIPTION:Lukas 13:1-21\n1 Samuel 7-9\nMazmur 51-55\nAmsal 11\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270412@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 102
-DESCRIPTION:Lukas 13:22-35\n1 Samuel 10-12\nMazmur 56-60\nAmsal 12\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270413@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270413
 DTEND;VALUE=DATE:20270414
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 103
-DESCRIPTION:Lukas 14:1-24\n1 Samuel 13-14\nMazmur 61-65\nAmsal 13\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270414@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 104
-DESCRIPTION:Lukas 14:25-35\n1 Samuel 15-16\nMazmur 66-70\nAmsal 14\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270415@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 105
-DESCRIPTION:Lukas 15:1-10\n1 Samuel 17-18\nMazmur 71-75\nAmsal 15\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270416@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270416
 DTEND;VALUE=DATE:20270417
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 106
-DESCRIPTION:Lukas 15:11-32\n1 Samuel 19-21\nMazmur 76-80\nAmsal 16\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270417@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 107
-DESCRIPTION:Lukas 16:1-18\n1 Samuel 22-24\nMazmur 81-85\nAmsal 17\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270418@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 108
-DESCRIPTION:Lukas 16:19-31\n1 Samuel 25-26\nMazmur 86-90\nAmsal 18\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270419@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 109
-DESCRIPTION:Lukas 17:1-19\n1 Samuel 27-29\nMazmur 91-95\nAmsal 19\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270420@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 110
-DESCRIPTION:Lukas 17:20-37\n1 Samuel 30-31\nMazmur 96-100\nAmsal 20\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270421@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270421
 DTEND;VALUE=DATE:20270422
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 111
-DESCRIPTION:Lukas 18:1-17\n2 Samuel 1-3\nMazmur 101-105\nAmsal 21\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270422@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270422
 DTEND;VALUE=DATE:20270423
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 112
-DESCRIPTION:Lukas 18:18-43\n2 Samuel 4-6\nMazmur 106-110\nAmsal 22\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270423@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 113
-DESCRIPTION:Lukas 19:1-27\n2 Samuel 7-9\nMazmur 111-115\nAmsal 23\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270424@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 114
-DESCRIPTION:Lukas 19:28-48\n2 Samuel 10-12\nMazmur 116-120\nAmsal 24\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270425@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 115
-DESCRIPTION:Lukas 20:1-28\n2 Samuel 13-14\nMazmur 121-125\nAmsal 25\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270426@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 116
-DESCRIPTION:Lukas 20:29-47\n2 Samuel 15-16\nMazmur 126-130\nAmsal 26\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270427@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270427
 DTEND;VALUE=DATE:20270428
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 117
-DESCRIPTION:Lukas 21:1-19\n2 Samuel 17-18\nMazmur 131-135\nAmsal 27\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270428@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270428
 DTEND;VALUE=DATE:20270429
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 118
-DESCRIPTION:Lukas 21:20-38\n2 Samuel 19-20\nMazmur 136-140\nAmsal 28\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270429@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270429
 DTEND;VALUE=DATE:20270430
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 119
-DESCRIPTION:Lukas 22:1-38\n2 Samuel 21-22\nMazmur 141-145\nAmsal 29\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270430@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 120
-DESCRIPTION:Lukas 22:39-53\n2 Samuel 23-24\nMazmur 146-150\nAmsal 30-31\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 April 2027\n\nhttps://elizavetras-bit.gith
+ ub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270501@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 121
-DESCRIPTION:Lukas 22:54-71\n1 Raja-raja 1-2\nMazmur 1-5\nAmsal 1\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270502@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 122
-DESCRIPTION:Lukas 23:1-25\n1 Raja-raja 3-5\nMazmur 6-10\nAmsal 2\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270503@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270504
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 123
-DESCRIPTION:Lukas 23:26-43\n1 Raja-raja 6-7\nMazmur 11-15\nAmsal 3\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270504@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270504
 DTEND;VALUE=DATE:20270505
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 124
-DESCRIPTION:Lukas 23:44-56\n1 Raja-raja 8-9\nMazmur 16-20\nAmsal 4\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270505@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270505
 DTEND;VALUE=DATE:20270506
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 125
-DESCRIPTION:Lukas 24:1-35\n1 Raja-raja 10-11\nMazmur 21-25\nAmsal 5\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270506@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270507
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 126
-DESCRIPTION:Lukas 24:36-53\n1 Raja-raja 12-13\nMazmur 26-30\nAmsal 6\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270507@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 127
-DESCRIPTION:Yohanes 1:1-28\n1 Raja-raja 14-15\nMazmur 31-35\nAmsal 7\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270508@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 128
-DESCRIPTION:Yohanes 1:29-51\n1 Raja-raja 16-18\nMazmur 36-40\nAmsal 8\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270509@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 129
-DESCRIPTION:Yohanes 2\n1 Raja-raja 19-20\nMazmur 41-45\nAmsal 9\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270510@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270511
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 130
-DESCRIPTION:Yohanes 3:1-21\n1 Raja-raja 21-22\nMazmur 46-50\nAmsal 10\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270511@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270512
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 131
-DESCRIPTION:Yohanes 3:22-36\n2 Raja-raja 1-3\nMazmur 51-55\nAmsal 11\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270512@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270512
 DTEND;VALUE=DATE:20270513
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 132
-DESCRIPTION:Yohanes 4:1-42\n2 Raja-raja 4-5\nMazmur 56-60\nAmsal 12\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270513@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270513
 DTEND;VALUE=DATE:20270514
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 133
-DESCRIPTION:Yohanes 4:43-54\n2 Raja-raja 6-8\nMazmur 61-65\nAmsal 13\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270514@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270515
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 134
-DESCRIPTION:Yohanes 5:1-18\n2 Raja-raja 9-11\nMazmur 66-70\nAmsal 14\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270515@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 135
-DESCRIPTION:Yohanes 5:19-47\n2 Raja-raja 12-14\nMazmur 71-75\nAmsal 15\n\
- nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270516@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 136
-DESCRIPTION:Yohanes 6:1-24\n2 Raja-raja 15-17\nMazmur 76-80\nAmsal 16\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270517@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 137
-DESCRIPTION:Yohanes 6:25-59\n2 Raja-raja 18-19\nMazmur 81-85\nAmsal 17\n\
- nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270518@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270518
 DTEND;VALUE=DATE:20270519
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 138
-DESCRIPTION:Yohanes 6:60-71\n2 Raja-raja 20-22\nMazmur 86-90\nAmsal 18\n\
- nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270519@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270519
 DTEND;VALUE=DATE:20270520
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 139
-DESCRIPTION:Yohanes 7:1-24\n2 Raja-raja 23-25\nMazmur 91-95\nAmsal 19\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270520@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270521
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 140
-DESCRIPTION:Yohanes 7:25-52\n1 Tawarikh 1-2\nMazmur 96-100\nAmsal 20\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270521@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 141
-DESCRIPTION:Yohanes 8:1-20\n1 Tawarikh 3-5\nMazmur 101-105\nAmsal 21\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270522@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270523
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 142
-DESCRIPTION:Yohanes 8:21-36\n1 Tawarikh 6-7\nMazmur 106-110\nAmsal 22\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270523@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 143
-DESCRIPTION:Yohanes 8:37-59\n1 Tawarikh 8-10\nMazmur 111-115\nAmsal 23\n\
- nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270524@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270524
 DTEND;VALUE=DATE:20270525
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 144
-DESCRIPTION:Yohanes 9:1-23\n1 Tawarikh 11-13\nMazmur 116-120\nAmsal 24\n\
- nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270525@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270525
 DTEND;VALUE=DATE:20270526
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 145
-DESCRIPTION:Yohanes 9:24-41\n1 Tawarikh 14-16\nMazmur 121-125\nAmsal 25\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270526@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 146
-DESCRIPTION:Yohanes 10:1-21\n1 Tawarikh 17-19\nMazmur 126-130\nAmsal 26\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270527@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 147
-DESCRIPTION:Yohanes 10:22-42\n1 Tawarikh 20-22\nMazmur 131-135\nAmsal 27\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270528@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 148
-DESCRIPTION:Yohanes 11:1-17\n1 Tawarikh 23-25\nMazmur 136-140\nAmsal 28\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270529@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 149
-DESCRIPTION:Yohanes 11:18-46\n1 Tawarikh 26-27\nMazmur 141-145\nAmsal 29\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270530@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 150
-DESCRIPTION:Yohanes 11:47-57\n1 Tawarikh 28-29\nMazmur 146-150\nAmsal 30\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270531@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 151
-DESCRIPTION:Yohanes 12:1-19\n2 Tawarikh 1-3\nAmsal 31\n\nhttps://elizavet
- ras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Mei 2027\n\nhttps://elizavetras-bit.github
+ .io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270601@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270602
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 152
-DESCRIPTION:Yohanes 12:20-50\n2 Tawarikh 4-6\nMazmur 1-5\nAmsal 1\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270602@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270602
 DTEND;VALUE=DATE:20270603
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 153
-DESCRIPTION:Yohanes 13:1-20\n2 Tawarikh 7-9\nMazmur 6-10\nAmsal 2\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270603@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270603
 DTEND;VALUE=DATE:20270604
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 154
-DESCRIPTION:Yohanes 13:21-38\n2 Tawarikh 10-12\nMazmur 11-15\nAmsal 3\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270604@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 155
-DESCRIPTION:Yohanes 14\n2 Tawarikh 13-16\nMazmur 16-20\nAmsal 4\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270605@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 156
-DESCRIPTION:Yohanes 15\n2 Tawarikh 17-19\nMazmur 21-25\nAmsal 5\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270606@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 157
-DESCRIPTION:Yohanes 16:1-15\n2 Tawarikh 20-22\nMazmur 26-30\nAmsal 6\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270607@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 158
-DESCRIPTION:Yohanes 16:16-33\n2 Tawarikh 23-25\nMazmur 31-35\nAmsal 7\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270608@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 159
-DESCRIPTION:Yohanes 17\n2 Tawarikh 26-28\nMazmur 36-40\nAmsal 8\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270609@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 160
-DESCRIPTION:Yohanes 18:1-27\n2 Tawarikh 29-31\nMazmur 41-45\nAmsal 9\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270610@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270611
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 161
-DESCRIPTION:Yohanes 18:28-40\n2 Tawarikh 32-33\nMazmur 46-50\nAmsal 10\n\
- nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270611@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270611
 DTEND;VALUE=DATE:20270612
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 162
-DESCRIPTION:Yohanes 19:1-27\n2 Tawarikh 34-36\nMazmur 51-55\nAmsal 11\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270612@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 163
-DESCRIPTION:Yohanes 19:28-42\nEzra 1-2\nMazmur 56-60\nAmsal 12\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270613@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270613
 DTEND;VALUE=DATE:20270614
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 164
-DESCRIPTION:Yohanes 20\nEzra 3-5\nMazmur 61-65\nAmsal 13\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270614@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270615
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 165
-DESCRIPTION:Yohanes 21\nEzra 6-8\nMazmur 66-70\nAmsal 14\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270615@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 166
-DESCRIPTION:Kisah Para Rasul 1\nEzra 9-10\nMazmur 71-75\nAmsal 15\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270616@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270616
 DTEND;VALUE=DATE:20270617
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 167
-DESCRIPTION:Kisah Para Rasul 2:1-13\nNehemia 1-3\nMazmur 76-80\nAmsal 16\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270617@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270617
 DTEND;VALUE=DATE:20270618
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 168
-DESCRIPTION:Kisah Para Rasul 2:14-47\nNehemia 4-6\nMazmur 81-85\nAmsal 17
- \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270618@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 169
-DESCRIPTION:Kisah Para Rasul 3\nNehemia 7-8\nMazmur 86-90\nAmsal 18\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270619@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270620
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 170
-DESCRIPTION:Kisah Para Rasul 4:1-22\nNehemia 9-11\nMazmur 91-95\nAmsal 19
- \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270620@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 171
-DESCRIPTION:Kisah Para Rasul 4:23-37\nNehemia 12-13\nMazmur 96-100\nAmsal
-  20\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270621@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270622
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 172
-DESCRIPTION:Kisah Para Rasul 5:1-16\nEster 1-3\nMazmur 101-105\nAmsal 21\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270622@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270622
 DTEND;VALUE=DATE:20270623
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 173
-DESCRIPTION:Kisah Para Rasul 5:17-42\nEster 4-6\nMazmur 106-110\nAmsal 22
- \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270623@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270623
 DTEND;VALUE=DATE:20270624
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 174
-DESCRIPTION:Kisah Para Rasul 6\nEster 7-10\nMazmur 111-115\nAmsal 23\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270624@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270624
 DTEND;VALUE=DATE:20270625
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 175
-DESCRIPTION:Kisah Para Rasul 7:1-19\nAyub 1-3\nMazmur 116-120\nAmsal 24\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270625@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 176
-DESCRIPTION:Kisah Para Rasul 7:20-43\nAyub 4-6\nMazmur 121-125\nAmsal 25\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270626@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270627
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 177
-DESCRIPTION:Kisah Para Rasul 7:44-60\nAyub 7-9\nMazmur 126-130\nAmsal 26\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270627@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270627
 DTEND;VALUE=DATE:20270628
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 178
-DESCRIPTION:Kisah Para Rasul 8:1-25\nAyub 10-12\nMazmur 131-135\nAmsal 27
- \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270628@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 179
-DESCRIPTION:Kisah Para Rasul 8:26-40\nAyub 13-15\nMazmur 136-140\nAmsal 2
- 8\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270629@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270629
 DTEND;VALUE=DATE:20270630
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 180
-DESCRIPTION:Kisah Para Rasul 9:1-19a\nAyub 16-18\nMazmur 141-145\nAmsal 2
- 9\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270630@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 181
-DESCRIPTION:Kisah Para Rasul 9:19b-43\nAyub 19-20\nMazmur 146-150\nAmsal 
- 30-31\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juni 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270701@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 182
-DESCRIPTION:Kisah Para Rasul 10:1-23\nAyub 21-22\nMazmur 1-5\nAmsal 1\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270702@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270703
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 183
-DESCRIPTION:Kisah Para Rasul 10:24-48\nAyub 23-25\nMazmur 6-10\nAmsal 2\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270703@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 184
-DESCRIPTION:Kisah Para Rasul 11\nAyub 26-28\nMazmur 11-15\nAmsal 3\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270704@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 185
-DESCRIPTION:Kisah Para Rasul 12\nAyub 29-30\nMazmur 16-20\nAmsal 4\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270705@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 186
-DESCRIPTION:Kisah Para Rasul 13:1-23\nAyub 31-32\nMazmur 21-25\nAmsal 5\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270706@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270706
 DTEND;VALUE=DATE:20270707
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 187
-DESCRIPTION:Kisah Para Rasul 13:24-52\nAyub 33-34\nMazmur 26-30\nAmsal 6\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270707@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270708
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 188
-DESCRIPTION:Kisah Para Rasul 14\nAyub 35-37\nMazmur 31-35\nAmsal 7\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270708@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270708
 DTEND;VALUE=DATE:20270709
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 189
-DESCRIPTION:Kisah Para Rasul 15:1-21\nAyub 38-39\nMazmur 36-40\nAmsal 8\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270709@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270710
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 190
-DESCRIPTION:Kisah Para Rasul 15:22-41\nAyub 40-42\nMazmur 41-45\nAmsal 9\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270710@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270711
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 191
-DESCRIPTION:Kisah Para Rasul 16:1-18\nMazmur 1-3\nMazmur 46-50\nAmsal 10\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270711@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 192
-DESCRIPTION:Kisah Para Rasul 16:19-40\nMazmur 4-6\nMazmur 51-55\nAmsal 11
- \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270712@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 193
-DESCRIPTION:Kisah Para Rasul 17:1-15\nMazmur 7-9\nMazmur 56-60\nAmsal 12\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270713@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270713
 DTEND;VALUE=DATE:20270714
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 194
-DESCRIPTION:Kisah Para Rasul 17:16-34\nMazmur 10-12\nMazmur 61-65\nAmsal 
- 13\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270714@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270714
 DTEND;VALUE=DATE:20270715
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 195
-DESCRIPTION:Kisah Para Rasul 18\nMazmur 13-16\nMazmur 66-70\nAmsal 14\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270715@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 196
-DESCRIPTION:Kisah Para Rasul 19:1-20\nMazmur 17-18\nMazmur 71-75\nAmsal 1
- 5\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270716@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270717
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 197
-DESCRIPTION:Kisah Para Rasul 19:21-40\nMazmur 19-21\nMazmur 76-80\nAmsal 
- 16\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270717@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 198
-DESCRIPTION:Kisah Para Rasul 20:1-16\nMazmur 22-24\nMazmur 81-85\nAmsal 1
- 7\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270718@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 199
-DESCRIPTION:Kisah Para Rasul 20:17-38\nMazmur 25-27\nMazmur 86-90\nAmsal 
- 18\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270719@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270720
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 200
-DESCRIPTION:Kisah Para Rasul 21:1-14\nMazmur 28-30\nMazmur 91-95\nAmsal 1
- 9\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270720@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270720
 DTEND;VALUE=DATE:20270721
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 201
-DESCRIPTION:Kisah Para Rasul 21:15-40\nMazmur 31-33\nMazmur 96-100\nAmsal
-  20\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270721@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270721
 DTEND;VALUE=DATE:20270722
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 202
-DESCRIPTION:Kisah Para Rasul 22\nMazmur 34-35\nMazmur 101-105\nAmsal 21\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270722@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270722
 DTEND;VALUE=DATE:20270723
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 203
-DESCRIPTION:Kisah Para Rasul 23:1-11\nMazmur 36-37\nMazmur 106-110\nAmsal
-  22\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270723@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 204
-DESCRIPTION:Kisah Para Rasul 23:12-35\nMazmur 38-40\nMazmur 111-115\nAmsa
- l 23\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270724@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270724
 DTEND;VALUE=DATE:20270725
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 205
-DESCRIPTION:Kisah Para Rasul 24\nMazmur 41-43\nMazmur 116-120\nAmsal 24\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270725@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 206
-DESCRIPTION:Kisah Para Rasul 25\nMazmur 44-46\nMazmur 121-125\nAmsal 25\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270726@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 207
-DESCRIPTION:Kisah Para Rasul 26\nMazmur 47-49\nMazmur 126-130\nAmsal 26\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270727@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270727
 DTEND;VALUE=DATE:20270728
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 208
-DESCRIPTION:Kisah Para Rasul 27:1-25\nMazmur 50-52\nMazmur 131-135\nAmsal
-  27\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270728@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270728
 DTEND;VALUE=DATE:20270729
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 209
-DESCRIPTION:Kisah Para Rasul 27:26-44\nMazmur 53-55\nMazmur 136-140\nAmsa
- l 28\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270729@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270729
 DTEND;VALUE=DATE:20270730
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 210
-DESCRIPTION:Kisah Para Rasul 28:1-16\nMazmur 56-58\nMazmur 141-145\nAmsal
-  29\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270730@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270730
 DTEND;VALUE=DATE:20270731
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 211
-DESCRIPTION:Kisah Para Rasul 28:17-31\nMazmur 59-61\nMazmur 146-150\nAmsa
- l 30\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270731@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 212
-DESCRIPTION:Roma 1\nMazmur 62-64\nAmsal 31\n\nhttps://elizavetras-bit.git
- hub.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Juli 2027\n\nhttps://elizavetras-bit.githu
+ b.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270801@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 213
-DESCRIPTION:Roma 2\nMazmur 65-67\nMazmur 1-5\nAmsal 1\n\nhttps://elizavet
- ras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270802@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 214
-DESCRIPTION:Roma 3\nMazmur 68-69\nMazmur 6-10\nAmsal 2\n\nhttps://elizave
- tras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270803@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270803
 DTEND;VALUE=DATE:20270804
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 215
-DESCRIPTION:Roma 4\nMazmur 70-72\nMazmur 11-15\nAmsal 3\n\nhttps://elizav
- etras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270804@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270804
 DTEND;VALUE=DATE:20270805
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 216
-DESCRIPTION:Roma 5\nMazmur 73-74\nMazmur 16-20\nAmsal 4\n\nhttps://elizav
- etras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270805@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270805
 DTEND;VALUE=DATE:20270806
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 217
-DESCRIPTION:Roma 6\nMazmur 75-77\nMazmur 21-25\nAmsal 5\n\nhttps://elizav
- etras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270806@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 218
-DESCRIPTION:Roma 7\nMazmur 78\nMazmur 26-30\nAmsal 6\n\nhttps://elizavetr
- as-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270807@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270807
 DTEND;VALUE=DATE:20270808
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 219
-DESCRIPTION:Roma 8:1-17\nMazmur 79-81\nMazmur 31-35\nAmsal 7\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270808@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270809
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 220
-DESCRIPTION:Roma 8:18-39\nMazmur 82-84\nMazmur 36-40\nAmsal 8\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270809@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270809
 DTEND;VALUE=DATE:20270810
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 221
-DESCRIPTION:Roma 9\nMazmur 85-87\nMazmur 41-45\nAmsal 9\n\nhttps://elizav
- etras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270810@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270810
 DTEND;VALUE=DATE:20270811
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 222
-DESCRIPTION:Roma 10\nMazmur 88-89\nMazmur 46-50\nAmsal 10\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270811@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270811
 DTEND;VALUE=DATE:20270812
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 223
-DESCRIPTION:Roma 11:1-24\nMazmur 90-92\nMazmur 51-55\nAmsal 11\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270812@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270812
 DTEND;VALUE=DATE:20270813
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 224
-DESCRIPTION:Roma 11:25-36\nMazmur 93-95\nMazmur 56-60\nAmsal 12\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270813@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270813
 DTEND;VALUE=DATE:20270814
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 225
-DESCRIPTION:Roma 12\nMazmur 96-98\nMazmur 61-65\nAmsal 13\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270814@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 226
-DESCRIPTION:Roma 13\nMazmur 99-102\nMazmur 66-70\nAmsal 14\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270815@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 227
-DESCRIPTION:Roma 14\nMazmur 103-104\nMazmur 71-75\nAmsal 15\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270816@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270817
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 228
-DESCRIPTION:Roma 15:1-21\nMazmur 105-106\nMazmur 76-80\nAmsal 16\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270817@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 229
-DESCRIPTION:Roma 15:22-33\nMazmur 107-108\nMazmur 81-85\nAmsal 17\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270818@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270818
 DTEND;VALUE=DATE:20270819
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 230
-DESCRIPTION:Roma 16\nMazmur 109-111\nMazmur 86-90\nAmsal 18\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270819@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270819
 DTEND;VALUE=DATE:20270820
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 231
-DESCRIPTION:1 Korintus 1\nMazmur 112-115\nMazmur 91-95\nAmsal 19\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270820@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270820
 DTEND;VALUE=DATE:20270821
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 232
-DESCRIPTION:1 Korintus 2\nMazmur 116-118\nMazmur 96-100\nAmsal 20\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270821@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270821
 DTEND;VALUE=DATE:20270822
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 233
-DESCRIPTION:1 Korintus 3\nMazmur 119:1-48\nMazmur 101-105\nAmsal 21\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270822@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270822
 DTEND;VALUE=DATE:20270823
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 234
-DESCRIPTION:1 Korintus 4\nMazmur 119:49-104\nMazmur 106-110\nAmsal 22\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270823@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270823
 DTEND;VALUE=DATE:20270824
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 235
-DESCRIPTION:1 Korintus 5\nMazmur 119:105-176\nMazmur 111-115\nAmsal 23\n\
- nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270824@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270825
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 236
-DESCRIPTION:1 Korintus 6\nMazmur 120-123\nMazmur 116-120\nAmsal 24\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270825@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270825
 DTEND;VALUE=DATE:20270826
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 237
-DESCRIPTION:1 Korintus 7:1-24\nMazmur 124-127\nMazmur 121-125\nAmsal 25\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270826@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270826
 DTEND;VALUE=DATE:20270827
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 238
-DESCRIPTION:1 Korintus 7:25-40\nMazmur 128-131\nMazmur 126-130\nAmsal 26\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270827@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270828
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 239
-DESCRIPTION:1 Korintus 8\nMazmur 132-135\nMazmur 131-135\nAmsal 27\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270828@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 240
-DESCRIPTION:1 Korintus 9\nMazmur 136-138\nMazmur 136-140\nAmsal 28\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270829@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270829
 DTEND;VALUE=DATE:20270830
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 241
-DESCRIPTION:1 Korintus 10:1-13\nMazmur 139-141\nMazmur 141-145\nAmsal 29\
- n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270830@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270830
 DTEND;VALUE=DATE:20270831
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 242
-DESCRIPTION:1 Korintus 10:14-33\nMazmur 142-144\nMazmur 146-150\nAmsal 30
- \n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270831@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 243
-DESCRIPTION:1 Korintus 11:1-16\nMazmur 145-147\nAmsal 31\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Agustus 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270901@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270901
 DTEND;VALUE=DATE:20270902
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 244
-DESCRIPTION:1 Korintus 11:17-34\nMazmur 148-150\nMazmur 1-5\nAmsal 1\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270902@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270902
 DTEND;VALUE=DATE:20270903
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 245
-DESCRIPTION:1 Korintus 12\nAmsal 1-2\nMazmur 6-10\nAmsal 2\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270903@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270904
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 246
-DESCRIPTION:1 Korintus 13\nAmsal 3-4\nMazmur 11-15\nAmsal 3\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270904@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270905
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 247
-DESCRIPTION:1 Korintus 14:1-25\nAmsal 5-6\nMazmur 16-20\nAmsal 4\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270905@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 248
-DESCRIPTION:1 Korintus 14:26-40\nAmsal 7-8\nMazmur 21-25\nAmsal 5\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270906@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 249
-DESCRIPTION:1 Korintus 15:1-34\nAmsal 9-10\nMazmur 26-30\nAmsal 6\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270907@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270907
 DTEND;VALUE=DATE:20270908
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 250
-DESCRIPTION:1 Korintus 15:35-58\nAmsal 11-12\nMazmur 31-35\nAmsal 7\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270908@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270908
 DTEND;VALUE=DATE:20270909
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 251
-DESCRIPTION:1 Korintus 16\nAmsal 13-14\nMazmur 36-40\nAmsal 8\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270909@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270909
 DTEND;VALUE=DATE:20270910
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 252
-DESCRIPTION:2 Korintus 1\nAmsal 15-16\nMazmur 41-45\nAmsal 9\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270910@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270911
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 253
-DESCRIPTION:2 Korintus 2\nAmsal 17-18\nMazmur 46-50\nAmsal 10\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270911@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 254
-DESCRIPTION:2 Korintus 3\nAmsal 19-20\nMazmur 51-55\nAmsal 11\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270912@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 255
-DESCRIPTION:2 Korintus 4\nAmsal 21-22\nMazmur 56-60\nAmsal 12\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270913@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 256
-DESCRIPTION:2 Korintus 5\nAmsal 23-24\nMazmur 61-65\nAmsal 13\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270914@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 257
-DESCRIPTION:2 Korintus 6\nAmsal 25-27\nMazmur 66-70\nAmsal 14\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270915@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 258
-DESCRIPTION:2 Korintus 7\nAmsal 28-29\nMazmur 71-75\nAmsal 15\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270916@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270916
 DTEND;VALUE=DATE:20270917
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 259
-DESCRIPTION:2 Korintus 8\nAmsal 30-31\nMazmur 76-80\nAmsal 16\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270917@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 260
-DESCRIPTION:2 Korintus 9\nPengkhotbah 1-3\nMazmur 81-85\nAmsal 17\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270918@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270919
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 261
-DESCRIPTION:2 Korintus 10\nPengkhotbah 4-6\nMazmur 86-90\nAmsal 18\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270919@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270919
 DTEND;VALUE=DATE:20270920
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 262
-DESCRIPTION:2 Korintus 11:1-15\nPengkhotbah 7-9\nMazmur 91-95\nAmsal 19\n
- \nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270920@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 263
-DESCRIPTION:2 Korintus 11:16-33\nPengkhotbah 10-12\nMazmur 96-100\nAmsal 
- 20\n\nhttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270921@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270922
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 264
-DESCRIPTION:2 Korintus 12\nKidung Agung 1-3\nMazmur 101-105\nAmsal 21\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270922@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270922
 DTEND;VALUE=DATE:20270923
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 265
-DESCRIPTION:2 Korintus 13\nKidung Agung 4-5\nMazmur 106-110\nAmsal 22\n\n
- https://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270923@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270923
 DTEND;VALUE=DATE:20270924
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 266
-DESCRIPTION:Galatia 1\nKidung Agung 6-8\nMazmur 111-115\nAmsal 23\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270924@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 267
-DESCRIPTION:Galatia 2\nYesaya 1-3\nMazmur 116-120\nAmsal 24\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270925@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 268
-DESCRIPTION:Galatia 3\nYesaya 4-6\nMazmur 121-125\nAmsal 25\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270926@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 269
-DESCRIPTION:Galatia 4\nYesaya 7-9\nMazmur 126-130\nAmsal 26\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270927@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20270928
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 270
-DESCRIPTION:Galatia 5\nYesaya 10-12\nMazmur 131-135\nAmsal 27\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270928@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 271
-DESCRIPTION:Galatia 6\nYesaya 13-15\nMazmur 136-140\nAmsal 28\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270929@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270929
 DTEND;VALUE=DATE:20270930
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 272
-DESCRIPTION:Efesus 1\nYesaya 16-18\nMazmur 141-145\nAmsal 29\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20270930@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270930
 DTEND;VALUE=DATE:20271001
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 273
-DESCRIPTION:Efesus 2\nYesaya 19-21\nMazmur 146-150\nAmsal 30-31\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 September 2027\n\nhttps://elizavetras-bit.
+ github.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271001@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271001
 DTEND;VALUE=DATE:20271002
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 274
-DESCRIPTION:Efesus 3\nYesaya 22-23\nMazmur 1-5\nAmsal 1\n\nhttps://elizav
- etras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271002@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 275
-DESCRIPTION:Efesus 4\nYesaya 24-26\nMazmur 6-10\nAmsal 2\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271003@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 276
-DESCRIPTION:Efesus 5\nYesaya 27-28\nMazmur 11-15\nAmsal 3\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271004@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 277
-DESCRIPTION:Efesus 6\nYesaya 29-30\nMazmur 16-20\nAmsal 4\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271005@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271005
 DTEND;VALUE=DATE:20271006
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 278
-DESCRIPTION:Filipi 1\nYesaya 31-33\nMazmur 21-25\nAmsal 5\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271006@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271006
 DTEND;VALUE=DATE:20271007
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 279
-DESCRIPTION:Filipi 2\nYesaya 34-36\nMazmur 26-30\nAmsal 6\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271007@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271007
 DTEND;VALUE=DATE:20271008
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 280
-DESCRIPTION:Filipi 3\nYesaya 37-38\nMazmur 31-35\nAmsal 7\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271008@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271009
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 281
-DESCRIPTION:Filipi 4\nYesaya 39-40\nMazmur 36-40\nAmsal 8\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271009@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 282
-DESCRIPTION:Kolose 1\nYesaya 41-42\nMazmur 41-45\nAmsal 9\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271010@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 283
-DESCRIPTION:Kolose 2\nYesaya 43-44\nMazmur 46-50\nAmsal 10\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271011@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271011
 DTEND;VALUE=DATE:20271012
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 284
-DESCRIPTION:Kolose 3\nYesaya 45-47\nMazmur 51-55\nAmsal 11\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271012@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271012
 DTEND;VALUE=DATE:20271013
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 285
-DESCRIPTION:Kolose 4\nYesaya 48-49\nMazmur 56-60\nAmsal 12\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271013@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271013
 DTEND;VALUE=DATE:20271014
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 286
-DESCRIPTION:1 Tesalonika 1\nYesaya 50-52\nMazmur 61-65\nAmsal 13\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271014@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271014
 DTEND;VALUE=DATE:20271015
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 287
-DESCRIPTION:1 Tesalonika 2\nYesaya 53-55\nMazmur 66-70\nAmsal 14\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271015@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 288
-DESCRIPTION:1 Tesalonika 3\nYesaya 56-58\nMazmur 71-75\nAmsal 15\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271016@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271017
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 289
-DESCRIPTION:1 Tesalonika 4\nYesaya 59-61\nMazmur 76-80\nAmsal 16\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271017@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271017
 DTEND;VALUE=DATE:20271018
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 290
-DESCRIPTION:1 Tesalonika 5\nYesaya 62-64\nMazmur 81-85\nAmsal 17\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271018@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271018
 DTEND;VALUE=DATE:20271019
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 291
-DESCRIPTION:2 Tesalonika 1\nYesaya 65-66\nMazmur 86-90\nAmsal 18\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271019@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271019
 DTEND;VALUE=DATE:20271020
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 292
-DESCRIPTION:2 Tesalonika 2\nYeremia 1-2\nMazmur 91-95\nAmsal 19\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271020@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271020
 DTEND;VALUE=DATE:20271021
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 293
-DESCRIPTION:2 Tesalonika 3\nYeremia 3-4\nMazmur 96-100\nAmsal 20\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271021@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271021
 DTEND;VALUE=DATE:20271022
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 294
-DESCRIPTION:1 Timotius 1\nYeremia 5-6\nMazmur 101-105\nAmsal 21\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271022@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271022
 DTEND;VALUE=DATE:20271023
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 295
-DESCRIPTION:1 Timotius 2\nYeremia 7-8\nMazmur 106-110\nAmsal 22\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271023@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 296
-DESCRIPTION:1 Timotius 3\nYeremia 9-10\nMazmur 111-115\nAmsal 23\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271024@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 297
-DESCRIPTION:1 Timotius 4\nYeremia 11-13\nMazmur 116-120\nAmsal 24\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271025@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271025
 DTEND;VALUE=DATE:20271026
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 298
-DESCRIPTION:1 Timotius 5\nYeremia 14-16\nMazmur 121-125\nAmsal 25\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271026@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271026
 DTEND;VALUE=DATE:20271027
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 299
-DESCRIPTION:1 Timotius 6\nYeremia 17-19\nMazmur 126-130\nAmsal 26\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271027@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271027
 DTEND;VALUE=DATE:20271028
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 300
-DESCRIPTION:2 Timotius 1\nYeremia 20-22\nMazmur 131-135\nAmsal 27\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271028@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271028
 DTEND;VALUE=DATE:20271029
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 301
-DESCRIPTION:2 Timotius 2\nYeremia 23-24\nMazmur 136-140\nAmsal 28\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271029@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271029
 DTEND;VALUE=DATE:20271030
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 302
-DESCRIPTION:2 Timotius 3\nYeremia 25-26\nMazmur 141-145\nAmsal 29\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271030@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271031
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 303
-DESCRIPTION:2 Timotius 4\nYeremia 27-28\nMazmur 146-150\nAmsal 30\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271031@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 304
-DESCRIPTION:Titus 1\nYeremia 29-30\nAmsal 31\n\nhttps://elizavetras-bit.g
- ithub.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Oktober 2027\n\nhttps://elizavetras-bit.gi
+ thub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271101@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 305
-DESCRIPTION:Titus 2\nYeremia 31-32\nMazmur 1-5\nAmsal 1\n\nhttps://elizav
- etras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271102@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271102
 DTEND;VALUE=DATE:20271103
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 306
-DESCRIPTION:Titus 3\nYeremia 33-35\nMazmur 6-10\nAmsal 2\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271103@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271103
 DTEND;VALUE=DATE:20271104
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 307
-DESCRIPTION:Filemon 1\nYeremia 36-37\nMazmur 11-15\nAmsal 3\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271104@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271104
 DTEND;VALUE=DATE:20271105
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 308
-DESCRIPTION:Ibrani 1\nYeremia 38-39\nMazmur 16-20\nAmsal 4\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271105@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271105
 DTEND;VALUE=DATE:20271106
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 309
-DESCRIPTION:Ibrani 2\nYeremia 40-42\nMazmur 21-25\nAmsal 5\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271106@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271107
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 310
-DESCRIPTION:Ibrani 3\nYeremia 43-45\nMazmur 26-30\nAmsal 6\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271107@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 311
-DESCRIPTION:Ibrani 4\nYeremia 46-48\nMazmur 31-35\nAmsal 7\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271108@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271108
 DTEND;VALUE=DATE:20271109
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 312
-DESCRIPTION:Ibrani 5\nYeremia 49-50\nMazmur 36-40\nAmsal 8\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271109@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271109
 DTEND;VALUE=DATE:20271110
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 313
-DESCRIPTION:Ibrani 6\nYeremia 51-52\nMazmur 41-45\nAmsal 9\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271110@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271110
 DTEND;VALUE=DATE:20271111
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 314
-DESCRIPTION:Ibrani 7\nRatapan 1-2\nMazmur 46-50\nAmsal 10\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271111@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271111
 DTEND;VALUE=DATE:20271112
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 315
-DESCRIPTION:Ibrani 8\nRatapan 3-5\nMazmur 51-55\nAmsal 11\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271112@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271112
 DTEND;VALUE=DATE:20271113
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 316
-DESCRIPTION:Ibrani 9\nYehezkiel 1-3\nMazmur 56-60\nAmsal 12\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271113@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271114
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 317
-DESCRIPTION:Ibrani 10:1-18\nYehezkiel 4-6\nMazmur 61-65\nAmsal 13\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271114@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 318
-DESCRIPTION:Ibrani 10:19-39\nYehezkiel 7-9\nMazmur 66-70\nAmsal 14\n\nhtt
- ps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271115@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271115
 DTEND;VALUE=DATE:20271116
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 319
-DESCRIPTION:Ibrani 11:1-19\nYehezkiel 10-12\nMazmur 71-75\nAmsal 15\n\nht
- tps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271116@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271116
 DTEND;VALUE=DATE:20271117
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 320
-DESCRIPTION:Ibrani 11:20-40\nYehezkiel 13-15\nMazmur 76-80\nAmsal 16\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271117@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271118
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 321
-DESCRIPTION:Ibrani 12\nYehezkiel 16\nMazmur 81-85\nAmsal 17\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271118@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271118
 DTEND;VALUE=DATE:20271119
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 322
-DESCRIPTION:Ibrani 13\nYehezkiel 17-19\nMazmur 86-90\nAmsal 18\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271119@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271119
 DTEND;VALUE=DATE:20271120
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 323
-DESCRIPTION:Yakobus 1\nYehezkiel 20-21\nMazmur 91-95\nAmsal 19\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271120@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 324
-DESCRIPTION:Yakobus 2\nYehezkiel 22-23\nMazmur 96-100\nAmsal 20\n\nhttps:
- //elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271121@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271121
 DTEND;VALUE=DATE:20271122
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 325
-DESCRIPTION:Yakobus 3\nYehezkiel 24-26\nMazmur 101-105\nAmsal 21\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271122@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271122
 DTEND;VALUE=DATE:20271123
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 326
-DESCRIPTION:Yakobus 4\nYehezkiel 27-28\nMazmur 106-110\nAmsal 22\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271123@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271123
 DTEND;VALUE=DATE:20271124
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 327
-DESCRIPTION:Yakobus 5\nYehezkiel 29-31\nMazmur 111-115\nAmsal 23\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271124@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271124
 DTEND;VALUE=DATE:20271125
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 328
-DESCRIPTION:1 Petrus 1\nYehezkiel 32-33\nMazmur 116-120\nAmsal 24\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271125@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271125
 DTEND;VALUE=DATE:20271126
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 329
-DESCRIPTION:1 Petrus 2\nYehezkiel 34-35\nMazmur 121-125\nAmsal 25\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271126@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 330
-DESCRIPTION:1 Petrus 3\nYehezkiel 36-37\nMazmur 126-130\nAmsal 26\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271127@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271127
 DTEND;VALUE=DATE:20271128
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 331
-DESCRIPTION:1 Petrus 4\nYehezkiel 38-39\nMazmur 131-135\nAmsal 27\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271128@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271128
 DTEND;VALUE=DATE:20271129
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 332
-DESCRIPTION:1 Petrus 5\nYehezkiel 40\nMazmur 136-140\nAmsal 28\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271129@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271129
 DTEND;VALUE=DATE:20271130
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 333
-DESCRIPTION:2 Petrus 1\nYehezkiel 41-42\nMazmur 141-145\nAmsal 29\n\nhttp
- s://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271130@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271130
 DTEND;VALUE=DATE:20271201
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 334
-DESCRIPTION:2 Petrus 2\nYehezkiel 43-44\nMazmur 146-150\nAmsal 30-31\n\nh
- ttps://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 November 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271201@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271201
 DTEND;VALUE=DATE:20271202
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 335
-DESCRIPTION:2 Petrus 3\nYehezkiel 45-46\nMazmur 1-5\nAmsal 1\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271202@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271202
 DTEND;VALUE=DATE:20271203
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 336
-DESCRIPTION:1 Yohanes 1\nYehezkiel 47-48\nMazmur 6-10\nAmsal 2\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271203@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271203
 DTEND;VALUE=DATE:20271204
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 337
-DESCRIPTION:1 Yohanes 2\nDaniel 1-2\nMazmur 11-15\nAmsal 3\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271204@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 338
-DESCRIPTION:1 Yohanes 3\nDaniel 3-4\nMazmur 16-20\nAmsal 4\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271205@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271205
 DTEND;VALUE=DATE:20271206
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 339
-DESCRIPTION:1 Yohanes 4\nDaniel 5-6\nMazmur 21-25\nAmsal 5\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271206@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271206
 DTEND;VALUE=DATE:20271207
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 340
-DESCRIPTION:1 Yohanes 5\nDaniel 7-8\nMazmur 26-30\nAmsal 6\n\nhttps://eli
- zavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271207@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271207
 DTEND;VALUE=DATE:20271208
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 341
-DESCRIPTION:2 Yohanes 1\nDaniel 9-10\nMazmur 31-35\nAmsal 7\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271208@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271208
 DTEND;VALUE=DATE:20271209
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 342
-DESCRIPTION:3 Yohanes 1\nDaniel 11-12\nMazmur 36-40\nAmsal 8\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271209@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271209
 DTEND;VALUE=DATE:20271210
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 343
-DESCRIPTION:Yudas 1\nHosea 1-3\nMazmur 41-45\nAmsal 9\n\nhttps://elizavet
- ras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271210@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271210
 DTEND;VALUE=DATE:20271211
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 344
-DESCRIPTION:Wahyu 1\nHosea 4-6\nMazmur 46-50\nAmsal 10\n\nhttps://elizave
- tras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271211@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 345
-DESCRIPTION:Wahyu 2\nHosea 7-9\nMazmur 51-55\nAmsal 11\n\nhttps://elizave
- tras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271212@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271212
 DTEND;VALUE=DATE:20271213
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 346
-DESCRIPTION:Wahyu 3\nHosea 10-12\nMazmur 56-60\nAmsal 12\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271213@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271213
 DTEND;VALUE=DATE:20271214
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 347
-DESCRIPTION:Wahyu 4\nHosea 13-14\nMazmur 61-65\nAmsal 13\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271214@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271214
 DTEND;VALUE=DATE:20271215
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 348
-DESCRIPTION:Wahyu 5\nYoel 1-3\nMazmur 66-70\nAmsal 14\n\nhttps://elizavet
- ras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271215@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271215
 DTEND;VALUE=DATE:20271216
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 349
-DESCRIPTION:Wahyu 6\nAmos 1-3\nMazmur 71-75\nAmsal 15\n\nhttps://elizavet
- ras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271216@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271216
 DTEND;VALUE=DATE:20271217
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 350
-DESCRIPTION:Wahyu 7\nAmos 4-6\nMazmur 76-80\nAmsal 16\n\nhttps://elizavet
- ras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271217@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271217
 DTEND;VALUE=DATE:20271218
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 351
-DESCRIPTION:Wahyu 8\nAmos 7-9\nMazmur 81-85\nAmsal 17\n\nhttps://elizavet
- ras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271218@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271218
 DTEND;VALUE=DATE:20271219
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 352
-DESCRIPTION:Wahyu 9\nObaja 1 & Yunus 1-2\nMazmur 86-90\nAmsal 18\n\nhttps
- ://elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271219@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271219
 DTEND;VALUE=DATE:20271220
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 353
-DESCRIPTION:Wahyu 10\nYunus 3-4\nMazmur 91-95\nAmsal 19\n\nhttps://elizav
- etras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271220@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271220
 DTEND;VALUE=DATE:20271221
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 354
-DESCRIPTION:Wahyu 11\nMikha 1-3\nMazmur 96-100\nAmsal 20\n\nhttps://eliza
- vetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271221@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271221
 DTEND;VALUE=DATE:20271222
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 355
-DESCRIPTION:Wahyu 12\nMikha 4-5\nMazmur 101-105\nAmsal 21\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271222@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271222
 DTEND;VALUE=DATE:20271223
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 356
-DESCRIPTION:Wahyu 13\nMikha 6-7\nMazmur 106-110\nAmsal 22\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271223@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271223
 DTEND;VALUE=DATE:20271224
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 357
-DESCRIPTION:Wahyu 14\nNahum 1-3\nMazmur 111-115\nAmsal 23\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271224@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271224
 DTEND;VALUE=DATE:20271225
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 358
-DESCRIPTION:Wahyu 15\nHabakuk 1-3\nMazmur 116-120\nAmsal 24\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271225@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 359
-DESCRIPTION:Wahyu 16\nZefanya 1-3\nMazmur 121-125\nAmsal 25\n\nhttps://el
- izavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271226@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271226
 DTEND;VALUE=DATE:20271227
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 360
-DESCRIPTION:Wahyu 17\nHagai 1-2\nMazmur 126-130\nAmsal 26\n\nhttps://eliz
- avetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271227@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271227
 DTEND;VALUE=DATE:20271228
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 361
-DESCRIPTION:Wahyu 18\nZakharia 1-4\nMazmur 131-135\nAmsal 27\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271228@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271228
 DTEND;VALUE=DATE:20271229
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 362
-DESCRIPTION:Wahyu 19\nZakharia 5-8\nMazmur 136-140\nAmsal 28\n\nhttps://e
- lizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271229@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271229
 DTEND;VALUE=DATE:20271230
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 363
-DESCRIPTION:Wahyu 20\nZakharia 9-11\nMazmur 141-145\nAmsal 29\n\nhttps://
- elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271230@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271230
 DTEND;VALUE=DATE:20271231
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 364
-DESCRIPTION:Wahyu 21\nZakharia 12-14\nMazmur 146-150\nAmsal 30\n\nhttps:/
- /elizavetras-bit.github.io/Bible-reading-schedule/
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
+ ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:alkitab2027-id-20271231@elizavetras-bit.github.io
 DTSTAMP:20261210T000000Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 TRANSP:TRANSPARENT
 SUMMARY:📖 Baca Alkitab hari 365
-DESCRIPTION:Wahyu 22\nMaleakhi 1-4\nAmsal 31\n\nhttps://elizavetras-bit.g
+DESCRIPTION:🔒 Bacaan dibuka 1 Desember 2027\n\nhttps://elizavetras-bit.g
  ithub.io/Bible-reading-schedule/
 URL:https://elizavetras-bit.github.io/Bible-reading-schedule/
 END:VEVENT
