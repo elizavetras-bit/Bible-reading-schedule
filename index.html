@@ -3753,21 +3753,14 @@ function openWord(){const y=pageY();if(archived(y))return;const x=V(),o=yo(y);
  $("vwS").onclick=()=>{const v=i.value.trim();if(/\s/.test(v)){const e=$("vwE");e.textContent=x.wordErr;e.hidden=false;return}upd(y,o=>o.w=v?v.charAt(0).toUpperCase()+v.slice(1):"");closeSheet()};
  if($("vwD"))$("vwD").onclick=()=>{upd(y,o=>o.w="");closeSheet()}}
 function openVerse(){const y=pageY();if(archived(y))return;const x=V(),o=yo(y),w=weekNow();
- const hopts=[];for(let i=0;i<WK.length;i++)hopts.push(`<option value="${i}"${o.v&&o.v.i===i?" selected":""}>${esc(x.wk(Math.floor(i/2)+1))} · ${esc(wkLabel(i))}</option>`);
- const tm=inYear?tM:0,td=inYear?tD:1,ch=dayChapters(tm,td);
  sheet(`<h3>📖 ${esc(x.vH)}</h3>
- <div class="vPk"><h4>📜 ${esc(x.vHaf)}</h4><div class="frm"><select id="vpH" aria-label="${esc(x.vHaf)}">${hopts.join("")}</select><p class="vM" id="vpHt"></p><button class="btn pri" data-vp="h">${esc(x.use)}</button></div></div>
  ${FAV.length?`<div class="vPk"><h4>⭐ ${esc(x.vFav)}</h4><div class="vFv">${FAV.slice(0,12).map((f,k)=>`<button class="btn alt" data-vp="f" data-k="${k}">${esc(refLbl(f.b+" "+f.c+(f.v?":"+f.v:"")))}</button>`).join("")}</div></div>`:""}
- <div class="vPk"><h4>📖 ${esc(x.vRead)}</h4><div class="frm"><div class="vTw"><select id="vpR" aria-label="${esc(x.vRead)}">${ch.map(([b,c])=>`<option value="${b}|${c}">${esc(BK[b])} ${c}</option>`).join("")}</select><input id="vpRv" inputmode="numeric" maxlength="9" placeholder="${esc(x.vVer)}" aria-label="${esc(x.vVer)}"></div><button class="btn pri" data-vp="r">${esc(x.use)}</button></div></div>
  <div class="vPk"><h4>⌨️ ${esc(x.vType)}</h4><div class="frm"><div class="vTw"><select id="vpB" aria-label="${esc(x.vBook)}">${ORD.map(b=>`<option value="${b}">${esc(BK[b])}</option>`).join("")}</select><input id="vpC" maxlength="12" placeholder="${esc(x.vCV)}" aria-label="${esc(x.vCV)}"></div><button class="btn pri" data-vp="t">${esc(x.use)}</button></div></div>
  <div class="frm"><label class="shs" for="vpT">${esc(x.vTxt)}</label><textarea id="vpT" maxlength="400">${esc(o.v&&o.v.i<0?o.v.t:"")}</textarea><p class="sterr" id="vpE" hidden></p></div>`);
- const sH=$("vpH");if(!(o.v&&o.v.i>=0))sH.value=String(Math.min(WK.length-1,(w-1)*2));const showH=()=>{$("vpHt").textContent="“"+snip((L==="id"?VTB:VNIV)[+sH.value]||"",140)+"”"};showH();sH.onchange=showH;
  const err=m=>{const e=$("vpE");e.textContent=m;e.hidden=false};
  const set=v=>{upd(y,o=>o.v=v);closeSheet();toastMsg(x.saved)};
  $("ov").querySelectorAll("[data-vp]").forEach(b=>b.onclick=()=>{const t=$("vpT").value.trim().slice(0,400),k=b.dataset.vp;
-  if(k==="h"){const i=+sH.value;set({r:WK[i][0],t:"",s:"hafal",i});return}
   if(k==="f"){const f=FAV[+b.dataset.k];set({r:f.b+" "+f.c+(f.v?":"+f.v:""),t,s:"fav",i:-1});return}
-  if(k==="r"){const[bb,c]=$("vpR").value.split("|"),vv=$("vpRv").value.trim().replace(/[–—]/g,"-");if(vv&&!/^\d{1,3}(-\d{1,3})?$/.test(vv)){err(x.vBad);return}set({r:bb+" "+c+(vv?":"+vv:""),t,s:"read",i:-1});return}
   if(k==="t"){const cv=$("vpC").value.trim().replace(/[–—]/g,"-").replace(/\s+/g,"");if(!/^\d{1,3}(:\d{1,3}(-\d{1,3})?)?$/.test(cv)){err(x.vBad);return}set({r:$("vpB").value+" "+cv,t,s:"own",i:-1})}})}
 function openHope(id){const y=pageY();if(archived(y))return;const x=V(),o=yo(y),hp=id?o.h.find(h=>h.id===id):null;if(!hp&&o.h.length>=5)return;
  let cat=hp?hp.c:"faith";
