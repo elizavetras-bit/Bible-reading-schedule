@@ -22,7 +22,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f9fe,#131722);--band:light-dark(#fde9f0,#2a1e28);--ink:light-dark(#263042,#eef1f8);--mute:light-dark(#66708a,#a9b1c4);--line:light-dark(#dfe6f2,#2f3647);--wine:light-dark(#4f7db5,#9cc0ec);--rose:light-dark(#f5bccf,#7a4a5e);--empty:light-dark(#dde5f1,#2a3040);--gold:light-dark(#e07fa3,#f2a7c3);--card:light-dark(#ffffff,#1a1f2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html.aw #dGr,html.aw #dAcc,html.aw #dAcc2{visibility:hidden}
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top{background:var(--band);padding-block:28px 24px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
 h1{font:700 clamp(32px,6vw,46px)/1.05 Literata,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
@@ -241,7 +242,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .urc.on .urn{background:var(--wine);border:0;color:var(--bg)}.urc.ok{border-color:#3f9a6b}.urc.ok .urn{background:#3f9a6b}.urc.no{border-color:#d0566b}.urc.no .urn{background:#d0566b}.urc:disabled{cursor:default}
 .urr{min-height:1em;font-weight:600;margin:4px 0 8px}#urCheck:disabled{opacity:.45}
 .kbsv{cursor:zoom-in}.kbzh{margin:-4px 0 6px;font-size:12.5px;color:var(--mute);text-align:center}
-.kbz{position:fixed;inset:0;z-index:9999;background:#12162a;display:flex;flex-direction:column;isolation:isolate}
+.kbz{position:fixed;inset:0;z-index:9999;background:#12162a;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;isolation:isolate}
 .kbzs{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
 .kbzi{position:absolute;left:50%;top:50%;transform-origin:50% 50%;border-radius:10px}.kbzi svg,.kbzi canvas,.kbzi img{width:100%;height:100%;display:block;border-radius:10px}
 .kbzb{display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
@@ -1185,7 +1186,7 @@ body.dsh.dsig .dsib{display:none!important}
 @media(min-width:768px){#dMy .vG{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 @media(max-width:767px){#dMy .vWV{display:block;order:1;border-radius:18px}#dMy .vHopes{order:2}#dMy .vPpl{order:3}#dMy .vLet{order:4}#dMy .vHist{order:5}}
 </style>
-<script>try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
+<script>try{if(localStorage.getItem("alkitabWasIn")==="1"){document.documentElement.classList.add("aw");setTimeout(()=>document.documentElement.classList.remove("aw"),5000)}}catch(e){}try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1896,18 +1897,18 @@ function openKbZoom(){const src=document.querySelector(".kbsv svg");if(!src)retu
   const fit=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0;const w=rot?Math.min(H,W/AR):Math.min(W,H/AR);inner.style.width=w+"px";inner.style.height=(w*AR)+"px"};
   const lim=()=>{const W=stage.clientWidth,H=stage.clientHeight,rot=r%180!==0,w=inner.offsetWidth*sc,h=inner.offsetHeight*sc,bw=rot?h:w,bh=rot?w:h,mx=Math.max(0,(bw-W)/2),my=Math.max(0,(bh-H)/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty))};
   const ap=()=>{lim();inner.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) rotate(${r}deg) scale(${sc})`};
-  const zoom=(k)=>{sc=Math.max(1,Math.min(5,sc*k));if(sc===1){tx=0;ty=0}ap()};
+  const zoom=(k)=>{sc=Math.max(1,Math.min(3,sc*k));if(sc===1){tx=0;ty=0}ap()};
   fit();ap();const onR=()=>{fit();ap()};addEventListener("resize",onR);
   /* v117: hide the panel under the full screen garden. On Liz's phone the panel was painted over the garden (only a strip above it showed). */
   const ovE=document.getElementById("ov");if(ovE)ovE.style.visibility="hidden";
   const close=()=>{removeEventListener("resize",onR);removeEventListener("keydown",onK);o.remove();if(ovE&&!document.querySelector(".kbz"))ovE.style.visibility=""};
   const onK=e=>{if(e.key==="Escape")close()};addEventListener("keydown",onK);
-  o.querySelector(".kbzb").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;if(z==="x")close();else if(z==="in")zoom(1.4);else if(z==="out")zoom(1/1.4);else{r=r?0:270;sc=1;tx=0;ty=0;fit();ap()}};
+  o.querySelector(".kbzb").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=b.dataset.z;if(z==="x")close();else if(z==="in")zoom(1.4);else if(z==="out")zoom(1/1.4);else{r=(r+90)%360;sc=1;tx=0;ty=0;fit();ap()}};
   const P=new Map();let d0=0,s0=1,last=0;
   stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);s0=sc}
     const t=Date.now();if(P.size===1&&t-last<300){sc>1?(sc=1,tx=0,ty=0):(sc=2.5);ap();last=0}else last=t});
   stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p)return;if(P.size===1){tx+=e.clientX-p.x;ty+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;ap()}
-    else if(P.size===2){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d0){sc=Math.max(1,Math.min(5,s0*d/d0));if(sc===1){tx=0;ty=0}ap()}}});
+    else if(P.size===2){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d0){sc=Math.max(1,Math.min(3,s0*d/d0));if(sc===1){tx=0;ty=0}ap()}}});
   const up=e=>{P.delete(e.pointerId);if(P.size<2)d0=0};stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
   stage.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
   o.querySelector("[data-z=x]").focus()}
@@ -2418,7 +2419,7 @@ function askLogin(){sheet(gateHtml())}
 function lockHit(e){if(me)return;const t=e.target.closest&&e.target.closest(LOCKSEL);if(!t||t.closest(".sh,.ov"))return;e.preventDefault();e.stopImmediatePropagation();askLogin()}
 document.addEventListener("click",lockHit,true);
 document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")lockHit(e)},true);
-function setLog(u){document.body.classList.toggle("nolog",!u);if(u){const g=document.getElementById("gH");if(g&&typeof closeSheet==="function")closeSheet()}}
+function setLog(u,fromAuth){document.body.classList.toggle("nolog",!u);if(fromAuth||!auth){document.documentElement.classList.remove("aw");if(auth)try{localStorage.setItem("alkitabWasIn",u?"1":"0")}catch(_){}}if(u){const g=document.getElementById("gH");if(g&&typeof closeSheet==="function")closeSheet()}}
 function authMsg(e){const c=(e&&e.code)||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;const s=document.createElement("span");s.style.color="var(--wine)";s.textContent=AUTHERR()[c]||T.eFail(c||"error");$("acct").appendChild(s);const gm=document.getElementById("gMsg");if(gm)gm.textContent=s.textContent}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function login(){const p=new firebase.auth.GoogleAuthProvider();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p).catch(authMsg);else authMsg(e)})}
@@ -2428,7 +2429,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
 acct(null);setLog(null);
 if(auth)auth.onAuthStateChanged(async u=>{
-  acct(u);setLog(u);if(unsub){unsub();unsub=null}
+  acct(u);setLog(u,1);if(unsub){unsub();unsub=null}
   if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
   if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);subSocial(u);subReports(u);drawDays();drawAch();
@@ -2690,8 +2691,8 @@ const wNow=()=>curWeek()||1;
 const goWeek=sel=>{setView("cal");wkSel=wNow();drawWeek();if(window.dWkOpen)dWkOpen(true);goEl(D.querySelector("#wk "+(sel||".wv"))||$("wk"),"center")};
 const goDay=(m,d,sel)=>{show(m,d);setTimeout(()=>{const c=$("d"+key(m,d));let e=c&&[...c.querySelectorAll(sel)].find(x=>!x.closest("[hidden]"));goEl(e||c,"center")},120)};
 const ACT={
- home:()=>{setView("home");scrollTo({top:0,behavior:"smooth"})},
- cal:()=>{setView("cal");scrollTo({top:0,behavior:"smooth"})},
+ home:()=>{setView("home");scrollTo(0,0)},
+ cal:()=>{setView("cal");scrollTo(0,0)},
  full:()=>{setView("cal");setTimeout(()=>goEl(innerWidth<768&&$("dCh2")?$("dCh2"):$("dCal")),30)},
  tree:()=>openTree(),kebun:()=>openKebun(),
  pray:()=>{setView("pray");scrollTo({top:0})},
@@ -3695,7 +3696,7 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  addEventListener("touchstart",()=>{touch++},{passive:true,capture:true});const tEnd=e=>{touch=e.touches?e.touches.length:0;later()};addEventListener("touchend",tEnd,{passive:true,capture:true});addEventListener("touchcancel",tEnd,{passive:true,capture:true});
  if(window.visualViewport){visualViewport.addEventListener("resize",later);visualViewport.addEventListener("scroll",later)}addEventListener("resize",later);addEventListener("scrollend",later);
  const nudge=()=>{fix();if(innerWidth<768&&scrollY===0&&D.documentElement.scrollHeight>innerHeight+2){scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))}};
- let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(nudge,120)}};
+ let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(fix,120)}};/* v119: no 1px scroll nudge when switching pages (it made the page jump) */
  if(D.readyState==="complete")setTimeout(nudge,300);else addEventListener("load",()=>setTimeout(nudge,300));D.addEventListener("visibilitychange",()=>{if(!D.hidden)setTimeout(nudge,300)})}
 /* phone Back button: previous page, or close the open pop up, instead of leaving the app */
 {let POP=false,IGN=0,QP=null,SHT=0,cv=D.body.dataset.view||"home";
@@ -3703,8 +3704,8 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  const ovOpen=()=>{const o=$("ov");return o&&!o.hidden};
  const _sh=sheet;sheet=function(){const was=ovOpen();const r=_sh.apply(this,arguments);if(!was&&ovOpen()){SHT=performance.now();try{history.pushState({v:D.body.dataset.view,sh:1},"")}catch(_){}}return r};
  const _cs=closeSheet;closeSheet=function(){const was=ovOpen();_cs.apply(this,arguments);if(was&&!POP&&history.state&&history.state.sh){IGN++;history.back()}};
- const _dp3=window.drawPages;window.drawPages=function(){if(_dp3)_dp3();const v=D.body.dataset.view;if(v&&v!==cv){cv=v;if(!POP){if(IGN)QP={v};else try{history.pushState({v},"")}catch(_){}}}};
- addEventListener("popstate",e=>{if(IGN){IGN--;if(QP){try{history.pushState(QP,"")}catch(_){}QP=null}return}/* a stray popstate that keeps us on the pop up entry (some Android apps send one) must not close it */if(ovOpen()&&((e.state&&e.state.sh)||performance.now()-SHT<300))return;POP=true;try{if(ovOpen()){closeSheet();return}const v=(e.state&&e.state.v)||"home";if(v!==D.body.dataset.view&&window.setView){window.setView(v);scrollTo({top:0})}}finally{POP=false}})}
+ let VT=0;const _dp3=window.drawPages;window.drawPages=function(){if(_dp3)_dp3();const v=D.body.dataset.view;if(v&&v!==cv){cv=v;if(!POP){VT=performance.now();if(IGN)QP={v};else try{history.pushState({v},"")}catch(_){}}}};
+ addEventListener("popstate",e=>{if(IGN){IGN--;if(QP){try{history.pushState(QP,"")}catch(_){}QP=null}return}/* a stray popstate that keeps us on the pop up entry (some Android apps send one) must not close it */if(ovOpen()&&((e.state&&e.state.sh)||performance.now()-SHT<300))return;/* v119: same for a stray one right after a menu tap (it sent the page back to Home) */if(!ovOpen()&&performance.now()-VT<500){try{history.pushState({v:D.body.dataset.view},"")}catch(_){}return}POP=true;try{if(ovOpen()){closeSheet();return}const v=(e.state&&e.state.v)||"home";if(v!==D.body.dataset.view&&window.setView){window.setView(v);scrollTo({top:0})}}finally{POP=false}})}
 draw();}
 
 /* v102 My 2027: personal yearly vision journal. New data only: localStorage alkitabVis + progress/{uid}.vis {"2027":{...}} (owner only);
@@ -4018,7 +4019,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-{const APPV="v118";const _os9=openSettings;openSettings=function(){const r=_os9.apply(this,arguments);try{const sh=D.querySelector("#ov .sh");if(sh&&!sh.querySelector("#appV")){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";
+{const APPV="v119";const _os9=openSettings;openSettings=function(){const r=_os9.apply(this,arguments);try{const sh=D.querySelector("#ov .sh");if(sh&&!sh.querySelector("#appV")){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";
  const p=D.createElement("p");p.id="appV";p.style.cssText="margin:18px 0 0;font-size:12px;color:var(--mute);text-align:center";
  p.textContent=(L==="id"?"Versi ":"Version ")+APPV+" · "+innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(matchMedia("(display-mode: standalone)").matches?"app":"web");sh.appendChild(p);
  if(window.caches)caches.keys().then(k=>{const c=k.find(n=>/^alkitab2027-/.test(n));if(c)p.textContent+=" · sw "+c.replace("alkitab2027-","")}).catch(()=>{})}}catch(e){}return r}}
@@ -4037,7 +4038,7 @@ window.visAll=()=>VIS;
   return[...document.querySelectorAll("textarea,input[type=text],input[type=url],input:not([type])")].some(e=>e.value&&e.value.trim()&&e.offsetParent)}
  function busy(){const ov=document.getElementById("ov");return dirty()||(ov&&!ov.hidden)||[...document.querySelectorAll('[role=dialog]')].some(e=>e.offsetParent&&!(ov&&ov.contains(e)))}
  function reloadNow(){try{sessionStorage.setItem("alkitabUpd","1")}catch(e){}location.reload()}
- function tryReload(){if(!ready)return;if(!busy()){setTimeout(()=>{if(!busy())reloadNow();else offer()},1200)}else offer()}
+ function tryReload(){/* v119: never reload while the app is on screen (it jumped back to Home and showed "Masuk" for a moment). The new version loads the next time the app goes to the background or is opened again. */}
  function offer(){const b=B();if(!b||!b.hidden)return;b.innerHTML=`<span>✨ ${ID?"Versi baru siap":"New version ready"}</span><button type="button">${ID?"Muat ulang":"Reload"}</button>`;b.hidden=false;b.querySelector("button").onclick=()=>{if(dirty()&&!confirm(ID?"Tulisan yang belum disimpan akan hilang. Muat ulang sekarang?":"Unsaved text will be lost. Reload now?"))return;reloadNow()}}
  function check(){if(reg)reg.update().catch(()=>{})}
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadCtl)return;ready=true;tryReload()});
