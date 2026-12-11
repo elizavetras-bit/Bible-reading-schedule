@@ -3808,15 +3808,16 @@ function openWord(){const y=pageY();if(archived(y))return;const x=V(),o=yo(y);
  $("vwS").onclick=()=>{const v=i.value.trim();if(/\s/.test(v)){const e=$("vwE");e.textContent=x.wordErr;e.hidden=false;return}upd(y,o=>o.w=v?v.charAt(0).toUpperCase()+v.slice(1):"");closeSheet()};
  if($("vwD"))$("vwD").onclick=()=>{upd(y,o=>o.w="");closeSheet()}}
 function openVerse(){const y=pageY();if(archived(y))return;const x=V(),o=yo(y),w=weekNow();
+ const cr=o.v&&o.v.r?String(o.v.r):"",sp=cr.indexOf(" "),cB=sp>0&&ORD.includes(cr.slice(0,sp))?cr.slice(0,sp):ORD[0],cCV=sp>0&&cB===cr.slice(0,sp)?cr.slice(sp+1):"";
  sheet(`<h3>📖 ${esc(x.vH)}</h3>
  ${FAV.length?`<div class="vPk"><h4>⭐ ${esc(x.vFav)}</h4><div class="vFv">${FAV.slice(0,12).map((f,k)=>`<button class="btn alt" data-vp="f" data-k="${k}">${esc(refLbl(f.b+" "+f.c+(f.v?":"+f.v:"")))}</button>`).join("")}</div></div>`:""}
- <div class="vPk"><h4>⌨️ ${esc(x.vType)}</h4><div class="frm"><div class="vTw"><select id="vpB" aria-label="${esc(x.vBook)}">${ORD.map(b=>`<option value="${b}">${esc(BK[b])}</option>`).join("")}</select><input id="vpC" maxlength="12" placeholder="${esc(x.vCV)}" aria-label="${esc(x.vCV)}"></div><button class="btn pri" data-vp="t">${esc(x.use)}</button></div></div>
- <div class="frm"><label class="shs" for="vpT">${esc(x.vTxt)}</label><textarea id="vpT" maxlength="400">${esc(o.v&&o.v.i<0?o.v.t:"")}</textarea><p class="sterr" id="vpE" hidden></p></div>`);
+ <div class="vPk"><h4>⌨️ ${esc(x.vType)}</h4><div class="frm"><div class="vTw"><select id="vpB" aria-label="${esc(x.vBook)}">${ORD.map(b=>`<option value="${b}"${b===cB?" selected":""}>${esc(BK[b])}</option>`).join("")}</select><input id="vpC" maxlength="12" inputmode="text" value="${esc(cCV)}" placeholder="${esc(x.vCV)}" aria-label="${esc(x.vCV)}"></div></div></div>
+ <div class="frm"><label class="shs" for="vpT">${esc(x.vTxt)}</label><textarea id="vpT" maxlength="400">${esc(o.v?o.v.t||"":"")}</textarea><p class="sterr" id="vpE" role="alert" hidden></p><div class="vSb"><button class="btn pri" data-vp="t">${esc(x.save)}</button></div></div>`);
  const err=m=>{const e=$("vpE");e.textContent=m;e.hidden=false};
  const set=v=>{upd(y,o=>o.v=v);closeSheet();toastMsg(x.saved)};
  $("ov").querySelectorAll("[data-vp]").forEach(b=>b.onclick=()=>{const t=$("vpT").value.trim().slice(0,400),k=b.dataset.vp;
   if(k==="f"){const f=FAV[+b.dataset.k];set({r:f.b+" "+f.c+(f.v?":"+f.v:""),t,s:"fav",i:-1});return}
-  if(k==="t"){const cv=$("vpC").value.trim().replace(/[–—]/g,"-").replace(/\s+/g,"");if(!/^\d{1,3}(:\d{1,3}(-\d{1,3})?)?$/.test(cv)){err(x.vBad);return}set({r:$("vpB").value+" "+cv,t,s:"own",i:-1})}})}
+  if(k==="t"){const cv=$("vpC").value.trim().replace(/[–—]/g,"-").replace(/\s+/g,"");if(!/^\d{1,3}(:\d{1,3}(-\d{1,3})?)?$/.test(cv)){err(x.vBad);$("vpC").focus();return}const r=$("vpB").value+" "+cv;set(o.v&&o.v.r===r&&o.v.i>=0?{...o.v,t}:{r,t,s:"own",i:-1})}})}
 function openHope(id,g){const y=pageY();if(archived(y))return;const x=V(),o=yo(y),hp=id?o.h.find(h=>h.id===id):null;if(!hp&&o.h.length>=50)return;
  let cat=hp?hp.c:"faith";const own=[...new Set(o.h.map(h=>h.c).filter(isOwnC))];
  sheet(`<h3>🌱 ${esc(x.hH)}</h3><div class="frm"><span class="shs" id="vhCL">${esc(x.hCat)}</span><div class="vCatP" role="radiogroup" aria-labelledby="vhCL">${CATS.map(c=>`<button type="button" role="radio" class="c-${c}" data-c="${c}" aria-checked="${c===cat}">${esc(x.cat[c])}</button>`).join("")}${own.map(c=>`<button type="button" role="radio" class="c-own" data-c="${esc(c)}" aria-checked="${c===cat}">${esc(c.slice(2))}</button>`).join("")}<button type="button" class="vCatN" id="vhNB" aria-expanded="false">${esc(x.ownC)}</button></div><div class="vCatI" id="vhNW" hidden><label class="sr" for="vhN">${esc(x.ownCL)}</label><input id="vhN" maxlength="24" placeholder="${esc(x.ownCL)}" autocomplete="off"></div>
