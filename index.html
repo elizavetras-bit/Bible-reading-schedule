@@ -1551,6 +1551,7 @@ body.cgon #days .day .scb{min-height:96px}
 :root[data-color=coral]{--accent:light-dark(#AB372E,#E1948E);--accent-dark:light-dark(#5A221E,#F1D2D0);--bg-top:light-dark(#FDE3DE,#261B1E);--bg-bottom:light-dark(#FFF8F6,#131418);--tint:light-dark(#FAD6D0,#3F292C);--card-c:light-dark(#ffffff,#221F25)}
 :root[data-color=plum]{--accent:light-dark(#8A3B7A,#D49BC9);--accent-dark:light-dark(#3B1735,#EDD4E8);--bg-top:light-dark(#F3E1EF,#1F1822);--bg-bottom:light-dark(#FDF8FC,#131418);--tint:light-dark(#EED4E8,#312334);--card-c:light-dark(#ffffff,#1F1E26)}
 :root[data-color=stone]{--accent:light-dark(#4F5D73,#AAB5C5);--accent-dark:light-dark(#1F2733,#DBDFE6);--bg-top:light-dark(#E6E9EE,#191B21);--bg-bottom:light-dark(#F9FAFB,#131418);--tint:light-dark(#DDE2E9,#252A33);--card-c:light-dark(#ffffff,#1D2026)}
+:root[data-color=neutral]{--accent:light-dark(#4A4F57,#BCC1C9);--accent-dark:light-dark(#24272C,#E2E4E8);--bg-top:light-dark(#ECEDEF,#18191C);--bg-bottom:light-dark(#FAFAFA,#131418);--tint:light-dark(#E4E5E8,#2A2B2F);--card-c:light-dark(#ffffff,#1C1D20)}
 :root[data-color]{--text:light-dark(#263042,#eef0f5);--text-muted:light-dark(#4f596e,#aeb5c6);--on-accent:light-dark(#ffffff,#15161a)}
 html[data-color] body,html[data-color] body.dsh{--wine:var(--accent);--ink:var(--text);--mute:var(--text-muted);--band:var(--tint);--bg:var(--bg-bottom);--card:var(--card-c);--gold:var(--accent);
  --line:color-mix(in srgb,var(--accent) 14%,light-dark(#e1e4ea,#2b2e36));--rose:color-mix(in srgb,var(--accent) 38%,var(--card-c));--empty:color-mix(in srgb,var(--accent) 11%,light-dark(#e3e6eb,#2a2d35));
@@ -1588,7 +1589,7 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 .clg button:focus-visible{outline:none}.clg button:focus-visible .cs{outline:3px solid var(--ink);outline-offset:5px}
 .clg small{font-size:12px;text-align:center;overflow-wrap:anywhere}
 </style>
-<script>try{window.__CP={"pink":["#A23D66","#FBE4EC","#D996B1","#231821","Pink","Pink"],"lavender":["#6A53A2","#EAE3F7","#AEA1CE","#1C1B26","Lavender","Lavender"],"peach":["#A24B32","#FCE3D3","#DEA491","#241B1B","Peach","Peach"],"sky":["#2C67A7","#DDEBF8","#8EB5E1","#161D28","Biru langit","Sky blue"],"sage":["#466E54","#E6EFE6","#A8C7B2","#191E1F","Sage","Sage"],"teal":["#1C6E74","#DDF0EF","#8CDEE3","#141E22","Toska","Teal"],"butter":["#845E11","#FBF0D6","#E6C789","#221E18","Mentega","Butter"],"coral":["#AB372E","#FDE3DE","#E1948E","#261B1E","Koral","Coral"],"plum":["#8A3B7A","#F3E1EF","#D49BC9","#1F1822","Plum","Plum"],"stone":["#4F5D73","#E6E9EE","#AAB5C5","#191B21","Abu batu","Stone"]};(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}if(!window.__CP[c])c="pink";r.dataset.color=c;var dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;window.colorMeta=function(){var r=document.documentElement,c=window.__CP[r.dataset.color]?r.dataset.color:"pink",dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";var m=document.querySelector("meta[name=theme-color]");if(m)m.content=window.__CP[c][dk?3:1]};window.colorMeta()})()}catch(e){}</script>
+<script>try{window.__CP={"pink":["#A23D66","#FBE4EC","#D996B1","#231821","Pink","Pink"],"lavender":["#6A53A2","#EAE3F7","#AEA1CE","#1C1B26","Lavender","Lavender"],"peach":["#A24B32","#FCE3D3","#DEA491","#241B1B","Peach","Peach"],"sky":["#2C67A7","#DDEBF8","#8EB5E1","#161D28","Biru langit","Sky blue"],"sage":["#466E54","#E6EFE6","#A8C7B2","#191E1F","Sage","Sage"],"teal":["#1C6E74","#DDF0EF","#8CDEE3","#141E22","Toska","Teal"],"butter":["#845E11","#FBF0D6","#E6C789","#221E18","Mentega","Butter"],"coral":["#AB372E","#FDE3DE","#E1948E","#261B1E","Koral","Coral"],"plum":["#8A3B7A","#F3E1EF","#D49BC9","#1F1822","Plum","Plum"],"stone":["#4F5D73","#E6E9EE","#AAB5C5","#191B21","Abu batu","Stone"]};(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}if(!window.__CP[c])c="pink";var wi=null;try{wi=localStorage.getItem("alkitabWasIn")}catch(e){}r.dataset.color=wi==="1"?c:"neutral";var dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;window.colorMeta=function(){var r=document.documentElement,c=r.dataset.color,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";var m=document.querySelector("meta[name=theme-color]");if(m)m.content=c==="neutral"?(dk?"#18191C":"#ECEDEF"):window.__CP[window.__CP[c]?c:"pink"][dk?3:1]};window.colorMeta()})()}catch(e){}</script>
 </head><body>
 
 <div class="top"><div class="wrap">
@@ -4648,7 +4649,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v140";
+window.APPV="v141";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -4707,12 +4708,15 @@ const TLOG=[];{const dsc=e=>e?(e.id?"#"+e.id:e.tagName.toLowerCase()+(e.classNam
 function techLine(){const vv=window.visualViewport,cs=getComputedStyle(D.documentElement).getPropertyValue("--vvb").trim()||"0px";return innerWidth+"×"+innerHeight+(vv?" · vv "+Math.round(vv.width)+"×"+Math.round(vv.height)+"+"+Math.round(vv.offsetTop):"")+" · m "+cs+" · "+(stand()?"app":"web")}
 /* v137: colour themes (Settings › Appearance). Saved on the device (alkitabColor) and in the account (progress/{uid}.color). */
 const COLK=Object.keys(window.__CP||{pink:1});
-function colorNow(){const c=D.documentElement.dataset.color;return COLK.includes(c)?c:"pink"}
+function colorSaved(){let c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}return COLK.includes(c)?c:"pink"}
+function colorNow(){const c=D.documentElement.dataset.color;return COLK.includes(c)?c:colorSaved()}
+/* before login the app is neutral grey; the chosen colour shows once signed in */
+function colorShow(){D.documentElement.dataset.color=me?colorSaved():"neutral";if(window.colorMeta)colorMeta()}
 function applyColor(c){if(!COLK.includes(c))c="pink";D.documentElement.dataset.color=c;try{localStorage.setItem("alkitabColor",c)}catch(e){}if(window.colorMeta)colorMeta()}
 function setColor(c){applyColor(c);if(me&&canW&&db)db.collection("progress").doc(me).set({color:colorNow()},{merge:true}).catch(()=>{})}
 function colorPick(){const P=window.__CP||{},cur=colorNow(),dk=D.documentElement.dataset.mode==="dark",lb=I()?"Warna tema":"Color theme";
  return`<div class="stBl"><span class="stL" id="stClL">${lb}</span><div class="clg" role="radiogroup" aria-labelledby="stClL">${COLK.map(k=>{const p=P[k],on=k===cur,a=dk?p[2]:p[0],b=dk?p[3]:p[1],n=I()?p[4]:p[5];return`<button role="radio" data-scl="${k}" aria-checked="${on}" tabindex="${on?0:-1}" style="--sw:${a}"><span class="cs" style="background:linear-gradient(135deg,${a} 0 50%,${b} 50% 100%)">${on?'<b aria-hidden="true">✓</b>':""}</span><small>${esc(n)}</small></button>`}).join("")}</div></div>`}
-if(auth)auth.onAuthStateChanged(u=>{if(!u)return;const uid=u.uid;db.collection("progress").doc(uid).get().then(s=>{if(me!==uid)return;const c=s.exists&&s.data()?s.data().color:null;
+if(auth)auth.onAuthStateChanged(u=>{colorShow();if(!u)return;const uid=u.uid;db.collection("progress").doc(uid).get().then(s=>{if(me!==uid)return;const c=s.exists&&s.data()?s.data().color:null;
  if(typeof c==="string"&&COLK.includes(c)){if(c!==colorNow()){applyColor(c);if(D.body.dataset.view==="set")drawSet()}}
  else{let l=null;try{l=localStorage.getItem("alkitabColor")}catch(e){}if(l&&COLK.includes(l))db.collection("progress").doc(uid).set({color:l},{merge:true}).catch(()=>{})}}).catch(()=>{})});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{applyTheme();if(D.body.dataset.view==="set")drawSet()})}catch(e){}
