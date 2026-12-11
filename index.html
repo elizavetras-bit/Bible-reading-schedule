@@ -639,6 +639,8 @@ body.dsh.dsig .dsib{display:none!important}
 .kbsv{position:relative;scrollbar-width:none;background:linear-gradient(180deg,#c9def4 0,#e9f1fa 45%,#a8d8b0 46%,#78c095 100%);min-height:180px}
 .kbsv::-webkit-scrollbar{display:none}
 .kbin{position:relative;min-width:720px}
+/* v123: on phones the whole garden fits the screen width (no sideways scrolling), and the garden panel fills the screen */
+@media (max-width:767px){.kbin{min-width:0}.kbsv{overflow-x:hidden}.ov .sh.shw{height:100%;max-height:100%;border-radius:0}}
 .kbin>svg{width:100%;min-width:0!important}
 .kbov{position:absolute;inset:0;pointer-events:none}
 .kbm{position:absolute;pointer-events:auto;border:0;background:transparent;border-radius:16px;cursor:pointer;padding:0;transition:background .15s,box-shadow .15s,transform .15s}
@@ -2805,15 +2807,17 @@ $("dAll").onclick=()=>{$("dMo").classList.toggle("all");drawDash()};
 dk.onclick=()=>{THM.m=isDark()?"light":"dark";lsSet("alkitabTheme",THM);applyTheme();drawDash()};
 window.drawDash=drawDash;
 function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
- $("dSb").innerHTML=logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER;
+ /* v123: rewrite the menu and header only when they change. Rewriting them on every redraw swallowed taps (bell and bottom menu needed several taps). */
+ const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
+ setH($("dSb"),logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER);
  const mp=$("mus").getAttribute("aria-pressed")==="true";
- $("dTb").innerHTML=logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`;
- bn.innerHTML=BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join("");
+ setH($("dTb"),logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`);
+ setH(bn,BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join(""));
  $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.berkat:view==="kuis"?x.kuis:x.home;
  dk.innerHTML=isDark()?SUN:MOON;dk.setAttribute("aria-label",isDark()?x.light:x.dark);dk.setAttribute("aria-pressed",isDark());
  $("mus").setAttribute("aria-label",x.music);
  const bgOn=$("bgBtn").getAttribute("aria-pressed")==="true";
- $("dDisp").innerHTML=`<button data-dx="bg" aria-pressed="${bgOn}">🖼️ ${esc(x.scenes)}</button><button data-dx="dark" aria-pressed="${isDark()}">${isDark()?"☀️ "+esc(x.light):"🌙 "+esc(x.dark)}</button><div class="lang" role="group" aria-label="Language"><button data-lang="id" aria-pressed="${L==="id"}">ID</button><button data-lang="en" aria-pressed="${L==="en"}">EN</button></div>`;
+ setH($("dDisp"),`<button data-dx="bg" aria-pressed="${bgOn}">🖼️ ${esc(x.scenes)}</button><button data-dx="dark" aria-pressed="${isDark()}">${isDark()?"☀️ "+esc(x.light):"🌙 "+esc(x.dark)}</button><div class="lang" role="group" aria-label="Language"><button data-lang="id" aria-pressed="${L==="id"}">ID</button><button data-lang="en" aria-pressed="${L==="en"}">EN</button></div>`);
  const nm=me?(who(me)||"").split(" ")[0]:"";
  ["dAcc","dAcc2"].forEach(id=>{const b=$(id);if(!b)return;b.innerHTML=me?`<span class="dav" aria-hidden="true">${esc((nm||"?")[0].toUpperCase())}</span><span class="dan">${esc(nm)}</span> ▾`:esc(x.login);b.classList.toggle("out",!me);b.setAttribute("aria-label",me?(I()?"Akun: ":"Account: ")+nm:x.login)});
  const h=new Date().getHours();$("dGr").textContent=me?x.g[h<11?0:h<15?1:h<18?2:3]+", "+nm:x.welcome;
@@ -3598,7 +3602,7 @@ async function openAkt(fresh){if(!me){askLogin();return}if(!fresh&&ref2){Promise
  const x=C(),l=AKT.filter(e=>e&&aktLine(e)).slice().reverse();lsSet("alkitabAktSeen",AKT.reduce((m,e)=>Math.max(m,+e.at||0),0));drawBell();
  const fmt=t=>{try{return new Date(t).toLocaleString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
  sheet(`<h3>🔔 ${esc(x.aktT)}</h3>${l.length?`<ul class="akl">${l.map(e=>`<li><span>${esc(aktLine(e))}</span><small>${esc(fmt(e.at))}</small></li>`).join("")}</ul>`:`<p class="akn">${esc(x.aktNone)}</p>`}<div class="akb"><button class="btn pri" id="aktKb">🏡 ${esc(x.aktKb)}</button><button class="btn" id="aktSet">⚙️ ${esc(x.aktSet)}</button></div>`);
- $("aktKb").onclick=()=>{closeSheet();setTimeout(openKebun,300)};$("aktSet").onclick=window.openRem}
+ $("aktKb").onclick=()=>openKebun();$("aktSet").onclick=window.openRem}
 /* hook into the dashboard redraw */
 function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();drawBell();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();redraw()};
@@ -3740,8 +3744,8 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
 {let POP=false,IGN=0,QP=null,SHT=0,cv=D.body.dataset.view||"home";
  try{history.replaceState({...(history.state||{}),v:cv},"")}catch(_){}
  const ovOpen=()=>{const o=$("ov");return o&&!o.hidden};
- const _sh=sheet;sheet=function(){const was=ovOpen();const r=_sh.apply(this,arguments);if(!was&&ovOpen()){SHT=performance.now();try{history.pushState({v:D.body.dataset.view,sh:1},"")}catch(_){}}return r};
- const _cs=closeSheet;closeSheet=function(){const was=ovOpen();_cs.apply(this,arguments);if(was&&!POP&&history.state&&history.state.sh){IGN++;history.back()}};
+ const _sh=sheet;sheet=function(){const was=ovOpen();const r=_sh.apply(this,arguments);if(!was&&ovOpen()){SHT=performance.now();/* v123: if a close is still going back in history, push after it lands (pushing now made the next Back or close jump to another page) */if(IGN)QP={v:D.body.dataset.view,sh:1};else try{history.pushState({v:D.body.dataset.view,sh:1},"")}catch(_){}}return r};
+ const _cs=closeSheet;closeSheet=function(){const was=ovOpen();_cs.apply(this,arguments);if(!was||POP)return;if(QP&&QP.sh){QP=null;return}if(history.state&&history.state.sh){IGN++;history.back();/* v123: if that Back never reports back, stop waiting for it */const n=IGN;setTimeout(()=>{if(IGN&&IGN===n){IGN=0;if(QP){try{history.pushState(QP,"")}catch(_){}QP=null}}},1500)}};
  let VT=0;const _dp3=window.drawPages;window.drawPages=function(){if(_dp3)_dp3();const v=D.body.dataset.view;if(v&&v!==cv){cv=v;if(!POP){VT=performance.now();if(IGN)QP={v};else try{history.pushState({v},"")}catch(_){}}}};
  addEventListener("popstate",e=>{if(IGN){IGN--;if(QP){try{history.pushState(QP,"")}catch(_){}QP=null}return}/* a stray popstate that keeps us on the pop up entry (some Android apps send one) must not close it */if(ovOpen()&&((e.state&&e.state.sh)||performance.now()-SHT<300))return;/* v119: same for a stray one right after a menu tap (it sent the page back to Home) */if(!ovOpen()&&performance.now()-VT<500){try{history.pushState({v:D.body.dataset.view},"")}catch(_){}return}POP=true;try{if(ovOpen()){closeSheet();return}const v=(e.state&&e.state.v)||"home";if(v!==D.body.dataset.view&&window.setView){window.setView(v);scrollTo({top:0})}}finally{POP=false}})}
 draw();}
@@ -4057,7 +4061,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v122";
+window.APPV="v123";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
