@@ -3278,9 +3278,10 @@ const CX={id:{behind:n=>n+" hari tertinggal",cuH:"Tidak apa-apa. Yuk, menyusul p
  instP:"Pasang di layar utama",instD:"Pasang di komputer ini",instPS:"Buka seperti aplikasi, dapat pengingat, dan tetap bisa dibaca tanpa internet.",instDS:"Terbuka di jendela sendiri, mengirim pengingat, dan bisa dipakai tanpa internet.",inst:"Pasang aplikasi",installed:"Sudah terpasang di perangkat ini",
  ios:"iPhone: ketuk Bagikan, lalu “Tambah ke Layar Utama”. Notifikasi di iPhone hanya berfungsi setelah dipasang ke Layar Utama.",edge:"Chrome atau Edge: kamu juga bisa klik ikon pasang di kolom alamat.",noPrompt:"Buka menu browser, lalu pilih “Pasang aplikasi” atau “Tambah ke layar utama”.",
  pvD:"Contoh di komputermu",qrT:"Di HP juga",qrS:"Pindai untuk membuka di HP, lalu pasang di layar utama.",
- nBody:(n,b)=>"Hari "+n+" · "+b+". Pohonmu menunggu.",nTest:"Ini contoh notifikasi. Pengingat sudah siap 🌱",
+ nBody:(n,b)=>"Hari "+n+" · "+b+". Pohonmu menunggu.",nTest:"Ini contoh notifikasi. Pengingat sudah siap 🌱",pushTest:"Notifikasi percobaan kedua dikirim lewat server dalam 15–30 menit. Tutup aplikasinya untuk mencoba apakah tetap muncul.",
  howNote:"Pengingat muncul dari aplikasi ini saat terbuka atau berjalan di latar (paling lancar setelah dipasang). Untuk pengingat yang pasti setiap hari, tambahkan juga ke kalender.",
  mDenied:"Notifikasi diblokir. Izinkan notifikasi untuk situs ini di pengaturan browser, lalu nyalakan lagi.",mNoSup:"Browser ini belum bisa menampilkan notifikasi. Pakai “Tambah ke kalender” supaya tetap diingatkan.",mIos:"Di iPhone, pasang dulu ke Layar Utama (Bagikan › Tambah ke Layar Utama), buka dari sana, lalu nyalakan pengingat.",mOn:t=>"Pengingat menyala, setiap hari jam "+t+".",
+ ntT:"Nyalakan notifikasi?",ntS:"Supaya ajakan dan kabar dari teman-teman masuk ke HP-mu, walau aplikasinya tertutup.",ntB:"🔔 Nyalakan",ntIos:"Di iPhone, pasang dulu aplikasinya ke layar utama, lalu nyalakan notifikasi.",ntIosB:"Lihat caranya",ntOk:"Notifikasi sudah menyala 🌱",ntNo:"Notifikasi diblokir. Kamu bisa menyalakannya di pengaturan browser.",
  invT:"Mau diingatkan setiap hari?",invS:"Pilih jam yang pas, dan kami ingatkan kalau kamu belum membaca.",invB:"Atur pengingat",
  rcT:"Rangkuman 2027-mu",rcS:"Setahun membaca, berdoa, dan bertumbuh bersama kelompokmu. Bagikan, atau simpan sebagai kenangan.",size:"Ukuran",story:"Story 9:16",square:"Kotak 1:1",showOn:"Tampilkan di kartu",myName:"Namaku",favV:"Ayat favorit",grp:"Kebun komsel",
  dl:"Unduh gambar",copy:"Salin link",share:"Bagikan",save:"Simpan gambar",copied:"Link disalin",
@@ -3297,9 +3298,10 @@ en:{behind:n=>n+" days behind",cuH:"It's okay. Let's catch up gently.",cuP:s=>"Y
  instP:"Add to your home screen",instD:"Install on this computer",instPS:"Open it like an app, get reminders, and read even without internet.",instDS:"Opens in its own window, sends reminders, and works without internet.",inst:"Install app",installed:"Installed on this device",
  ios:"iPhone: tap Share, then “Add to Home Screen”. Notifications on iPhone only work after adding it to the Home Screen.",edge:"Chrome or Edge: you can also click the install icon in the address bar.",noPrompt:"Open your browser menu and choose “Install app” or “Add to Home screen”.",
  pvD:"Preview on your computer",qrT:"On your phone too",qrS:"Scan to open on your phone and add it to the home screen.",
- nBody:(n,b)=>"Day "+n+" · "+b+". Your tree is waiting.",nTest:"This is a sample notification. Your reminder is ready 🌱",
+ nBody:(n,b)=>"Day "+n+" · "+b+". Your tree is waiting.",nTest:"This is a sample notification. Your reminder is ready 🌱",pushTest:"A second test notification will come from the server within 15–30 minutes. Close the app to check it still arrives.",
  howNote:"Reminders come from this app while it is open or running in the background (most reliable once installed). For a reminder that always arrives, also add it to your calendar.",
  mDenied:"Notifications are blocked. Allow notifications for this site in your browser settings, then turn it on again.",mNoSup:"This browser can't show notifications. Use “Add to calendar” to still get reminded.",mIos:"On iPhone, first add the app to your Home Screen (Share › Add to Home Screen), open it from there, then turn on reminders.",mOn:t=>"Reminder is on, every day at "+t+".",
+ ntT:"Turn on notifications?",ntS:"So invitations and news from friends reach your phone, even when the app is closed.",ntB:"🔔 Turn on",ntIos:"On iPhone, add the app to your Home Screen first, then turn on notifications.",ntIosB:"Show me how",ntOk:"Notifications are on 🌱",ntNo:"Notifications are blocked. You can turn them on in your browser settings.",
  invT:"Want a daily reminder?",invS:"Pick a time that suits you, and we'll remind you if you haven't read yet.",invB:"Set a reminder",
  rcT:"Your 2027 in review",rcS:"A year of reading, praying and growing with your group. Share it, or keep it as a memory.",size:"Size",story:"Story 9:16",square:"Square 1:1",showOn:"Show on the card",myName:"My name",favV:"Favourite verse",grp:"Group garden",
  dl:"Download image",copy:"Copy link",share:"Share",save:"Save image",copied:"Link copied",
@@ -3372,14 +3374,24 @@ const REMDEF={on:false,t:"06:00",only:true,eve:false};
 let REM={...REMDEF,...lsGet("alkitabRem",{})};
 const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.at=+o.at||0}return r};
 REM=cleanRem(REM);
-const saveRem=()=>{REM.at=Date.now();lsSet("alkitabRem",REM);if(me&&ref2)ref2.set({rem:REM},{mergeFields:["rem"]}).catch(()=>{});remState()};
+const saveRem=()=>{REM.at=Date.now();lsSet("alkitabRem",REM);if(me&&ref2)ref2.set({rem:REM},{mergeFields:["rem"]}).catch(()=>{});remState();if(typeof pushSync==="function")pushSync()};
 let remMsg="",DIP=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const isStand=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e;if(D.body.dataset.view==="rem")drawRem()});
 addEventListener("appinstalled",()=>{DIP=null;if(D.body.dataset.view==="rem")drawRem()});
 const BKN=code=>(BK[code]||code);
 function dayBooks(m,d){const r=reading(m,d).raw;return K.filter(k=>r[k]).map(k=>{const p=r[k].split(";")[0];return BKN(p.slice(0,p.indexOf(" ")))}).join(", ")}
-function nBody(m,d){return C().nBody(doy(m,d),dayBooks(m,d))}
+let RDJ=null;function loadRDJ(){if(RDJ)return;RDJ={};fetch("reminder-days.json").then(r=>r.json()).then(j=>{RDJ=j;remState()}).catch(()=>{RDJ=null})}loadRDJ();
+function nBody(m,d){const k=pad(m+1)+pad(d),ln=RDJ&&RDJ[I()?"lid":"len"]&&RDJ[I()?"lid":"len"][k];return ln?ln+"\n"+(I()?"Hari ":"Day ")+doy(m,d)+" · "+dayBooks(m,d)+".":C().nBody(doy(m,d),dayBooks(m,d))}
+/* real push (arrives when the app is closed): FCM token in progress/{uid}.push; sender = .github/workflows/reminders.yml. Off until VAPID is filled in. */
+const VAPID="BJfzcsHWbZQKXaiOjSrsndwOoEoVbD_oEEWteiu7tMfuMa2DqJtmyU6toBSoLPK0X9K47UjPXO1bgOiRGrM_LEo";let PUSHOK=false;
+function fbMsg(){return new Promise((res,rej)=>{if(window.firebase&&firebase.messaging)return res();const s=D.createElement("script");s.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js";s.onload=()=>res();s.onerror=rej;D.head.appendChild(s)})}
+async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.t","push.tz","push.only","push.eve","push.lang","push.at"];
+ const base={on:false,rd:!!REM.on,t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,lang:L,at:Date.now()};
+ try{if("Notification" in window&&Notification.permission==="granted"){await fbMsg();if(firebase.messaging.isSupported&&!(await firebase.messaging.isSupported()))throw 0;
+   const reg=await navigator.serviceWorker.ready,token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!token)throw 0;
+   base.on=true;base.token=token;f.push("push.token");if(test){base.test=Date.now();f.push("push.test")}}
+  await ref2.set({push:base},{mergeFields:f});PUSHOK=base.on;return base.on}catch(e){PUSHOK=false;return false}}
 const realToday=()=>{const n=new Date();return n.getFullYear()===2027?[n.getMonth(),n.getDate()]:null};
 async function remState(){try{if(!("caches" in window))return;const n=new Date(),days={};for(let i=0;i<8;i++){const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);if(t.getFullYear()!==2027)continue;const m=t.getMonth(),d=t.getDate();days[t.getFullYear()+"-"+pad(m+1)+"-"+pad(d)]={b:nBody(m,d),r:status(m,d)==="f"}}
  const c=await caches.open("alkitab-rem");await c.put("./rem-state.json",new Response(JSON.stringify({...REM,title:T.title,days}),{headers:{"Content-Type":"application/json"}}))}catch(e){}}
@@ -3411,7 +3423,7 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
   <div class="rmRow"><div><b>${esc(x.only)}</b><small>${esc(x.onlyS)}</small></div>${sw("rmOnly",REM.only,x.only)}</div>
   <div class="rmRow"><div><b>${esc(x.eve)}</b><small>${esc(x.eveS)}</small></div>${sw("rmEve",REM.eve,x.eve)}</div></div>
   <p class="rmMsg" role="status">${esc(remMsg)}</p>
-  ${REM.on?`<button class="tx3" id="rmTest">${esc(x.test)}</button>`:""}
+  ${REM.on&&owner?`<button class="tx3" id="rmTest">${esc(x.test)}</button>`:""}
   <p class="rmNote">${esc(x.howNote)}</p></div>
  <div class="pc rmOth"><h3>${esc(x.other)}</h3><div class="rmBtns"><button class="dbt" id="rmIcs">📅 ${esc(x.ics)}</button><a class="dbt" href="https://t.me/+hLKDgMfQBU43NmNl" target="_blank" rel="noopener">✈️ ${esc(x.tg)}</a></div></div>
  </div><div class="rmC">
@@ -3425,14 +3437,21 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  $("rmEve").onclick=()=>{REM.eve=!REM.eve;saveRem();drawRem();$("rmEve").focus()};
  el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{const v=b.dataset.rt;if(v==="c"){REM.t=REM.t==="06:00"?"07:00":REM.t==="12:00"?"13:00":REM.t==="20:00"?"21:00":REM.t;saveRem();drawRem();const i=$("rmCt");if(i)i.focus();return}REM.t=v;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(v);drawRem();const nb=el.querySelector(`[data-rt="${v}"]`);if(nb)nb.focus()});
  const ct=$("rmCt");if(ct)ct.onchange=()=>{if(/^\d\d:\d\d$/.test(ct.value)){REM.t=ct.value;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(REM.t);drawRem()}};
- if($("rmTest"))$("rmTest").onclick=()=>notify(x.nTest,"alkitab-test");
+ if($("rmTest"))$("rmTest").onclick=async()=>{notify(x.nTest,"alkitab-test");if(await pushSync(true)){remMsg=x.pushTest;const m=el.querySelector(".rmMsg");if(m)m.textContent=remMsg}};
  $("rmIcs").onclick=()=>dlFile("pengingat-baca-alkitab-2027.ics",icsText(L,REM.t),"text/calendar");
  const ib=$("rmI");if(ib)ib.onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;drawRem()}else{const n=$("rmIN");if(n){n.textContent=x.noPrompt;n.focus&&n.setAttribute("tabindex","-1")}}}}
 window.openRem=()=>{if(!me){askLogin();return}closeSheet();window.setView("rem");scrollTo({top:0})};
+function drawNt(){let el=$("ntInv");const row=D.querySelector("#dMn>.dhome.drow");if(!row)return false;
+ if(!el){el=D.createElement("section");el.className="cuInv dhome dcd";el.id="ntInv";row.after(el)}
+ const ios=isIOS&&!isStand(),can="Notification" in window&&Notification.permission==="default";
+ const on=!!me&&!!VAPID&&(can||(ios&&!("Notification" in window)))&&!lsGet("alkitabNtfNN",0);el.classList.toggle("show",on);if(!on){el.innerHTML="";return false}
+ const x=C();el.innerHTML=`<span class="ic" aria-hidden="true">🔔</span><div><b>${esc(x.ntT)}</b><small>${esc(ios&&!can?x.ntIos:x.ntS)}</small></div><div class="r"><button class="dbt pri" id="ntGo" style="width:auto;margin:0;min-height:44px">${esc(ios&&!can?x.ntIosB:x.ntB)}</button><button class="dbt" id="ntNo">${esc(x.notNow)}</button></div>`;
+ $("ntGo").onclick=async()=>{if(!can){window.openRem();return}let p="default";try{p=await Notification.requestPermission()}catch(e){}if(p==="granted"){await pushSync();toastMsg(x.ntOk)}else if(p==="denied")toastMsg(x.ntNo);redraw()};
+ $("ntNo").onclick=()=>{lsSet("alkitabNtfNN",1);redraw()};return true}
 function drawInv(){let el=$("cuInv");const row=D.querySelector("#dMn>.dhome.drow");if(!row)return;
  if(!el){el=D.createElement("section");el.className="cuInv dhome dcd";el.id="cuInv";row.after(el)}
  const any=Object.keys(st).some(k=>{const m=+k.slice(0,2)-1,d=+k.slice(2);return m>=0&&m<12&&status(m,d)==="f"});
- const on=!!me&&any&&!REM.on&&!lsGet("alkitabRemInv",0);el.classList.toggle("show",on);if(!on){el.innerHTML="";return}
+ const on=!!me&&any&&!REM.on&&!lsGet("alkitabRemInv",0)&&!drawNt();el.classList.toggle("show",on);if(!on){el.innerHTML="";return}
  const x=C();el.innerHTML=`<span class="ic" aria-hidden="true">🔔</span><div><b>${esc(x.invT)}</b><small>${esc(x.invS)}</small></div><div class="r"><button class="dbt pri" id="invGo" style="width:auto;margin:0;min-height:44px">${esc(x.invB)}</button><button class="dbt" id="invNo">${esc(x.notNow)}</button></div>`;
  $("invGo").onclick=window.openRem;$("invNo").onclick=()=>{lsSet("alkitabRemInv",1);drawInv()}}
 const _os=openSettings;openSettings=function(){_os();const sh=D.querySelector("#ov .sh h3");if(!sh)return;const x=C();sh.insertAdjacentHTML("afterend",`<button class="btn" id="stRem" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:4px 0 10px;border-radius:12px"><span>🔔 ${esc(x.rem)} · ${esc(x.inst)}</span><span aria-hidden="true">›</span></button>`);$("stRem").onclick=window.openRem};
@@ -3504,6 +3523,8 @@ const _sh=sheet;sheet=function(h){_sh(h);const mn=D.querySelector("#ov .dmnu");i
 /* cloud sync of the two new fields */
 const _mq2=mergeQuizCloud;mergeQuizCloud=function(d){_mq2(d);if(!d)return;const c=cleanCU(d.catchup);if(c&&(!CU||c.at>CU.at)){CU=c;lsSet("alkitabCatchup",CU)}else if(CU&&(!c||CU.at>c.at))saveCU();
  const r=d.rem&&typeof d.rem==="object"?cleanRem(d.rem):null;if(r&&(r.at||0)>(REM.at||0)){REM=r;lsSet("alkitabRem",REM);remState()}setTimeout(redraw,0)};
+let PSO=0;setInterval(()=>{if(!PSO&&me&&ref2&&VAPID&&"Notification" in window&&Notification.permission==="granted"){PSO=1;pushSync()}},5000);
+const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem"){let n=0;const go=()=>{if(window.goMy27&&(QV!=="rem"||me)){history.replaceState(null,"",location.pathname);QV==="rem"?window.openRem():window.goMy27()}else if(++n<40)setTimeout(go,250)};setTimeout(go,300)}
 /* hook into the dashboard redraw */
 function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();redraw()};
