@@ -1590,6 +1590,124 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 .clg small{font-size:12px;text-align:center}@media(max-width:700px){.clg{gap:10px 2px}.clg small{font-size:11.5px;letter-spacing:-.01em}}
 </style>
 <script>try{window.__CP={"neutral":["#4A4F57","#ECEDEF","#BCC1C9","#18191C","Netral","Neutral"],"pink":["#A23D66","#FBE4EC","#D996B1","#231821","Pink","Pink"],"lavender":["#6A53A2","#EAE3F7","#AEA1CE","#1C1B26","Lavender","Lavender"],"peach":["#A24B32","#FCE3D3","#DEA491","#241B1B","Peach","Peach"],"sky":["#2C67A7","#DDEBF8","#8EB5E1","#161D28","Biru langit","Sky blue"],"sage":["#466E54","#E6EFE6","#A8C7B2","#191E1F","Sage","Sage"],"teal":["#1C6E74","#DDF0EF","#8CDEE3","#141E22","Toska","Teal"],"butter":["#845E11","#FBF0D6","#E6C789","#221E18","Mentega","Butter"],"coral":["#AB372E","#FDE3DE","#E1948E","#261B1E","Koral","Coral"],"plum":["#8A3B7A","#F3E1EF","#D49BC9","#1F1822","Plum","Plum"],"stone":["#4F5D73","#E6E9EE","#AAB5C5","#191B21","Abu batu","Stone"]};(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}if(!window.__CP[c])c="neutral";var wi=null;try{wi=localStorage.getItem("alkitabWasIn")}catch(e){}r.dataset.color=wi==="1"?c:"neutral";var dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;window.colorMeta=function(){var r=document.documentElement,c=r.dataset.color,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";var m=document.querySelector("meta[name=theme-color]");if(m)m.content=window.__CP[window.__CP[c]?c:"neutral"][dk?3:1]};window.colorMeta()})()}catch(e){}</script>
+<style id="v142css">
+/* v142: 12 Des revision (Home, Calendar, Berkat). Layout only. */
+.dsh .dwk,.dsh .vHomeW{display:none!important}
+.dsh .dvs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dvg{min-width:0}
+.dvi{flex:none;width:28px;height:28px;margin:-4px 0;border:0;background:none;padding:0;cursor:pointer;display:inline-grid;place-items:center;color:var(--wine);font:italic 700 12px/1 Georgia,serif}
+.dvi::before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.dvi{position:relative}
+.hnat .hn1,.hnat .hn2,#dTrm,#dRwm,.dg .gs{display:none}
+/* progress + this week */
+.dpw{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.dpwh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.dpwh b{font:700 16px Literata,Georgia,serif;color:var(--ink)}.dpwh span{font-size:12.5px;color:var(--mute)}
+.dpwd{gap:2px}
+.dpwd button{border:0;background:none;padding:2px 0;cursor:pointer;color:var(--mute);font:500 11.5px Figtree,sans-serif;min-width:0;display:flex;flex-direction:column;align-items:center;border-radius:10px}
+.dpwd button i{margin:4px auto 0}
+/* Visiku card: same height whatever the number of visions and missions */
+#visCard{box-sizing:border-box;min-width:0}
+#visCard.vcV{height:198px;display:flex;flex-direction:column;padding:12px 16px}
+#visCard.vcInv,#visCard.vcCk:not(.vcOpen){height:198px;align-content:center}
+.vcI small{display:block;margin-top:4px;font:500 12px/1.4 Figtree,sans-serif;color:var(--mute)}
+.vcHd{display:flex;align-items:center;gap:8px;min-height:30px;flex:none}
+.vcK{flex:1;min-width:0;font:700 11px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcK i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink)}
+.vcAll{flex:none;border:0;background:none;color:var(--wine);font:700 12px Figtree,sans-serif;padding:6px 0;min-height:32px;cursor:pointer;white-space:nowrap}
+.vcL{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.vcR+.vcR{border-top:1px solid var(--line)}
+.vcH{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:6px 0;min-height:48px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;box-sizing:border-box}
+.vcS{flex:none;width:14px;color:var(--gold);font-size:13px}.vcS.no{color:var(--mute)}
+.vcX{flex:1;min-width:0}
+.vcX b{display:block;font:600 13px/1.3 Figtree,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcX small{display:block;font-size:11px;line-height:1.3;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcA{flex:none;color:var(--mute);font-size:11px;width:14px;text-align:center}
+.vcM{list-style:none;margin:0 0 8px 22px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--wine) 8%,var(--card))}
+.vcM li{display:flex;gap:6px;font-size:11.5px;line-height:1.4;padding:2px 0;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.vcM li span{flex:none;color:var(--mute)}.vcM li.d span{color:light-dark(#2e7d4f,#7fd19f)}.vcM li.e{color:var(--mute)}
+.vcAdd{display:block;width:100%;margin-top:6px;min-height:40px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--mute);font:600 12.5px Figtree,sans-serif;cursor:pointer}
+#visCard.vcInv,#visCard.vcCk:not(.vcOpen){display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:linear-gradient(150deg,var(--vWa,var(--band)),var(--vWb,var(--card)))}
+.vcI{flex:1 1 150px;min-width:0;font:700 13.5px/1.35 Figtree,sans-serif;color:var(--ink)}.vcI b{color:var(--vWk,var(--wine))}
+#visCard .dbt{min-height:40px;padding:0 16px;font-size:13px;flex:none}
+#visCard .vX{flex:none;width:40px;height:40px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:20px;cursor:pointer;margin:-4px -6px -4px -4px}
+.vcCk .vcK{flex:0 0 100%}.vcT{flex:1 1 100%;font:700 15px/1.3 Literata,Georgia,serif;color:var(--ink)}
+.vcB{display:flex;gap:8px;flex-wrap:wrap}
+#visCard.vcOpen{padding:0;border:0;background:none}
+/* calendar: title under the picture, small arrows in its corner, rules behind ⓘ */
+.dsh .scb.scb2{min-height:92px;padding:10px 92px 10px 12px;align-items:flex-start}
+body.cgon #days .day .scb.scb2{min-height:92px}
+.dsh .scb2 .sca{top:8px;right:8px;padding:0}
+.dsh .scb2 .sca button{width:34px;height:34px;font-size:17px}
+.dsh .scb2 .sca small{font-size:10.5px;min-width:22px}
+.dsh .scb2 .sce{top:auto;bottom:8px;transform:none}
+.scx2{padding:8px 2px 4px;min-width:0}
+.scx2 small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.scx2 b{display:block;font:700 16px/1.3 Literata,Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.cgnw{white-space:nowrap}
+.cgni{position:relative;vertical-align:middle;margin:-6px -4px -4px -3px;width:28px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:inline-grid;place-items:center;color:var(--wine);font:italic 700 13px/1 Georgia,serif}
+.cgni::before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.dsh main .notes{display:none}
+/* Berkat */
+#dPray .pbc{flex-direction:column;align-items:stretch;gap:0}
+.pbr{display:flex;align-items:center;gap:12px}.pbr>div{flex:1;min-width:0}
+#dPray .pbc .pbq{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute);text-align:left}
+#dPray .pbe{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 18px;background:linear-gradient(160deg,var(--ptint),var(--pcard) 70%)}
+.pbei{font-size:30px;line-height:1}
+.pbe h3{margin:2px 0 0;font:700 17px/1.3 Literata,Georgia,serif;color:var(--pdark)}
+.pbe p{margin:0;font-size:13px;line-height:1.4;color:var(--mute)}
+#dPray .pbe .pb{margin-top:8px;min-width:200px;max-width:100%;flex:none}
+@media (max-width:767px){
+ .dsh .dtd{order:1}.dsh #visCard{order:2}.dsh .dprog{order:3}.dsh .dgw{order:4}.dsh .dtr{order:6}.dsh .drew{order:7}
+ .dsh .dvs{font-size:13px;margin-top:4px}
+ /* Pray for Indonesia: one small line under today's reading */
+ .dsh .dtd .hnat{gap:8px;padding:8px 10px;border-radius:12px;margin-top:10px;min-height:44px}
+ .dsh .dtd .hnat>div,.dsh .dtd .hnat>em{display:none}
+ .dsh .dtd .hnat svg,.dsh .dtd .hnat img{width:20px;height:14px;flex:none}
+ .dsh .dtd .hnat .hn1{display:block;flex:1;min-width:0;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dsh .dtd .hnat .hn1 b{display:inline;font-size:12px;white-space:nowrap}
+ .dsh .dtd .hnat .hn2{display:block;flex:none;font-size:12px;font-weight:700;color:var(--wine)}
+ /* progress + week in one card */
+ .dsh .dprog{background:var(--card);border:1px solid var(--line);padding:12px 12px 10px}
+ .dsh .dprog .dpb{gap:4px}
+ .dsh .dprog .dpb div{padding:0;border:0;background:none;text-align:center;font-size:11px}
+ .dsh .dprog .dpb b{font-size:17px;margin-bottom:0}
+ .dsh .dpw{margin-top:10px;padding-top:8px}
+ .dsh .dpwh{display:none}
+ .dsh .dpwd button{font-size:10.5px}
+ .dsh .dpwd i{width:28px;height:28px;font-size:11.5px;margin-top:3px}
+ /* grow deeper: one row of icons */
+ .dsh .dgw{background:none;border:0;padding:0}
+ .dsh .dgw .dch{display:none}
+ .dsh .dgg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .dsh .dg{background:none;border:0;padding:0 2px;gap:4px;box-shadow:none;min-height:0}
+ .dsh .dg .gi{width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;margin:0 auto}
+ .dsh .dg b,.dsh .dg small{display:none}
+ .dsh .dg .gs{display:block;font-size:11px;font-weight:600;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+ /* tree: one line */
+ .dsh .dtr #tree{display:none}
+ .dsh #dTrm{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 12px;cursor:pointer;min-height:56px;box-sizing:border-box}
+ .dtrp{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--card),color-mix(in srgb,#6db37e 18%,var(--card)));display:grid;place-items:center}
+ .dtrp svg{width:42px;height:42px;display:block}
+ .dtrx{flex:1;min-width:0}.dtrx b{display:block;font:700 13.5px/1.3 Figtree,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dtrx small{display:block;font-size:11.5px;line-height:1.4;color:var(--mute)}
+ .dtrk{border:0;background:none;padding:4px 0;margin:-4px 0;color:var(--wine);font:700 11.5px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+ /* rewards: one small line */
+ .dsh .drew{padding:6px 10px}
+ .dsh .drew .dch,.dsh .drew #dRw{display:none}
+ .dsh #dRwm{display:flex;align-items:center;flex-wrap:wrap;row-gap:0}
+ #dRwm button{border:0;background:none;padding:0 2px;min-height:36px;color:var(--ink);font:600 12px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+ #dRwm button:not(.drwa):not(:nth-last-child(2))::after{content:"·";margin-left:5px;color:var(--mute)}
+ #dRwm .drwa{margin-left:auto;color:var(--wine);font-size:18px;min-width:36px}
+ #visCard.vcV,#visCard.vcInv,#visCard.vcCk:not(.vcOpen){height:194px}#visCard.vcV{padding:10px 14px}
+ .dsh .scb.scb2,body.cgon #days .day .scb.scb2{min-height:84px}
+}
+@media (max-width:380px){
+ .cgt h2{font-size:19px}
+ #dRwm button{font-size:11.5px;padding:0 1px}
+ #dRwm button:not(.drwa):not(:nth-last-child(2))::after{margin-left:3px}
+}
+</style>
 </head><body>
 
 <div class="top"><div class="wrap">
@@ -3181,6 +3299,8 @@ $("dToday").onclick=()=>$("goToday").click();
 $("dAll").onclick=()=>{$("dMo").classList.toggle("all");drawDash()};
 dk.onclick=()=>{THM.m=isDark()?"light":"dark";lsSet("alkitabTheme",THM);applyTheme();drawDash()};
 window.drawDash=drawDash;
+/* v142: the full 2027 goal opens from the ⓘ next to the one-line goal */
+D.addEventListener("click",e=>{if(e.target.closest("[data-goali]")){const x=X2();sheet(`<h3 style="margin:0 40px 8px 0">🎯 ${esc(x.goalT)}</h3><p style="margin:0;line-height:1.55">${esc(x.goal1)}</p>`)}});
 function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  /* v123: rewrite the menu and header only when they change. Rewriting them on every redraw swallowed taps (bell and bottom menu needed several taps). */
  const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
@@ -3199,7 +3319,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  {const sea=$("seaTag");if(sea&&sea.parentNode!==$("dWl"))$("dWl").appendChild(sea)}
  const w=wNow(),vi=(w-1)*2+(new Date().getDay()%2);let vlb="";
  {const dd=WK[vi],rf=L==="en"&&dd[1]?dd[1]:dd[0];vlb=L==="id"&&VLBL_ID[vi]?VLBL_ID[vi]:rf.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")vlb=vlb.replace(/^Psalms /,"Psalm ");
-  $("dVs").innerHTML=`<b>🎯 ${esc(x.goalT)}:</b> ${esc(x.goal1)}`}
+  $("dVs").innerHTML=`<span class="dvg">🎯 ${esc(L==="id"?"Baca seluruh Alkitab dalam 365 hari":"Read the whole Bible in 365 days")}</span><button class="dvi" data-goali aria-label="${esc(L==="id"?"Penjelasan tujuan 2027":"About the 2027 goal")}" aria-haspopup="dialog">i</button>`}
  /* today */
  {const r=reading(m0,d0),v=st[key(m0,d0)]||"",s=status(m0,d0),n=items(m0,d0).filter(k=>v.includes(k)).length,tot=items(m0,d0).length;
   const dt=new Date(2027,m0,d0).toLocaleDateString(I()?"id-ID":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -3212,20 +3332,34 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  $("dRg").setAttribute("stroke-dashoffset",(314.16*(1-pc/100)).toFixed(1));$("dRgN").textContent=pc+"%";
  $("dPgT").textContent=x.prog;$("dPgD").textContent=inYear?x.dayOf(doyOf(tM,tD)):x.pre;
  $("dNum").innerHTML=`<div><b>${esc(days)}</b>${esc(x.of365)}</div><div class="str"><b>${esc(stk)}</b>${esc(x.streakC)}</div>${rdOn?`<div><b>${esc(rd)}</b>${esc(x.readersC)}</div>`:""}`;
- $("dPb").innerHTML=`<div><b>${pc}%</b>${esc(x.ofY)}</div><div><b>${esc(days)} / 365</b>${esc(x.daysC)}</div><div class="str"><b>${esc(stk)}</b>${esc(x.streakC)}</div>`;
+ $("dPb").innerHTML=`<div><b>${pc}%</b>${esc(x.ofY)}</div><div><b>${esc(days)}/365</b>${esc(L==="id"?"hari":"days")}</div><div class="str"><b>🔥 ${esc(stk)}</b>streak</div>`;
  /* week */
  {const a=(w-1)*7+1,b=w===52?365:w*7,[n,len]=weekRead(w);let cells="";
   for(let y=a;y<=b;y++){const[m,d]=mdOf(y),wd=new Date(2027,m,d).getDay();cells+=`<span>${esc(WD[wd].slice(0,3))}<i class="${status(m,d)}${m===tM&&d===tD?" t":""}">${d}</i></span>`}
-  $("dWk").innerHTML=`<div class="dch"><h3>${esc(x.wkT)}</h3><span class="r dmu">${esc(x.wkN(w,n,len))}</span></div><div class="dwd" style="grid-template-columns:repeat(${b-a+1},1fr)">${cells}</div><button class="dlink" data-da="full">${esc(x.full)}</button>`}
+  $("dWk").innerHTML=`<div class="dch"><h3>${esc(x.wkT)}</h3><span class="r dmu">${esc(x.wkN(w,n,len))}</span></div><div class="dwd" style="grid-template-columns:repeat(${b-a+1},1fr)">${cells}</div><button class="dlink" data-da="full">${esc(x.full)}</button>`;
+  /* v142: this week lives inside the progress card; each day opens that day in the Calendar */
+  let pw=$("dPw");if(!pw){pw=D.createElement("div");pw.className="dpw";pw.id="dPw";$("dPb").after(pw)}let pc2="";
+  for(let y=a;y<=b;y++){const[m,d]=mdOf(y),wd=new Date(2027,m,d).getDay(),lb=new Date(2027,m,d).toLocaleDateString(L==="id"?"id-ID":"en-GB",{weekday:"long",day:"numeric",month:"long"});pc2+=`<button data-pwd="${m}|${d}" aria-label="${esc(lb)}"><span>${esc(WD[wd].slice(0,3))}</span><i class="${status(m,d)}${m===tM&&d===tD?" t":""}">${d}</i></button>`}
+  const ph=`<div class="dpwh"><b>${esc(x.wkT)}</b><span>${esc(x.wkN(w,n,len))}</span></div><div class="dwd dpwd" style="grid-template-columns:repeat(${b-a+1},minmax(0,1fr))">${pc2}</div>`;if(pw._h!==ph){pw._h=ph;pw.innerHTML=ph}}
  /* tree: sprout drawing on the seed stage */
  {const t=$("tree");if(t){const sv=t.querySelector(".tsv");t.classList.toggle("tseed",!!(TRS&&TRS.n===0&&!TRS.dead));if(sv&&!sv.querySelector(".tsprout"))sv.insertAdjacentHTML("beforeend",'<svg class="tsprout" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 48V28" stroke="#4e9a63" stroke-width="3.5" stroke-linecap="round"/><path d="M30 32c-9 0-14-5-14-12 8 0 14 4 14 12zM30 28c7 0 12-5 12-11-7 0-12 4-12 11z" fill="#6db37e"/></svg>')}}
+ /* v142: phone shows the tree as one line (picture, stage, days to the next stage, group garden) */
+ {const tr=$("dTr");if(tr){let r=$("dTrm");if(!r){r=D.createElement("div");r.id="dTrm";r.className="dtrm";r.dataset.da="tree";r.setAttribute("role","button");r.tabIndex=0;tr.prepend(r)}
+  const id=L==="id",t=TRS||{n:0,gap:0},tl=trLines(t),inf=treeInfo(t.n),wilt=!t.dead&&treeMode(t);
+  const t1=(id?"Pohonku":"My tree")+" · "+(t.dead?(id?"mati 🥀":"died 🥀"):inf.stage),t2=(wilt?"💧 "+(id?"layu":"wilting")+" · ":"")+(t.dead?tl.b:String(tl.b).replace(" menuju "," jadi "));
+  const rh=`<span class="dtrp" aria-hidden="true">${t.n===0&&!t.dead?'<svg viewBox="0 0 60 50"><path d="M30 48V28" stroke="#4e9a63" stroke-width="3.5" stroke-linecap="round"/><path d="M30 32c-9 0-14-5-14-12 8 0 14 4 14 12zM30 28c7 0 12-5 12-11-7 0-12 4-12 11z" fill="#6db37e"/></svg>':trArt(t,"tq")}</span><span class="dtrx"><b>${esc(t1)}</b><small>${esc(t2)} · <button class="dtrk" data-da="kebun">${esc(id?"Kebun grup":"Group garden")} ›</button></small></span>`;
+  if(r._k!==t1+t2+L){r._k=t1+t2+L;r.innerHTML=rh}r.setAttribute("aria-label",t1)}}
  /* rewards */
  {const bt=$("openBadges"),bn2=bt&&bt.querySelector("small")?bt.querySelector("small").textContent:"0/81";
   const rw=[["badge","🏅",x.rw.badge,me?bn2.replace("/"," / "):x.locked],["story","📸",x.rw.story,me?x.rw.make:x.locked],["cert","📜",x.rw.cert,me?x.rw.open:x.locked]];
-  $("dRwT").textContent=x.rew;$("dRw").innerHTML=rw.map(([k,e,nm,s])=>`<button class="drb" data-da="${k}"><span aria-hidden="true">${e}</span>${esc(nm)}<small>${esc(s)}</small></button>`).join("")+(me?`<button class="dbt dsum" data-da="sum">📖 ${esc(x.m.sum)}</button>`:"")}
+  $("dRwT").textContent=x.rew;$("dRw").innerHTML=rw.map(([k,e,nm,s])=>`<button class="drb" data-da="${k}"><span aria-hidden="true">${e}</span>${esc(nm)}<small>${esc(s)}</small></button>`).join("")+(me?`<button class="dbt dsum" data-da="sum">📖 ${esc(x.m.sum)}</button>`:"");
+  /* v142: phone shows rewards as one small line; each part opens its own feature, › opens Achievements */
+  const id=L==="id",lk=me?"":"🔒 ";let rr=$("dRwm");if(!rr){rr=D.createElement("div");rr.id="dRwm";rr.className="drwm";$("dRw").after(rr)}
+  const rmh=`<button data-da="badge">🏅 ${esc(me?bn2.replace(/\s/g,""):lk.trim())}</button><button data-da="story">📸 ${esc(lk+(id?"Story card":"Story card"))}</button><button data-da="cert">📜 ${esc(lk+(id?"Sertifikat":"Certificate"))}</button>${me?`<button data-da="sum">📖 ${esc(id?"Berkat":"Blessings")}</button>`:""}<button class="drwa" data-da="achM" aria-label="${esc(x.ach)}">›</button>`;
+  if(rr._h!==rmh){rr._h=rmh;rr.innerHTML=rmh}}
  /* grow deeper */
  $("dGwT").textContent=x.grow;$("dGwU").textContent=me?"":x.unl;
- $("dGg").innerHTML=GD.map(([k,e])=>`<button class="dg" data-da="${k}"><span class="gi" aria-hidden="true">${e}</span><b>${esc(x.gd[k][0])}</b><small>${esc(x.gd[k][1]+(k==="hafal"?vlb:""))}</small></button>`).join("");
+ $("dGg").innerHTML=GD.map(([k,e])=>`<button class="dg" data-da="${k}"><span class="gi" aria-hidden="true">${e}</span><b>${esc(x.gd[k][0])}</b><span class="gs">${esc((L==="id"?{rn:"Renungan",hafal:"Hafalan",doa:"Jurnal doa",quiz:"Kuis"}:{rn:"Devotion",hafal:"Memory",doa:"Prayer journal",quiz:"Quiz"})[k])}</span><small>${esc(x.gd[k][1]+(k==="hafal"?vlb:""))}</small></button>`).join("");
  /* calendar page */
  $("dCalT").textContent=x.calT;$("dToday").textContent="📍 "+$("goToday").textContent;$("dAll").textContent=$("dMo").classList.contains("all")?x.hideM:x.allM;
  $("dKbT").textContent=x.monthly;
@@ -3559,8 +3693,10 @@ function prayHtml(){const q=P2(),[m,d]=today(),k=key(m,d),b=bgFor(m,d),on=!!(me&
  h+=`<div class="ptp" id="ptp-teman" role="tabpanel" aria-labelledby="ptab-teman" data-ptp="teman"${hid("teman")}><section id="pFr" class="pfrw">${fl.length?`<div class="pc plst">${fl.slice(0,30).map(e=>frRow(e,q)).join("")}</div>`:`<div class="pc pemc"><p>${esc(q.frNone)}</p></div>`}<button class="pc padd" data-pa="doashare"><span aria-hidden="true">＋</span>${esc(q.frShare)}</button></section>${desk?"":encBlock(q)}</div>`;
  /* Berkat */
  const mb=myBless(),mon=mb.filter(z=>z.m===m).length;
- h+=`<div class="ptp" id="ptp-berkat" role="tabpanel" aria-labelledby="ptab-berkat" data-ptp="berkat"${hid("berkat")}><section id="pBless" class="pbl"><div class="pc pbc"><div><b class="pbn">${mon}</b><small>${esc(q.bN(q.mon[m]))}</small></div><button class="pb pri" data-pa="bless">✍️ ${esc(q.bW)}</button></div><p class="pft pbq">${esc(q.bQ)}</p>`+
-  (mb.length?`<div class="pc plst">${mb.slice(0,30).map(z=>`<div class="pbi"><b>${z.d} ${esc(MS[z.m])}</b><p>${esc(z.t)}</p></div>`).join("")}</div>`:`<div class="pc pemc"><p>${esc(q.bNone)}</p><button class="pb" data-pa="bless">✍️ ${esc(q.bW)}</button></div>`)+
+ /* v142: no blessing this month = one empty card with one button; otherwise "[n] berkat di [bulan]" + button, then the list */
+ const bMon=q.mon[m],bTop=mon?`<div class="pc pbc"><div class="pbr"><div><b class="pbn">${mon}</b><small>${esc(I()?"berkat di "+bMon:(mon===1?"blessing":"blessings")+" in "+bMon)}</small></div><button class="pb pri" data-pa="bless">✍️ ${esc(q.bW)}</button></div><p class="pbq">${esc(q.bQ)}</p></div>`:`<div class="pc pbe"><span class="pbei" aria-hidden="true">🌸</span><h3>${esc(I()?"Belum ada berkat di "+bMon:"No blessings yet in "+bMon)}</h3><p>${esc(q.bQ)}</p><button class="pb pri" data-pa="bless">✍️ ${esc(q.bW)}</button></div>`;
+ h+=`<div class="ptp" id="ptp-berkat" role="tabpanel" aria-labelledby="ptab-berkat" data-ptp="berkat"${hid("berkat")}><section id="pBless" class="pbl">${bTop}`+
+  (mb.length?`<div class="pc plst">${mb.slice(0,30).map(z=>`<div class="pbi"><b>${z.d} ${esc(MS[z.m])}</b><p>${esc(z.t)}</p></div>`).join("")}</div>`:"")+
   `<button class="ptx" data-pa="bmon">${esc(q.bGrp)} ›</button></section></div>`;
  h+=`</div>`;
  /* right column (tablet: under the main column) */
@@ -3717,7 +3853,7 @@ function openPast(){const q=Q(),wx=WXT(),cw=weekNow(),ws=[];for(let w=1;w<=52;w+
 const mn=$("dMn");mn.insertAdjacentHTML("beforeend",`<section class="pgw" id="dPray" aria-label="${esc(QX[L].pT)}"></section><section class="pgw" id="dLearn" aria-label="${esc(QX[L].lT)}"></section>`);
 function drawPages(){const v=D.body.dataset.view;
  /* home reminder under today's reading */
- const td=$("dTd");if(td){let hn=td.querySelector(".hnat");const q=Q(),[m,d]=today(),b=bgFor(m,d),on=!!(me&&BGMY[key(m,d)]);const hh=`${FL}<div><small>${esc(q.hnK)}</small><b>${esc(I()?b.ttl[0]:b.ttl[1])}</b></div><em>${esc(on?q.hnOk:q.hnB)}</em>`;
+ const td=$("dTd");if(td){let hn=td.querySelector(".hnat");const q=Q(),[m,d]=today(),b=bgFor(m,d),on=!!(me&&BGMY[key(m,d)]);const hh=`${FL}<div><small>${esc(q.hnK)}</small><b>${esc(I()?b.ttl[0]:b.ttl[1])}</b></div><em>${esc(on?q.hnOk:q.hnB)}</em><span class="hn1"><b>${esc(I()?"Doa untuk Indonesia:":"Pray for Indonesia:")}</b> ${esc(I()?b.ttl[0]:b.ttl[1])}</span><span class="hn2">${esc(on?q.hnOk:(I()?"Doa ›":"Pray ›"))}</span>`;
   if(!hn){hn=D.createElement("button");hn.className="hnat";hn.dataset.pa="gonat";td.appendChild(hn)}if(hn.innerHTML!==hh)hn.innerHTML=hh}
  if(v==="pray"){const el=$("dPray");el.setAttribute("aria-label",Q().pT);el.innerHTML=prayHtml();const dt=el.querySelector("details.pnw");if(dt)dt.addEventListener("toggle",()=>{NEWSOPEN=dt.open;const w=newsWeek();if(dt.open&&w){lsSet("alkitabDbwSeen",w.id)}})}
  else if(v==="kuis"){const el=$("dLearn");el.setAttribute("aria-label",Q().lT);el.innerHTML=learnHtml()}}
@@ -4580,18 +4716,48 @@ function homeCards(){const x=V(),n=NOW(),y=n.getFullYear(),c=curY(),o=VIS[c],out
  /* letter day */
  const ly=n.getMonth()===11&&n.getDate()===31?y:(n.getMonth()===0&&n.getDate()<=7?y-1:0);
  if(ly>=2027){const lo=VIS[ly];if(lo&&lo.l&&lo.l.x&&!lo.ltrO){const w=new Date(lo.l.st||lo.l.up);out.push(`<section class="vHc vLetH" aria-labelledby="vlhT"><span class="ic" aria-hidden="true">${ENV}</span><div><b id="vlhT">${esc(x.ready)}</b><small>${esc(x.readyS(MON[w.getMonth()],w.getFullYear()))}</small></div><div class="r"><button class="dbt pri" data-vh="readL" data-y="${ly}">${esc(x.open)}</button></div></section>`)}}
- /* monthly check-in, 1–7 Feb..Dec */
- if(y>=2027&&o&&actH(o).length&&n.getMonth()>=1&&n.getDate()<=7&&!o.ck[n.getMonth()+1]&&o.later!==dk(n)){const m=n.getMonth()+1;
+ /* monthly check-in, 1–7 Feb..Dec (v142: shown in the Visiku card) */
+ const ckOn=y>=2027&&o&&actH(o).length&&n.getMonth()>=1&&n.getDate()<=7&&!o.ck[n.getMonth()+1]&&o.later!==dk(n);
+ if(homeCards.ck&&y>=2027&&o&&actH(o).length&&n.getMonth()>=1&&n.getDate()<=7&&!o.ck[n.getMonth()+1]&&o.later!==dk(n)){const m=n.getMonth()+1;
   out.push(`<section class="vHc vCk" aria-labelledby="vckT"><span class="vK">${esc(x.ckK("1 "+MON[m-1]))}</span><h2 id="vckT">${esc(x.ckQ(c))}</h2>${(CKT._all?actH(o):mainH(o)).map(h=>{const an=ansN(o,h.id),cur=CKT[h.id];return`<div class="vCkH"><div class="vCkX">${catChip(h.c)}<b>${esc(h.x)}</b>${an?`<small>${esc(x.ans(an))}</small>`:""}</div><div class="vCkB" role="group" aria-label="${esc(h.x)}">${["on","slow","chg"].map(s=>`<button data-ck="${esc(h.id)}" data-s="${s}" aria-pressed="${cur===s}">${esc(x.st[s])}</button>`).join("")}</div></div>`}).join("")}${!CKT._all&&actH(o).length>mainH(o).length?`<button class="vLk vCkO" data-vh="ckAll">${esc(x.ckOther(actH(o).length-mainH(o).length))}</button>`:""}
   <label class="sr" for="vckN">${esc(x.ckN)}</label><textarea id="vckN" maxlength="300" placeholder="${esc(x.ckN)}">${esc(CKT._n||"")}</textarea><div class="vCkF"><button class="dbt pri" data-vh="ckSave">${esc(x.ckSave)}</button><button class="dbt" data-vh="ckLater">${esc(x.later)}</button></div></section>`)}
- /* invitation */
+ /* invitation (v142: shown in the Visiku card) */
  const inv=o&&o.inv||{n:0,at:0},invOk=inv.n<3&&Date.now()-inv.at>=7*864e5;
- if(y<2027&&!filled(o)){const dd=Math.max(1,Math.ceil((jan1(2027)-new Date(y,n.getMonth(),n.getDate()).getTime())/864e5));
+ homeCards.st={ckOn,invOk};if(!homeCards.inv){}else if(y<2027&&!filled(o)){const dd=Math.max(1,Math.ceil((jan1(2027)-new Date(y,n.getMonth(),n.getDate()).getTime())/864e5));
   out.push(`<section class="vHc vInv" aria-labelledby="vivT"><div><span class="vK">${esc(x.daysTo(dd))}</span><b id="vivT">${esc(x.setB(2027))}</b><small>${esc(x.setS)}</small></div><div class="r"><button class="dbt pri" data-vh="go">${esc(x.start(2027))}</button></div></section>`)}
  else if(y>=2027&&!filled(o)&&invOk){if(y>2027&&filled(VIS[y-1])&&!VIS[y])out.push(`<section class="vHc vInv" aria-labelledby="vivT"><div><b id="vivT">${esc(x.next(y))}</b><small>${esc(x.nextS(y-1))}</small></div><div class="r"><button class="dbt pri" data-vh="startNext">${esc(x.start(y).replace("my","My"))}</button><button class="dbt" data-vh="view" data-y="${y-1}">${esc(x.view(y-1))}</button></div><button class="vX" data-vh="dismiss" aria-label="${esc(x.close)}">×</button></section>`);
   else out.push(`<section class="vHc vInv" aria-labelledby="vivT"><div><b id="vivT">${esc(x.late(y))}</b><small>${esc(x.lateS)}</small></div><div class="r"><button class="dbt pri" data-vh="go">${esc(x.start(y))}</button></div><button class="vX" data-vh="dismiss" aria-label="${esc(x.close)}">×</button></section>`)}
  return out.join("")}
-function drawHome(){const top=D.querySelector("#dMn>.top");if(!top)return;let el=$("visHome");if(!el){el=D.createElement("div");el.id="visHome";el.className="vHome dhome"}const cu=$("cuCard"),at=cu&&cu.parentNode===top.parentNode?cu:top;if(el.nextElementSibling!==at)at.before(el);
+/* v142: Visiku card on Home. Fixed height whatever the number of visions/missions: starred (max 3) or 3 newest, one line each, missions open on tap (one at a time). */
+let VCO="";
+const VCX={id:{k:y=>"Visiku "+y,all:n=>"Lihat semua ("+n+") ›",g:(a,b)=>a+"/"+b+" misi",g0:"belum ada misi",add:"＋ Tambah visi",inv:(d,y)=>d+" · Tulis visi "+y+"-mu",inv2:y=>"Tulis visi "+y+"-mu",go:"Mulai",ckT:"Check-in bulanan",ckB:"Isi check-in",ckL:"Nanti",dTo:n=>n+" hari lagi",done:"selesai",open:"Buka"},
+ en:{k:y=>"My visions "+y,all:n=>"See all ("+n+") ›",g:(a,b)=>a+"/"+b+(b===1?" mission":" missions"),g0:"no missions yet",add:"＋ Add a vision",inv:(d,y)=>d+" · Write your "+y+" vision",inv2:y=>"Write your "+y+" vision",go:"Start",ckT:"Monthly check-in",ckB:"Do the check-in",ckL:"Later",dTo:n=>n+(n===1?" day to go":" days to go"),done:"done",open:"Open"}};
+const VC=()=>VCX[I()?"id":"en"];
+function visCardHtml(){const x=V(),z=VC(),n=NOW(),y=n.getFullYear(),c=curY(),o=VIS[c];homeCards.ck=0;homeCards.inv=0;homeCards();const st=homeCards.st||{};
+ /* monthly check-in replaces the card */
+ if(st.ckOn){if(CKT._open){homeCards.ck=1;const h=homeCards();homeCards.ck=0;return{cls:"vcd vcCk vcOpen",h}}
+  return{cls:"vcd vcCk",h:`<span class="vcK">${esc("1 "+MON[n.getMonth()]+" · "+z.ckT)}</span><b class="vcT">${esc(x.ckQ(c))}</b><div class="vcB"><button class="dbt pri" data-vh="ckOpen">${esc(z.ckB)}</button><button class="dbt" data-vh="ckLater">${esc(z.ckL)}</button></div>`}}
+ const act=o?actH(o):[];
+ if(!act.length){
+  if(y<2027&&!filled(o)){const dd=Math.max(1,Math.ceil((jan1(2027)-new Date(y,n.getMonth(),n.getDate()).getTime())/864e5));
+   return{cls:"vcd vcInv",h:`<span class="vcI"><b>${esc(z.dTo(dd))}</b> · ${esc(z.inv2(2027))}<small>${esc(x.setS)}</small></span><button class="dbt pri" data-vh="go">${esc(z.go)}</button>`}}
+  if(y>=2027&&!filled(o)){if(!st.invOk)return null;return{cls:"vcd vcInv",h:`<span class="vcI">${esc(z.inv2(y))}<small>${esc(x.lateS)}</small></span><button class="dbt pri" data-vh="go">${esc(z.go)}</button><button class="vX" data-vh="dismiss" aria-label="${esc(x.close)}">×</button>`}}
+  return{cls:"vcd vcInv",h:`<span class="vcI">${esc(z.k(c))} · ${esc(o&&o.w?o.w:z.add.replace("＋ ",""))}</span><button class="dbt pri" data-vh="go">${esc(z.open)}</button>`}}
+ const stv=act.filter(h=>h.st),sh=stv.length?stv.slice(0,3):act.slice(-3).reverse();
+ if(VCO&&!sh.some(h=>h.id===VCO))VCO="";
+ const cat=h=>typeof h.c==="string"&&h.c.startsWith("u:")?h.c.slice(2):(x.cat[h.c]||"");
+ const rows=sh.map(h=>{const ms=Array.isArray(h.ms)?h.ms:[],dn=ms.filter(q=>q.d).length,op=VCO===h.id;
+  return`<div class="vcR${op?" on":""}"><button class="vcH" data-vci="${esc(h.id)}" aria-expanded="${op}"><span class="vcS${h.st?"":" no"}" aria-hidden="true">${h.st?"★":"☆"}</span><span class="vcX"><b>${esc(h.x)}</b><small>${esc([cat(h),ms.length?z.g(dn,ms.length):z.g0].filter(Boolean).join(" · "))}</small></span><span class="vcA" aria-hidden="true">${op?"▴":"▾"}</span></button>${op?`<ul class="vcM">${ms.length?ms.map(q=>`<li class="${q.d?"d":""}"><span aria-hidden="true">${q.d?"✓":"○"}</span>${esc(q.t)}${q.d?`<span class="sr"> (${esc(z.done)})</span>`:""}</li>`).join(""):`<li class="e">${esc(z.g0)}</li>`}</ul>`:""}</div>`}).join("");
+ return{cls:"vcd vcV",h:`<div class="vcHd"><span class="vcK">${esc(z.k(c))}${o.w?` · <i>${esc(o.w)}</i>`:""}</span><button class="vcAll" data-vh="go">${esc(z.all(o.h.length))}</button></div><div class="vcL">${rows}${sh.length<3&&act.length<3?`<button class="vcAdd" data-vh="go">${esc(z.add)}</button>`:""}</div>`}}
+function drawVisCard(){const stk=D.querySelector("#dMn .dstk");if(!stk)return;let el=$("visCard");
+ const r=visCardHtml();if(!r){if(el)el.remove();return}
+ if(!el){el=D.createElement("section");el.id="visCard";el.setAttribute("aria-label","My 2027")}if(el.parentNode!==stk)stk.appendChild(el);
+ const cls="dcd "+r.cls;if(el.className!==cls)el.className=cls;
+ const keep=D.activeElement&&el.contains(D.activeElement)?(D.activeElement.dataset.vci?"[data-vci='"+D.activeElement.dataset.vci+"']":D.activeElement.dataset.ck?`[data-ck="${D.activeElement.dataset.ck}"][data-s="${D.activeElement.dataset.s}"]`:""):"";
+ if(el._h!==r.h){el._h=r.h;el.innerHTML=r.h;if(keep){const f=el.querySelector(keep);if(f)f.focus()}const ta=$("vckN");if(ta)ta.oninput=()=>{CKT._n=ta.value}}}
+D.addEventListener("click",e=>{const b=e.target.closest("[data-vci]");if(!b||!b.closest("#visCard"))return;const id=b.dataset.vci;VCO=VCO===id?"":id;drawVisCard();
+ const r=$("visCard")&&$("visCard").querySelector(".vcR.on");if(r){const l=r.closest(".vcL");if(l)l.scrollTop=Math.max(0,r.offsetTop-l.offsetTop-2)}});
+function drawHome(){drawVisCard();const top=D.querySelector("#dMn>.top");if(!top)return;let el=$("visHome");if(!el){el=D.createElement("div");el.id="visHome";el.className="vHome dhome"}const cu=$("cuCard"),at=cu&&cu.parentNode===top.parentNode?cu:top;if(el.nextElementSibling!==at)at.before(el);
  const keep=D.activeElement&&el.contains(D.activeElement)?(D.activeElement.id||(D.activeElement.dataset.ck?D.activeElement.dataset.ck+"|"+D.activeElement.dataset.s:"")):"";
  const h=homeCards();if(el._h!==h){el.innerHTML=h;el._h=h;if(keep){const f=keep.includes("|")?el.querySelector(`[data-ck="${keep.split("|")[0]}"][data-s="${keep.split("|")[1]}"]`):$(keep);if(f)f.focus()}}
  el.classList.toggle("show",!!h);
@@ -4602,7 +4768,7 @@ function drawHome(){const top=D.querySelector("#dMn>.top");if(!top)return;let el
  if(!b){b=D.createElement("button");b.className="vHomeW";b.dataset.vh="go";wl.after(b)}
  const t=o.v?vTxt(o.v):"",hh=`<span class="vHwW">${esc(o.w||"✨")}</span>${o.v?`<span class="vHwV">${t?"“"+esc(snip(t,46))+"” ":""}<b>${esc(vLbl(o.v))}</b></span>`:""}${mh.length?`<span class="vHwS">${mh.map(h=>`<span>★ ${esc(snip(h.x,40))}</span>`).join("")}</span>`:""}`;
  if(b.innerHTML!==hh)b.innerHTML=hh;b.setAttribute("aria-label",V().title(curY())+": "+(o.w||"")+(o.v?" · "+vLbl(o.v):""))}
-D.addEventListener("click",e=>{const ck=e.target.closest("[data-ck]");if(ck&&ck.closest("#visHome")){CKT[ck.dataset.ck]=ck.dataset.s;drawHome();return}
+D.addEventListener("click",e=>{const ck=e.target.closest("[data-ck]");if(ck&&ck.closest("#visHome,#visCard")){CKT[ck.dataset.ck]=ck.dataset.s;drawHome();return}
  const b=e.target.closest("[data-vh]");if(!b)return;const a=b.dataset.vh,c=curY(),x=V();
  if(a==="go"){window.goMy27()}
  else if(a==="readL"){readLetter(+b.dataset.y)}
@@ -4610,6 +4776,7 @@ D.addEventListener("click",e=>{const ck=e.target.closest("[data-ck]");if(ck&&ck.
  else if(a==="view"){VY=+b.dataset.y;setView("my27");scrollTo({top:0})}
  else if(a==="dismiss"){if(!VIS[c])VIS[c]=blank(c);const o=VIS[c];o.inv={n:((o.inv&&o.inv.n)||0)+1,at:Date.now()};persist(c);drawAll()}
  else if(a==="ckLater"){const o=VIS[c];if(o){o.later=dk(NOW());persist(c);drawAll()}}
+ else if(a==="ckOpen"){CKT._open=1;drawHome();setTimeout(()=>{const f=$("visCard")&&$("visCard").querySelector("[data-ck]");if(f)f.focus()},30)}
  else if(a==="ckAll"){CKT._all=1;drawHome()}else if(a==="ckSave"){const o=VIS[c];if(!o)return;const m=NOW().getMonth()+1,s={};o.h.forEach(h=>{if(CKT[h.id])s[h.id]=CKT[h.id]});const ta=$("vckN");o.ck[m]={at:Date.now(),s,n:(ta?ta.value:"").trim().slice(0,300)};CKT={};persist(c);drawAll();toastMsg(x.ckOk)}});
 /* ---------- Pray page: one name a day ---------- */
 function drawPray(){const pg=$("dPray");if(!pg||D.body.dataset.view!=="pray")return;const g=pg.querySelector(".pgg");if(!g)return;let el=$("vPrayC");
@@ -4649,7 +4816,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v141";
+window.APPV="v142";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -4919,6 +5086,20 @@ days.addEventListener("touchstart",e=>{const t=e.touches[0];if(e.touches.length!
 days.addEventListener("touchend",e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-st0<700){if(step(dx<0?1:-1))drawDays()}},{passive:true});
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawDays,0)});
 drawDays()}
+/* v142 (12 Des revision): Home goal ⓘ, this-week days in the progress card, calendar banner title under the picture + ⓘ for the reading rules. Same features and data; only moved or shortened. */
+{const D=document,I=()=>L==="id";
+D.addEventListener("click",e=>{
+ const pd=e.target.closest("[data-pwd]");if(pd){const[m,d]=pd.dataset.pwd.split("|").map(Number);show(m,d);return}
+ if(e.target.closest("[data-calnote]")){const a=$("tN1"),b=$("tN2");sheet(`<h3 style="margin:0 40px 8px 0">ⓘ ${I()?"Aturan bacaan":"Reading rules"}</h3>${[a,b].filter(Boolean).map(p=>`<p style="margin:0 0 10px;line-height:1.55">${esc(p.textContent)}</p>`).join("")}`);return}});
+/* calendar: rules note behind an ⓘ next to the month title */
+{const t=$("cgT"),b=D.createElement("button");b.id="cgNi";b.className="cgni";b.dataset.calnote="";b.setAttribute("aria-haspopup","dialog");b.textContent="i";
+ /* inside the title so it stays right after the month name, also when the name wraps on small phones */
+ const put=()=>{if(!t||(b.parentNode&&b.parentNode.parentNode===t))return;const tx=t.textContent.trim(),i=tx.lastIndexOf(" "),sp=D.createElement("span");sp.className="cgnw";t.textContent=tx.slice(0,i+1);sp.append(tx.slice(i+1)+" ",b);t.append(sp)};put();if(t&&window.MutationObserver)new MutationObserver(put).observe(t,{childList:true});
+ const lbl=()=>{const b=$("cgNi");if(b)b.setAttribute("aria-label",I()?"Aturan Mazmur, Amsal dan 29 Februari":"Rules for Psalms, Proverbs and 29 February")};lbl();
+ D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(lbl,0)})}
+/* calendar: chapter title + reference under the picture, ‹ n/m › small in the picture's top right corner */
+const _sc2=scnHtml;scnHtml=function(m,d){let h=_sc2(m,d);if(!h)return h;const r=/<div class="scx">(<small>[\s\S]*?<\/small><b>[\s\S]*?<\/b>)<\/div>/,k=h.match(r);if(!k)return h;h=h.replace(r,"");return h.replace(/^(<div class="scb)/,'$1 scb2')+`<div class="scx2">${k[1]}</div>`};
+fillScn();render()}
 
 }
 </script>
