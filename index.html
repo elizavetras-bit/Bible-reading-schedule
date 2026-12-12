@@ -1609,6 +1609,8 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 /* Visiku card: same height whatever the number of visions and missions */
 #visCard{box-sizing:border-box;min-width:0}
 #visCard.vcV{height:198px;display:flex;flex-direction:column;padding:12px 16px}
+#visCard.vcInv,#visCard.vcCk:not(.vcOpen){height:198px;align-content:center}
+.vcI small{display:block;margin-top:4px;font:500 12px/1.4 Figtree,sans-serif;color:var(--mute)}
 .vcHd{display:flex;align-items:center;gap:8px;min-height:30px;flex:none}
 .vcK{flex:1;min-width:0;font:700 11px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcK i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink)}
@@ -1697,7 +1699,7 @@ body.cgon #days .day .scb.scb2{min-height:92px}
  #dRwm button{border:0;background:none;padding:0 2px;min-height:36px;color:var(--ink);font:600 12px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
  #dRwm button:not(.drwa):not(:nth-last-child(2))::after{content:"·";margin-left:5px;color:var(--mute)}
  #dRwm .drwa{margin-left:auto;color:var(--wine);font-size:18px;min-width:36px}
- #visCard.vcV{height:194px;padding:10px 14px}
+ #visCard.vcV,#visCard.vcInv,#visCard.vcCk:not(.vcOpen){height:194px}#visCard.vcV{padding:10px 14px}
  .dsh .scb.scb2,body.cgon #days .day .scb.scb2{min-height:84px}
 }
 @media (max-width:380px){
@@ -4728,8 +4730,8 @@ function homeCards(){const x=V(),n=NOW(),y=n.getFullYear(),c=curY(),o=VIS[c],out
  return out.join("")}
 /* v142: Visiku card on Home. Fixed height whatever the number of visions/missions: starred (max 3) or 3 newest, one line each, missions open on tap (one at a time). */
 let VCO="";
-const VCX={id:{k:y=>"Visiku "+y,all:n=>"Lihat semua ("+n+") ›",g:(a,b)=>a+"/"+b+" tujuan",g0:"belum ada tujuan",add:"＋ Tambah visi",inv:(d,y)=>d+" · Tulis visi "+y+"-mu",inv2:y=>"Tulis visi "+y+"-mu",go:"Mulai",ckT:"Check-in bulanan",ckB:"Isi check-in",ckL:"Nanti",dTo:n=>n+" hari lagi",done:"selesai",open:"Buka"},
- en:{k:y=>"My visions "+y,all:n=>"See all ("+n+") ›",g:(a,b)=>a+"/"+b+" goals",g0:"no goals yet",add:"＋ Add a vision",inv:(d,y)=>d+" · Write your "+y+" vision",inv2:y=>"Write your "+y+" vision",go:"Start",ckT:"Monthly check-in",ckB:"Do the check-in",ckL:"Later",dTo:n=>n+(n===1?" day to go":" days to go"),done:"done",open:"Open"}};
+const VCX={id:{k:y=>"Visiku "+y,all:n=>"Lihat semua ("+n+") ›",g:(a,b)=>a+"/"+b+" misi",g0:"belum ada misi",add:"＋ Tambah visi",inv:(d,y)=>d+" · Tulis visi "+y+"-mu",inv2:y=>"Tulis visi "+y+"-mu",go:"Mulai",ckT:"Check-in bulanan",ckB:"Isi check-in",ckL:"Nanti",dTo:n=>n+" hari lagi",done:"selesai",open:"Buka"},
+ en:{k:y=>"My visions "+y,all:n=>"See all ("+n+") ›",g:(a,b)=>a+"/"+b+(b===1?" mission":" missions"),g0:"no missions yet",add:"＋ Add a vision",inv:(d,y)=>d+" · Write your "+y+" vision",inv2:y=>"Write your "+y+" vision",go:"Start",ckT:"Monthly check-in",ckB:"Do the check-in",ckL:"Later",dTo:n=>n+(n===1?" day to go":" days to go"),done:"done",open:"Open"}};
 const VC=()=>VCX[I()?"id":"en"];
 function visCardHtml(){const x=V(),z=VC(),n=NOW(),y=n.getFullYear(),c=curY(),o=VIS[c];homeCards.ck=0;homeCards.inv=0;homeCards();const st=homeCards.st||{};
  /* monthly check-in replaces the card */
@@ -4738,8 +4740,8 @@ function visCardHtml(){const x=V(),z=VC(),n=NOW(),y=n.getFullYear(),c=curY(),o=V
  const act=o?actH(o):[];
  if(!act.length){
   if(y<2027&&!filled(o)){const dd=Math.max(1,Math.ceil((jan1(2027)-new Date(y,n.getMonth(),n.getDate()).getTime())/864e5));
-   return{cls:"vcd vcInv",h:`<span class="vcI"><b>${esc(z.dTo(dd))}</b> · ${esc(z.inv2(2027))}</span><button class="dbt pri" data-vh="go">${esc(z.go)}</button>`}}
-  if(y>=2027&&!filled(o)){if(!st.invOk)return null;return{cls:"vcd vcInv",h:`<span class="vcI">${esc(z.inv2(y))}</span><button class="dbt pri" data-vh="go">${esc(z.go)}</button><button class="vX" data-vh="dismiss" aria-label="${esc(x.close)}">×</button>`}}
+   return{cls:"vcd vcInv",h:`<span class="vcI"><b>${esc(z.dTo(dd))}</b> · ${esc(z.inv2(2027))}<small>${esc(x.setS)}</small></span><button class="dbt pri" data-vh="go">${esc(z.go)}</button>`}}
+  if(y>=2027&&!filled(o)){if(!st.invOk)return null;return{cls:"vcd vcInv",h:`<span class="vcI">${esc(z.inv2(y))}<small>${esc(x.lateS)}</small></span><button class="dbt pri" data-vh="go">${esc(z.go)}</button><button class="vX" data-vh="dismiss" aria-label="${esc(x.close)}">×</button>`}}
   return{cls:"vcd vcInv",h:`<span class="vcI">${esc(z.k(c))} · ${esc(o&&o.w?o.w:z.add.replace("＋ ",""))}</span><button class="dbt pri" data-vh="go">${esc(z.open)}</button>`}}
  const stv=act.filter(h=>h.st),sh=stv.length?stv.slice(0,3):act.slice(-3).reverse();
  if(VCO&&!sh.some(h=>h.id===VCO))VCO="";
