@@ -1090,6 +1090,11 @@ html.aw .ntb{visibility:hidden}
 #dRem .rmTm input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;padding:0 10px}
 #dRem .rmMsg{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--sky);font-size:13.5px;color:var(--ink)}
 #dRem .rmMsg:empty{display:none}
+@media (max-width:767px){#dRem .rmPs{order:3}}
+#dRem .rmPs h3{margin:0 0 6px;font-size:16px}#dRem .psSt{margin:0 0 6px;display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+#dRem .psSt span{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--band);color:var(--ink);font-size:13px}
+#dRem .psSt.on span{background:#2E7D4F;color:#fff}#dRem .psIt{margin:8px 0 4px;font-size:13.5px;font-weight:600}#dRem .psIos{margin:0 0 6px;padding-left:22px;font-size:13.5px;line-height:1.5}
+#dRem .rmPs .rmBtns:empty{display:none}#dRem .rmPs .rmBtns{margin-top:8px}
 #dRem .rmNote{font-size:13px;color:var(--mute);margin:10px 0 0}
 #dRem .rmBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 #dRem .rmBtns>*{flex:1 1 180px;justify-content:center;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
@@ -4001,8 +4006,8 @@ const CX={id:{behind:n=>n+" hari tertinggal",cuH:"Tidak apa-apa. Yuk, menyusul p
  nBody:(n,b)=>"Hari "+n+" · "+b+". Pohonmu menunggu.",nTest:"Ini contoh notifikasi. Pengingat sudah siap 🌱",pushTest:"Notifikasi percobaan kedua dikirim lewat server dalam 15–30 menit. Tutup aplikasinya untuk mencoba apakah tetap muncul.",
  howNote:"Setelah kamu mengizinkan notifikasi, pengingat tetap muncul walau aplikasinya tertutup. Mau lebih pasti? Tambahkan juga ke kalender.",
  mDenied:"Notifikasi diblokir. Izinkan notifikasi untuk situs ini di pengaturan browser, lalu nyalakan lagi.",mNoSup:"Browser ini belum bisa menampilkan notifikasi. Pakai “Tambah ke kalender” supaya tetap diingatkan.",mIos:"Di iPhone, pasang dulu ke Layar Utama (Bagikan › Tambah ke Layar Utama), buka dari sana, lalu nyalakan pengingat.",mOn:t=>"Pengingat menyala, setiap hari jam "+t+".",
- kaT:"Kabar dari teman di kebun",kaS:"Dikirim gabungan, paling banyak 2 kali sehari, tidak pernah antara jam 21.00 dan 06.00.",kaOn:"Kirim kabar dari teman",kaPick:"Jenis kabar",
- kty:{siram:"💧 Pohonku disiram",petik:"🍇 Buahku dipetik",buah:"🎁 Kiriman buah",doa:"🤲 Doa & balasan",smg:"📣 Papan semangat",tumbuh:"🌳 Pohon teman tumbuh",setor:"🎥 Setor hafalan",sungai:"🌊 Sungai mengalir",layu:"🥀 Pohon teman layu"},
+ kaT:"Kabar dari teman di kebun",kaS:"Doa, semangat, berkat dan jawaban pertanyaan dikirim langsung. Kabar kebun lainnya digabung, paling banyak 2 kali sehari. Tidak ada notifikasi antara jam 21.00 dan 06.00.",kaOn:"Kirim kabar dari teman",kaPick:"Jenis kabar",
+ kty:{siram:"💧 Pohonku disiram",petik:"🍇 Buahku dipetik",buah:"🎁 Kiriman buah",doa:"🤲 Doa & balasan",smg:"📣 Papan semangat",berkat:"💗 Berkat baru di grup",tumbuh:"🌳 Pohon teman tumbuh",setor:"🎥 Setor hafalan",sungai:"🌊 Sungai mengalir",layu:"🥀 Pohon teman layu"},
  aktT:"Kabar dari teman",aktNone:"Belum ada kabar. Saat teman menyiram pohonmu, memetik buahmu, atau mendoakan berkatmu, kabarnya muncul di sini.",aktKb:"Buka kebun",aktSet:"Atur notifikasi",
  akl:{friend:"Seorang teman",siram:w=>`💧 ${w} menyiram pohonmu dengan doa`,petik:w=>`🍇 ${w} memetik buah dari pohonmu`,buah:(w,x)=>`🎁 ${w} mengirim buah untukmu${x?": "+x:""}`,doa:w=>`🤲 ${w} mendoakan pokok doamu`,pray:w=>`🙏 ${w} mendoakan berkatmu`,balas:w=>`💬 ${w} membalas berkatmu`,smg:(w,x)=>`📣 ${w} di Papan semangat${x?': "'+x+'"':""}`,tumbuh:(w,x)=>`🌳 Pohon ${w} sudah ${x} hari!`,sarang:w=>`🪺 Ada sarang burung di pohon ${w}`,setor:w=>`🎥 ${w} sudah setor hafalan`,sungai:()=>"🌊 Sungai mengalir! Semua sudah selesai bacaan hari ini",layu:w=>`🥀 Pohon ${w} mulai layu. Siram dengan doa?`},
  ntT:"Nyalakan notifikasi?",ntS:"Supaya ajakan dan kabar dari teman-teman masuk ke HP-mu, walau aplikasinya tertutup.",ntB:"🔔 Nyalakan",ntIos:"Di iPhone, pasang dulu aplikasinya ke layar utama, lalu nyalakan notifikasi.",ntIosB:"Lihat caranya",ntOk:"Notifikasi sudah menyala 🌱",ntNo:"Notifikasi diblokir. Kamu bisa menyalakannya di pengaturan browser.",
@@ -4025,8 +4030,8 @@ en:{behind:n=>n+" days behind",cuH:"It's okay. Let's catch up gently.",cuP:s=>"Y
  nBody:(n,b)=>"Day "+n+" · "+b+". Your tree is waiting.",nTest:"This is a sample notification. Your reminder is ready 🌱",pushTest:"A second test notification will come from the server within 15–30 minutes. Close the app to check it still arrives.",
  howNote:"Once you allow notifications, reminders arrive even when the app is closed. Want extra certainty? Also add it to your calendar.",
  mDenied:"Notifications are blocked. Allow notifications for this site in your browser settings, then turn it on again.",mNoSup:"This browser can't show notifications. Use “Add to calendar” to still get reminded.",mIos:"On iPhone, first add the app to your Home Screen (Share › Add to Home Screen), open it from there, then turn on reminders.",mOn:t=>"Reminder is on, every day at "+t+".",
- kaT:"News from friends in the garden",kaS:"Sent together, at most twice a day, never between 21:00 and 06:00.",kaOn:"Send news from friends",kaPick:"Kinds of news",
- kty:{siram:"💧 My tree watered",petik:"🍇 My fruit picked",buah:"🎁 Fruit sent to me",doa:"🤲 Prayers & replies",smg:"📣 Encouragement board",tumbuh:"🌳 Friends' trees grow",setor:"🎥 Memory verse recited",sungai:"🌊 River flows",layu:"🥀 A friend's tree wilting"},
+ kaT:"News from friends in the garden",kaS:"Prayers, encouragement, blessings and answers arrive right away. Other garden news is bundled, at most twice a day. No notifications between 21:00 and 06:00.",kaOn:"Send news from friends",kaPick:"Kinds of news",
+ kty:{siram:"💧 My tree watered",petik:"🍇 My fruit picked",buah:"🎁 Fruit sent to me",doa:"🤲 Prayers & replies",smg:"📣 Encouragement board",berkat:"💗 New blessings in the group",tumbuh:"🌳 Friends' trees grow",setor:"🎥 Memory verse recited",sungai:"🌊 River flows",layu:"🥀 A friend's tree wilting"},
  aktT:"News from friends",aktNone:"No news yet. When friends water your tree, pick your fruit or pray for your blessing, it shows up here.",aktKb:"Open garden",aktSet:"Notification settings",
  akl:{friend:"A friend",siram:w=>`💧 ${w} watered your tree with prayer`,petik:w=>`🍇 ${w} picked fruit from your tree`,buah:(w,x)=>`🎁 ${w} sent you fruit${x?": "+x:""}`,doa:w=>`🤲 ${w} prayed for your prayer request`,pray:w=>`🙏 ${w} prayed for your blessing`,balas:w=>`💬 ${w} replied to your blessing`,smg:(w,x)=>`📣 ${w} on the Encouragement board${x?': "'+x+'"':""}`,tumbuh:(w,x)=>`🌳 ${w}'s tree is ${x} days old!`,sarang:w=>`🪺 A bird's nest appeared in ${w}'s tree`,setor:w=>`🎥 ${w} recited their memory verse`,sungai:()=>"🌊 The river flows! Everyone finished today's reading",layu:w=>`🥀 ${w}'s tree is wilting. Water it with prayer?`},
  ntT:"Turn on notifications?",ntS:"So invitations and news from friends reach your phone, even when the app is closed.",ntB:"🔔 Turn on",ntIos:"On iPhone, add the app to your Home Screen first, then turn on notifications.",ntIosB:"Show me how",ntOk:"Notifications are on 🌱",ntNo:"Notifications are blocked. You can turn them on in your browser settings.",
@@ -4098,9 +4103,9 @@ function drawCuRows(){const td=$("dTd");if(!td)return;const old=td.querySelector
  box.lastChild.innerHTML=h}
 const X2read=()=>{const a=$("dTd")&&$("dTd").querySelector(".drw a");return a?a.textContent:(I()?"Baca ›":"Read ›")};
 /* ---------- 2. Daily reminder + install ---------- */
-const REMDEF={on:false,t:"06:00",only:true,eve:false,ka:true,kx:[]};const KTY=["siram","petik","buah","doa","smg","tumbuh","setor","sungai","layu"],KGRP={doa:["doa","pray","balas"],tumbuh:["tumbuh","sarang"]};
+const REMDEF={on:false,t:"06:00",only:true,eve:false,ka:true,kx:[],kb:false};const KTY=["siram","petik","buah","doa","smg","berkat","tumbuh","setor","sungai","layu"],KGRP={doa:["doa","pray","balas"],tumbuh:["tumbuh","sarang"]};
 let REM={...REMDEF,...lsGet("alkitabRem",{})};
-const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.ka=o.ka!==false;r.kx=Array.isArray(o.kx)?o.kx.filter(k=>typeof k==="string").slice(0,20):[];r.at=+o.at||0}return r};
+const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.ka=o.ka!==false;r.kx=Array.isArray(o.kx)?o.kx.filter(k=>typeof k==="string").slice(0,20):[];r.kb=!!o.kb;r.at=+o.at||0}return r};
 REM=cleanRem(REM);
 const saveRem=()=>{REM.at=Date.now();lsSet("alkitabRem",REM);if(me&&ref2)ref2.set({rem:REM},{mergeFields:["rem"]}).catch(()=>{});remState();if(typeof pushSync==="function")pushSync()};
 let remMsg="",DIP=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -4111,23 +4116,38 @@ const BKN=code=>(BK[code]||code);
 function dayBooks(m,d){const r=reading(m,d).raw;return K.filter(k=>r[k]).map(k=>{const p=r[k].split(";")[0];return BKN(p.slice(0,p.indexOf(" ")))}).join(", ")}
 let RDJ=null;function loadRDJ(){if(RDJ)return;RDJ={};fetch("reminder-days.json").then(r=>r.json()).then(j=>{RDJ=j;remState()}).catch(()=>{RDJ=null})}loadRDJ();
 function nBody(m,d){const k=pad(m+1)+pad(d),ln=RDJ&&RDJ[I()?"lid":"len"]&&RDJ[I()?"lid":"len"][k];return ln?ln+"\n"+(I()?"Hari ":"Day ")+doy(m,d)+" · "+dayBooks(m,d)+".":C().nBody(doy(m,d),dayBooks(m,d))}
-/* real push (arrives when the app is closed): FCM token in progress/{uid}.push; sender = .github/workflows/reminders.yml. Off until VAPID is filled in. */
-const VAPID="BJfzcsHWbZQKXaiOjSrsndwOoEoVbD_oEEWteiu7tMfuMa2DqJtmyU6toBSoLPK0X9K47UjPXO1bgOiRGrM_LEo";let PUSHOK=false;
+/* real push (arrives when the app is closed): one FCM token per device in progress/{uid}.push.tokens {hash:{t,at,ua}} (push.token = newest, kept for the old sender);
+   push.rm = reminder minutes in UTC so the server can find who is due this minute. Sender = Cloud Functions (functions/index.js), fallback .github/workflows/reminders.yml. */
+const VAPID="BJfzcsHWbZQKXaiOjSrsndwOoEoVbD_oEEWteiu7tMfuMa2DqJtmyU6toBSoLPK0X9K47UjPXO1bgOiRGrM_LEo";
+let PUSHH=lsGet("alkitabPushH",""),PUSHOK=!!PUSHH&&"Notification" in window&&Notification.permission==="granted",PUSHERR="",PUSHBUSY=false;
 function fbMsg(){return new Promise((res,rej)=>{if(window.firebase&&firebase.messaging)return res();const s=D.createElement("script");s.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js";s.onload=()=>res();s.onerror=rej;D.head.appendChild(s)})}
-async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.ka","push.kx","push.t","push.tz","push.only","push.eve","push.lang","push.at"];
- const base={on:false,rd:!!REM.on,ka:REM.ka!==false,kx:REM.kx||[],t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,lang:L,at:Date.now()};
- try{if("Notification" in window&&Notification.permission==="granted"){await fbMsg();if(firebase.messaging.isSupported&&!(await firebase.messaging.isSupported()))throw 0;
+function fbFn(){return new Promise((res,rej)=>{if(window.firebase&&firebase.functions)return res();const s=D.createElement("script");s.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js";s.onload=()=>res();s.onerror=rej;D.head.appendChild(s)})}
+async function pushHash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return"x"+h.toString(16)}}
+const remRm=()=>{if(!REM.on)return[];const o=new Date().getTimezoneOffset(),m=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},f=t=>((m(t)+o)%1440+1440)%1440,r=[f(REM.t)];if(REM.eve&&m(REM.t)<m("20:00"))r.push(f("20:00"));return r};
+async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.ka","push.kx","push.kb","push.rm","push.t","push.tz","push.only","push.eve","push.lang","push.at"];
+ const base={on:false,rd:!!REM.on,ka:REM.ka!==false,kx:REM.kx||[],kb:!!REM.kb,rm:remRm(),t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,lang:L,at:Date.now()};
+ const del=()=>firebase.firestore.FieldValue.delete(),oldH=PUSHH;PUSHBUSY=true;drawPs();
+ try{if("Notification" in window&&Notification.permission==="granted"){PUSHERR="";await fbMsg();if(firebase.messaging.isSupported&&!(await firebase.messaging.isSupported())){PUSHERR="sup";throw 0}
    const reg=await navigator.serviceWorker.ready,token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!token)throw 0;
-   base.on=true;base.token=token;f.push("push.token");if(test){base.test=Date.now();f.push("push.test")}}
-  await ref2.set({push:base},{mergeFields:f});PUSHOK=base.on;return base.on}catch(e){PUSHOK=false;return false}}
+   const h=await pushHash(token),ua=isIOS?"ios":/android/i.test(navigator.userAgent)?"android":"web";
+   base.on=true;base.token=token;base.tokens={[h]:{t:token,at:Date.now(),ua}};f.push("push.token","push.tokens."+h);
+   if(oldH&&oldH!==h){base.tokens[oldH]=del();f.push("push.tokens."+oldH)}
+   PUSHH=h;lsSet("alkitabPushH",h);if(test){base.test=Date.now();f.push("push.test")}}
+  else{/* no permission on this device: forget only this device; other devices of the same account keep their push */
+   if(oldH){base.tokens={[oldH]:del()};f.push("push.tokens."+oldH);PUSHH="";lsSet("alkitabPushH","")}
+   const sn=await ref2.get().catch(()=>null),p=(sn&&sn.exists&&sn.data().push)||{};base.on=Object.keys(p.tokens||{}).some(k=>k!==oldH)}
+  await ref2.set({push:base},{mergeFields:f});PUSHOK=!!PUSHH&&base.on;PUSHBUSY=false;remState();drawPs();return PUSHOK}catch(e){PUSHOK=false;PUSHBUSY=false;if(!PUSHERR)PUSHERR="tok";drawPs();return false}}
 const realToday=()=>{const n=new Date();return n.getFullYear()===2027?[n.getMonth(),n.getDate()]:null};
 async function remState(){try{if(!("caches" in window))return;const n=new Date(),days={};for(let i=0;i<8;i++){const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);if(t.getFullYear()!==2027)continue;const m=t.getMonth(),d=t.getDate();days[t.getFullYear()+"-"+pad(m+1)+"-"+pad(d)]={b:nBody(m,d),r:status(m,d)==="f"}}
- const c=await caches.open("alkitab-rem");await c.put("./rem-state.json",new Response(JSON.stringify({...REM,title:T.title,days}),{headers:{"Content-Type":"application/json"}}))}catch(e){}}
+ const c=await caches.open("alkitab-rem");await c.put("./rem-state.json",new Response(JSON.stringify({...REM,srv:PUSHOK,title:T.title,days}),{headers:{"Content-Type":"application/json"}}))}catch(e){}}
 async function notify(body,tag){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(T.title,{body,tag,icon:"icon-192.png",badge:"icon-192.png",data:{url:"./"}})}catch(e){try{new Notification(T.title,{body,tag,icon:"icon-192.png"})}catch(_){}}}
 const mins=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)};
 function remTick(){if(!REM.on||!("Notification" in window)||Notification.permission!=="granted")return;const td=realToday();if(!td)return;const[m,d]=td,n=new Date(),nm=n.getHours()*60+n.getMinutes(),ds="2027-"+pad(m+1)+"-"+pad(d),read=status(m,d)==="f";
  const sent=lsGet("alkitabRemSent",{});const slots=[["a",REM.t,!REM.only||!read]];if(REM.eve&&mins(REM.t)<mins("20:00"))slots.push(["e","20:00",!read]);
- slots.forEach(([s,t,want])=>{const a=mins(t);if(nm>=a&&nm<a+180&&sent[s]!==ds){sent[s]=ds;lsSet("alkitabRemSent",sent);if(want)notify(nBody(m,d),"alkitab-"+ds+"-"+s)}})}
+ slots.forEach(([s,t,want])=>{const a=mins(t);if(nm>=a&&nm<a+180&&sent[s]!==ds){
+  /* server push is on for this device: the server sends within a minute. Locally only a backup after 5 minutes, and only if the server has not marked this slot as sent (same tag anyway) */
+  if(PUSHOK){if(nm<a+5)return;sent[s]=ds;lsSet("alkitabRemSent",sent);if(want&&ref2)ref2.get().then(sn=>{const p=(sn.exists&&sn.data().push)||{};if((p.sent||{})[s]!==ds)notify(nBody(m,d),"alkitab-"+ds+"-"+s)}).catch(()=>{});return}
+  sent[s]=ds;lsSet("alkitabRemSent",sent);if(want)notify(nBody(m,d),"alkitab-"+ds+"-"+s)}})}
 setInterval(remTick,30000);D.addEventListener("visibilitychange",()=>{if(D.visibilityState==="visible")remTick();else remState()});setTimeout(()=>{remTick();remState()},4000);
 async function regSync(){try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync){const p=await navigator.permissions.query({name:"periodic-background-sync"}).catch(()=>null);if(!p||p.state==="granted")await reg.periodicSync.register("alkitab-rem",{minInterval:60*60*1000})}}catch(e){}}
 async function setOn(on){const x=C();remMsg="";
@@ -4138,6 +4158,25 @@ async function setOn(on){const x=C();remMsg="";
  else{REM.on=false;saveRem();try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync)await reg.periodicSync.unregister("alkitab-rem")}catch(e){}}
  drawRem();redraw()}
 const QRP="M0 0h7v1h-7zM11 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM15 1h2v1h-2zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h3v1h-3zM18 2h2v1h-2zM21 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM15 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM12 4h1v1h-1zM14 4h4v1h-4zM19 4h3v1h-3zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM13 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM16 7h1v1h-1zM20 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM13 8h1v1h-1zM16 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h5v1h-5zM3 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h3v1h-3zM16 9h1v1h-1zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h1v1h-1zM3 10h6v1h-6zM10 10h6v1h-6zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h2v1h-2zM28 10h1v1h-1zM30 10h1v1h-1zM0 11h1v1h-1zM2 11h3v1h-3zM7 11h2v1h-2zM11 11h3v1h-3zM15 11h1v1h-1zM20 11h2v1h-2zM23 11h3v1h-3zM28 11h5v1h-5zM0 12h1v1h-1zM4 12h5v1h-5zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h2v1h-2zM19 12h1v1h-1zM22 12h3v1h-3zM27 12h3v1h-3zM31 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h3v1h-3zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h4v1h-4zM23 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM3 14h1v1h-1zM5 14h3v1h-3zM9 14h2v1h-2zM14 14h3v1h-3zM21 14h2v1h-2zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h2v1h-2zM4 15h1v1h-1zM7 15h3v1h-3zM13 15h3v1h-3zM18 15h1v1h-1zM21 15h2v1h-2zM24 15h3v1h-3zM28 15h3v1h-3zM0 16h1v1h-1zM6 16h3v1h-3zM12 16h4v1h-4zM17 16h3v1h-3zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM30 16h1v1h-1zM32 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h5v1h-5zM13 17h2v1h-2zM16 17h4v1h-4zM21 17h3v1h-3zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM1 18h1v1h-1zM4 18h3v1h-3zM8 18h6v1h-6zM15 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h4v1h-4zM30 18h2v1h-2zM3 19h1v1h-1zM7 19h1v1h-1zM13 19h4v1h-4zM18 19h2v1h-2zM21 19h2v1h-2zM24 19h2v1h-2zM27 19h5v1h-5zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h3v1h-3zM10 20h1v1h-1zM13 20h3v1h-3zM17 20h1v1h-1zM23 20h3v1h-3zM27 20h3v1h-3zM32 20h1v1h-1zM0 21h2v1h-2zM4 21h2v1h-2zM7 21h4v1h-4zM12 21h1v1h-1zM14 21h8v1h-8zM23 21h1v1h-1zM25 21h2v1h-2zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h5v1h-5zM10 22h1v1h-1zM17 22h1v1h-1zM20 22h3v1h-3zM25 22h1v1h-1zM27 22h2v1h-2zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h2v1h-2zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h2v1h-2zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM21 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h3v1h-3zM0 24h1v1h-1zM4 24h3v1h-3zM14 24h1v1h-1zM16 24h2v1h-2zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h3v1h-3zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM13 26h1v1h-1zM15 26h2v1h-2zM20 26h5v1h-5zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM13 27h1v1h-1zM15 27h1v1h-1zM21 27h4v1h-4zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h2v1h-2zM17 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM13 29h3v1h-3zM18 29h5v1h-5zM24 29h2v1h-2zM28 29h1v1h-1zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM15 30h3v1h-3zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h2v1h-2zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h3v1h-3zM17 32h1v1h-1zM22 32h3v1h-3zM26 32h2v1h-2zM31 32h1v1h-1z";
+/* status of push on this device + "Aktifkan notifikasi" (must come from a tap, iOS requires it) + "Kirim notifikasi uji" */
+const PSX={id:{h:"Notifikasi di perangkat ini",ok:"Notifikasi aktif di perangkat ini",no:"Belum aktif",rLogin:"masuk dulu dengan Google",rIos:"di iPhone, pasang app ke Layar Utama dulu",rSup:"browser ini belum mendukung notifikasi push",rDen:"izin notifikasi diblokir. Buka pengaturan browser atau HP, pilih Notifikasi, lalu izinkan untuk situs ini",rAsk:"izin notifikasi belum diberikan",rTok:"perangkat belum terdaftar. Periksa internet, lalu buka app lagi",rBusy:"sedang mendaftarkan perangkat…",act:"Aktifkan notifikasi",test:"Kirim notifikasi uji",tSend:"Mengirim…",tOk:"Terkirim! Notifikasi muncul dalam beberapa detik. Coba juga tutup app dulu, lalu kirim lagi.",tOld:"Dikirim lewat jalur lama, bisa sampai 1 jam. Server notifikasi yang baru belum dipasang.",tFail:"Gagal mengirim. Coba lagi sebentar lagi.",iosT:"Cara menyalakan notifikasi di iPhone (iOS 16.4 ke atas):",ios:["Di Safari, ketuk tombol Bagikan (kotak dengan panah ke atas)","Pilih “Tambah ke Layar Utama”","Buka app dari ikon di Layar Utama","Masuk, lalu ketuk “Aktifkan notifikasi” di sini"]},
+ en:{h:"Notifications on this device",ok:"Notifications are on for this device",no:"Not on yet",rLogin:"sign in with Google first",rIos:"on iPhone, add the app to your Home Screen first",rSup:"this browser can't receive push notifications",rDen:"notifications are blocked. Open your browser or phone settings, choose Notifications and allow this site",rAsk:"notification permission not given yet",rTok:"this device isn't registered yet. Check your internet, then open the app again",rBusy:"registering this device…",act:"Turn on notifications",test:"Send a test notification",tSend:"Sending…",tOk:"Sent! It shows up in a few seconds. Also try closing the app first, then send again.",tOld:"Sent the old way, which can take up to 1 hour. The new notification server isn't set up yet.",tFail:"Couldn't send. Try again in a moment.",iosT:"How to turn on notifications on iPhone (iOS 16.4 or later):",ios:["In Safari, tap the Share button (square with an arrow up)","Choose “Add to Home Screen”","Open the app from the icon on your Home Screen","Sign in, then tap “Turn on notifications” here"]}};
+let psMsg="";
+function pushStat(){const x=PSX[L==="id"?"id":"en"];if(!me)return[0,x.rLogin];if(isIOS&&!isStand())return[0,x.rIos];
+ if(!("Notification" in window)||!("serviceWorker" in navigator))return[0,x.rSup];const p=Notification.permission;if(p==="denied")return[0,x.rDen];if(p!=="granted")return[0,x.rAsk];
+ if(PUSHOK)return[1,x.ok];if(PUSHBUSY)return[0,x.rBusy];return[0,PUSHERR==="sup"?x.rSup:x.rTok]}
+function drawPs(){const el=$("rmPs");if(!el)return;const x=PSX[L==="id"?"id":"en"],[ok,why]=pushStat(),ask=!!me&&"Notification" in window&&Notification.permission==="default"&&!(isIOS&&!isStand());
+ el.innerHTML=`<h3>${esc(x.h)}</h3><p class="psSt ${ok?"on":""}"><span aria-hidden="true">${ok?"✓":"!"}</span> ${esc(ok?why:x.no+" – "+why)}</p>`+
+  (isIOS&&!isStand()?`<p class="psIt">${esc(x.iosT)}</p><ol class="psIos">${x.ios.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:"")+
+  `<div class="rmBtns">${ask?`<button class="dbt pri" id="psAct">🔔 ${esc(x.act)}</button>`:""}${ok?`<button class="dbt" id="psTest">📨 ${esc(x.test)}</button>`:""}</div><p class="rmMsg" role="status">${esc(psMsg)}</p>`;
+ const a=$("psAct");if(a)a.onclick=async()=>{let p="default";try{p=await Notification.requestPermission()}catch(e){}if(p==="granted"){await pushSync();regSync()}psMsg="";drawPs();redraw()};
+ const t=$("psTest");if(t)t.onclick=()=>sendTest(t)}
+async function sendTest(b){const x=PSX[L==="id"?"id":"en"];b.disabled=true;b.textContent=x.tSend;
+ try{await fbFn();const r=await firebase.app().functions("asia-southeast2").httpsCallable("kirimUji")({h:PUSHH});psMsg=r&&r.data&&r.data.ok?x.tOk:x.tFail}
+ catch(e){const c=String(e&&e.code||"");
+  if(/not-found|internal|unavailable|unknown/.test(c)||!c){/* new server not deployed yet: old way (GitHub Actions) + a local sample */notify(C().nTest,"alkitab-test");psMsg=await pushSync(true)?x.tOld:x.tFail}
+  else if(/failed-precondition/.test(c)){await pushSync();psMsg=x.tFail}else psMsg=x.tFail}
+ drawPs()}
 function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.className="pgw";el.id="dRem";$("dMn").appendChild(el)}
  if(D.body.dataset.view!=="rem"){return}
  const x=C(),phone=innerWidth<768,[m0,d0]=realToday()||[0,1],sw=(id,on,lbl)=>`<button class="sw" role="switch" id="${id}" aria-checked="${on}" aria-label="${esc(lbl)}"></button>`;
@@ -4146,15 +4185,15 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  el.setAttribute("aria-label",x.rem);
  el.innerHTML=`<button class="pback rmBack" id="rmBk">‹ ${esc(x.set)}</button><div class="rmG"><div class="rmC">
  <h2 class="rmT">${esc(x.rem)}</h2>
+ <div class="pc rmPs" id="rmPs" aria-live="polite"></div>
  <div class="pc rmSet"><div class="rmRow rmBig"><div><b id="rmOnL">${esc(x.remOn)}</b></div>${sw("rmOn",REM.on,x.remOn)}</div>
   <div class="${REM.on?"":"off"}"><div class="rmLbl" id="rmTL">${esc(x.time)}</div><div class="rmTm" role="group" aria-labelledby="rmTL">${["06:00","12:00","20:00"].map(t=>`<button data-rt="${t}" aria-pressed="${REM.t===t}">${t}</button>`).join("")}<button data-rt="c" aria-pressed="${!pre}">${esc(x.custom)}</button>${pre?"":`<input type="time" id="rmCt" value="${esc(REM.t)}" aria-label="${esc(x.custom)}">`}</div>
   <div class="rmRow"><div><b>${esc(x.only)}</b><small>${esc(x.onlyS)}</small></div>${sw("rmOnly",REM.only,x.only)}</div>
   <div class="rmRow"><div><b>${esc(x.eve)}</b><small>${esc(x.eveS)}</small></div>${sw("rmEve",REM.eve,x.eve)}</div></div>
   <p class="rmMsg" role="status">${esc(remMsg)}</p>
-  ${REM.on&&owner?`<button class="tx3" id="rmTest">${esc(x.test)}</button>`:""}
   <p class="rmNote">${esc(x.howNote)}</p></div>
  <div class="pc rmKa"><div class="rmRow rmBig" style="border-top:0"><div><b>${esc(x.kaT)}</b><small>${esc(x.kaS)}</small></div>${sw("rmKa",REM.ka,x.kaOn)}</div>
-  <div class="${REM.ka?"":"off"}"><div class="rmLbl" id="rmKL">${esc(x.kaPick)}</div><div class="rmKt" role="group" aria-labelledby="rmKL">${KTY.map(k=>`<button data-kt="${k}" aria-pressed="${!REM.kx.includes(k)}">${esc(x.kty[k])}</button>`).join("")}</div></div></div>
+  <div class="${REM.ka?"":"off"}"><div class="rmLbl" id="rmKL">${esc(x.kaPick)}</div><div class="rmKt" role="group" aria-labelledby="rmKL">${KTY.map(k=>`<button data-kt="${k}" aria-pressed="${k==="berkat"?!!REM.kb:!REM.kx.includes(k)}">${esc(x.kty[k])}</button>`).join("")}</div></div></div>
  <div class="pc rmOth"><h3>${esc(x.other)}</h3><div class="rmBtns"><button class="dbt" id="rmIcs">📅 ${esc(x.ics)}</button><a class="dbt" href="https://t.me/+hLKDgMfQBU43NmNl" target="_blank" rel="noopener">✈️ ${esc(x.tg)}</a></div></div>
  </div><div class="rmC">
  <div class="pc rmPv"><h3 class="rmPvH">${esc(x.pvD)}</h3><div class="ntf"><img src="icon-192.png" alt=""><div><b>${esc(T.title)} <span>· ${esc(REM.t)}</span></b><p>${esc(nBody(m0,d0))}</p></div></div></div>
@@ -4164,12 +4203,12 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  $("rmBk").onclick=()=>openSettings();
  $("rmOn").onclick=()=>setOn(!REM.on);
  $("rmKa").onclick=()=>{REM.ka=!REM.ka;saveRem();drawRem();$("rmKa").focus()};
- el.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{const k=b.dataset.kt,g=KGRP[k]||[k],off=REM.kx.includes(k);REM.kx=off?REM.kx.filter(z=>!g.includes(z)):[...new Set([...REM.kx,...g])];saveRem();drawRem();const nb=el.querySelector(`[data-kt="${k}"]`);if(nb)nb.focus()});
+ el.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{const k=b.dataset.kt,g=KGRP[k]||[k],off=REM.kx.includes(k);if(k==="berkat")REM.kb=!REM.kb;else REM.kx=off?REM.kx.filter(z=>!g.includes(z)):[...new Set([...REM.kx,...g])];saveRem();drawRem();const nb=el.querySelector(`[data-kt="${k}"]`);if(nb)nb.focus()});
  $("rmOnly").onclick=()=>{REM.only=!REM.only;saveRem();drawRem();$("rmOnly").focus()};
  $("rmEve").onclick=()=>{REM.eve=!REM.eve;saveRem();drawRem();$("rmEve").focus()};
  el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{const v=b.dataset.rt;if(v==="c"){REM.t=REM.t==="06:00"?"07:00":REM.t==="12:00"?"13:00":REM.t==="20:00"?"21:00":REM.t;saveRem();drawRem();const i=$("rmCt");if(i)i.focus();return}REM.t=v;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(v);drawRem();const nb=el.querySelector(`[data-rt="${v}"]`);if(nb)nb.focus()});
  const ct=$("rmCt");if(ct)ct.onchange=()=>{if(/^\d\d:\d\d$/.test(ct.value)){REM.t=ct.value;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(REM.t);drawRem()}};
- if($("rmTest"))$("rmTest").onclick=async()=>{notify(x.nTest,"alkitab-test");if(await pushSync(true)){remMsg=x.pushTest;const m=el.querySelector(".rmMsg");if(m)m.textContent=remMsg}};
+ drawPs();
  $("rmIcs").onclick=()=>dlFile("pengingat-baca-alkitab-2027.ics",icsText(L,REM.t),"text/calendar");
  const ib=$("rmI");if(ib)ib.onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;drawRem()}else{const n=$("rmIN");if(n){n.textContent=x.noPrompt;n.focus&&n.setAttribute("tabindex","-1")}}}}
 window.openRem=()=>{if(!me){askLogin();return}const o=$("ov"),was=o&&!o.hidden;closeSheet();const go=()=>{window.setView("rem");scrollTo({top:0})};was?setTimeout(go,300):go()};
@@ -4256,7 +4295,7 @@ const _sh=sheet;sheet=function(h){_sh(h);const mn=D.querySelector("#ov .dmnu");i
 const _mq2=mergeQuizCloud;mergeQuizCloud=function(d){_mq2(d);if(!d)return;if(Array.isArray(d.akt))AKT=d.akt;const c=cleanCU(d.catchup);if(c&&(!CU||c.at>CU.at)){CU=c;lsSet("alkitabCatchup",CU)}else if(CU&&(!c||CU.at>c.at))saveCU();
  const r=d.rem&&typeof d.rem==="object"?cleanRem(d.rem):null;if(r&&(r.at||0)>(REM.at||0)){REM=r;lsSet("alkitabRem",REM);remState()}setTimeout(redraw,0)};
 let PSO=0;setInterval(()=>{if(!PSO&&me&&ref2&&VAPID&&"Notification" in window&&Notification.permission==="granted"){PSO=1;pushSync()}},5000);
-const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem"||QV==="kebun"){let n=0;const go=()=>{if(window.goMy27&&(QV==="my27"||me)){history.replaceState(null,"",location.pathname);QV==="rem"?window.openRem():QV==="kebun"?openKebun():window.goMy27()}else if(++n<40)setTimeout(go,250)};setTimeout(go,300)}
+const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem"||QV==="kebun"||QV==="nt"){const QT=new URLSearchParams(location.search).get("t");let n=0;const go=()=>{if(window.goMy27&&(QV==="my27"||me)&&(QV!=="nt"||typeof ntGo==="function")){history.replaceState(null,"",location.pathname);QV==="rem"?window.openRem():QV==="kebun"?openKebun():QV==="nt"?(NTY[QT]?ntGo({ty:QT}):openAkt()):window.goMy27()}else if(++n<40)setTimeout(go,250)};setTimeout(go,300)}
 /* friends' activity inbox: progress/{uid}.akt written by the server (scripts/activity.mjs) */
 let AKT=[];
 const aktLine=e=>{const a=C().akl,w=e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend,f=a[e.ty];return f?f(w,e.x||""):""};
@@ -4264,11 +4303,11 @@ const aktLine=e=>{const a=C().akl,w=e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend
 const NTI={drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',fruit:'<circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1-4 3-4"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',msg:'<path d="M4 5h16v11H8l-4 4z"/>',thumb:'<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 6a2 2 0 0 1-2 1H7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',medal:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>'};
 const nsvg=(k,s)=>`<svg aria-hidden="true" width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==="bell"&&s>30?1.8:2}" stroke-linecap="round" stroke-linejoin="round">${NTI[k]}</svg>`;
 const NTX={id:{t:"Notifikasi",close:"Tutup",today:"Hari ini",yest:"Kemarin",before:"Sebelumnya",none:"Belum ada notifikasi",noneS:"Kabar dari teman akan muncul di sini.",unread:n=>n+" belum dibaca",now:"Baru saja",min:n=>n+" menit lalu",hr:n=>n+" jam lalu",yAt:t=>"Kemarin "+t,
- siram:w=>`<b>${w}</b> menyiram pohonmu`,petik:w=>`<b>${w}</b> memetik buah dari pohonmu`,buah:w=>`<b>${w}</b> mengirim buah untukmu`,pray:(w,td)=>`<b>${w}</b> mendoakanmu${td?" hari ini":""}`,doa:w=>`<b>${w}</b> mendoakan pokok doamu`,balas:w=>`<b>${w}</b> membalas berkatmu`,minta:w=>`<b>${w}</b> membagikan permintaan doa`,smg:w=>`Kamu mendapat semangat dari <b>${w}</b>`,visi:()=>"Cek bulanan Visiku sudah tersedia",badge:n=>`Kamu mendapat badge <b>${n}</b>`},
+ siram:w=>`<b>${w}</b> menyiram pohonmu`,petik:w=>`<b>${w}</b> memetik buah dari pohonmu`,buah:w=>`<b>${w}</b> mengirim buah untukmu`,pray:(w,td)=>`<b>${w}</b> mendoakanmu${td?" hari ini":""}`,doa:w=>`<b>${w}</b> mendoakan pokok doamu`,balas:w=>`<b>${w}</b> membalas berkatmu`,minta:w=>`<b>${w}</b> membagikan permintaan doa`,smg:w=>`Kamu mendapat semangat dari <b>${w}</b>`,berkat:w=>`<b>${w}</b> menulis berkat baru`,jawab:w=>`<b>${w}</b> menjawab pertanyaanmu`,visi:()=>"Cek bulanan Visiku sudah tersedia",badge:n=>`Kamu mendapat badge <b>${n}</b>`},
  en:{t:"Notifications",close:"Close",today:"Today",yest:"Yesterday",before:"Earlier",none:"No notifications yet",noneS:"News from friends will show up here.",unread:n=>n+" unread",now:"Just now",min:n=>n+" min ago",hr:n=>n+" h ago",yAt:t=>"Yesterday "+t,
- siram:w=>`<b>${w}</b> watered your tree`,petik:w=>`<b>${w}</b> picked fruit from your tree`,buah:w=>`<b>${w}</b> sent you fruit`,pray:(w,td)=>`<b>${w}</b> prayed for you${td?" today":""}`,doa:w=>`<b>${w}</b> prayed for your prayer request`,balas:w=>`<b>${w}</b> replied to your blessing`,minta:w=>`<b>${w}</b> shared a prayer request`,smg:w=>`You got encouragement from <b>${w}</b>`,visi:()=>"Your My 2027 monthly check-in is ready",badge:n=>`You earned the badge <b>${n}</b>`}};
+ siram:w=>`<b>${w}</b> watered your tree`,petik:w=>`<b>${w}</b> picked fruit from your tree`,buah:w=>`<b>${w}</b> sent you fruit`,pray:(w,td)=>`<b>${w}</b> prayed for you${td?" today":""}`,doa:w=>`<b>${w}</b> prayed for your prayer request`,balas:w=>`<b>${w}</b> replied to your blessing`,minta:w=>`<b>${w}</b> shared a prayer request`,smg:w=>`You got encouragement from <b>${w}</b>`,berkat:w=>`<b>${w}</b> wrote a new blessing`,jawab:w=>`<b>${w}</b> answered your question`,visi:()=>"Your My 2027 monthly check-in is ready",badge:n=>`You earned the badge <b>${n}</b>`}};
 /* type: icon, colour class, where a tap goes */
-const NTY={siram:["drop","b","kb"],petik:["fruit","o","kb"],buah:["fruit","o","kb"],pray:["heart","p","pBless"],doa:["heart","p","pMine"],balas:["msg","k","pBless"],minta:["msg","k","pFr"],smg:["thumb","g","pEnc"],visi:["cal","p","my27"],badge:["medal","y","badge"]};
+const NTY={siram:["drop","b","kb"],petik:["fruit","o","kb"],buah:["fruit","o","kb"],pray:["heart","p","pBless"],doa:["heart","p","pMine"],balas:["msg","k","pBless"],minta:["msg","k","pFr"],smg:["thumb","g","pEnc"],berkat:["heart","p","pBless"],jawab:["msg","k","tq"],visi:["cal","p","my27"],badge:["medal","y","badge"]};
 const NX=()=>NTX[L==="id"?"id":"en"],DAY=864e5;
 const ntRd=()=>{const r=lsGet("alkitabNtRead",null);if(r&&typeof r==="object")return{s:+r.s||0,k:Array.isArray(r.k)?r.k.slice(-100):[]};return{s:+lsGet("alkitabAktSeen",0)||0,k:[]}};
 function ntItems(){const now=Date.now(),old=now-30*DAY,out=[];
@@ -4292,7 +4331,7 @@ function ntWhen(t){const x=NX(),now=Date.now(),d=new Date(t),s=(now-t)/1e3,t0=ne
 function ntText(e){const x=NX(),a=C().akl,w=esc(e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend),t0=new Date();t0.setHours(0,0,0,0);
  if(e.ty==="badge")return x.badge(esc(e.n||""));if(e.ty==="visi")return x.visi();return x[e.ty](w,e.at>=t0.getTime())}
 let NTBELL=null,NTT=0;
-function ntGo(e){const tg=NTY[e.ty][2];if(tg==="kb")openKebun();else if(tg==="my27")window.goMy27();else if(tg==="badge")openBadges();else if(tg==="pEnc")window.goSec("pray",tg,'[data-ks="smg"]');else window.goSec("pray",tg)}
+function ntGo(e){const tg=NTY[e.ty][2];if(tg==="tq")openTanya();else if(tg==="kb")openKebun();else if(tg==="my27")window.goMy27();else if(tg==="badge")openBadges();else if(tg==="pEnc")window.goSec("pray",tg,'[data-ks="smg"]');else window.goSec("pray",tg)}
 async function openAkt(fresh,bell){if(!me){askLogin();return}
  if(!fresh&&ref2){Promise.race([ref2.get(),new Promise((_,j)=>setTimeout(j,8000))]).then(s=>{if(s&&s.exists&&Array.isArray(s.data().akt)&&JSON.stringify(s.data().akt)!==JSON.stringify(AKT)){AKT=s.data().akt;drawBell();if(!$("ov").hidden&&$("ntL"))openAkt(1)}}).catch(()=>{})}
  const x=NX(),r=ntRd(),l=ntItems(),t0=new Date();t0.setHours(0,0,0,0);const T0=t0.getTime();
@@ -4816,7 +4855,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v142";
+window.APPV="v143";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";

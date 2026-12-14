@@ -48,6 +48,10 @@ async function send(token, lang, body, tag, title, url) {
     webpush: { headers: { Urgency: "high", TTL: "5400" } },
   });
 }
+// Once the Cloud Functions sender (functions/index.js) is deployed it writes sys/fn every 5 minutes.
+// While that heartbeat is fresh, this older GitHub Actions sender does nothing, so nobody gets a notification twice.
+const HB = await db.doc("sys/fn").get().catch(() => null);
+if (HB && HB.exists && Date.now() - (+HB.data().at || 0) < 30 * 60e3) { console.log("Cloud Functions sender is active; nothing to do here."); process.exit(0); }
 const DEAD = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
 let ACT = { byUser: {}, names: {} };
 try { ACT = await collectActivity(db); } catch (e) { console.error("activity", e && e.message); }
