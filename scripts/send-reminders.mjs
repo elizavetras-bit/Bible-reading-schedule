@@ -3,7 +3,7 @@
 // and only writes push.sent / push.on / push.testSent back to the same doc. Checks and other data are never changed.
 import fs from "node:fs";
 import admin from "firebase-admin";
-import { collectActivity, bundle } from "./activity.mjs";
+import { collectActivity, bundle, LANGSUNG } from "./activity.mjs";
 
 const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!raw) { console.log("No FIREBASE_SERVICE_ACCOUNT; skipping."); process.exit(0); }
@@ -41,29 +41,50 @@ const isRead = (checks, mmdd) => {
   const need = +mmdd.slice(2) <= 30 ? ["pb", "pl", "mz", "am"] : ["pb", "pl", "am"];
   return need.every(k => v.includes(k));
 };
-async function send(token, lang, body, tag, title, url) {
-  await admin.messaging().send({
-    token,
+// All devices of one member: push.tokens {hash: {t, at}} (one per phone/laptop) plus the older single push.token.
+// Devices that have not opened the app for 60 days are skipped.
+function tokensOf(p) {
+  const out = new Map(), old = Date.now() - 60 * 864e5;
+  if (p.tokens && typeof p.tokens === "object") for (const h in p.tokens) { const e = p.tokens[h]; if (e && typeof e.t === "string" && e.t && !(+e.at && +e.at < old)) out.set(e.t, h); }
+  if (typeof p.token === "string" && p.token && !out.has(p.token)) out.set(p.token, null);
+  return [...out].map(([t, h]) => ({ t, h }));
+}
+const DEAD = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
+// Sends to every device of the member; devices FCM refuses are removed from the doc (upd).
+async function sendAll(p, upd, lang, body, tag, title, url) {
+  const list = tokensOf(p);
+  if (!list.length) return 0;
+  const res = await admin.messaging().sendEachForMulticast({
+    tokens: list.map(x => x.t),
     data: { title: title || TXT[lang].title, body, tag, url: url || "./" },
     webpush: { headers: { Urgency: "high", TTL: "5400" } },
   });
+  let ok = 0, dead = 0;
+  res.responses.forEach((r, i) => {
+    if (r.success) { ok++; return; }
+    const code = r.error && r.error.code;
+    if (!DEAD.has(code)) { console.error("fcm", code, r.error && r.error.message); return; }
+    dead++; const x = list[i];
+    if (x.h) upd[`push.tokens.${x.h}`] = admin.firestore.FieldValue.delete();
+    if (p.token === x.t) upd["push.token"] = admin.firestore.FieldValue.delete();
+  });
+  if (dead) { off += dead; if (dead >= list.length) upd["push.on"] = false; }
+  return ok;
 }
-// Once the Cloud Functions sender (functions/index.js) is deployed it writes sys/fn every 5 minutes.
-// While that heartbeat is fresh, this older GitHub Actions sender does nothing, so nobody gets a notification twice.
-const HB = await db.doc("sys/fn").get().catch(() => null);
-if (HB && HB.exists && Date.now() - (+HB.data().at || 0) < 30 * 60e3) { console.log("Cloud Functions sender is active; nothing to do here."); process.exit(0); }
-const DEAD = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
+// which chip in Settings › Reminder switches each kind off ("berkat" is opt-in: push.kb)
+const CHIP = { minta: "doa", doa: "doa", smg: "smg" };
+const LIVE3 = Date.parse("2026-12-14T04:00:00Z");
 let ACT = { byUser: {}, names: {} };
 try { ACT = await collectActivity(db); } catch (e) { console.error("activity", e && e.message); }
 const snap = await db.collection("progress").where("push.on", "==", true).get();
-let sent = 0, skipped = 0, off = 0;
+let sent = 0, skipped = 0, off = 0, imm = 0;
 for (const doc of snap.docs) {
   const d = doc.data(), p = d.push || {};
-  if (!p.token) continue;
+  if (!tokensOf(p).length) continue;
   const lang = p.lang === "en" ? "en" : "id", now = localNow(p.tz || "Asia/Jakarta"), upd = {};
   try {
     if (p.test && Date.now() - p.test < 45 * 60e3 && p.testSent !== p.test) {
-      await send(p.token, lang, TXT[lang].test, "alkitab-test"); upd["push.testSent"] = p.test; sent++;
+      await sendAll(p, upd, lang, TXT[lang].test, "alkitab-test-" + p.test); upd["push.testSent"] = p.test; sent++;
     }
     // My 2027 invitations and monthly check-in
     if (p.vi !== false && (p.sent || {}).v !== now.date) {
@@ -74,19 +95,30 @@ for (const doc of snap.docs) {
       else if (first && vs.n) line = CHECKIN[lang];
       const from = (inv && inv.from) || 19 * 60;
       if (line && now.min >= from && now.min < 21 * 60) {
-        await send(p.token, lang, line, `alkitab-vis-${now.date}`, VTITLE[lang], "./?v=my27"); sent++;
+        await sendAll(p, upd, lang, line, `alkitab-vis-${now.date}`, VTITLE[lang], "./?v=my27"); sent++;
         upd["push.sent.v"] = now.date;
+      }
+    }
+    // prayer requests, prayed for you, encouragement, new blessings (opt-in), Tanya pemimpin answers: at every run, never 21:00–06:00
+    if (p.ka !== false && now.min >= 6 * 60 && now.min < 21 * 60) {
+      const kx = Array.isArray(p.kx) ? p.kx : [], last = +p.kLastI || LIVE3;
+      const cand = [...new Map([...(Array.isArray(d.akt) ? d.akt : []), ...(ACT.byUser[doc.id] || [])].filter(e => e && e.k && LANGSUNG.has(e.ty) && e.at > last).map(e => [e.k, e])).values()];
+      const items = cand.filter(e => !(CHIP[e.ty] && kx.includes(CHIP[e.ty])) && (e.ty !== "berkat" || p.kb === true));
+      if (cand.length) upd["push.kLastI"] = Math.max(...cand.map(e => e.at));
+      if (items.length) {
+        const b = bundle(items, lang, ACT.names), first = items[items.length - 1].ty;
+        await sendAll(p, upd, lang, b.body, `alkitab-kabar-${Math.max(...items.map(e => e.at))}`, TXT[lang].title, items.every(e => e.ty === first) ? `./?v=nt&t=${first}` : "./?v=nt"); sent++; imm++;
       }
     }
     // friends' garden activity: bundled, at most 2 a day (first one soon, second from 18:00), never 21:00–06:00
     if (p.ka !== false) {
       const kx = Array.isArray(p.kx) ? p.kx : [], last = +p.kLast || 0;
       const all = [...new Map([...(Array.isArray(d.akt) ? d.akt : []), ...(ACT.byUser[doc.id] || [])].filter(e => e && e.k && e.at > last).map(e => [e.k, e])).values()];
-      const items = all.filter(e => !kx.includes(e.ty) && e.ty !== "minta"); // new prayer requests: bell only, no push
+      const items = all.filter(e => !kx.includes(e.ty) && !LANGSUNG.has(e.ty));
       const n = p.kDay === now.date ? +p.kN || 0 : 0;
       if (items.length && now.min >= 6 * 60 && now.min < 21 * 60 && (n === 0 || (n === 1 && now.min >= 18 * 60))) {
         const b = bundle(items, lang, ACT.names);
-        await send(p.token, lang, b.body, `alkitab-kebun-${now.date}-${n}`, b.title, "./?v=kebun"); sent++;
+        await sendAll(p, upd, lang, b.body, `alkitab-kebun-${now.date}-${n}`, b.title, "./?v=kebun"); sent++;
         upd["push.kDay"] = now.date; upd["push.kN"] = n + 1; upd["push.kLast"] = Math.max(...all.map(e => e.at));
       }
     }
@@ -97,15 +129,14 @@ for (const doc of snap.docs) {
       for (const [k, t, want] of slots) {
         const a = mins(t);
         if (now.min >= a && now.min < a + WINDOW && s[k] !== now.date) {
-          if (want) { await send(p.token, lang, TXT[lang].body(DAYS.doy[now.mmdd], DAYS[lang][now.mmdd], DAYS[lang === "en" ? "len" : "lid"][now.mmdd]), `alkitab-${now.date}-${k}`); sent++; } else skipped++;
+          if (want) { await sendAll(p, upd, lang, TXT[lang].body(DAYS.doy[now.mmdd], DAYS[lang][now.mmdd], DAYS[lang === "en" ? "len" : "lid"][now.mmdd]), `alkitab-${now.date}-${k}`); sent++; } else skipped++;
           upd[`push.sent.${k}`] = now.date;
         }
       }
     }
   } catch (e) {
-    if (DEAD.has(e && e.code)) { upd["push.on"] = false; off++; }
-    else console.error(doc.id.slice(0, 6), e && e.code, e && e.message);
+    console.error(doc.id.slice(0, 6), e && e.code, e && e.message);
   }
   if (Object.keys(upd).length) await doc.ref.update(upd).catch(e => console.error("update", e.message));
 }
-console.log(`members with push: ${snap.size}, sent: ${sent}, skipped (already read): ${skipped}, turned off (expired token): ${off}`);
+console.log(`members with push: ${snap.size}, sent: ${sent}, skipped (already read): ${skipped}, friends' news sent at once: ${imm}, expired devices removed: ${off}`);

@@ -10,15 +10,19 @@ function todayJkt() {
 const Y0 = dnum(new Date(2027, 0, 1));
 const LIVE = Date.parse("2026-12-11T06:35:00Z");
 const MINTA0 = Date.parse("2026-12-11T12:00:00Z");
+// new blessings and Tanya pemimpin answers are tracked from this moment (older ones are never sent)
+const LIVE2 = Date.parse("2026-12-14T04:00:00Z");
+// kinds sent at every run (not bundled); the rest is bundled max 2 a day
+export const LANGSUNG = new Set(["minta", "doa", "smg", "berkat", "jawab"]);
 
 export async function collectActivity(db) {
-  const [bs, rs] = await Promise.all([db.collection("berkat").get(), db.collection("resp").get()]);
+  const [bs, rs, ts] = await Promise.all([db.collection("berkat").get(), db.collection("resp").get(), db.collection("tanya").get().catch(() => null)]);
   const M = {};
   bs.forEach(d => { M[d.id] = d.data() || {}; });
   const names = {};
   for (const u in M) names[u] = String(M[u].nama || "").trim().slice(0, 40);
   const today = todayJkt();
-  const ev = new Map(); // key -> {ty, f, to, x}
+  const ev = new Map(), oldJ = []; // key -> {ty, f, to, x}
   const add = (k, ty, f, to, x, t) => { if (to && f !== to) ev.set(k, { ty, f, to, x: x || "", t: +t || 0 }); };
   for (const A in M) {
     const d = M[A];
@@ -29,6 +33,10 @@ export async function collectActivity(db) {
     if (Array.isArray(d.doaP)) for (const e of d.doaP) if (e && e.id && +e.t > MINTA0) add(`q:${A}:${e.id}`, "minta", A, "*", "", e.t);
     if (d.didoakan && typeof d.didoakan === "object") for (const k in d.didoakan) { const o = k.split("~")[0]; add(`d:${A}:${k}`, "doa", A, o); }
     if (Array.isArray(d.smgt)) for (const e of d.smgt) if (e && e.id) add(`s:${A}:${e.id}`, "smg", A, e.to && e.to !== "*" ? e.to : "*", String(e.x || "").slice(0, 80), e.at);
+    // new blessing in the group (not when the writer hides blessings from the group)
+    if (d.notes && typeof d.notes === "object" && !(d.hide && d.hide.b)) for (const k in d.notes) { const v = d.notes[k]; if (v && v.t && +v.at > LIVE2) add(`n:${A}:${k}`, "berkat", A, "*", "", v.at); }
+    // answers kept in the older place berkat/{leader}.jawab {questionId: {a, at}}; the asker is looked up below
+    if (d.jawab && typeof d.jawab === "object") for (const q in d.jawab) { const v = d.jawab[q]; if (v && v.a && +v.at > LIVE2) oldJ.push({ q, by: A, at: +v.at }); }
     if (d.setor && typeof d.setor === "object") for (const w in d.setor) add(`v:${A}:${w}`, "setor", A, "*", w);
     const k = d.kebun;
     if (k && typeof k === "object" && k.a >= Y0) {
@@ -46,6 +54,12 @@ export async function collectActivity(db) {
     if (r.r && typeof r.r === "object") for (const ts in r.r) add(`rr:${doc.id}:${ts}`, "balas", r.u, r.o, "", (r.r[ts] && r.r[ts].at) || ts);
     if (!names[r.u] && r.nama) names[r.u] = String(r.nama).trim().slice(0, 40);
   });
+  // Tanya pemimpin answers (tanya/{id} {u, a, at, by})
+  if (ts) ts.forEach(doc => { const t = doc.data() || {}; if (t.u && t.a && +t.at > LIVE2) add(`j:${doc.id}`, "jawab", t.by && t.by !== t.u ? t.by : "_", t.u, "", t.at); });
+  if (oldJ.length) {
+    const ps = await db.collection("progress").select("tanya").get();
+    for (const j of oldJ) ps.forEach(d => { const l = d.data().tanya; if (Array.isArray(l) && l.some(x => x && x.id === j.q)) add(`j:${j.q}`, "jawab", j.by, d.id, "", j.at); });
+  }
   // river: every active member (published in the last 14 days) finished today
   if (today >= Y0) {
     const act = Object.values(M).map(d => d.kebun).filter(k => k && today - k.a <= 14);
@@ -58,7 +72,7 @@ export async function collectActivity(db) {
   const prev = st.exists ? new Set(st.data().keys || []) : new Set(keys.filter(k => !(ev.get(k).t > LIVE)));
   if (!st.exists) console.log(`activity baseline: ${prev.size} of ${keys.length} keys`);
   const fresh = keys.filter(k => !prev.has(k));
-  const byUser = {}, now = Date.now(), all = Object.keys(M);
+  const byUser = {}, now = Date.now(), all = Object.keys(M).filter(u => { const h = M[u].hide; return !(h && h.t && h.s && h.b); });
   for (const k of fresh) {
     const e = ev.get(k), to = e.to === "*" ? all.filter(u => u !== e.f) : [e.to];
     for (const u of to) (byUser[u] = byUser[u] || []).push({ k, ty: e.ty, f: e.f, x: e.x, at: now });
@@ -85,6 +99,8 @@ const T = {
     pray: w => `🙏 ${w} mendoakan berkatmu`,
     balas: w => `💬 ${w} membalas berkatmu`,
     minta: w => `🙏 ${w} membagikan permintaan doa`,
+    berkat: w => `💗 ${w} menulis berkat baru`,
+    jawab: w => `📮 ${w} menjawab pertanyaanmu di Tanya pemimpin`,
     smg: (w, n, x) => n === 1 && x ? `📣 ${w} di Papan semangat: "${x}"` : `📣 ${w} menulis di Papan semangat`,
     tumbuh: (w, n, x) => n === 1 ? `🌳 Pohon ${w} sudah ${x} hari!` : `🌳 Pohon ${w} naik tingkat`,
     sarang: w => `🪺 Ada sarang burung di pohon ${w}`,
@@ -101,6 +117,8 @@ const T = {
     pray: w => `🙏 ${w} prayed for your blessing`,
     balas: w => `💬 ${w} replied to your blessing`,
     minta: w => `🙏 ${w} shared a prayer request`,
+    berkat: w => `💗 ${w} wrote a new blessing`,
+    jawab: w => `📮 ${w} answered your question in Ask a leader`,
     smg: (w, n, x) => n === 1 && x ? `📣 ${w} on the Encouragement board: "${x}"` : `📣 ${w} wrote on the Encouragement board`,
     tumbuh: (w, n, x) => n === 1 ? `🌳 ${w}'s tree is ${x} days old!` : `🌳 ${w}'s tree grew`,
     sarang: w => `🪺 A bird's nest appeared in ${w}'s tree`,
@@ -109,7 +127,7 @@ const T = {
     layu: w => `🥀 ${w}'s tree is wilting. Water it with prayer?`,
   },
 };
-const ORDER = ["siram", "petik", "buah", "doa", "pray", "balas", "smg", "sungai", "tumbuh", "sarang", "setor", "layu"];
+const ORDER = ["minta", "jawab", "berkat", "siram", "petik", "buah", "doa", "pray", "balas", "smg", "sungai", "tumbuh", "sarang", "setor", "layu"];
 export function bundle(items, lang, names) {
   const t = T[lang] || T.id, g = {};
   for (const e of items) (g[e.ty] = g[e.ty] || []).push(e);
