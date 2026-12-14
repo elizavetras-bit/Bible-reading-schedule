@@ -160,6 +160,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .shb{display:flex;gap:8px;flex-wrap:wrap}
 .btn.pri{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .gbx{text-align:center;display:grid;gap:12px;padding:6px 2px 4px}.gbx h2{margin:0;font:700 24px Fraunces,Georgia,serif;color:var(--wine)}.gbx p{margin:0;line-height:1.5;color:var(--ink)}.gbx .gn{font-size:13px;color:var(--mute)}.gbx .gl{display:flex;gap:6px;justify-content:center}.gbx .gl button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:32px;font:600 13px Figtree,sans-serif;cursor:pointer;color:var(--ink)}.gbx .gl button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--wine);color:#fff;font:700 16px Figtree,sans-serif;padding:12px 20px;min-height:48px;cursor:pointer}.gmsg{color:var(--wine);font-size:13px}body.nolog [data-da="my27"]::after,body.nolog [data-dm="my27"]::after,body.nolog .vInv .dbt.pri::after,body.nolog .abtn::after,body.nolog [data-quiz]::after,body.nolog [data-setor]::after,body.nolog [data-hafal]::after{content:" 🔒";font-size:.85em}body.nolog #tree{position:relative}body.nolog #tree::after{content:"🔒";position:absolute;top:8px;right:10px;font-size:15px}.rnlog{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);color:var(--mute);font-size:13px}.rnlog button{border:0;border-radius:999px;background:var(--wine);color:#fff;font:700 13px Figtree,sans-serif;padding:6px 14px;min-height:34px;cursor:pointer}
+.ran{display:flex;align-items:center;gap:8px;margin:8px 0 4px}.ran .btn{min-width:44px;padding:8px 0}.rad{flex:1;text-align:center;min-width:0}.rad b{display:block;font:700 15px Figtree,sans-serif}.rad small{color:var(--wine);font:600 12px Figtree,sans-serif}.ras{text-align:center;font:600 14px Figtree,sans-serif;margin:10px 0}.rag{margin:12px 0}.ragh{font:700 14px Figtree,sans-serif;margin-bottom:6px}.ragh span{opacity:.6;font-weight:600}.rai{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin-top:4px;background:var(--card);overflow-wrap:anywhere}.rai b{font:600 14px Figtree,sans-serif;min-width:0}.rai small{flex-basis:100%;padding-left:26px;opacity:.75;font-size:12px}.raic{width:18px;text-align:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--card);border:1px solid var(--gold);box-shadow:0 6px 24px rgba(0,0,0,.15);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 32px));flex-wrap:wrap}
 .toast[hidden]{display:none}
 .toast span{flex:1;font-weight:600}
@@ -2863,10 +2864,11 @@ function subReports(u){if(unsubP){unsubP();unsubP=null}REP={};owner=false;drawAd
   db.doc("admin/check").get().then(()=>{owner=true;drawDays();drawAdmin()}).catch(()=>{owner=false});
 }
 function drawAdmin(){if(typeof V68!=="undefined")drawTanyaAdm();let b=$("admBtn");const ids=Object.keys(REP);
-  if(!owner){if(b)b.remove();const k=$("bkpBtn");if(k)k.remove();const v=$("stAdmBtn");if(v)v.remove();return}
+  if(!owner){if(b)b.remove();const k=$("bkpBtn");if(k)k.remove();const ra=$("raBtn");if(ra)ra.remove();const v=$("stAdmBtn");if(v)v.remove();return}
   if(!$("stAdmBtn")){const v=document.createElement("button");v.id="stAdmBtn";v.className="btn alt";v.textContent="🎥 "+WXT().stAdmT;$("acct").appendChild(v);v.onclick=openSetorAdmin}
   if(!b){b=document.createElement("button");b.id="admBtn";b.className="btn alt";$("acct").appendChild(b);b.onclick=openAdmin}
   b.textContent="⚑ "+T.adm(ids.length);
+  if(!$("raBtn")){const r=document.createElement("button");r.id="raBtn";r.className="btn alt";r.textContent="👥 "+(L==="id"?"Siapa sudah baca":"Who has read");$("acct").appendChild(r);r.onclick=()=>openReadAdm()}
   if(!$("bkpBtn")){const k=document.createElement("button");k.id="bkpBtn";k.className="btn alt";k.textContent="⬇ "+(L==="id"?"Backup data":"Back up data");$("acct").appendChild(k);k.onclick=()=>doBackup(false)}
   autoBackup();}
 async function doBackup(auto){
@@ -2878,6 +2880,29 @@ async function doBackup(auto){
   const n=Object.values(out.collections).reduce((s,c)=>s+(c.error?0:Object.keys(c).length),0);
   toastMsg((L==="id"?(auto?"Backup otomatis tersimpan":"Backup tersimpan"):(auto?"Automatic backup saved":"Backup saved"))+" ("+n+" "+(L==="id"?"dokumen":"documents")+")");
 }
+/* v144: admin-only "Siapa sudah baca" — pengelola melihat siapa yang sudah mencentang bacaan per hari (dibaca dari progress/*, hanya admin boleh) */
+let RAD=null,RAM=0,RAD_D=1,RA_AT=0;
+function raDef(){const n=new Date();if(n.getFullYear()===2027)return[n.getMonth(),n.getDate()];return[0,1]}
+async function openReadAdm(m,d){if(!owner)return;if(m==null){[m,d]=raDef()}RAM=m;RAD_D=d;const I=L==="id";
+  const ttl="👥 "+(I?"Siapa sudah baca":"Who has read");
+  if(!RAD||Date.now()-RA_AT>60000){sheet(`<h3>${ttl}</h3><p class="shs">${I?"Memuat…":"Loading…"}</p>`);
+    try{const s=await db.collection("progress").get();const R={};s.docs.forEach(x=>{const v=x.data()||{};R[x.id]=v.checks&&typeof v.checks==="object"?v.checks:{}});RAD=R;RA_AT=Date.now()}
+    catch(e){sheet(`<h3>${ttl}</h3><p class="shs">${I?"Tidak bisa membaca data anggota. Pastikan aturan Firestore terbaru sudah dipasang.":"Could not read members' data. Make sure the latest Firestore rules are published."}</p>`);return}}
+  const it=items(m,d),k=key(m,d),lb=TX[L].lbl,done=[],part=[],none=[];
+  for(const u in RAD){const v=RAD[u][k]||"",got=it.filter(x=>v.includes(x));const r={u,nm:who(u)===T.someone?(I?"Anggota ":"Member ")+u.slice(0,5):who(u),got,miss:it.filter(x=>!v.includes(x))};(got.length===it.length?done:got.length?part:none).push(r)}
+  const srt=a=>a.sort((x,y)=>x.nm.localeCompare(y.nm));[done,part,none].forEach(srt);
+  const dt=new Date(2027,m,d),wd=TX[L].wd[dt.getDay()],isT=inYear&&m===tM&&d===tD;
+  const row=(r,c)=>`<div class="rai"><span class="raic">${c}</span><b>${esc(r.nm)}${r.u===me?T.you:""}</b>${r.got.length&&r.miss.length?`<small>${I?"belum":"not yet"}: ${r.miss.map(x=>esc(lb[x])).join(", ")}</small>`:""}</div>`;
+  const grp=(t,a,c)=>`<div class="rag"><div class="ragh">${t} <span>${a.length}</span></div>${a.length?a.map(r=>row(r,c)).join(""):`<p class="shs">—</p>`}</div>`;
+  const first=m===0&&d===1,last=m===11&&d===31;
+  sheet(`<h3>${ttl}</h3>
+  <div class="ran"><button class="btn alt" data-ra="-1" ${first?"disabled":""} aria-label="${I?"Hari sebelumnya":"Previous day"}">‹</button><div class="rad"><b>${wd}, ${d} ${TX[L].mon[m]} 2027</b>${isT?`<small>${I?"Hari ini":"Today"}</small>`:""}</div><button class="btn alt" data-ra="1" ${last?"disabled":""} aria-label="${I?"Hari berikutnya":"Next day"}">›</button></div>
+  ${inYear&&!isT?`<p style="text-align:center;margin:6px 0 0"><button class="tx2" data-ra="t">${I?"Ke hari ini":"Go to today"}</button></p>`:""}
+  ${!inYear?`<p class="shs" style="text-align:center">${I?"Bacaan dimulai 1 Januari 2027. Sekarang belum ada yang mencentang.":"Readings start on 1 January 2027. Nobody has checked anything yet."}</p>`:""}
+  <p class="ras">✅ ${done.length} ${I?"selesai":"done"} · 🟡 ${part.length} ${I?"sebagian":"partly"} · ⚪ ${none.length} ${I?"belum":"not yet"}</p>
+  ${grp(I?"✅ Sudah selesai":"✅ Finished",done,"✅")}${grp(I?"🟡 Baru sebagian":"🟡 Partly read",part,"🟡")}${grp(I?"⚪ Belum baca":"⚪ Not yet read",none,"⚪")}
+  <p class="shs">${I?"Hanya kamu (pengelola) yang bisa melihat ini. Data diambil dari centang tiap anggota.":"Only you (the admin) can see this. Based on each member's checkmarks."}</p>`);
+  $("ov").querySelectorAll("[data-ra]").forEach(b=>b.onclick=()=>{const a=b.dataset.ra;if(a==="t"){openReadAdm(tM,tD);return}const n=new Date(2027,RAM,RAD_D+(+a));if(n.getFullYear()!==2027)return;openReadAdm(n.getMonth(),n.getDate())})}
 let autoDone=false;
 function autoBackup(){if(autoDone||!owner)return;autoDone=true;let last=0;try{last=+localStorage.getItem("alkitabBackupAt")||0}catch(e){}if(Date.now()-last>7*864e5)setTimeout(()=>{if(owner)doBackup(true)},6000)}
 function toastMsg(msg){const t=$("toast");t.innerHTML=`<span>✅ ${esc(msg)}</span><button class="tx" aria-label="OK">×</button>`;t.hidden=false;t.querySelector(".tx").onclick=()=>t.hidden=true;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,6000)}
@@ -4855,7 +4880,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v143";
+window.APPV="v144";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
