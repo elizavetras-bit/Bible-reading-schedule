@@ -1869,7 +1869,7 @@ const A7P={pagi:{sk:["#4fa3e3","#9fd3f5","#f1faff"],mf:["#9cc3dc","#d9ecf6"],mm:
  malam:{sk:["#0b1538","#1d2b66","#3d4a8c"],mf:["#33416f","#56669a"],mm:["#2f5a45","#456f54"],hz:"#4a5592",sun:["#fffbe8","#fff1b8"],cl:.35}};
 const A7STG=[0,1,7,30,100,240,365],a7Stage=n=>{let i=0;A7STG.forEach((s,j)=>{if(n>=s)i=j});return i};
 function a7Rng(s){let v=(s>>>0)%2147483646+1;return()=>{v=v*16807%2147483647;return(v-1)/2147483646}}
-const A7PAL=[["#245d33","#3f8a3f","#6cb552","#b4e07a","#1f4a29"],["#22583a","#3a8546","#62ad58","#a8d97a","#1c4630"]],A7WPAL=["#7a6a2e","#a8913f","#c9ae55","#ecd98f","#5e5022"];
+const A7PAL=[["#245d33","#3f8a3f","#6cb552","#b4e07a","#1f4a29"],["#22583a","#3a8546","#62ad58","#a8d97a","#1c4630"]],A7WPAL=["#5e5a26","#7f7a33","#a39b45","#cdbf72","#4a4520"];
 function a7Flower(x,y,s){const F=v=>Math.round(v*10)/10;let h="";for(let k=0;k<5;k++){const a=k/5*6.283-1.57;h+=`<circle cx="${F(x+Math.cos(a)*s)}" cy="${F(y+Math.sin(a)*s)}" r="${F(s*.72)}" fill="#fffdf2"/>`}return h+`<circle cx="${F(x)}" cy="${F(y)}" r="${F(s*.38)}" fill="#ffd66e"/>`}
 /* one leaf clump: dark shadow (right-bottom), main green, mid green, light (left-top), 10 small leaves on the edge, thin 1px outline */
 function a7Clump(cx,cy,r,pal,flw,fruit,rr,anim){const F=v=>Math.round(v*10)/10,c=[[cx,cy,r*.74]];
@@ -1932,20 +1932,26 @@ function treeSvg(n,wilt,uid,o){const dead=wilt==="dead";o=o||{};
     const DL=[1,1,3,2,2,1,1,2,2,2];/* depth tag for old decorations: 1 = lower side clumps (nest), 2/3 = upper */
     let crown="";
     if(dead){[[-.45,-.8],[.45,-.78],[0,-1]].forEach(([c,y],i)=>{const x2=c*H,y2=y*H;crown+=`<path d="M${F(x2)} ${F(y2)}l${F(-8-i*2)} ${F(-10)}M${F(x2)} ${F(y2)}l${F(9)} ${F(-8-i)}M${F(x2)} ${F(y2)}l${F(2)} ${F(-14)}" stroke="#6e625c" stroke-width="2.2" stroke-linecap="round" fill="none"/>`})}
-    else use.forEach(i=>{const[c,y,s]=CL[i],r=R*s*(st<=2?1.35:1),x=c*H,yy=y*H;
-      const fr=wilt?(st>=5?1:0):st===5?(i%2?2:1):st===6?4:0,f=wilt?0:i%2?fl:Math.max(0,fl-1);
+    /* wilted (3+ days): only ~5 middle clumps stay (pale, 86%, drooping); the others become bare twigs */
+    const KEEP=[2,3,9,7,8],keep=wilt?use.filter(i=>KEEP.includes(i)):use;
+    if(wilt)use.filter(i=>!keep.includes(i)).forEach((i,k)=>{const[c,y]=CL[i],x2=c*H,y2=y*H,x1=c*H*.15,y1=-H*.58,a=Math.atan2(y2-y1,x2-x1),L=H*.09;
+      crown+=`<path d="M${F(x1)} ${F(y1)}Q${F((x1+x2)/2+c*8)} ${F((y1+y2)/2+6)} ${F(x2)} ${F(y2)}" stroke="#6b4429" stroke-width="${F(3.4*S+1.6)}" fill="none" stroke-linecap="round"/>`+[-.7,0,.6].map((d,j)=>`<path d="M${F(x2)} ${F(y2)}l${F(Math.cos(a+d)*L*(j===1?1.1:.8))} ${F(Math.sin(a+d)*L*(j===1?1.1:.8))}" stroke="#6b4429" stroke-width="${F(1.4*S+.8)}" stroke-linecap="round"/>`).join("")+
+        (k%2===0?`<ellipse cx="${F(x2+Math.cos(a)*L*.6)}" cy="${F(y2+Math.sin(a)*L*.6+3)}" rx="4.2" ry="2" fill="#b07a3a" transform="rotate(${F(a*57.3+40)} ${F(x2+Math.cos(a)*L*.6)} ${F(y2+Math.sin(a)*L*.6+3)})"/>`:"")});
+    if(wilt)crown+=`<g class="a7wilt"></g>`;
+    if(!dead)keep.forEach(i=>{const[c,y,s]=CL[i],r=R*s*(st<=2?1.35:1)*(wilt?.86:1),x=c*H,yy=y*H;
+      const fr=wilt?0:st===5?(i%2?2:1):st===6?4:0,f=wilt?0:i%2?fl:Math.max(0,fl-1);
       let g=a7Clump(x,yy,r,pal,f,fr,rr,true);
-      if(wilt){const a=(c<0?-1:c>0?1:0)*15;g=`<g transform="translate(0 ${F(r*.32)}) rotate(${a} ${F(x*.4)} ${F(-H*.55)})">${g}</g>`}
-      crown+=g;cls.push({x:x+100,y:yy+176+(wilt?r*.32:0),r:r*.8,p:"c"+i,d:DL[i]})});
+      if(wilt){const a=(c<0?-1:c>0?1:0)*4;g=`<g transform="translate(0 ${F(H*.025)}) rotate(${a} ${F(x*.4)} ${F(-H*.55)})">${g}</g>`}
+      crown+=g;cls.push({x:x+100,y:yy+176+(wilt?H*.025:0),r:r*.8,p:"c"+i,d:DL[i]})});
     /* old decorations (fruit of the Spirit, ribbons, lights, dew, nest) use cls in tree units around (100,176) */
     const cl2=cls.map(q=>q),inner=c=>`<g transform="translate(-100 -176)">${c}</g>`;
     if(!dead){if(o.roh>0&&!wilt)deco+=rohSvg(cl2,o.roh,hs);if(window.V146)deco+=V146.deco(cl2,o,hs,wilt);
       if(n>=50){const c=cl2.filter(q=>q.d===1).sort((a,b)=>b.y-a.y)[0]||cl2[0];if(c){const x=c.x,y=c.y+c.r*.35;deco+=`<g><ellipse cx="${F(x)}" cy="${F(y)}" rx="11" ry="5" fill="#a8743f"/><path d="M${F(x-10)} ${F(y-1)}q10 5 20 0M${F(x-8)} ${F(y+2)}q8 3.6 16 0" stroke="#7c5230" stroke-width="1" fill="none"/>${wilt?"":`<g transform="translate(${F(x+6)} ${F(y-8)})"><ellipse rx="6" ry="4.8" fill="#5aa6e0"/><ellipse cx="-1" cy="1.6" rx="3.6" ry="2.4" fill="#cfe9fb"/><circle cx="5" cy="-3" r="3.6" fill="#5aa6e0"/><circle cx="6.2" cy="-3.6" r=".8" fill="#1d2b3a"/><path d="M8.4 -3l3 .9-3 .9z" fill="#f2a65a"/></g>`}</g>`}}
       if(st===6&&!wilt){const bx=H*.3+100,by=-H*.78+176-R*.6;deco+=`<g class="a7c" style="--d:3.6s;--dl:-2s"><ellipse cx="${F(bx)}" cy="${F(by)}" rx="8" ry="6" fill="#5aa6e0"/><ellipse cx="${F(bx-1)}" cy="${F(by+2)}" rx="5" ry="3" fill="#cfe9fb"/><circle cx="${F(bx+7)}" cy="${F(by-4)}" r="4.4" fill="#5aa6e0"/><circle cx="${F(bx+8.4)}" cy="${F(by-5)}" r="1" fill="#1d2b3a"/><path d="M${F(bx+11.5)} ${F(by-4)}l3.5 1-3.5 1z" fill="#f2a65a"/></g>`}}
     body=`<g class="tsw">${shadow}<g transform="translate(100 176) scale(${K})">${tr}${crown}${inner(deco)}</g></g>`;
-    if(wilt&&!dead){for(let i=0;i<7;i++){const x=62+hs("wl"+i)*76,y=180+hs("wm"+i)*10;fallen+=`<ellipse cx="${F(x)}" cy="${F(y)}" rx="3.4" ry="1.5" fill="${["#c9a24e","#b98a3a","#d8bf6a"][i%3]}" transform="rotate(${F(hs("wr"+i)*60-30)} ${F(x)} ${F(y)})"/>`}}
+    if(wilt&&!dead){const nl=Math.min(14,7+st);for(let i=0;i<nl;i++){const x=64+hs("wl"+i)*72,y=179+hs("wm"+i)*9;fallen+=`<ellipse cx="${F(x)}" cy="${F(y)}" rx="3.2" ry="1.4" fill="${["#c9a24a","#b07a3a","#d8b85a","#9a6a32"][i%4]}" transform="rotate(${F(hs("wr"+i)*60-30)} ${F(x)} ${F(y)})"/>`}}
     if(dead){let lv="";for(let i=0;i<9;i++){const x=55+hs("dl"+i)*90,y=179+hs("dm"+i)*12;lv+=`<ellipse cx="${F(x)}" cy="${F(y)}" rx="3.4" ry="1.5" fill="${["#c9a26e","#b98a5a","#d8b98a"][i%3]}" transform="rotate(${F(hs("dr"+i)*60-30)} ${F(x)} ${F(y)})"/>`}fallen+=lv}
-    if(!dead&&n>=240)for(let i=0;i<Math.min(5,Math.floor((n-240)/25));i++){const x=70+hs("g"+i)*60,y=179+hs("h"+i)*8;fallen+=`<circle cx="${F(x)}" cy="${F(y)}" r="2.6" fill="url(#${id("fr")})"/>`}
+    if(!dead&&!wilt&&n>=240)for(let i=0;i<Math.min(5,Math.floor((n-240)/25));i++){const x=70+hs("g"+i)*60,y=179+hs("h"+i)*8;fallen+=`<circle cx="${F(x)}" cy="${F(y)}" r="2.6" fill="url(#${id("fr")})"/>`}
     if(!dead&&n>=365){const fr=`url(#${id("fr")})`;fallen+=`<g class="tps"><path d="M70 172h18l-2.4 9h-13.2z" fill="#c8915f"/><path d="M71 175h16.4M72 178h14.8" stroke="#a8743f" stroke-width=".8"/><path d="M70 172q9-6 18 0" stroke="#a8743f" stroke-width="1.4" fill="none"/><circle cx="75" cy="170.6" r="3" fill="${fr}"/><circle cx="80.5" cy="169.4" r="3.2" fill="${fr}"/><circle cx="85.5" cy="170.8" r="2.8" fill="${fr}"/>
 <ellipse cx="128" cy="181" rx="15" ry="2.6" fill="#000" opacity=".08"/>
 <path d="M119 174.5L132 167L140.5 179.5" stroke="#4f7db5" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="142.5" cy="180.4" rx="3.4" ry="1.7" fill="#5a4038"/>
@@ -2183,8 +2189,8 @@ function gardenSvg(M){const id=L==="id",now=new Date(),tod=a7Tod(),P=A7P[tod],ni
   const items=[...LY.items].sort((a,b)=>a.base-b.base),Wn=W,SY={};
   items.forEach(p=>{const m=p.m,b=p.a.bb,sc=p.sc,w=b.w*sc,hh=b.h*sc,x=p.x+(b.x-100)*sc,y=p.base+(b.y-176)*sc,mine=m.u==="_me"||m.u===me;
     h+=`<ellipse cx="${F(p.x+3)}" cy="${F(p.base+1)}" rx="${F(Math.max(10,w*.34))}" ry="${F(5*sc+2)}" fill="#2f6b2c" opacity=".25"/>`;
-    if(m.td&&!mine)h+=`<ellipse class="gtw" cx="${F(p.x)}" cy="${F(y+hh*.45)}" rx="${F(w*.62)}" ry="${F(hh*.6)}" fill="url(#gglo)"/>`;
-    const sw=`--sd:${(5+a7HR(p.h%997)*2.5).toFixed(2)}s;--sl:-${(a7HR(p.h%991+5)*6).toFixed(2)}s;--gd:${(p.x/Wn).toFixed(3)}`,cl=`a7t${p.row===0&&M.length>30?" a7ns":""}`;
+    if(m.td&&!mine&&!(m.g>=3)&&!m.dead)h+=`<ellipse class="gtw" cx="${F(p.x)}" cy="${F(y+hh*.45)}" rx="${F(w*.62)}" ry="${F(hh*.6)}" fill="url(#gglo)"/>`;
+    const sw=`--sd:${(5+a7HR(p.h%997)*2.5).toFixed(2)}s;--sl:-${(a7HR(p.h%991+5)*6).toFixed(2)}s;--gd:${(p.x/Wn).toFixed(3)}`,cl=`a7t${p.row===0&&M.length>30?" a7ns":""}${!m.dead&&m.n>0&&m.g>=3?" a7wl":""}`;
     h+=`<use class="${cl}" data-a7="${p.i}" href="#a7s${p.a.key}" x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(hh)}" style="${sw}"/>`;SY[p.a.key]=p.a;
     const top=y,tx=p.x,sz=hh;
     const pr=me&&m.u!=="_me"?kbPrayers(m.u):me?kbPrayers(me):[];
@@ -5455,7 +5461,8 @@ function go(){if(raf||RM()||D.hidden)return;last=0;raf=requestAnimationFrame(loo
 D.addEventListener("visibilitychange",()=>{D.querySelectorAll(".a7host").forEach(h=>h.classList.toggle("a7bg",D.hidden));if(!D.hidden)go()});
 const LEAF=["#68b24f","#93cf5e","#4f9a48","#d6ec8a"];
 const add=(e,o)=>e.P.length<160&&e.P.push(Object.assign({t:0},o));
-function leaf(e,x,y,vx,vy){add(e,{k:"p",x,y,vx,vy,r:rnd(2.6,5),a:rnd(0,6),va:rnd(-.08,.08),ph:rnd(0,6),col:LEAF[Math.floor(Math.random()*4)],life:rnd(220,380)})}
+function leaf(e,x,y,vx,vy,col,life){add(e,{k:"p",x,y,vx,vy,r:rnd(2.6,5),a:rnd(0,6),va:rnd(-.08,.08),ph:rnd(0,6),col:col||LEAF[Math.floor(Math.random()*4)],life:life||rnd(220,380)})}
+const DRY=["#c9a24a","#b07a3a","#d8b85a","#9a6a32"],dry=(e,x,y)=>leaf(e,x,y,rnd(-.25,.25),rnd(.3,.55),DRY[Math.floor(Math.random()*4)],rnd(300,420));
 function streak(e,y){add(e,{k:"s",x:-e.W*.3,y,len:rnd(.25,.5)*e.W,v:rnd(.9,1.4)*Math.max(6,e.W/60),amp:rnd(.01,.03)*e.H,life:140})}
 function mote(e,x,y){add(e,{k:"m",x,y,vy:-rnd(.15,.45),vx:rnd(-.1,.1),r:rnd(1,2.2),life:rnd(200,340),ph:rnd(0,6)})}
 function fly(e){add(e,{k:"f",x:rnd(.05,.95)*e.W,y:rnd(.45,.95)*e.H,vx:rnd(-.3,.3),vy:rnd(-.2,.2),life:rnd(300,600),ph:rnd(0,6)})}
@@ -5481,6 +5488,10 @@ function sweep(e){const host=e.cv.closest(".a7host");if(!host||RM())return;const
  svg.classList.remove("a7gust");void svg.getBoundingClientRect();svg.classList.add("a7gust");clearTimeout(e.gt);e.gt=setTimeout(()=>svg.classList.remove("a7gust"),e.kind==="g"?4200:2500)}
 function gust(e){const W=e.W,H=e.H,g=e.kind==="g",n=Math.max(2,Math.round(W/(g?120:90)));for(let i=0;i<Math.min(g?6:4,n);i++)streak(e,rnd(.15,.85)*H);for(let i=0;i<Math.min(g?18:10,n*2+2);i++)leaf(e,-rnd(0,g?120:40),rnd(.2,.9)*H,rnd(2.4,4.6),rnd(-.4,.5));sweep(e)}
 function step(e,now){const tod=a7Tod(),g=e.kind==="g";
+ /* wilted trees drop dry leaves: my tree about one every 0.6 s, the garden now and then from a wilted tree in view */
+ if(now>(e.wl||0)){const host=e.cv.closest(".a7host");if(!g){e.wl=now+600;if(host&&host.querySelector(".a7wilt"))dry(e,rnd(.32,.68)*e.W,rnd(.18,.45)*e.H)}
+  else{e.wl=now+rnd(1400,2600);const box=e.cv.getBoundingClientRect(),vis=[...(host?host.querySelectorAll("use.a7wl"):[])].map(u=>u.getBoundingClientRect()).filter(r=>r.right>box.left&&r.left<box.right&&r.width>0);
+   if(vis.length){const r=vis[Math.floor(Math.random()*vis.length)];dry(e,r.left-box.left+r.width*rnd(.3,.7),r.top-box.top+r.height*rnd(.15,.4))}}}
  if(e.W<80){draw(e);return}if(tod!=="malam"){e.mote++;if(e.mote%(g?10:16)===0)mote(e,rnd(.05,.95)*e.W,rnd(.5,.92)*e.H)}
  else if(e.mote++%30===0&&e.P.filter(p=>p.k==="f").length<(g?14:6))fly(e);
  if(now>e.next){e.next=now+rnd(7000,9000);gust(e)}
@@ -5498,13 +5509,13 @@ D.addEventListener("pointerdown",ev=>{const h=ev.target.closest&&ev.target.close
  sweep(e);for(let i=0;i<7;i++)leaf(e,x+rnd(-16,16),y+rnd(-8,8),rnd(-1.2,1.6),rnd(-1.2,.4));spark(e,x,y,8,2);go()},true);
 /* all readings checked: light drops, a light ring on the ground, the tree bounces, sparkles, a gentle buzz and a toast */
 function toast(host,msg){const card=host.closest(".tree,.dtrm")||host;let t=card.querySelector(":scope>.a7toast");if(!t){t=D.createElement("div");t.className="a7toast";t.setAttribute("role","status");card.appendChild(t)}t.textContent=msg;t.classList.remove("show");void t.offsetWidth;t.classList.add("show");clearTimeout(t.tm);t.tm=setTimeout(()=>t.classList.remove("show"),2400)}
-function celebrate(up,stage){deco();D.querySelectorAll(".tsv.a7host,.trbig.a7host,.dtrp.a7host").forEach(h=>{const cv=h.querySelector(".a7fx");if(!cv||!cv.a7||!h.getClientRects().length)return;const e=cv.a7;
-  toast(h,up?(I()?`Kini: ${stage}! 🎉`:`Now: ${stage}! 🎉`):(I()?"Pohonmu tumbuh! 🌱 +1 hari":"Your tree grew! 🌱 +1 day"));
+function celebrate(up,stage,rec){deco();D.querySelectorAll(".tsv.a7host,.trbig.a7host,.dtrp.a7host").forEach(h=>{const cv=h.querySelector(".a7fx");if(!cv||!cv.a7||!h.getClientRects().length)return;const e=cv.a7;
+  toast(h,rec?(I()?"Pohonmu segar kembali! 🌿":"Your tree is fresh again! 🌿"):up?(I()?`Kini: ${stage}! 🎉`:`Now: ${stage}! 🎉`):(I()?"Pohonmu tumbuh! 🌱 +1 hari":"Your tree grew! 🌱 +1 day"));
   if(RM())return;const W=e.W,H=e.H,cx=W/2,base=H*.88;
   for(let i=0;i<14;i++)setTimeout(()=>drop(e,cx+rnd(-.22,.22)*W,rnd(-.05,.1)*H,base-rnd(0,H*.3)),i*45);
   setTimeout(()=>{ring(e,cx,base);spark(e,cx,base-H*.15,up?30:18,up?3.4:2.6);if(up)for(let i=0;i<22;i++)setTimeout(()=>leaf(e,rnd(0,1)*W,-10,rnd(-.4,.4),rnd(1,2)),i*35);sweep(e);go()},800);go()});
  try{navigator.vibrate&&navigator.vibrate(up?[30,60,30]:25)}catch(_){}}
-const _dt=drawTree;drawTree=function(){const prev=TRN;const r=_dt.apply(this,arguments);deco();try{const n=TRS&&!TRS.dead?TRS.n:0;if(prev>=0&&n>prev){const up=a7Stage(n)>a7Stage(prev),sg=treeInfo(n).stage;setTimeout(()=>celebrate(up,sg),120)}}catch(_){}return r};
+const _dt=drawTree;drawTree=function(){const prev=TRN,wasW=!!(TRS&&!TRS.dead&&TRS.n>0&&TRS.gap>=3);const r=_dt.apply(this,arguments);deco();try{const n=TRS&&!TRS.dead?TRS.n:0;if(prev>=0&&n>prev){const up=a7Stage(n)>a7Stage(prev),sg=treeInfo(n).stage,rec=wasW&&TRS.gap<3;setTimeout(()=>celebrate(up,sg,rec),120)}}catch(_){}return r};
 /* when the clock passes into dusk or night, repaint my tree */
 let TOD=a7Tod();setInterval(()=>{const t=a7Tod();if(t!==TOD){TOD=t;drawTree()}},60000);
 /* ---- garden ---- */
