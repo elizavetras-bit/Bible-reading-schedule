@@ -1898,11 +1898,11 @@ function treeSvg(n,wilt,uid,o){const dead=wilt==="dead";o=o||{};
       body=`<g transform="translate(100 176) scale(${F(sc*100)/100}) translate(-100 -176)">${root}${trunk}${tw}</g>${lv}`;return`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img"><defs>${defs}<clipPath id="${id("cp")}"><circle cx="100" cy="100" r="98"/></clipPath></defs><g clip-path="url(#${id("cp")})">${bg}${ground}${body}${treeExt(n,dead,o,uid)}</g></svg>`}
     let deco="";
     const pts=cls.filter(c=>c.d>=2&&c.r>3).sort((a,b)=>hs(a.p+"o")-hs(b.p+"o"));
-    const nFl=n<90?0:Math.round(cl((n-90)/180,0,1)*pts.length),nFr=n<240?0:Math.round(cl((n-240)/125,0,1)*Math.min(14,pts.length));
+    const nFl=o.bloom&&!wilt?pts.length:n<90?0:Math.round(cl((n-90)/180,0,1)*pts.length),nFr=n<240?0:Math.round(cl((n-240)/125,0,1)*Math.min(14,pts.length));
     pts.slice(0,nFl).forEach((c,i)=>{const isFr=i<nFr,ang=hs(c.p+"f")*Math.PI*2,x=c.x+Math.cos(ang)*c.r*.45,y=c.y+Math.sin(ang)*c.r*.4;
       if(isFr){const r=3.2+hs(c.p+"z")*1.2;deco+=`<path d="M${F(x)} ${F(y-r)}q1-2 3-2.4" stroke="#6b4a3e" stroke-width=".8" fill="none"/><circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" fill="url(#${id("fr")})"/><circle cx="${F(x-r*.35)}" cy="${F(y-r*.35)}" r="${F(r*.28)}" fill="#fff" opacity=".7"/>`}
       else{const r=2.4+hs(c.p+"z")*1.3,col=wilt?"#e9c3cf":(hs(c.p+"q")>.5?"#f7b6cb":"#fbd3e0");let pt="";for(let k=0;k<5;k++){const a=k*72+hs(c.p+"w")*72,px=x+Math.cos(a*Math.PI/180)*r*.62,py=y+Math.sin(a*Math.PI/180)*r*.62;pt+=`<circle cx="${F(px)}" cy="${F(py)}" r="${F(r*.55)}" fill="${col}"/>`}deco+=pt+`<circle cx="${F(x)}" cy="${F(y)}" r="${F(r*.35)}" fill="#f2c15a"/>`}});
-    if(o.roh>0&&!wilt)deco+=rohSvg(cls,o.roh,hs);
+    if(o.roh>0&&!wilt)deco+=rohSvg(cls,o.roh,hs);if(window.V146)deco+=V146.deco(cls,o,hs,wilt);
     if(n>=50){const c=cls.filter(q=>q.d===1).sort((a,b)=>b.y-a.y)[0]||cls[0];if(c){const x=c.x,y=c.y+c.r*.35;deco+=`<g><ellipse cx="${F(x)}" cy="${F(y)}" rx="9" ry="4" fill="#a8743f"/><path d="M${F(x-8)} ${F(y-1)}q8 4 16 0M${F(x-7)} ${F(y+1.5)}q7 3 14 0" stroke="#7c5230" stroke-width=".9" fill="none"/>${wilt?"":`<g transform="translate(${F(x+5)} ${F(y-7)})"><ellipse rx="5" ry="4" fill="#7fb3e8"/><circle cx="4" cy="-2.5" r="3" fill="#7fb3e8"/><circle cx="5" cy="-3" r=".7" fill="#263042"/><path d="M6.6 -2.4l3 .8l-3 .8z" fill="#f2c15a"/><path d="M-3 -1q-4-4-6 1" fill="#5f97d0"/></g>`}</g>`}}
     let fallen="";
     if(n>=240)for(let i=0;i<Math.min(5,Math.floor((n-240)/25));i++){const x=70+hs("g"+i)*60,y=178+hs("h"+i)*8;fallen+=`<circle cx="${F(x)}" cy="${F(y)}" r="3" fill="url(#${id("fr")})"/>`}
@@ -1948,6 +1948,7 @@ function treeExt(n,dead,o,uid){if(!o)return"";const F=v=>Math.round(v*10)/10;let
   if(o.lush&&!dead)h+=[[64,98,0],[138,92,.6],[102,70,1.2]].map(([x,y,d])=>`<path class="tsp" style="animation-delay:${d}s" d="M${x} ${y-5}Q${x} ${y} ${x+5} ${y}Q${x} ${y} ${x} ${y+5}Q${x} ${y} ${x-5} ${y}Q${x} ${y} ${x} ${y-5}Z" fill="#7fd3a6"/>`).join("");
   if(o.ff){if(!o.nt)h+=`<rect width="200" height="200" fill="#1b2550" opacity=".42"/><circle cx="150" cy="42" r="11" fill="#fff4cf"/><circle cx="155.5" cy="38" r="10" fill="#4a5381"/>`;
     h+=`<radialGradient id="${uid}ffg"><stop offset="0" stop-color="#fff3a0" stop-opacity=".95"/><stop offset=".4" stop-color="#f7d75f" stop-opacity=".5"/><stop offset="1" stop-color="#f7d75f" stop-opacity="0"/></radialGradient>`+[[62,120],[140,104],[118,150],[78,160],[150,140],[96,96],[50,146]].map(([x,y],i)=>`<g class="tsp" style="animation-delay:${i*.37}s"><circle cx="${x}" cy="${y}" r="7" fill="url(#${uid}ffg)"/><circle cx="${x}" cy="${y}" r="1.5" fill="#fff6b0"/></g>`).join("")}
+  if(window.V146)h+=V146.ext(n,dead,o,uid);
   return h}
 function sheepN(){if(!inYear)return 0;let c=0;for(let m=0;m<=tM;m++)for(let d=1;d<=S[m].length;d++){if(m===tM&&d>tD)break;if(status(m,d)==="f"&&dayChapters(m,d).some(x=>x[0]==="MZM"&&+x[1]===23))c++}return c}
 function curWeek(){if(!inYear)return 0;const y=Math.floor((Date.UTC(2027,now.getMonth(),now.getDate())-Date.UTC(2027,0,1))/864e5)+1;return Math.min(52,Math.floor((y-1)/7)+1)}
@@ -4880,7 +4881,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v144";
+window.APPV="v146";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5164,6 +5165,197 @@ D.addEventListener("click",e=>{
 /* calendar: chapter title + reference under the picture, ‹ n/m › small in the picture's top right corner */
 const _sc2=scnHtml;scnHtml=function(m,d){let h=_sc2(m,d);if(!h)return h;const r=/<div class="scx">(<small>[\s\S]*?<\/small><b>[\s\S]*?<\/b>)<\/div>/,k=h.match(r);if(!k)return h;h=h.replace(r,"");return h.replace(/^(<div class="scb)/,'$1 scb2')+`<div class="scx2">${k[1]}</div>`};
 fillScn();render()}
+/* v146 Pohon & kebun: embun pagi, akar, cincin tahun, catatan perjalanan pohon, kebun dari bulan ke bulan, bunga bulan lahir, bulan asli di langit kebun, ulang tahun pohon teman, kunjungi kebun, pohon berhias Natal, cabang bulan, lebah doa, jembatan komsel, bunga bakung / semak menyala / tongkat bertunas (7 hari, lalu masuk album).
+   New data: localStorage alkitabEmbun (day no.), alkitabKisah {b,s,t:day no.}, alkitabPohonBm (1-12), alkitabKunjung {uid:"YYYY-M"}; berkat/{uid}.pohonBm, berkat/{uid}.utp {targetUid:{a,k,t}}; kebun.o gets dw, bm, mb, ks, xm. Checks and old data unchanged. */
+{const D=document,I=()=>L==="id",F=v=>Math.round(v*10)/10;
+const LG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}},LS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let EMB=+LG("alkitabEmbun",0)||0,KIS=LG("alkitabKisah",{}),BM=+LG("alkitabPohonBm",0)||0,KUN=LG("alkitabKunjung",{});
+if(typeof KIS!=="object"||!KIS)KIS={};if(typeof KUN!=="object"||!KUN)KUN={};
+const UTP={};let HIST=false;
+const MONS=()=>I()?["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"]:["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS3=()=>ALM();
+const dOf=(m,d)=>dnum(new Date(2027,m,d));
+const KS=[["b","MAT",6,"🌸","Bunga bakung","Lilies of the field","MAT 6:28-29","Mat 6:28-29","Matt 6:28-29"],["s","KEL",3,"🔥","Semak menyala","The burning bush","KEL 3:2","Kel 3:2","Exod 3:2"],["t","BIL",17,"🌿","Tongkat bertunas","Aaron's budding staff","BIL 17:8","Bil 17:8","Num 17:8"]];
+const KSD={};function ksDay(c){if(KSD[c])return KSD[c];const k=KS.find(x=>x[0]===c);for(let m=0;m<12;m++)for(let d=1;d<=S[m].length;d++)if(dayChapters(m,d).some(x=>x[0]===k[1]&&+x[1]===k[2]))return KSD[c]=[m,d];return KSD[c]=[0,1]}
+/* ---- my own state ---- */
+function kisStart(c){const[m,d]=ksDay(c);if(status(m,d)!=="f")return 0;return KIS[c]||dOf(m,d)}
+function kisAct(){const t=TODN(),y0=dOf(0,1);if(t<y0)return"";return KS.map(k=>k[0]).filter(c=>{const s=kisStart(c);return s&&t-s>=0&&t-s<7}).sort((a,b)=>kisStart(b)-kisStart(a)).join("")}
+function monthMask(){if(!inYear)return 0;let k=0;for(let m=0;m<=tM;m++){let all=true;for(let d=1;d<=S[m].length;d++)if(status(m,d)!=="f"){all=false;break}if(all)k|=1<<m}return k}
+function decWeeks(){if(!inYear||tM!==11)return 0;let w=0;for(let s=1;s+6<=Math.min(tD,31);s+=7){let all=true;for(let d=s;d<s+7;d++)if(status(11,d)!=="f"){all=false;break}if(all)w++}return w}
+function xmasOn(){return new Date().getMonth()===11}
+function beeToday(u){const t0=new Date();t0.setHours(0,0,0,0);const dd=DIDA[u]||{};let c=0;for(const k in dd)if(+dd[k]>=+t0)c++;return c>=3}
+function curMon(){return new Date().getMonth()+1}
+/* ---- extra tree options ---- */
+const _mo=myOpts;myOpts=function(t){const o=_mo(t);try{const td=TODN();o.dew=EMB===td;o.bloom=BM>0&&BM===curMon();o.mb=monthMask();o.ks=kisAct();o.xm=xmasOn()?1+decWeeks():0;o.bee=!!me&&beeToday(me)}catch(e){}return o};
+const _ko=kbOpts;kbOpts=function(m){if(HIST)return{nm:m.u==="_me"||m.u===me?TNAME:(m.o||{}).nm||"",nt:1,roh:m.dead?0:Math.min(9,Math.floor((m.n||0)/40))};const o=_ko(m);if(m.u==="_me"||m.u===me)return o;const x=m.o||{},td=TODN();o.dew=+x.dw===td;o.bloom=+x.bm>0&&+x.bm===curMon();o.mb=+x.mb||0;o.ks=typeof x.ks==="string"?x.ks:"";o.xm=xmasOn()&&(m.ag||0)<=31?1+(+x.xm||0):0;o.bee=beeToday(m.u);return o};
+const _km=kbMine;kbMine=function(){const k=_km();try{const td=TODN();if(EMB===td)k.o.dw=td;if(BM)k.o.bm=BM;const mb=monthMask();if(mb)k.o.mb=mb;const ks=kisAct();if(ks)k.o.ks=ks;const w=decWeeks();if(w)k.o.xm=w}catch(e){}return k};
+const _ck=cleanKb;cleanKb=function(x){const r=_ck(x);if(!r||!x||!x.o||typeof x.o!=="object")return r;const o=x.o,n=v=>Number.isFinite(+v)?Math.round(+v):0;
+ if(o.dw)r.o.dw=n(o.dw);if(o.bm)r.o.bm=Math.max(0,Math.min(12,n(o.bm)));if(o.mb)r.o.mb=n(o.mb)&4095;if(typeof o.ks==="string")r.o.ks=o.ks.replace(/[^bst]/g,"").slice(0,3);if(o.xm)r.o.xm=Math.max(0,Math.min(5,n(o.xm)));return r};
+/* ---- drawings inside the tree picture ---- */
+const RIB=["#e5484d","#f59a3c","#f4d34a","#5fbb95","#4f9fd8","#8e6fd6","#e07fa3","#c2255c","#2c8459","#f2a65a","#5b6fd6","#b8325a"];
+function deco(cls,o,hs,wilt){let h="";if(wilt)return h;
+ if(o.mb){const br=cls.filter(c=>c.d===1||c.d===2).sort((a,b)=>hs(a.p+"mb")-hs(b.p+"mb"));let k=0;
+  for(let i=0;i<12;i++){if(!(o.mb&1<<i))continue;const c=br[k%Math.max(1,br.length)];if(!c)break;const ang=hs(c.p+"mr"+k)*Math.PI*2,x=F(c.x+Math.cos(ang)*c.r*.55),y=F(c.y+c.r*.35+Math.sin(ang)*c.r*.2),col=RIB[i];k++;
+   h+=`<g transform="translate(${x} ${y})"><path d="M0 0l-3.2-2.4v4.8zM0 0l3.2-2.4v4.8z" fill="${col}"/><path d="M-.6 .4l-1.6 5.2M.6 .4l1.6 5.2" stroke="${col}" stroke-width="1.1" stroke-linecap="round"/><circle r="1.1" fill="${col}"/></g>`}}
+ if(o.xm){const pts=cls.filter(c=>c.r>3),cols=["#f4d34a","#e5484d","#4f9fd8","#5fbb95","#f7b6cb"],nL=Math.min(36,8+6*(o.xm-1));
+  for(let i=0;i<nL&&pts.length;i++){const c=pts[i%pts.length],a=hs(c.p+"xl"+i)*Math.PI*2,r=c.r*(.4+.5*hs(c.p+"xr"+i));h+=`<circle class="gtw" style="animation-delay:${F((i%7)*.35)}s" cx="${F(c.x+Math.cos(a)*r)}" cy="${F(c.y+Math.sin(a)*r*.8)}" r="2.3" fill="${cols[i%5]}" stroke="#fff" stroke-width=".5"/>`}
+  const top=cls.reduce((a,c)=>!a||c.y-c.r<a.y-a.r?c:a,null);if(top){const x=F(top.x),y=F(top.y-top.r*.9);h+=`<path d="M${x} ${F(y-5)}l1.5 3.4 3.7.3-2.8 2.4.9 3.6-3.3-2-3.3 2 .9-3.6-2.8-2.4 3.7-.3z" fill="#f7c35f" stroke="#e0a43a" stroke-width=".5"/>`}}
+ if(o.dew){const pts=cls.filter(c=>c.r>3).sort((a,b)=>hs(a.p+"dw")-hs(b.p+"dw")).slice(0,14);pts.forEach((c,i)=>{const a=hs(c.p+"da")*Math.PI*2,x=F(c.x+Math.cos(a)*c.r*.5),y=F(c.y+Math.sin(a)*c.r*.4);h+=`<g class="gtw" style="animation-delay:${F(i*.3)}s"><path d="M${x} ${F(y-3.4)}q2.8 3.4 0 5.6q-2.8-2.2 0-5.6z" fill="#e6f5ff" stroke="#7fb6e6" stroke-width=".5"/><circle cx="${F(x-.7)}" cy="${F(y)}" r=".7" fill="#fff"/></g>`})}
+ return h}
+function ext(n,dead,o,uid){let h="";
+ if(o.dew&&!dead)h+=[[46,177],[52,176],[148,175],[154,176],[62,186],[134,188]].map(([x,y],i)=>`<g class="gtw" style="animation-delay:${F(i*.4)}s"><path d="M${x} ${y-2.2}q1.8 2.2 0 3.6q-1.8-1.4 0-3.6z" fill="#dff1ff" stroke="#9cc8ef" stroke-width=".4"/></g>`).join("");
+ if(o.bloom&&!dead&&n<7)h+=`<g transform="translate(112 168)">${[0,1,2,3,4].map(k=>`<circle cx="${F(Math.cos(k*1.2566)*2.4)}" cy="${F(Math.sin(k*1.2566)*2.4)}" r="2" fill="#f7b6cb"/>`).join("")}<circle r="1.1" fill="#f2c15a"/></g>`;
+ const ks=(o.ks||"")[0];
+ if(ks==="b")h+=`<g transform="translate(150 170)">${[[-5,0,0],[0,-4,1],[5,1,0]].map(([x,y,f])=>`<path d="M${x} ${y+12}q${f?1:-1} -6 0 -11" stroke="#4f9a6a" stroke-width="1" fill="none"/><path d="M${x} ${y}l-3 -5l3 1.6l3 -1.6z" fill="#fff" stroke="#e3d6e8" stroke-width=".4"/><path d="M${x} ${y}l-4.4 -2l3.2 -.2zM${x} ${y}l4.4 -2l-3.2 -.2z" fill="#f6eefa"/><circle cx="${x}" cy="${y-1.4}" r=".7" fill="#f2c15a"/>`).join("")}</g>`;
+ else if(ks==="s")h+=`<g transform="translate(148 174)"><ellipse cx="0" cy="3" rx="11" ry="2" fill="#000" opacity=".08"/><circle cx="-5" cy="-2" r="5" fill="#6f8f4a"/><circle cx="4" cy="-3" r="6" fill="#7da055"/><circle cx="0" cy="-7" r="5" fill="#6f8f4a"/><g class="gtw"><path d="M-4 -8q-2-6 2-11q-1 5 3 7q1-4 0-6q5 5 2 10q-2 2-7 0z" fill="#f59a3c"/><path d="M-1 -9q-1-4 2-6q0 3 2 4q-1 3-4 2z" fill="#f4d34a"/></g></g>`;
+ else if(ks==="t")h+=`<g transform="translate(152 182)"><path d="M0 0l1.4 -30" stroke="#8a5a44" stroke-width="2.4" stroke-linecap="round"/>${[[.4,-8,-1],[.8,-15,1],[1.1,-21,-1],[1.3,-27,1]].map(([x,y,s])=>`<path d="M${x} ${y}q${s*4} -2 ${s*6} 0q${-s*3} 2 ${-s*6} 0z" fill="#5fbb95"/>`).join("")}<circle cx="1.6" cy="-31" r="2.2" fill="#fbd3e0"/><circle cx="-1.6" cy="-24" r="1.8" fill="#fbd3e0"/><circle cx="3.6" cy="-19" r="1.7" fill="#fff"/><circle cx="1.6" cy="-31" r=".7" fill="#f2c15a"/></g>`;
+ if(o.bee&&!dead)h+=[[58,96,0],[146,84,.8],[118,58,1.5]].map(([x,y,dl])=>`<g class="gbf" style="animation-delay:${dl}s"><g transform="translate(${x} ${y})"><ellipse cx="-1" cy="-3" rx="2.4" ry="1.6" fill="#fff" opacity=".85"/><ellipse cx="1.4" cy="-3.2" rx="2.2" ry="1.5" fill="#fff" opacity=".85"/><ellipse rx="3.6" ry="2.6" fill="#f4c430"/><path d="M-1 -2.4v4.8M1.2 -2.4v4.8" stroke="#3a2a1a" stroke-width="1"/><circle cx="3.4" cy="-.3" r="1.2" fill="#3a2a1a"/></g></g>`).join("");
+ return h}
+window.V146={deco,ext};
+/* ---- record dew and story items when a day becomes full ---- */
+const _at=afterToggle;afterToggle=function(before,m,d){const r=_at.apply(this,arguments);try{if(status(m,d)==="f"&&inYear){let ch=false;
+  if(m===tM&&d===tD&&new Date().getHours()<7&&EMB!==TODN()){EMB=TODN();LS("alkitabEmbun",EMB);ch=true}
+  KS.forEach(k=>{const[km,kd]=ksDay(k[0]);if(km===m&&kd===d&&!KIS[k[0]]){KIS[k[0]]=Math.max(TODN(),dOf(m,d));ch=true}});if(ch){LS("alkitabKisah",KIS);setTimeout(drawTree,0)}}}catch(e){}return r};
+/* ---- birth month + greetings data from berkat ---- */
+const _ns=newSnap;newSnap=function(d,b){_ns(d,b);try{const u=b&&b.utp;if(u&&typeof u==="object"){const o={};for(const k in u){const e=u[k];if(e&&typeof e==="object"&&typeof k==="string"&&k.length<80)o[k]={a:Math.round(+e.a)||0,k:Math.round(+e.k)||0,t:typeof e.t==="string"?e.t.slice(0,140):""}}UTP[d]=o}else delete UTP[d];
+ if(d===me&&b&&Number.isFinite(+b.pohonBm)&&+b.pohonBm!==BM){BM=Math.max(0,Math.min(12,Math.round(+b.pohonBm)));LS("alkitabPohonBm",BM);setTimeout(drawTree,0)}}catch(e){}};
+function saveBm(v){BM=Math.max(0,Math.min(12,v|0));LS("alkitabPohonBm",BM);if(me&&db)db.doc("berkat/"+me).set({pohonBm:BM},{merge:true}).catch(()=>{});drawTree();if(typeof kbPublish==="function")kbPublish()}
+/* ---- helpers for panels ---- */
+function grRn(){const g=LG("alkitabGrow",{});let c=0;if(g&&typeof g==="object")for(const k in g){const e=g[k];if(e&&e.rn&&/^\d{4}$/.test(k))c++}return c}
+function rootsSvg(k){const hs=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%10000)/10000};const depth=Math.min(1,k/180),nR=Math.min(22,3+Math.floor(k/6));let r="";
+ const root=(x,y,a,len,w,dep,p)=>{if(len<4||w<.35)return;const rad=a*Math.PI/180,x2=x+Math.cos(rad)*len,y2=y+Math.sin(rad)*len,mx=(x+x2)/2+(hs(p+"b")-.5)*len*.5,my=(y+y2)/2;r+=`<path d="M${F(x)} ${F(y)}Q${F(mx)} ${F(my)} ${F(x2)} ${F(y2)}" stroke="#8a5a44" stroke-width="${F(w)}" fill="none" stroke-linecap="round"/>`;if(dep<3){root(x2,y2,a-18-hs(p+"l")*20,len*.66,w*.6,dep+1,p+"l");root(x2,y2,a+18+hs(p+"r")*20,len*.62,w*.6,dep+1,p+"r")}};
+ for(let i=0;i<nR;i++){const sp=(i/(Math.max(1,nR-1))-.5);root(100+sp*14,6,90+sp*120+(hs("a"+i)-.5)*16,(18+62*depth)*(.55+.45*hs("l"+i))*(1-Math.abs(sp)*.5),3.4-Math.abs(sp)*2,0,"r"+i)}
+ const stones=[[30,60],[168,48],[60,104],[146,100],[112,124]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${5+i%3*2}" ry="${3+i%2}" fill="#b49a82" opacity=".55"/>`).join("");
+ return`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${I()?"Akar pohonmu":"Your tree's roots"}"><defs><linearGradient id="v146soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98466"/><stop offset="1" stop-color="#6e5140"/></linearGradient></defs><rect width="200" height="140" rx="14" fill="url(#v146soil)"/>${stones}<rect width="200" height="6" fill="#74c19c"/>${r}${k?"":`<text x="100" y="80" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-size="11" fill="#fff" opacity=".85">${I()?"Akar mulai tumbuh saat kamu membaca renungan":"Roots start growing when you read a devotion"}</text>`}</svg>`}
+function ringsSvg(){const R=[],wood=["#e9c9a0","#d8ae80"];let rad=6,out="";
+ for(let m=0;m<12;m++){if(!inYear||m>tM){R.push(null);continue}let f=0;const last=m===tM?tD:S[m].length;for(let d=1;d<=last;d++)if(status(m,d)==="f")f++;R.push([f,S[m].length])}
+ const rings=R.map((x,m)=>{if(!x)return null;const w=1.2+6.8*(x[0]/x[1]);rad+=w;return[rad,w,m]}).filter(Boolean);
+ const outer=rad+5;rings.slice().reverse().forEach(([r,w,m])=>{out+=`<circle cx="100" cy="100" r="${F(r)}" fill="${wood[m%2]}"/><circle cx="100" cy="100" r="${F(r)}" fill="none" stroke="#a87c55" stroke-width=".7"/>`});
+ const sc=Math.min(4,88/outer);
+ return`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${I()?"Cincin tahun pohonmu":"Your tree rings"}"><g transform="translate(100 100) scale(${F(sc*100)/100}) translate(-100 -100)"><circle cx="100" cy="100" r="${F(outer)}" fill="#7a5446"/><circle cx="100" cy="100" r="${F(outer-3)}" fill="#c9a074"/>${out}<circle cx="100" cy="100" r="6" fill="#c9a074"/><circle cx="100" cy="100" r="2.4" fill="#a87c55"/></g></svg>`}
+function journey(){const id=I(),ev=[];if(!inYear&&now.getFullYear()<2027)return ev;const em=inYear?tM:11,ed=inYear?tD:S[11].length;let n=0,gap=0,wl=false,dead=false;const STG=[[7,id?"🌳 Menjadi pohon muda":"🌳 Became a young tree"],[30,id?"🍃 Pohonmu rindang":"🍃 Your tree is leafy"],[100,id?"🌸 Mulai berbunga":"🌸 Started blooming"],[240,id?"🍎 Mulai berbuah":"🍎 Started bearing fruit"],[365,id?"🧺 Berbuah lebat":"🧺 Full of fruit"]];
+ for(let m=0;m<=em;m++)for(let d=1;d<=(m===em?ed:S[m].length);d++){const today=m===em&&d===ed&&inYear;
+  if(status(m,d)==="f"){if(dead){n=0;dead=false;ev.push([m,d,id?"🌱 Ditanam lagi dari benih":"🌱 Planted again from a seed"])}n++;if(n===1&&!ev.some(e=>e[2].startsWith("🌱")))ev.push([m,d,id?"🌱 Tunas pertama":"🌱 First sprout"]);if(wl){wl=false;ev.push([m,d,id?"🌿 Segar lagi":"🌿 Fresh again"])}const s=STG.find(x=>x[0]===n);if(s)ev.push([m,d,s[1]]);gap=0}
+  else if(!today){gap++;if(n>0&&gap===3&&!wl){wl=true;ev.push([m,d,id?"💧 Layu":"💧 Wilting"])}if(n>0&&gap===7){dead=true;wl=false;ev.push([m,d,id?"🥀 Mati":"🥀 Died"])}}}
+ return ev.reverse()}
+function stOf(u){if(u===me)return myStreak();const k=KBA[u];if(!k)return 0;const ag=TODN()-(+k.a||0);return ag<=0?(+k.s||0):ag===1&&k.t?(+k.s||0):0}
+function bridgeOn(M){if(!me||M.length<2)return false;return M.every(m=>stOf(m.u==="_me"?me:m.u)>=7)}
+/* real moon phase (0 = new moon) */
+function moonP(){const p=((Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1;return p<0?p+1:p}
+function moonSvg(cx,cy,r,bg){const p=moonP(),a=2*Math.PI*p,rx=F(Math.abs(Math.cos(a))*r),wax=p<.5,o=wax?1:0,inn=wax?(p<.25?0:1):(p>.75?1:0);
+ return`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity=".08"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fdf3c8" stroke-width="1.2" opacity=".35"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 ${o} ${cx} ${cy+r}A${rx} ${r} 0 0 ${inn} ${cx} ${cy-r}Z" fill="#fdf3c8"/>`}
+function moonName(){const p=moonP(),id=I();return p<.03||p>.97?(id?"bulan baru":"new moon"):p<.22?(id?"bulan sabit":"crescent moon"):p<.28?(id?"bulan separuh":"half moon"):p<.47?(id?"bulan hampir purnama":"waxing gibbous"):p<.53?(id?"bulan purnama":"full moon"):p<.72?(id?"bulan mulai menyusut":"waning gibbous"):p<.78?(id?"bulan separuh":"half moon"):(id?"bulan sabit tua":"waning crescent")}
+/* ---- garden picture ---- */
+const _kp=kbPrayers,_kb=kbBf,_kw=kbWrote;kbPrayers=function(u){return HIST?[]:_kp(u)};kbBf=function(u){return HIST?0:_kb(u)};kbWrote=function(u){return HIST?false:_kw(u)};
+const _gs=gardenSvg;gardenSvg=function(M){let s=_gs(M);try{
+ s=s.replace(/<circle cx="930" cy="120" r="38" fill="#fdf3c8"\/><circle cx="946" cy="110" r="34" fill="[^"]*"\/>/,moonSvg(930,120,38));
+ if(!HIST&&bridgeOn(M)){const lan=[0,1,2,3,4].map(i=>{const x=700+28+i*36,y=500+26-Math.sin((28+i*36)/200*Math.PI)*20-26;return`<path d="M${x} ${y}v8" stroke="#8a5a44" stroke-width="1.6"/><rect class="gtw" style="animation-delay:${i*.3}s" x="${x-5}" y="${y+8}" width="10" height="13" rx="3" fill="#f7c35f" stroke="#d99a2b" stroke-width="1.2"/>`}).join("");
+  const gar=`<path d="M712 503Q800 470 888 503" stroke="#5fbb95" stroke-width="4" fill="none"/>`+[0,1,2,3,4,5,6].map(i=>{const x=722+i*26,y=503-Math.sin((x-712)/176*Math.PI)*24;return`<circle cx="${F(x)}" cy="${F(y)}" r="4.2" fill="${["#f7b6cb","#fff","#f7e19a"][i%3]}"/>`}).join("");
+  const tag=`<g transform="translate(800 548)" filter="url(#gsh)"><rect x="-92" y="-15" width="184" height="30" rx="15" fill="#fff"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#4f7db5">🌉 ${I()?"Semua setia 7 hari!":"Everyone 7 days in a row!"}</text></g>`;
+  const at=s.indexOf("<svg x=");if(at>0)s=s.slice(0,at)+gar+lan+tag+s.slice(at)}}catch(e){}return s};
+/* garden from earlier months, built from every member's tree album (end of each month) */
+function histM(mi,M){return M.map(m=>{const u=m.u==="_me"?me:m.u;let f=null;if(u===me){f=albumFrames()[mi]}else{const al=String((KBA[u]||{}).al||"").split(";")[mi];if(al){const a=al.split(".").map(Number);f={n:a[0]||0,gap:a[1]||0,prev:a[2]||0,dead:!!a[3]}}}
+ if(!f)return null;return{u:m.u,n:f.dead?0:f.n,g:f.gap,p:f.prev,dead:!!f.dead,b:m.b,td:false,act:true,o:{nm:(m.o||{}).nm||""},ag:99}}).filter(Boolean)}
+function histSvg(mi,M){const H=histM(mi,M);if(!H.length||H[0].u!==M[0].u)return"";HIST=true;let s="";try{s=gardenSvg(H)}finally{HIST=false}
+ return s.replace(/<g transform="translate\(1048 337\)" filter="url\(#gsh\)">.*?<\/g>/,"").replace(/<g transform="translate\(600 112\)" filter="url\(#gsh\)">.*?<\/g>/,"").replace(/<g transform="translate\(600 158\)" filter="url\(#gsh\)">.*?<\/g>/,"").replace(/<g transform="translate\(80 104\)"><g filter="url\(#gsh\)">.*?<\/g><\/g>/,"")}
+/* ---- tree panel additions ---- */
+const TX={id:{roots:"Akar pohonmu",rootsS:n=>n+" renungan dibaca",rootsH:"Akar makin dalam setiap kali kamu membaca renungan sampai selesai.",showR:"Lihat akar",hideR:"Sembunyikan akar",
+ rings:"Cincin tahun",ringsS:"Satu cincin untuk setiap bulan. Makin banyak hari tuntas, makin tebal cincinnya.",ringsNone:"Cincin pertama terbentuk di Januari 2027.",
+ jr:"Catatan perjalanan pohon",jrNone:"Perjalanan pohonmu mulai 1 Januari 2027.",jrMore:"Lihat semua",
+ deco:"Hiasan pohon",bm:"Bulan lahirmu",bmS:"Pohonmu berbunga sepanjang bulan ini. Teman di kebun bisa melihatnya.",bmNone:"Pilih bulan",
+ dew:["💧","Embun pagi","Hari ini kamu menuntaskan bacaan sebelum jam 7 pagi.","Tuntaskan bacaan sebelum jam 7 pagi, pohonmu berembun seharian."],
+ bee:["🐝","Lebah doa","Kamu mendoakan 3 pokok doa teman hari ini.","Doakan 3 pokok doa teman dalam sehari, lebah datang ke pohonmu."],
+ bloom:["🌺","Bunga bulan lahir","Selamat bulan ulang tahun! Pohonmu berbunga bulan ini.","Pilih bulan lahirmu di bawah, pohonmu berbunga sepanjang bulan itu."],
+ mb:["🎀","Cabang bulan","Pita untuk setiap bulan yang tuntas: ","Setiap bulan yang semua harinya tuntas mendapat pita bertuliskan nama bulannya."],
+ xm:["🎄","Pohon berhias Natal","Lampu Natal menyala di pohonmu. Setiap minggu Desember yang tuntas menambah lampu.","Di bulan Desember pohonmu dihias lampu. Setiap minggu yang tuntas menambah lampu."],
+ ks:"Kenangan kisah",ksS:"Muncul di dekat pohonmu selama 7 hari setelah bacaannya dituntaskan, lalu disimpan di sini.",ksNow:"di dekat pohonmu sekarang",ksGot:d=>"didapat "+d,ksWhen:d=>"bacaan "+d,
+ bday:n=>"🎂 Pohonmu berumur "+n+" hari!",ut:"Ucapan untuk pohonmu"},
+ en:{roots:"Your tree's roots",rootsS:n=>n+" devotion"+(n===1?"":"s")+" read",rootsH:"The roots grow deeper every time you read a devotion to the end.",showR:"Show roots",hideR:"Hide roots",
+ rings:"Tree rings",ringsS:"One ring for each month. The more days you complete, the thicker the ring.",ringsNone:"The first ring forms in January 2027.",
+ jr:"Your tree's journey",jrNone:"Your tree's journey starts on 1 January 2027.",jrMore:"Show all",
+ deco:"Tree decorations",bm:"Your birth month",bmS:"Your tree blooms all through this month. Friends in the garden can see it.",bmNone:"Choose a month",
+ dew:["💧","Morning dew","You finished today's reading before 7 am.","Finish your reading before 7 am and your tree glistens with dew all day."],
+ bee:["🐝","Prayer bees","You prayed for 3 friends' requests today.","Pray for 3 friends' requests in a day and bees come to your tree."],
+ bloom:["🌺","Birthday blossoms","Happy birthday month! Your tree is blooming.","Choose your birth month below and your tree blooms all that month."],
+ mb:["🎀","Month ribbons","A ribbon for each completed month: ","Each month with every day completed gets a ribbon with its name."],
+ xm:["🎄","Christmas tree","Christmas lights are on your tree. Each completed week of December adds more.","In December your tree gets lights. Each completed week adds more."],
+ ks:"Story keepsakes",ksS:"Appear near your tree for 7 days after you complete the reading, then are kept here.",ksNow:"near your tree now",ksGot:d=>"earned "+d,ksWhen:d=>"reading "+d,
+ bday:n=>"🎂 Your tree is "+n+" days old!",ut:"Greetings for your tree"}};
+const tx=()=>TX[I()?"id":"en"];
+const dStr=(m,d)=>d+" "+ALM()[m];
+const dnStr=n=>{const t=new Date(n*864e5);return dStr(t.getUTCMonth(),t.getUTCDate())};
+const MIL=[100,200,300,365];
+function treePanel(){const box=D.querySelector("#ov .sh");if(!box||box.querySelector(".v146"))return;const how=box.querySelector("#pHow");if(!how)return;const x=tx(),id=I(),t=TRS,o=myOpts(t);
+ /* roots under the tree picture */
+ const big=box.querySelector(".pcard .trbig");const rn=grRn();
+ if(big){const w=D.createElement("div");w.className="v146r";w.innerHTML=`<button class="pbtn v146rb" aria-expanded="false" aria-controls="v146rt">🌱 ${esc(x.showR)}</button><div id="v146rt" class="v146rt" hidden>${rootsSvg(rn)}<p class="shs"><b>${esc(x.roots)}</b> · ${esc(x.rootsS(rn))}<br>${esc(x.rootsH)}</p></div>`;big.after(w);
+  const b=w.querySelector("button"),pn=w.querySelector(".v146rt");b.onclick=()=>{pn.hidden=!pn.hidden;b.setAttribute("aria-expanded",!pn.hidden);b.textContent="🌱 "+(pn.hidden?x.showR:x.hideR);if(!pn.hidden)pn.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+ const sec=[];
+ /* birthday of my tree + greetings from friends */
+ const mil=MIL.find(k=>t.n>=k&&t.n<k+3&&!t.dead);const utm=[];for(const f in UTP){if(f===me)continue;const e=UTP[f][me];if(e&&TODN()-e.a<=14)utm.push([f,e])}
+ if(mil||utm.length)sec.push(`<section class="psec v146"><h4>${esc(mil?x.bday(mil):x.ut)}</h4>${utm.length?utm.map(([f,e])=>`<div class="pern"><span class="pe" aria-hidden="true">🎉</span><div><b>${esc(kbName(f))}</b><small>${esc(e.t||(id?"Selamat untuk pohonmu!":"Congratulations on your tree!"))}</small></div></div>`).join(""):""}</section>`);
+ /* decorations */
+ const rows=[],lock=[];const put=(on,a,extra)=>{if(on)rows.push(`<div class="pern"><span class="pe" aria-hidden="true">${a[0]}</span><div><b>${esc(a[1])}</b><small>${esc(a[2]+(extra||""))}</small></div></div>`);else lock.push(`<div><b>🔒 ${esc(a[1])}</b><small>${esc(a[3])}</small></div>`)};
+ put(o.dew,x.dew);put(o.bee,x.bee);put(o.bloom,x.bloom);
+ const mm=[];for(let i=0;i<12;i++)if(o.mb&1<<i)mm.push(ALM()[i]);put(!!o.mb,x.mb,mm.join(", "));
+ if(xmasOn())put(!!o.xm&&!t.dead&&t.n>=7,x.xm);
+ const bmSel=`<div class="v146bm"><label for="v146bm"><b>🎂 ${esc(x.bm)}</b><small>${esc(x.bmS)}</small></label><select id="v146bm"><option value="0">${esc(x.bmNone)}</option>${MONS().map((n,i)=>`<option value="${i+1}"${BM===i+1?" selected":""}>${esc(n)}</option>`).join("")}</select></div>`;
+ sec.push(`<section class="psec v146"><h4>${esc(x.deco)}</h4>${rows.join("")}${lock.length?`<div class="plk">${lock.join("")}</div>`:""}${bmSel}</section>`);
+ /* story keepsakes */
+ const act=o.ks||"";sec.push(`<section class="psec v146"><div class="ph2"><h4>${esc(x.ks)}</h4></div><p class="shs" style="margin:0">${esc(x.ksS)}</p><div class="v146ks">${KS.map(k=>{const s=kisStart(k[0]),[km,kd]=ksDay(k[0]),on=!!s;return`<div class="${on?"on":""}"><span aria-hidden="true">${on?k[3]:"🔒"}</span><b>${esc(id?k[4]:k[5])}</b><small>${on?esc(act.includes(k[0])?x.ksNow:x.ksGot(dnStr(s))):esc(x.ksWhen(dStr(km,kd)))} · <a href="${passUrl(k[6])}" target="_blank" rel="noopener">${esc(id?k[7]:k[8])}</a></small></div>`}).join("")}</div></section>`);
+ /* rings */
+ const anyM=inYear;sec.push(`<section class="psec v146"><h4>${esc(x.rings)}</h4><div class="v146rg">${anyM?ringsSvg():""}<p class="shs">${esc(anyM?x.ringsS:x.ringsNone)}</p></div></section>`);
+ /* journey */
+ const ev=journey();sec.push(`<section class="psec v146"><h4>${esc(x.jr)}</h4>${ev.length?`<ol class="v146j">${ev.map((e,i)=>`<li${i>=6?" hidden":""}><span>${esc(dStr(e[0],e[1]))}</span>${esc(e[2])}</li>`).join("")}</ol>${ev.length>6?`<button class="pbtn" id="v146jm">${esc(x.jrMore)}</button>`:""}`:`<p class="shs" style="margin:0">${esc(x.jrNone)}</p>`}</section>`);
+ how.insertAdjacentHTML("beforebegin",sec.join(""));
+ const sel=$("v146bm");if(sel)sel.onchange=()=>{saveBm(+sel.value);const y=box.parentNode&&box.parentNode.scrollTop;openTree();const nb=D.querySelector("#ov .sh");if(nb&&nb.parentNode&&y!=null)nb.parentNode.scrollTop=y;const s2=$("v146bm");if(s2)s2.focus()};
+ const jm=$("v146jm");if(jm)jm.onclick=()=>{box.querySelectorAll(".v146j li[hidden]").forEach(l=>l.hidden=false);jm.remove()}}
+const _ot=openTree;openTree=function(){const r=_ot.apply(this,arguments);try{treePanel()}catch(e){console.log("v146",e)}return r};
+/* ---- garden panel additions ---- */
+const GX={id:{hist:"Kebun dari bulan ke bulan",histS:"Gambar kebun di akhir setiap bulan, dari album pohon semua anggota.",histNone:"Gambar kebun bulan lalu muncul mulai Februari 2027.",now:"Sekarang",
+ bd:(nm,n)=>"🎂 Pohon "+nm+" berumur "+n+" hari!",give:"Beri ucapan",sent:"Ucapan terkirim ✓",ph:"Tulis ucapan singkat (boleh kosong)",send:"Kirim",cancel:"Batal",fail:"Gagal mengirim. Coba lagi.",
+ visit:"Belum dikunjungi bulan ini",bridge:"🌉 Jembatan dihias! Semua anggota setia membaca 7 hari berturut-turut.",
+ info:["Bulan di langit malam kebun mengikuti fase bulan yang sebenarnya.","Jembatan dihias lampion dan bunga kalau semua anggota membaca 7 hari berturut-turut.","Lebah datang ke pohon yang pemiliknya mendoakan 3 pokok doa teman hari itu.","Pohon berembun kalau pemiliknya menuntaskan bacaan sebelum jam 7 pagi.","Pohon berbunga di bulan ulang tahun pemiliknya, dan dihias lampu di bulan Desember.","Pita di cabang menandai bulan yang semua harinya tuntas.","Di hari ke-100, 200, 300 dan 365, kamu bisa memberi ucapan untuk pohon teman."]},
+ en:{hist:"The garden month by month",histS:"The garden at the end of each month, from every member's tree album.",histNone:"Pictures of past months appear from February 2027.",now:"Now",
+ bd:(nm,n)=>"🎂 "+nm+"'s tree is "+n+" days old!",give:"Send a greeting",sent:"Greeting sent ✓",ph:"Write a short greeting (optional)",send:"Send",cancel:"Cancel",fail:"Could not send. Try again.",
+ visit:"Not visited this month",bridge:"🌉 The bridge is decorated! Every member has read 7 days in a row.",
+ info:["The moon in the garden's night sky follows the real phase of the moon.","The bridge gets lanterns and flowers when every member reads 7 days in a row.","Bees come to a tree whose owner prayed for 3 friends' requests that day.","A tree glistens with dew when its owner finishes the reading before 7 am.","A tree blooms in its owner's birthday month and gets lights in December.","Ribbons on the branches mark months with every day completed.","On day 100, 200, 300 and 365 you can send a greeting to a friend's tree."]}};
+const gx=()=>GX[I()?"id":"en"];
+const ymK=()=>{const d=new Date();return d.getFullYear()+"-"+d.getMonth()};
+async function sendUt(u,k,t,btn){const x=gx();btn.disabled=true;const mine={...(UTP[me]||{})};mine[u]={a:TODN(),k,t:String(t||"").replace(/\s+/g," ").trim().slice(0,140)};const ks=Object.keys(mine).sort((a,b)=>mine[b].a-mine[a].a);ks.slice(20).forEach(z=>delete mine[z]);
+ try{await db.doc("berkat/"+me).set({utp:mine},{merge:true});UTP[me]=mine;return true}catch(e){btn.disabled=false;const p=D.createElement("p");p.className="sterr";p.textContent=x.fail;btn.after(p);return false}}
+function gardenPanel(){const box=D.querySelector("#ov .sh");if(!box||box.querySelector(".v146g"))return;const wrap=box.querySelector(".kbwrap");if(!wrap)return;const x=gx(),id=I(),M=kbMembers();
+ /* info list */
+ const ol=box.querySelector("#gInfo ol");if(ol)ol.insertAdjacentHTML("beforeend",x.info.map(t=>`<li>${esc(t)}</li>`).join(""));
+ const parts=[];
+ if(bridgeOn(M))parts.push(`<p class="kbn">${esc(x.bridge)}</p>`);
+ /* tree birthdays */
+ M.forEach(m=>{const u=m.u==="_me"?me:m.u;if(u===me||m.dead)return;const k=MIL.find(q=>m.n>=q&&m.n<q+3);if(!k)return;const done=(UTP[me]||{})[u];const sent=done&&done.k===k&&TODN()-done.a<=7;
+  parts.push(`<div class="pern v146bd"><span class="pe" aria-hidden="true">🎂</span><div><b>${esc(x.bd(mName2(u),k))}</b>${sent?`<small>${esc(x.sent)}</small>`:`<div class="v146uf" hidden><textarea maxlength="140" rows="2" placeholder="${esc(x.ph)}" aria-label="${esc(x.ph)}"></textarea><div class="pact"><button class="pbtn" data-v146c>${esc(x.cancel)}</button><button class="pbtn pri" data-v146s="${esc(u)}" data-k="${k}">${esc(x.send)}</button></div></div><button class="pbtn" data-v146g>🎉 ${esc(x.give)}</button>`}</div></div>`)});
+ /* month by month */
+ const past=inYear?tM:(now.getFullYear()>2027?12:0);
+ parts.push(`<section class="psec v146g"><h4>${esc(x.hist)}</h4><p class="shs" style="margin:0">${esc(past?x.histS:x.histNone)}</p>${past?`<div class="v146hc" role="group">${Array.from({length:past},(_,i)=>`<button class="pbtn" data-v146h="${i}" aria-pressed="false">${esc(ALM()[i])}</button>`).join("")}<button class="pbtn" data-v146h="-1" aria-pressed="true">${esc(x.now)}</button></div><div class="v146hb" hidden></div>`:""}</section>`);
+ const anchor=box.querySelector(".pbx")||wrap;anchor.insertAdjacentHTML("afterend",parts.join(""));
+ /* not visited chips */
+ const ym=ymK();box.querySelectorAll(".pml .pmr[data-kbm]").forEach(b=>{const u=b.dataset.kbm;if(!u||u===me||KUN[u]===ym)return;const sm=b.querySelector("div small");if(sm)sm.insertAdjacentHTML("beforeend",` · <span class="v146v">👋 ${esc(x.visit)}</span>`)});
+ box.addEventListener("click",async e=>{const g=e.target.closest("[data-v146g]");if(g){const f=g.parentNode.querySelector(".v146uf");f.hidden=false;g.hidden=true;f.querySelector("textarea").focus();return}
+  const c=e.target.closest("[data-v146c]");if(c){const f=c.closest(".v146uf");f.hidden=true;f.parentNode.querySelector("[data-v146g]").hidden=false;return}
+  const s=e.target.closest("[data-v146s]");if(s){const f=s.closest(".v146uf");if(await sendUt(s.dataset.v146s,+s.dataset.k,f.querySelector("textarea").value,s)){f.outerHTML=`<small>${esc(x.sent)}</small>`;const gb=box.querySelector(`[data-v146g]`);if(gb&&!gb.parentNode.querySelector(".v146uf"))gb.remove()}return}
+  const h=e.target.closest("[data-v146h]");if(h){const i=+h.dataset.v146h,hb=box.querySelector(".v146hb");box.querySelectorAll("[data-v146h]").forEach(q=>q.setAttribute("aria-pressed",q===h));if(i<0){hb.hidden=true;hb.innerHTML="";return}
+   const s2=histSvg(i,kbMembers());hb.innerHTML=s2?`<div class="kbsv">${s2}</div><p class="shs" style="text-align:center;margin:4px 0 0">${esc(MONS()[i])} 2027</p>`:`<p class="shs">${esc(x.histNone)}</p>`;hb.hidden=false;hb.scrollIntoView({behavior:"smooth",block:"nearest"})}});}
+function mName2(u){return(nick[u]||names[u]||(I()?"teman":"a friend")).slice(0,30)}
+const _ok=openKebun;openKebun=function(){const r=_ok.apply(this,arguments);try{gardenPanel()}catch(e){console.log("v146",e)}return r};
+/* remember visits to friends' trees (for the "not visited this month" hint) */
+if(window.kbOpenMember){const _om=window.kbOpenMember;window.kbOpenMember=function(u){if(u&&u!=="_me"&&u!==me){KUN[u]=ymK();const ks=Object.keys(KUN);if(ks.length>80)ks.slice(0,ks.length-80).forEach(z=>delete KUN[z]);LS("alkitabKunjung",KUN)}return _om.apply(this,arguments)}}
+const st2=D.createElement("style");st2.textContent=`.v146r{display:flex;flex-direction:column;align-items:center;gap:8px;margin:-4px 0 10px}.v146rt{width:min(320px,80vw)}.v146rt svg{width:100%;display:block;border-radius:14px}.v146rt p{margin:6px 0 0;text-align:center}
+.v146bm{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.v146bm label{flex:1 1 180px;min-width:0}.v146bm b{display:block;font-size:15px}.v146bm small{display:block;font-size:13px;color:var(--mute)}.v146bm select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}
+.v146ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.v146ks div{padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center;min-width:0}.v146ks div.on{background:light-dark(#eaf4fb,#1d2a38);border-color:light-dark(#d3e6f3,#2c4256)}.v146ks span{display:block;font-size:24px}.v146ks b{display:block;font-size:13px;overflow-wrap:anywhere}.v146ks small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.v146rg{display:flex;align-items:center;gap:14px}.v146rg svg{flex:0 0 120px;width:120px;height:120px}.v146rg p{margin:0}
+.v146j{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.v146j li{display:flex;gap:10px;align-items:baseline;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}.v146j span{flex:0 0 56px;font-weight:700;color:var(--wine);font-size:13px}
+.v146bd{margin:0 0 10px;align-items:flex-start}.v146bd .pbtn{margin-top:8px}.v146uf textarea{width:100%;box-sizing:border-box;font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;resize:vertical}.v146uf .pact{margin-top:8px}
+.v146g{margin-top:4px}.v146hc{display:flex;flex-wrap:wrap;gap:6px}.v146hc .pbtn{min-height:36px;padding:0 12px;font-size:13px}.v146hc .pbtn[aria-pressed=true]{background:var(--wine);color:var(--card);border-color:var(--wine)}.v146v{color:var(--wine);font-weight:600}
+@media(max-width:400px){.v146ks{grid-template-columns:1fr}.v146ks div{display:flex;align-items:center;gap:10px;text-align:left}.v146ks span{font-size:22px}}`;D.head.appendChild(st2);
+setTimeout(()=>{try{drawTree()}catch(e){}},0)}
 
 }
 </script>
