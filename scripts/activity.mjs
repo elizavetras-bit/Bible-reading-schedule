@@ -11,7 +11,7 @@ const Y0 = dnum(new Date(2027, 0, 1));
 const LIVE = Date.parse("2026-12-11T06:35:00Z");
 const MINTA0 = Date.parse("2026-12-11T12:00:00Z");
 // new blessings and Tanya pemimpin answers are tracked from this moment (older ones are never sent)
-const LIVE2 = Date.parse("2026-12-14T04:00:00Z");
+const LIVE2 = Date.parse("2026-12-18T12:30:00Z");
 // kinds sent at every run (not bundled); the rest is bundled max 2 a day
 export const LANGSUNG = new Set(["minta", "doa", "smg", "berkat", "jawab"]);
 

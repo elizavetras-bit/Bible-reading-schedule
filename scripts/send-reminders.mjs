@@ -73,7 +73,7 @@ async function sendAll(p, upd, lang, body, tag, title, url) {
 }
 // which chip in Settings › Reminder switches each kind off ("berkat" is opt-in: push.kb)
 const CHIP = { minta: "doa", doa: "doa", smg: "smg" };
-const LIVE3 = Date.parse("2026-12-14T04:00:00Z");
+const LIVE3 = Date.parse("2026-12-18T12:30:00Z");
 let ACT = { byUser: {}, names: {} };
 try { ACT = await collectActivity(db); } catch (e) { console.error("activity", e && e.message); }
 const snap = await db.collection("progress").where("push.on", "==", true).get();
