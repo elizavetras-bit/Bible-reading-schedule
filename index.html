@@ -1796,6 +1796,77 @@ body.cgon #days .day .scb.scb2{min-height:92px}
 .adgSeg{display:grid;gap:4px;padding:4px;border-radius:12px;background:var(--soft,var(--empty))}.adgSeg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 14px Figtree,sans-serif;cursor:pointer;padding:0 4px}.adgSeg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14),inset 0 0 0 1.5px color-mix(in srgb,var(--wine) 70%,transparent)}.adgSeg button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
 .adgMsg{font-size:13px;color:var(--mute);margin:8px 0 0}.adgMsg:empty{display:none}.adgOut{display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px}
 </style>
+<style id="v150css">/* v150: Ayat Penghibur + adegan, dan Sambutan anggota baru beranimasi. Ayat Penghibur di bawah lembar (#ov, z 25) supaya lembar Bagikan terbuka di atasnya; sambutan di atas lembar Kebun. */
+.hbr,.wlc{position:fixed;inset:0;z-index:24;overflow:hidden;background:#111;color:#2d2a26;font-family:Figtree,system-ui,sans-serif;overscroll-behavior:contain;touch-action:manipulation}
+.wlc{z-index:30}
+.hbr .hbBg,.wlc .hbBg{position:absolute;inset:0;transition:opacity 1.6s ease}.hbr .hbBg svg,.wlc .hbBg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hbTop{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px 16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4);font-size:15px}
+.hbTop b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hbTop span{display:flex;gap:8px;flex:none}
+.hbTop button{border:0;background:rgba(255,255,255,.9);color:#2d2a26;border-radius:999px;min-height:36px;min-width:36px;padding:0 12px;font:600 13px/1 Figtree,system-ui,sans-serif;cursor:pointer;text-shadow:none}
+.hbTop .hbX{font-size:20px;padding:0}
+.hbFeel{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 14px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(250,247,242,0),rgba(250,247,242,.96) 24px);transition:transform .5s ease}
+.hbFeel.off{transform:translateY(110%);pointer-events:none}
+.hbFeel h3{margin:0 0 2px;font:700 18px/1.3 Figtree,system-ui,sans-serif;color:#2d2a26}.hbFeel p{margin:0 0 10px;font-size:13px;color:#7d746b}
+.hbG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hbG button{border:1px solid #ece4d8;background:#fff;border-radius:14px;padding:7px 2px 6px;font:500 12px/1.2 Figtree,system-ui,sans-serif;color:#2d2a26;cursor:pointer;min-height:58px;overflow-wrap:anywhere}
+.hbG button span{display:block;font-size:22px;line-height:1.15;margin-bottom:2px}
+.hbG button:focus-visible,.hbV button:focus-visible,.hbTop button:focus-visible,.wlCard button:focus-visible{outline:3px solid #c0563b;outline-offset:2px}
+.hbBr{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:4;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45);opacity:0;transition:opacity .8s;pointer-events:none;width:80%}
+.hbBr.on{opacity:1}.hbBr .c{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;border:2px solid rgba(255,255,255,.92);background:rgba(255,255,255,.2);transform:scale(.7)}
+.hbBr.on .c{animation:hbBr 8s ease-in-out infinite}@keyframes hbBr{0%,100%{transform:scale(.7)}50%{transform:scale(1.15)}}
+.hbBr .t{font:600 15px/1.4 Figtree,system-ui,sans-serif}
+.hbV{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;max-height:calc(100% - 70px - env(safe-area-inset-top,0px));overflow:auto;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:20px;padding:14px 14px 12px;opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.hbV.on{opacity:1;transform:none;pointer-events:auto}
+.hbV .f{font:700 11.5px/1.3 Figtree,system-ui,sans-serif;color:#c0563b;letter-spacing:.04em;text-transform:uppercase}
+.hbV .ref{display:block;font:750 21px/1.3 Literata,Georgia,serif;margin:6px 0 4px;color:#2d2a26}
+.hbV .tx{margin:0;font:500 15.5px/1.55 Literata,Georgia,serif;color:#2d2a26}.hbV .tx.in{font-family:Figtree,system-ui,sans-serif;font-weight:600}
+.hbV .cp{font-size:11px;color:#8a8178;margin-top:4px}
+.hbV .w{font-size:13.5px;line-height:1.45;margin-top:10px;border-top:1px dashed #e3d9cb;padding-top:8px;color:#4a433c}
+.hbV .nav{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:#7d746b;flex-wrap:wrap}
+.hbV .nav button{border:1px solid #ece4d8;background:#fff;border-radius:999px;min-width:36px;height:36px;cursor:pointer;font:600 15px/1 Figtree,system-ui,sans-serif;color:#2d2a26}
+.hbV .nav .ac{font-size:12.5px;padding:0 12px;margin-left:auto}
+.hbV .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.hbV .acts button,.hbPr button{border:1px solid #ece4d8;background:#fff;border-radius:999px;min-height:36px;padding:0 12px;font:600 12.5px/1.2 Figtree,system-ui,sans-serif;color:#2d2a26;cursor:pointer}
+.hbV .acts .p,.hbPr .p{background:#c0563b;color:#fff;border-color:#c0563b}.hbV .acts [aria-pressed=true]{background:#fbefea;color:#a0442c;border-color:#f0cfc4}
+.hbPr{margin-top:10px;background:#faf5ee;border-radius:14px;padding:10px}.hbPr textarea{width:100%;box-sizing:border-box;border:1px solid #e6dccd;border-radius:10px;padding:8px 10px;font:500 14px/1.4 Figtree,system-ui,sans-serif;min-height:64px;resize:vertical;color:#2d2a26;background:#fff}
+.hbPr small{display:block;font-size:11.5px;color:#7d746b;margin:4px 0 8px}.hbPr div{display:flex;gap:6px;flex-wrap:wrap}
+.hbMsg{font-size:12.5px;color:#2f6f4f;margin-top:8px;min-height:0}
+.hbEntry .pic{font-size:22px}
+/* sambutan */
+.wlGate{position:absolute;left:50%;bottom:24%;width:200px;height:190px;transform:translateX(-50%);z-index:3;pointer-events:none}
+.wlDoor{position:absolute;bottom:0;width:70px;height:120px;background:repeating-linear-gradient(90deg,#7a5233 0 12px,#6b4529 12px 14px);border:3px solid #4a331f;transition:transform 1.8s cubic-bezier(.4,.1,.2,1);box-sizing:border-box}
+.wlDoor.l{left:30px;transform-origin:left center;border-radius:40px 0 0 0}.wlDoor.r{right:30px;transform-origin:right center;border-radius:0 40px 0 0}
+.wlGate.open .wlDoor.l{transform:perspective(500px) rotateY(-80deg)}.wlGate.open .wlDoor.r{transform:perspective(500px) rotateY(80deg)}
+.wlArch{position:absolute;left:10px;right:10px;bottom:0;height:150px;border:16px solid #cdb894;border-bottom:0;border-radius:90px 90px 0 0}
+.wlArch:after{content:"";position:absolute;left:-16px;right:-16px;top:-30px;height:16px;background:repeating-linear-gradient(90deg,#b9a27a 0 16px,transparent 16px 26px)}
+.wlSign{position:absolute;left:50%;top:-8px;transform:translateX(-50%);background:#fff8e8;border:1px solid #e8d6a8;border-radius:8px;font:700 11px/1.5 Figtree,system-ui,sans-serif;padding:1px 8px;white-space:nowrap;color:#5a4330}
+.wlSap{position:absolute;left:50%;bottom:calc(24% - 30px);transform:translateX(-50%);z-index:3;text-align:center;pointer-events:none}
+.wlSap svg{width:90px;height:110px;transform-origin:50% 100%;transform:scale(0);transition:transform 1.6s cubic-bezier(.3,1.4,.5,1);display:block;margin:0 auto}
+.wlSap.on svg{transform:scale(1)}
+.wlTag{display:inline-block;background:#fff;border-radius:999px;padding:2px 12px;font:700 14px/1.5 Figtree,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);opacity:0;transform:translateY(8px);transition:opacity .6s .9s,transform .6s .9s;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2d2a26}
+.wlSap.on .wlTag{opacity:1;transform:none}
+.wlPet{position:absolute;top:-20px;width:9px;height:9px;border-radius:60% 0;z-index:4;animation:wlPt linear forwards;pointer-events:none}
+@keyframes wlPt{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+.wlCard{position:absolute;left:12px;right:12px;top:calc(56px + env(safe-area-inset-top,0px));z-index:5;max-height:calc(100% - 300px);min-height:0;overflow:auto;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(-20px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.wlCard.on{opacity:1;transform:none;pointer-events:auto}
+.wlCard h3{margin:0;font:700 18px/1.3 Figtree,system-ui,sans-serif;color:#2d2a26}.wlCard .g{font-size:12.5px;color:#7d746b}
+.wlMsg{display:flex;gap:8px;margin-top:10px;font-size:13.5px;line-height:1.45}.wlMsg>div{min-width:0;overflow-wrap:anywhere}
+.wlAv{width:30px;height:30px;border-radius:50%;color:#fff;background:#e07a5f;font:700 12px/30px Figtree,system-ui,sans-serif;text-align:center;flex:none}
+.wlVs{background:#fbefea;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.45;margin-top:10px}.wlVs b{color:#c0563b}
+.wlBt{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.wlBt button,.wlEd{border:1px solid #ece4d8;background:#fff;border-radius:999px;min-height:36px;padding:0 12px;font:600 12.5px/1.2 Figtree,system-ui,sans-serif;color:#2d2a26;cursor:pointer}
+.wlBt .p{background:#c0563b;color:#fff;border-color:#c0563b}.wlBt .p:disabled{background:#fbefea;color:#a0442c;border-color:#f0cfc4;cursor:default}
+.wlWv{font-size:12.5px;color:#7d746b;margin-top:8px;overflow-wrap:anywhere}
+.wlEd{margin-top:8px;font-size:12px;min-height:32px}
+/* daftar anggota baru di lembar Kebun */
+.wlNew{border:1px solid var(--line,#ece4d8);border-radius:16px;padding:10px 12px;margin:10px 0;background:var(--card,#fff)}
+.wlNew>b{display:block;font-size:14px;margin-bottom:4px}
+.wlRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line,#ece4d8)}.wlRow:first-of-type{border-top:0}
+.wlRow div{flex:1 1 160px;min-width:0;font-size:13.5px;overflow-wrap:anywhere}.wlRow small{display:block;color:var(--mut,#7d746b);font-size:12px}
+.wlRow button{border:1px solid var(--line,#ece4d8);background:var(--card,#fff);color:inherit;border-radius:999px;min-height:34px;padding:0 11px;font:600 12.5px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+.wlRow button:disabled{opacity:.6;cursor:default}
+@media (prefers-reduced-motion:reduce){.hbr *,.wlc *{transition:none!important;animation:none!important}.hbBr{display:none}}
+</style>
 <style id="v148css">/* v148: Peta Perjalanan (peta-2027.json). Warna ikut tema: laut, darat, dan aksen dari variabel tema. */
 .pmh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
 .dsh .gdDone:has(>.pmh){flex-wrap:wrap}.gdDone>.pmh{margin-top:2px;flex:1 1 100%}
@@ -5219,6 +5290,7 @@ async function delAll(){const u=auth&&auth.currentUser;if(!u||!db)throw new Erro
  clearTimeout(timer);clearTimeout(KBt);clearTimeout(seenT);ref2=null;me=null;canW=false;
  try{const own=async c=>{try{const s=await db.collection(c).where("u","==",uid).get();await Promise.all(s.docs.map(d=>d.ref.delete().catch(()=>{})))}catch(e){}};
   await own("resp");await own("report");await own("tanya");
+  await db.doc("groups/komsel/members/"+uid).delete().catch(()=>{});
   await Promise.all(["seen/","berkat/","progress/"].map(p=>db.doc(p+uid).delete()))}
  catch(e){e.stopped=true;throw e}
  try{await u.delete()}catch(e){try{await auth.signOut()}catch(_){}}
@@ -5838,6 +5910,7 @@ function adgLoad(){if(ok())return Promise.resolve(true);if(ADP)return ADP;
  const one=src=>new Promise((res,rej)=>{const s=D.createElement("script");s.src=src;s.async=false;s.onload=res;s.onerror=rej;D.head.appendChild(s)});
  ADP=one("adegan-map.js?v=149").then(()=>one("adegan-engine.js?v=149")).then(()=>{if(!$("adgCss")){const st=D.createElement("style");st.id="adgCss";st.textContent=ADEGAN.CSS;D.head.appendChild(st)}return true}).catch(()=>{ADP=null;return false});
  return ADP}
+window.adgLoad=adgLoad;
 /* ---- data hari ini ---- */
 function chs(m,d){const l=dayChapters(m,d).filter(([b,c])=>ok()&&BOOKS[b]&&c>=1&&c<=BOOKS[b][0]),seen=new Set();return l.filter(([b,c])=>{const k=b+c;if(seen.has(k))return false;seen.add(k);return true})}
 function pickIdx(m,d,l){const id=key(m,d);let s=scnSel[id];if(s==null||s>=l.length){s=l.findIndex(x=>x[2]==="pb");if(s<0)s=l.findIndex(x=>x[2]==="pl");if(s<0)s=0}return s}
@@ -5924,6 +5997,227 @@ D.addEventListener("click",e=>{const a=e.target.closest("[data-adga]");if(a){con
 /* the old "Latar" button keeps working: it turns the scenes on/off */
 D.addEventListener("click",e=>{if(e.target.closest("#bgBtn"))setTimeout(()=>{try{injSet()}catch(_){}},0)});
 try{smWatch();hmWatch();homeBtn();fillScn()}catch(e){}
+}
+/* v150 Ayat Penghibur + adegan dan Sambutan anggota baru beranimasi. Keduanya memakai ADEGAN (adegan-engine.js, dimuat lazy lewat adgLoad dari v149).
+   A. Ayat Penghibur (ayat-penghibur.json, 12 perasaan × 12 ayat, penomoran TB): layar penuh berlatar adegan tanpa orang, pilih perasaan → crossfade 1,6 dtk ke adegannya
+      ("Takut": badai 3 dtk lalu danau tenang), panduan napas ±8 dtk, lalu kartu ayat (teks TB/NIV dari file data; "inti" hanya cadangan).
+      ‹ › dan Acak, penguatan bergantian per nomor ayat, perasaan + nomor ayat terakhir disimpan (localStorage alkitabHibur) supaya langsung melanjutkan.
+      ♡ Simpan → Favorit (progress/{uid}.fav), 🙏 Minta didoakan → pokok doa publik (Doa teman), ↗ Bagikan → gambar story 1080×1920.
+   B. Sambutan anggota baru: groups/komsel/members/{uid} = {joinedAt, baru, nama, welcomedBy:[uid], seen:{uid:waktu}}; groups/komsel = pesan & ayat sambutan dari pemimpin.
+      Akun yang dibuat setelah fitur ini terbit = anggota baru. Animasinya diputar sekali untuk anggota baru itu, dan sekali untuk anggota lama saat membuka Kebun sesudahnya.
+      Pohonnya tetap pohon di kebun komsel yang sama (tidak ada kebun baru). */
+{const D=document,I=()=>L==="id",GID="komsel",LAUNCH=Date.UTC(2026,11,19,6,0);
+const HX={id:{t:"Ayat Penghibur",entryS:"Bagaimana perasaanmu sekarang?",q:"Bagaimana perasaanmu sekarang?",qs:"12 perasaan, masing-masing 12 ayat.",back:"← Pilih lagi",close:"Tutup",
+  in:"Tarik napas…",out:"…hembuskan perlahan",when:f=>"Saat kamu merasa "+f.toLowerCase(),nth:(i,n)=>"Ayat "+i+" dari "+n,prev:"Ayat sebelumnya",next:"Ayat berikutnya",rnd:"🔀 Acak",
+  save:"♡ Simpan",saved:"♥ Tersimpan",pray:"🙏 Minta didoakan",share:"↗ Bagikan",prayTx:f=>"Mohon doakan aku. Aku sedang merasa "+f.toLowerCase()+".",
+  prayNote:"Masuk ke Doa teman dan terlihat oleh anggota kelompok.",send:"Kirim",cancel:"Batal",prayOk:"✅ Terkirim ke Doa kelompok. Teman-teman bisa ikut mendoakan.",
+  savedOk:"✅ Tersimpan ke Favorit.",unsaved:"Dihapus dari Favorit.",short:"Ringkasan ayat (teks lengkap belum termuat).",fail:"Belum bisa memuat. Periksa internet lalu coba lagi.",
+  copy:"TB © LAI",shT:"Bagikan ayat ke story",go:"📤 Bagikan ke story",dl:"⬇ Simpan gambar",making:"Menyiapkan gambar…",hold:"Gambar siap. Tekan lama gambar untuk menyimpan, lalu unggah ke story.",kick:f=>"💛 Ayat penghibur · saat aku merasa "+f.toLowerCase(),
+  /* sambutan */
+  grd:"🌳 Kebun komsel",newM:"Anggota baru",welcome:n=>"Selamat datang, "+n+"! 🌱",sign:"Selamat datang",lead:"pemimpin kelompok",leadDef:"Pemimpin kelompok",
+  msgDef:"Senang sekali kamu bergabung. Pohonmu sudah ditanam di kebun kita. Yuk mulai dari bacaan hari ini!",wave:n=>"👋 Sapa "+n,waved:"👋 Sudah menyapa",read:"📖 Mulai membaca",
+  wavers:(l,n)=>"👋 "+l+" menyapa "+n,wYou:"kamu",noWave:n=>"Belum ada yang menyapa "+n+". Jadilah yang pertama!",noWaveMe:"Teman-teman kelompok bisa menyapamu di sini.",you:"Kamu",
+  edit:"✏️ Atur pesan sambutan",edT:"Pesan sambutan anggota baru",edS:"Tampil di kartu sambutan setiap anggota baru.",edM:"Pesan dari pemimpin",edR:"Ayat sambutan",edV:"Teks ayat",saveB:"Simpan",reset:"Kembali ke bawaan",
+  newList:"🌱 Anggota baru",joined:d=>"bergabung "+d,replay:"▶ Sambutan",rulesOff:"Sapaan belum bisa dikirim. Pengelola perlu memperbarui aturan Firestore."},
+ en:{t:"Comfort Verses",entryS:"How are you feeling right now?",q:"How are you feeling right now?",qs:"12 feelings, 12 verses each.",back:"← Choose again",close:"Close",
+  in:"Breathe in…",out:"…breathe out slowly",when:f=>"When you feel "+f.toLowerCase(),nth:(i,n)=>"Verse "+i+" of "+n,prev:"Previous verse",next:"Next verse",rnd:"🔀 Shuffle",
+  save:"♡ Save",saved:"♥ Saved",pray:"🙏 Ask for prayer",share:"↗ Share",prayTx:f=>"Please pray for me. I am feeling "+f.toLowerCase()+".",
+  prayNote:"Goes to Friends' prayers and is visible to group members.",send:"Send",cancel:"Cancel",prayOk:"✅ Sent to group prayers. Friends can pray with you.",
+  savedOk:"✅ Saved to Favourites.",unsaved:"Removed from Favourites.",short:"Verse summary (full text not loaded yet).",fail:"Couldn't load. Check your connection and try again.",
+  copy:"NIV © Biblica",shT:"Share verse to story",go:"📤 Share to story",dl:"⬇ Save image",making:"Preparing the image…",hold:"Image ready. Press and hold the image to save it, then post it to your story.",kick:f=>"💛 Comfort verse · when I feel "+f.toLowerCase(),
+  grd:"🌳 Group garden",newM:"New member",welcome:n=>"Welcome, "+n+"! 🌱",sign:"Welcome",lead:"group leader",leadDef:"Group leader",
+  msgDef:"We're so glad you joined. Your tree is already planted in our garden. Start with today's reading!",wave:n=>"👋 Wave to "+n,waved:"👋 Waved",read:"📖 Start reading",
+  wavers:(l,n)=>"👋 "+l+" waved to "+n,wYou:"you",noWave:n=>"No one has waved to "+n+" yet. Be the first!",noWaveMe:"Your group friends can wave to you here.",you:"You",
+  edit:"✏️ Edit welcome message",edT:"Welcome message for new members",edS:"Shown on every new member's welcome card.",edM:"Message from the leader",edR:"Welcome verse",edV:"Verse text",saveB:"Save",reset:"Back to default",
+  newList:"🌱 New members",joined:d=>"joined "+d,replay:"▶ Welcome",rulesOff:"Waves can't be sent yet. The admin needs to update the Firestore rules."}};
+const HT=()=>HX[I()?"id":"en"];
+const SL=(s,n)=>typeof s==="string"?s.slice(0,n):"";
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ini1=s=>(String(s||"?").trim().charAt(0)||"?").toUpperCase();
+const sceneH=()=>Math.max(300,Math.min(1400,Math.round(400*innerHeight/Math.max(280,innerWidth))));
+const loadAdg=()=>typeof window.adgLoad==="function"?window.adgLoad():Promise.resolve(typeof ADEGAN!=="undefined");
+/* ================= A. AYAT PENGHIBUR ================= */
+let HB=null,HBP=null;
+function hbLoad(){if(HB)return Promise.resolve(HB);if(HBP)return HBP;
+ HBP=fetch("ayat-penghibur.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.perasaan)&&j.perasaan.length){HB=j;return j}throw 0}).catch(()=>{HBP=null;return null});return HBP}
+const fName=f=>I()?f.nama:(f.namaEn||f.nama);
+const START={latar:"padang",props:["pohon"],efek:["burung"],waktu:"pagi"};
+let H=null;/* {el,front,timers,f,i} */
+function clr(){if(!H)return;H.timers.forEach(t=>typeof t==="function"?t():clearTimeout(t));H.timers=[]}
+function setBg(sc,fade){if(!H)return;const a=H.el.querySelector("#hbA"),b=H.el.querySelector("#hbB"),front=H.front==="A"?a:b,back=H.front==="A"?b:a;
+ back.innerHTML=ADEGAN.render(sc,{h:sceneH(),noPeople:true});
+ if(!fade||RM()){back.style.transition="none";front.style.transition="none"}else{back.style.transition="";front.style.transition=""}
+ back.style.opacity="1";front.style.opacity="0";H.front=H.front==="A"?"B":"A";
+ const old=front;H.timers.push(setTimeout(()=>{if(old.style.opacity==="0")old.innerHTML=""},1800))}
+async function openHibur(){if(!me){askLogin();return}const x=HT();
+ const [ok,j]=await Promise.all([loadAdg(),hbLoad()]);if(!ok||!j){if(typeof toastMsg==="function")toastMsg(x.fail);return}
+ closeHibur();const el=D.createElement("div");el.className="hbr";el.id="hbr";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",x.t);
+ el.innerHTML=`<div class="hbBg" id="hbA"></div><div class="hbBg" id="hbB" style="opacity:0"></div>
+ <div class="hbTop"><b>💛 ${esc(x.t)}</b><span><button type="button" id="hbBack" hidden>${esc(x.back)}</button><button type="button" class="hbX" id="hbX" aria-label="${esc(x.close)}">×</button></span></div>
+ <div class="hbBr" id="hbBr" aria-live="polite"><div class="c"></div><div class="t" id="hbBt"></div></div>
+ <div class="hbFeel" id="hbFeel"><h3>${esc(x.q)}</h3><p>${esc(x.qs)}</p><div class="hbG" role="group" aria-label="${esc(x.q)}">${j.perasaan.map((f,i)=>`<button type="button" data-hbf="${i}"><span aria-hidden="true">${f.emoji}</span>${esc(fName(f))}</button>`).join("")}</div></div>
+ <div class="hbV" id="hbV" aria-live="polite"></div>`;
+ D.body.appendChild(el);D.body.style.overflow="hidden";H={el,front:"A",timers:[],f:null,i:0,pr:false,msg:""};
+ el.querySelector("#hbA").innerHTML=ADEGAN.render(START,{h:sceneH(),noPeople:true});
+ el.querySelector("#hbX").onclick=closeHibur;el.querySelector("#hbBack").onclick=pickAgain;
+ el.querySelector(".hbG").onclick=e=>{const b=e.target.closest("[data-hbf]");if(b)choose(+b.dataset.hbf)};
+ el.addEventListener("click",onCard);
+ /* lanjutkan perasaan & ayat terakhir */
+ const last=lsGet("alkitabHibur",null),fi=last?j.perasaan.findIndex(f=>f.id===last.f):-1;
+ if(fi>=0){const f=j.perasaan[fi];H.f=f;H.i=Math.max(0,Math.min(f.ayat.length-1,+last.i||0));setBg(f.adegan,false);feel(false);drawV();el.querySelector("#hbV").classList.add("on");el.querySelector("#hbX").focus()}
+ else{const b=el.querySelector("[data-hbf]");if(b)b.focus()}}
+function closeHibur(){const el=$("hbr");clr();if(el){el.remove();if(!$("wlc")&&$("ov").hidden)D.body.style.overflow=""}H=null}
+function feel(show){if(!H)return;H.el.querySelector("#hbFeel").classList.toggle("off",!show);H.el.querySelector("#hbBack").hidden=show}
+function pickAgain(){if(!H)return;clr();H.pr=false;H.msg="";const v=H.el.querySelector("#hbV");v.classList.remove("on");H.el.querySelector("#hbBr").classList.remove("on");feel(true);setBg(START,true);
+ const b=H.f?H.el.querySelector(`[data-hbf="${HB.perasaan.indexOf(H.f)}"]`):null;if(b)b.focus()}
+function remember(){if(H&&H.f)lsSet("alkitabHibur",{f:H.f.id,i:H.i,at:Date.now()})}
+function choose(k){if(!H||!HB)return;const f=HB.perasaan[k];if(!f)return;clr();H.f=f;H.i=Math.floor(Math.random()*f.ayat.length);H.pr=false;H.msg="";remember();feel(false);
+ const v=H.el.querySelector("#hbV"),br=H.el.querySelector("#hbBr"),bt=H.el.querySelector("#hbBt"),x=HT();v.classList.remove("on");
+ if(RM()){setBg(f.adegan,false);drawV();v.classList.add("on");return}
+ if(f.adeganAwal){setBg(f.adeganAwal,true);H.timers.push(setTimeout(()=>setBg(f.adegan,true),3000))}else setBg(f.adegan,true);
+ /* panduan napas ±8 dtk: satu tarikan 4 dtk + satu hembusan 4 dtk, mengikuti lingkaran */
+ bt.textContent=x.in;br.classList.add("on");H.timers.push(setTimeout(()=>{bt.textContent=x.out},4000));
+ H.timers.push(setTimeout(()=>{br.classList.remove("on");drawV();v.classList.add("on");const n=v.querySelector("[data-hbn='1']");if(n)n.focus({preventScroll:true})},8000))}
+const parseK=k=>{const m=/^(\S+) (\d+):(\d+(?:-\d+)?)$/.exec(k||"");return m?{b:m[1],c:+m[2],v:m[3]}:null};
+const favOf=a=>{const p=parseK(a.kode);return p?FAV.find(z=>z.b===p.b&&+z.c===p.c&&String(z.v)===p.v):null};
+function vText(a){const t=I()?a.tb:(a.niv||a.tb);return t||""}
+function drawV(){if(!H||!H.f)return;const x=HT(),f=H.f,a=f.ayat[H.i],n=f.ayat.length,pg=(I()?f.penguatan:(f.penguatanEn||f.penguatan))||[],w=pg.length?pg[H.i%pg.length]:"",t=vText(a),sv=!!favOf(a);
+ H.el.querySelector("#hbV").innerHTML=`<div class="f">${f.emoji} ${esc(x.when(fName(f)))}</div><span class="ref">${esc(I()?a.ref:(a.refEn||a.ref))}</span>`+
+ (t?`<p class="tx">${esc(t)}</p><div class="cp">${esc(I()||!a.niv?HX.id.copy:x.copy)}</div>`:`<p class="tx in">${esc(I()?a.inti:(a.intiEn||a.inti))}</p><div class="cp">${esc(x.short)}</div>`)+
+ (w?`<div class="w">${esc(w)}</div>`:"")+
+ `<div class="nav"><button type="button" data-hbn="-1" aria-label="${esc(x.prev)}">‹</button><span>${esc(x.nth(H.i+1,n))}</span><button type="button" data-hbn="1" aria-label="${esc(x.next)}">›</button><button type="button" class="ac" data-hbn="0">${esc(x.rnd)}</button></div>`+
+ `<div class="acts"><button type="button" class="${sv?"":"p"}" data-hba="save" aria-pressed="${sv}">${esc(sv?x.saved:x.save)}</button><button type="button" data-hba="pray" aria-expanded="${H.pr}">${esc(x.pray)}</button><button type="button" data-hba="share">${esc(x.share)}</button></div>`+
+ (H.pr?`<div class="hbPr"><textarea id="hbPrX" maxlength="500" aria-label="${esc(x.pray)}">${esc(x.prayTx(fName(f)))}</textarea><small>🔓 ${esc(x.prayNote)}</small><div><button type="button" class="p" data-hba="send">${esc(x.send)}</button><button type="button" data-hba="cancel">${esc(x.cancel)}</button></div></div>`:"")+
+ `<p class="hbMsg" role="status">${esc(H.msg||"")}</p>`}
+function step(d){if(!H||!H.f)return;const n=H.f.ayat.length;H.i=d?(H.i+d+n)%n:(H.i+1+Math.floor(Math.random()*(n-1)))%n;H.pr=false;H.msg="";remember();drawV()}
+function onCard(e){if(!H)return;const nb=e.target.closest("[data-hbn]");if(nb){const d=+nb.dataset.hbn;step(d);const again=H.el.querySelector(`[data-hbn="${d}"]`);if(again)again.focus({preventScroll:true});return}
+ const b=e.target.closest("[data-hba]");if(!b)return;const k=b.dataset.hba,x=HT(),f=H.f,a=f&&f.ayat[H.i];if(!a)return;
+ if(k==="save"){const ex=favOf(a);if(ex){FAV=FAV.filter(z=>z!==ex);H.msg=x.unsaved}else{const p=parseK(a.kode);if(!p)return;FAV.unshift({id:nid2(),t:Date.now(),b:p.b,c:p.c,v:p.v,n:("💛 "+x.when(fName(f))).slice(0,300)});H.msg=x.savedOk}saveStudy("fav");drawV();const s=H.el.querySelector('[data-hba="save"]');if(s)s.focus({preventScroll:true});return}
+ if(k==="pray"){H.pr=!H.pr;H.msg="";drawV();const t=H.el.querySelector("#hbPrX");if(t){t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length);const v=H.el.querySelector("#hbV");v.scrollTop=v.scrollHeight;H.el.scrollTop=0}return}
+ if(k==="cancel"){H.pr=false;drawV();return}
+ if(k==="send"){const v=(H.el.querySelector("#hbPrX").value||"").trim();if(!v)return;const ref=I()?a.ref:(a.refEn||a.ref);DOA.unshift({id:nid2(),t:Date.now(),x:(v+" ("+ref+")").slice(0,500),a:0,p:1});saveStudy("doa");H.pr=false;H.msg=x.prayOk;drawV();return}
+ if(k==="share")shareV()}
+/* gambar story 1080×1920: adegan di atas, ayat di bawah (alur sama dengan Bagikan adegan v149) */
+let SV=null;
+async function shareV(){if(!H||!H.f)return;const x=HT(),f=H.f,a=f.ayat[H.i];SV={f,a,i:H.i,tk:0};
+ sheet(`<h3>${esc(x.shT)}</h3><div class="adgSh"><div class="adgPv"><canvas id="hbCv" width="1080" height="1920" role="img" aria-label="${esc(x.shT)}"></canvas></div>
+ <div class="adgOp"><div class="shb"><button class="btn pri" id="hbGo">${esc(x.go)}</button><button class="btn" id="hbDl">${esc(x.dl)}</button></div><p class="adgMsg" id="hbSMsg" role="status"></p><img id="hbOut" class="adgOut" alt="" hidden></div></div>`);
+ $("hbGo").onclick=()=>doShareV(true);$("hbDl").onclick=()=>doShareV(false);drawCv()}
+function wrapT(g,t,x0,y,mw,lh,max){const ws=String(t).split(" "),ln=[];let cur="";for(const w of ws){const tt=cur?cur+" "+w:w;if(g.measureText(tt).width>mw&&cur){ln.push(cur);cur=w}else cur=tt}if(cur)ln.push(cur);
+ if(max&&ln.length>max){ln.length=max;let s=ln[max-1];while(s.length>1&&g.measureText(s+"…").width>mw)s=s.slice(0,-1);ln[max-1]=s+"…"}ln.forEach((s,k)=>g.fillText(s,x0,y+k*lh));return y+ln.length*lh}
+async function drawCv(){if(!SV)return;const tk=++SV.tk,cv=$("hbCv");if(!cv)return;const x=HT(),{f,a}=SV,sc=f.adegan,dk=(sc.waktu==="malam");
+ const svg=ADEGAN.render(sc,{h:407,still:true,noPeople:true}).replace("<svg ",'<svg width="1080" height="1100" ');
+ const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});if(tk!==SV.tk)return;
+ const g=cv.getContext("2d"),bg=dk?"#141b3a":"#faf7f2";g.clearRect(0,0,1080,1920);g.fillStyle=bg;g.fillRect(0,0,1080,1920);try{g.drawImage(im,0,0,1080,1100)}catch(_){}
+ g.fillStyle=bg;rr(g,0,860,1080,1100,44);g.fill();
+ const ink=dk?"#ffffff":"#2d2a26",acc=dk?"#ffd27a":"#c0563b",mute=dk?"rgba(255,255,255,.82)":"#5e564e",X0=80,MW=920,t=vText(a)||(I()?a.inti:(a.intiEn||a.inti));
+ g.textBaseline="alphabetic";g.fillStyle=acc;g.font="700 32px Figtree, system-ui, sans-serif";let y=wrapT(g,x.kick(fName(f)).toUpperCase(),X0,950,MW,42,2);
+ g.fillStyle=ink;g.font="700 72px Literata, Georgia, serif";y=wrapT(g,I()?a.ref:(a.refEn||a.ref),X0,y+60,MW,84,2);
+ let fs=50;g.font=`500 ${fs}px Literata, Georgia, serif`;const room=1700-(y+30);
+ const lines=s=>{const ws=String(s).split(" ");let n=1,cur="";for(const w of ws){const tt=cur?cur+" "+w:w;if(g.measureText(tt).width>MW&&cur){n++;cur=w}else cur=tt}return n};
+ while(fs>32&&lines(t)*fs*1.38>room){fs-=2;g.font=`500 ${fs}px Literata, Georgia, serif`}
+ g.fillStyle=ink;y=wrapT(g,"“"+t+"”",X0,y+24,MW,Math.round(fs*1.38),Math.floor(room/(fs*1.38)));
+ const pg=(I()?f.penguatan:(f.penguatanEn||f.penguatan))||[];if(pg.length&&y<1660){g.fillStyle=mute;g.font="500 36px Figtree, system-ui, sans-serif";wrapT(g,pg[SV.i%pg.length],X0,y+30,MW,48,Math.max(1,Math.min(3,Math.floor((1740-y)/48))))}
+ g.fillStyle=mute;g.font="700 32px Figtree, system-ui, sans-serif";g.fillText("📖 Bible Reading 2027",X0,1806);g.font="500 28px Figtree, system-ui, sans-serif";g.fillText(APPURL,X0,1850)}
+async function doShareV(share){if(!SV)return;const x=HT(),msg=$("hbSMsg"),out=$("hbOut"),cv=$("hbCv");if(!cv)return;msg.textContent=x.making;await drawCv();
+ const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob){msg.textContent="";return}const nm="alkitab2027-ayat-penghibur.png",file=new File([blob],nm,{type:"image/png"});
+ if(share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});msg.textContent="";return}catch(e){if(e&&e.name==="AbortError"){msg.textContent="";return}}}
+ const u=URL.createObjectURL(blob);out.src=u;out.alt=x.shT;out.hidden=false;msg.textContent=x.hold;
+ if(!share){const l=D.createElement("a");l.href=u;l.download=nm;D.body.appendChild(l);l.click();l.remove()}
+ out.scrollIntoView({block:"nearest",behavior:"smooth"})}
+D.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const ov=$("ov");if(ov&&!ov.hidden)return;if($("wlc")){closeWel();return}if($("hbr"))closeHibur()});
+window.openHibur=openHibur;
+/* pintu masuk: kartu di tab Doa › Hari ini (di bawah Kabar doa minggu ini) */
+function entry(){const nw=$("pNews");let c=$("hbEntry");if(!nw){if(c&&!c.isConnected)c=null;return}const x=HT();
+ const h=`<span class="pic" aria-hidden="true">💛</span><div><b>${esc(x.t)}</b><small>${esc(x.entryS)}</small></div><span class="ch" aria-hidden="true">${me?"›":"🔒"}</span>`;
+ if(!c){c=D.createElement("button");c.type="button";c.id="hbEntry";c.className="pc prw hbEntry";c.onclick=()=>openHibur()}
+ if(c.previousElementSibling!==nw||c.parentNode!==nw.parentNode)nw.after(c);if(c.innerHTML!==h)c.innerHTML=h}
+let enT=0;const enMo=new MutationObserver(()=>{if(enT)return;enT=requestAnimationFrame(()=>{enT=0;try{entry()}catch(e){}})});
+function enWatch(){const p=$("pNews");const host=p&&p.parentNode;if(host&&!host.dataset.hbobs){host.dataset.hbobs="1";enMo.observe(host,{childList:true})}}
+const _dpH=window.drawPages;window.drawPages=function(){if(_dpH)_dpH();try{enWatch();entry()}catch(e){console.error(e)}};
+try{ACT.hibur=()=>openHibur()}catch(e){}
+try{enWatch();entry()}catch(e){}
+
+/* ================= B. SAMBUTAN ANGGOTA BARU ================= */
+const MEM={};let GRP={},myRef=null,mU=null,uM=null,uG=null,RULES=true,SEENL=lsGet("alkitabWelSeen",{}),wlAutoT=0;
+const memName=u=>(u===me?(nick[me]||names[me]||""):(MEM[u]&&MEM[u].nama)||nick[u]||names[u]||(I()?"Teman baru":"New friend")).slice(0,24)||(I()?"Teman baru":"New friend");
+const myM=()=>(me&&MEM[me])||null;
+function cleanM(d){d=d||{};return{joinedAt:+d.joinedAt||0,baru:!!d.baru,nama:SL(d.nama,40),welcomedBy:Array.isArray(d.welcomedBy)?d.welcomedBy.filter(x=>typeof x==="string").slice(0,200):[],seen:d.seen&&typeof d.seen==="object"?d.seen:{}}}
+function stopSub(){[uM,uG].forEach(f=>{try{f&&f()}catch(e){}});uM=uG=null;for(const k in MEM)delete MEM[k];GRP={};myRef=null;mU=null}
+async function startSub(u){stopSub();if(!u||!db)return;mU=u.uid;const uid=u.uid;myRef=db.doc(`groups/${GID}/members/${uid}`);
+ const ct=Date.parse(u.metadata&&u.metadata.creationTime)||Date.now();
+ try{const s=await myRef.get();if(mU!==uid)return;
+  if(!s.exists){const body={joinedAt:ct,baru:ct>=LAUNCH,nama:(nick[uid]||u.displayName||"").slice(0,40),welcomedBy:[],seen:{}};MEM[uid]=cleanM(body);await myRef.set(body)}
+  else{MEM[uid]=cleanM(s.data());const nm=(nick[uid]||u.displayName||"").slice(0,40);if(nm&&nm!==MEM[uid].nama)myRef.set({nama:nm},{merge:true}).catch(()=>{})}}
+ catch(e){RULES=false;/* aturan belum terbit: anggota baru tetap melihat sambutannya sendiri (dari waktu buat akun) */if(mU===uid&&!MEM[uid])MEM[uid]={joinedAt:ct,baru:ct>=LAUNCH,nama:(u.displayName||"").slice(0,40),welcomedBy:[],seen:{}}}
+ if(mU!==uid)return;
+ uM=db.collection(`groups/${GID}/members`).onSnapshot(s=>{RULES=true;const seen={};s.docs.forEach(d=>{MEM[d.id]=cleanM(d.data());seen[d.id]=1});for(const k in MEM)if(!seen[k]&&k!==uid)delete MEM[k];refreshOpen()},()=>{RULES=false});
+ uG=db.doc(`groups/${GID}`).onSnapshot(s=>{GRP=s.exists?(s.data()||{}):{};refreshOpen()},()=>{});
+ autoSelf()}
+if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(u=>{clearTimeout(wlAutoT);closeWel();setTimeout(()=>{if(auth.currentUser&&u&&auth.currentUser.uid!==u.uid)return;startSub(u).catch(()=>{})},600)});
+const seenBy=u=>{const m=myM();return!!((m&&m.seen&&m.seen[u])||SEENL[(me||"")+">"+u])};
+function markSeen(u){SEENL[(me||"")+">"+u]=Date.now();lsSet("alkitabWelSeen",SEENL);const m=myM();if(m)m.seen[u]=Date.now();if(myRef)myRef.set({seen:{[u]:Date.now()}},{merge:true}).catch(()=>{})}
+/* anggota yang perlu disambut oleh saya: dirinya sendiri (sekali), atau anggota baru yang bergabung sesudah saya, belum pernah saya lihat, 30 hari terakhir */
+function pending(){if(!me)return null;const m=myM();if(m&&m.baru&&!seenBy(me))return me;const mj=m?m.joinedAt:0,now=Date.now();
+ const l=Object.keys(MEM).filter(u=>u!==me&&MEM[u].baru&&MEM[u].joinedAt>mj&&now-MEM[u].joinedAt<30*864e5&&!seenBy(u)).sort((a,b)=>MEM[b].joinedAt-MEM[a].joinedAt);return l[0]||null}
+function autoSelf(){clearTimeout(wlAutoT);const m=myM();if(!m||!m.baru||seenBy(me))return;let n=0;
+ const t=()=>{const ov=$("ov");if(!me||!myM()||seenBy(me))return;if((ov&&!ov.hidden)||$("hbr")||D.hidden||n>40){if(n++<=40)wlAutoT=setTimeout(t,3000);return}if(typeof leftGrp==="function"&&leftGrp())return;showWel(me)};wlAutoT=setTimeout(t,2500)}
+const _okW=openKebun;openKebun=function(){const r=_okW.apply(this,arguments);try{if(me&&!(typeof leftGrp==="function"&&leftGrp())){newList();const u=pending();if(u)setTimeout(()=>{if(!$("wlc")&&!$("hbr"))showWel(u)},350)}}catch(e){console.error(e)}return r};
+const GARDEN={latar:"taman",props:["pohon","pohon","bunga","pohon"],efek:["burung"],waktu:"pagi"};
+let W=null;
+async function showWel(u){if(!me||$("wlc"))return;const ok=await loadAdg();if(!ok||$("wlc"))return;const x=HT(),self=u===me,rm=RM();markSeen(u);
+ const el=D.createElement("div");el.className="wlc";el.id="wlc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",x.welcome(memName(u)));
+ el.innerHTML=`<div class="hbBg">${ADEGAN.render(GARDEN,{h:sceneH(),noPeople:true})}</div>
+ <div class="hbTop"><b>${esc(x.grd)}</b><span><button type="button" class="hbX" id="wlX" aria-label="${esc(x.close)}">×</button></span></div>
+ <div class="wlGate${rm?" open":""}" id="wlGate" aria-hidden="true"><div class="wlArch"><span class="wlSign">${esc(x.sign)}</span></div><div class="wlDoor l"></div><div class="wlDoor r"></div></div>
+ <div class="wlSap${rm?" on":""}" id="wlSap" aria-hidden="true"><svg viewBox="0 0 90 110"><path d="M43 110 Q44 80 42 60 L48 60 Q46 80 47 110Z" fill="#7a5636"/><circle cx="45" cy="44" r="26" fill="#5aa556"/><circle cx="28" cy="56" r="16" fill="#6db667"/><circle cx="62" cy="56" r="16" fill="#6db667"/><circle cx="40" cy="34" r="12" fill="#7cc274"/><circle cx="35" cy="50" r="3" fill="#f48fb1"/><circle cx="56" cy="40" r="3" fill="#f7d34a"/><circle cx="50" cy="60" r="3" fill="#fff"/></svg><span class="wlTag">${esc(self?x.you+" · "+memName(u):memName(u))}</span></div>
+ <div class="wlCard${rm?" on":""}" id="wlCard"></div>`;
+ D.body.appendChild(el);D.body.style.overflow="hidden";W={u,el,timers:[]};drawCard();
+ el.querySelector("#wlX").onclick=closeWel;el.addEventListener("click",onWel);
+ if(!rm){W.timers.push(setTimeout(()=>el.querySelector("#wlGate").classList.add("open"),400));
+  W.timers.push(setTimeout(()=>{el.querySelector("#wlSap").classList.add("on");petals(el)},2000));
+  W.timers.push(setTimeout(()=>{el.querySelector("#wlCard").classList.add("on")},3400))}
+ el.querySelector("#wlX").focus()}
+function petals(el){const c=["#f48fb1","#f7d34a","#ffffff","#c99be8","#ff8a65"];for(let i=0;i<36;i++){const p=D.createElement("div");p.className="wlPet";p.style.left=(Math.random()*100)+"%";p.style.background=c[i%5];p.style.setProperty("--dx",(Math.random()*80-40)+"px");p.style.animationDuration=(3+Math.random()*2)+"s";p.style.animationDelay=(Math.random()*1.5)+"s";el.appendChild(p);W.timers.push(setTimeout(()=>p.remove(),5000+1600))}}
+function closeWel(){const el=$("wlc");if(W)W.timers.forEach(clearTimeout);if(el)el.remove();W=null;if(!$("hbr")&&$("ov").hidden)D.body.style.overflow=""}
+const leadName=()=>{if(GRP.by&&(nick[GRP.by]||GRP.byNm))return(nick[GRP.by]||GRP.byNm).slice(0,30);const l=typeof LEAD==="object"&&LEAD?Object.keys(LEAD):[];if(l.length)return(LEAD[l[0]]||nick[l[0]]||"").slice(0,30)||HT().leadDef;return HT().leadDef};
+const ROM157={id:["Roma 15:7","Sebab itu terimalah satu akan yang lain, sama seperti Kristus juga telah menerima kita, untuk kemuliaan Allah."],en:["Romans 15:7","Accept one another, then, just as Christ accepted you, in order to bring praise to God."]};
+function welVerse(){const r=SL(GRP.ayat,40),t=SL(GRP.ayatT,400);if(r&&t)return[r,t];const d=ROM157[I()?"id":"en"];return d}
+const canEdit=()=>!!(me&&((typeof owner!=="undefined"&&owner)||(typeof isLead==="function"&&isLead())));
+function waveLine(u){const x=HT(),m=MEM[u]||{welcomedBy:[]},l=m.welcomedBy.filter(z=>z!==u);
+ if(!l.length)return u===me?x.noWaveMe:x.noWave(memName(u));
+ const nm=l.map(z=>z===me?(I()?"Kamu":"You"):(nick[z]||names[z]||(MEM[z]&&MEM[z].nama)||T.someone).slice(0,20));
+ return x.wavers(nm.slice(0,8).join(", ")+(nm.length>8?" +"+(nm.length-8):""),u===me?x.wYou:memName(u))}
+function drawCard(){if(!W)return;const x=HT(),u=W.u,self=u===me,m=MEM[u]||{joinedAt:Date.now(),welcomedBy:[]},nm=memName(u),[vr,vt]=welVerse(),waved=m.welcomedBy.includes(me),ln=leadName(),msg=SL(GRP.pesan,300)||x.msgDef;
+ const c=W.el.querySelector("#wlCard"),h=`<div class="g">${esc(x.newM)} · ${esc(fmtD(m.joinedAt||Date.now()))}</div><h3>${esc(x.welcome(nm))}</h3>
+ <div class="wlMsg"><span class="wlAv" aria-hidden="true">${esc(ini1(ln))}</span><div><b>${esc(ln)}</b> <span class="g">${esc(x.lead)}</span><br>${esc(msg)}</div></div>
+ <div class="wlVs"><b>${esc(vr)}</b> ${esc(vt)}</div>
+ <div class="wlBt">${self?"":`<button type="button" class="p" data-wl="wave" ${waved?"disabled":""}>${esc(waved?x.waved:x.wave(nm))}</button>`}<button type="button" data-wl="read">${esc(x.read)}</button></div>
+ <div class="wlWv" role="status">${esc(W.err||waveLine(u))}</div>${canEdit()?`<button type="button" class="wlEd" data-wl="edit">${esc(x.edit)}</button>`:""}`;
+ if(c.innerHTML!==h)c.innerHTML=h}
+async function wave(u,btn){if(!me||!db||u===me)return;const x=HT(),m=MEM[u];if(!m||m.welcomedBy.includes(me))return;if(btn)btn.disabled=true;
+ try{await db.doc(`groups/${GID}/members/${u}`).update({welcomedBy:firebase.firestore.FieldValue.arrayUnion(me)});m.welcomedBy=[...m.welcomedBy,me];if(W)W.err=""}
+ catch(e){if(btn)btn.disabled=false;if(W&&W.u===u)W.err=x.rulesOff;else if(typeof toastMsg==="function")toastMsg(x.rulesOff)}refreshOpen()}
+function onWel(e){const b=e.target.closest("[data-wl]");if(!b||!W)return;const k=b.dataset.wl;
+ if(k==="wave"){wave(W.u,b);return}
+ if(k==="read"){closeWel();closeSheet();try{setView("home");scrollTo(0,0);setTimeout(()=>{const o=$("dOpen");if(o)o.click()},120)}catch(_){}return}
+ if(k==="edit")editMsg()}
+function editMsg(){if(!canEdit())return;closeWel();const x=HT(),[vr,vt]=welVerse();
+ sheet(`<h3>${esc(x.edT)}</h3><p class="shs">${esc(x.edS)}</p><div class="frm"><label class="shs" for="wlEM">${esc(x.edM)}</label><textarea id="wlEM" maxlength="300">${esc(SL(GRP.pesan,300)||x.msgDef)}</textarea>
+ <label class="shs" for="wlER">${esc(x.edR)}</label><input id="wlER" maxlength="40" value="${esc(vr)}"><label class="shs" for="wlEV">${esc(x.edV)}</label><textarea id="wlEV" maxlength="400">${esc(vt)}</textarea>
+ <p class="sterr" id="wlEE" hidden></p><div class="shb"><button class="btn pri" id="wlES">${esc(x.saveB)}</button><button class="btn" id="wlED">${esc(x.reset)}</button></div></div>`);
+ const put=async body=>{const b=$("wlES");b.disabled=true;try{await db.doc(`groups/${GID}`).set({...body,by:me,byNm:(nick[me]||names[me]||"").slice(0,40),at:Date.now()},{merge:true});GRP={...GRP,...body,by:me};closeSheet();refreshOpen()}catch(e){b.disabled=false;const er=$("wlEE");er.textContent=T.fail||"Gagal";er.hidden=false}};
+ $("wlES").onclick=()=>{const p=$("wlEM").value.trim().slice(0,300),r=$("wlER").value.trim().slice(0,40),t=$("wlEV").value.trim().slice(0,400);put({pesan:p,ayat:r&&t?r:"",ayatT:r&&t?t:""})};
+ $("wlED").onclick=()=>put({pesan:"",ayat:"",ayatT:""})}
+/* daftar anggota baru (14 hari) di lembar Kebun: siapa yang sudah menyapa, tombol Sapa, putar ulang sambutan */
+function newList(){const sh=$("ov").querySelector(".sh");if(!sh||!me)return;const x=HT(),now=Date.now();
+ const l=Object.keys(MEM).filter(u=>MEM[u].baru&&now-MEM[u].joinedAt<14*864e5).sort((a,b)=>MEM[b].joinedAt-MEM[a].joinedAt).slice(0,5);
+ let box=sh.querySelector(".wlNew");if(!l.length){if(box)box.remove();return}
+ const h=`<b>${esc(x.newList)}</b>`+l.map(u=>{const m=MEM[u],self=u===me,waved=m.welcomedBy.includes(me);return`<div class="wlRow"><div>${esc(self?x.you+" ("+memName(u)+")":memName(u))}<small>${esc(x.joined(fmtD(m.joinedAt)))} · ${esc(waveLine(u))}</small></div>${self?"":`<button type="button" data-wlw="${esc(u)}" ${waved?"disabled":""}>${esc(waved?x.waved:"👋 "+(I()?"Sapa":"Wave"))}</button>`}<button type="button" data-wlr="${esc(u)}">${esc(x.replay)}</button></div>`}).join("");
+ if(!box){box=D.createElement("div");box.className="wlNew";const pic=sh.querySelector(".kbsv,.a7g,.kbg2,svg");const at=pic&&pic.closest(".sh>*");if(at&&at.parentNode===sh)at.after(box);else{const h3=sh.querySelector("h3,h2");(h3&&h3.parentNode===sh?h3:sh.firstElementChild).after(box)}}
+ if(box.innerHTML!==h)box.innerHTML=h}
+D.addEventListener("click",e=>{const w=e.target.closest("[data-wlw]");if(w){wave(w.dataset.wlw,w);return}const r=e.target.closest("[data-wlr]");if(r){showWel(r.dataset.wlr)}});
+function refreshOpen(){try{if(W)drawCard();const sh=$("ov").querySelector(".sh .wlNew");if(sh)newList()}catch(e){}}
 }
 }
 </script>
