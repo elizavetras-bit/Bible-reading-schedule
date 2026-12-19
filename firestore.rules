@@ -50,6 +50,27 @@ service cloud.firestore {
       allow update: if isLeader() || isAdmin();
       allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
     }
+    // v150 Sambutan anggota baru. groups/{gid}: pesan & ayat sambutan (diatur pemimpin/pengelola).
+    // groups/{gid}/members/{uid}: joinedAt, baru, nama, welcomedBy (siapa yang menyapa), seen (sambutan yang sudah dilihat).
+    match /groups/{gid} {
+      allow read: if request.auth != null;
+      allow write: if isLeader() || isAdmin();
+      match /members/{uid} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.welcomedBy == [];
+        // pemilik mengubah datanya sendiri, tetapi tidak daftar penyapa
+        allow update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.welcomedBy == resource.data.welcomedBy;
+        // anggota lain hanya boleh menambahkan uid-nya sendiri ke welcomedBy
+        allow update: if request.auth != null && request.auth.uid != uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['welcomedBy'])
+          && request.resource.data.welcomedBy.hasAll(resource.data.welcomedBy)
+          && request.resource.data.welcomedBy.removeAll(resource.data.welcomedBy).hasOnly([request.auth.uid])
+          && request.resource.data.welcomedBy.size() <= 200;
+        allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      }
+    }
     // Hanya untuk mengecek apakah yang login adalah pengelola
     match /admin/{doc} {
       allow read: if isAdmin();
