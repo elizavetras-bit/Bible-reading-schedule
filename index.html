@@ -1770,6 +1770,32 @@ body.cgon #days .day .scb.scb2{min-height:92px}
 .a7off,.a7off *,.a7bg,.a7bg *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.a7c,.a7t,.a7gust .a7t,.a7gust .a7c,.a7gust .tsw,.a7ray{animation:none!important}.a7ray{display:none}.a7tod{transition:none}}
 </style>
+<style id="v149css">/* v149: Adegan Bacaan semua pasal (banner layar bacaan + bagikan ke story) */
+.adgB{position:relative;height:206px;border-radius:16px;overflow:hidden;background:#d9d2c6;isolation:isolate}
+.adgWait{background:linear-gradient(180deg,#e9e2d7,#d6cdbf)}
+.adgSv,.adgSv svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.adgL{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.9);color:#2d2a26;border-radius:999px;font:700 12.5px Figtree,sans-serif;padding:4px 11px;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adgS{position:absolute;right:8px;top:8px;z-index:2;border:0;background:rgba(255,255,255,.92);color:#2d2a26;border-radius:999px;font:700 13px Figtree,sans-serif;padding:0 13px;min-height:36px;cursor:pointer}
+.adgG{position:absolute;right:8px;bottom:8px;z-index:2;border:0;background:rgba(20,20,30,.58);color:#fff;border-radius:999px;font:600 12.5px Figtree,sans-serif;padding:0 12px;min-height:34px;cursor:pointer}
+.adgSea{position:absolute;left:10px;bottom:10px;z-index:2;color:#fff;border-radius:999px;font:700 11.5px Figtree,sans-serif;padding:3px 9px;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adgS:focus-visible,.adgG:focus-visible,.adgDone:focus-visible,.adgHome:focus-visible,.adgO:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.adgT{padding:8px 2px 2px;min-width:0}.adgT small{display:block;font:600 12px Figtree,sans-serif;color:var(--mute)}.adgT b{display:block;font:700 18px/1.25 Literata,Georgia,serif;color:var(--ink)}
+.adgDone,.adgHome{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:700 14px Figtree,sans-serif;cursor:pointer;padding:8px 12px;text-align:center}
+.gdDt>.adgHome{display:inline-flex;width:auto;max-width:100%;min-height:40px;margin-top:10px;font-size:13.5px;padding:6px 14px;border-radius:999px}
+.adgPv{display:flex;justify-content:center;margin:2px 0 10px}.adgPv canvas{width:min(210px,50vw);height:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.2);background:#faf7f2}
+.adgLb{display:block;font:600 13px Figtree,sans-serif;color:var(--mute);margin:12px 0 6px}
+.adgRow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}.adgRow::-webkit-scrollbar{display:none}
+.adgO{flex:none;width:68px;border:0;background:none;padding:0;cursor:pointer;color:var(--mute);font:inherit;text-align:center}
+.adgTh{display:block;position:relative;width:68px;height:88px;border-radius:12px;overflow:hidden;border:2px solid transparent;box-sizing:border-box}
+.adgTh svg{position:absolute;inset:0;width:100%;height:100%}
+.adgO[aria-pressed=true] .adgTh{border-color:var(--wine)}.adgO[aria-pressed=true]{color:var(--ink);font-weight:700}
+.adgO small{display:block;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adgSeg3{grid-template-columns:repeat(3,minmax(0,1fr))}.adgSeg4{grid-template-columns:repeat(4,minmax(0,1fr))}.adgSeg5{grid-template-columns:repeat(3,minmax(0,1fr))}
+.adgIn{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.adgSh .shb{margin-top:14px}
+.adgSeg{display:grid;gap:4px;padding:4px;border-radius:12px;background:var(--soft,var(--empty))}.adgSeg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 14px Figtree,sans-serif;cursor:pointer;padding:0 4px}.adgSeg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14),inset 0 0 0 1.5px color-mix(in srgb,var(--wine) 70%,transparent)}.adgSeg button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
+.adgMsg{font-size:13px;color:var(--mute);margin:8px 0 0}.adgMsg:empty{display:none}.adgOut{display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px}
+</style>
 <style id="v148css">/* v148: Peta Perjalanan (peta-2027.json). Warna ikut tema: laut, darat, dan aksen dari variabel tema. */
 .pmh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
 .dsh .gdDone:has(>.pmh){flex-wrap:wrap}.gdDone>.pmh{margin-top:2px;flex:1 1 100%}
@@ -5037,7 +5063,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v148";
+window.APPV="v149";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5788,6 +5814,116 @@ const OBS=new WeakSet();let obT=0;const mo=new MutationObserver(()=>{if(obT)retu
 function watch(){["dTd","gdDone"].forEach(id=>{const e=$(id);if(e&&!OBS.has(e)){OBS.add(e);mo.observe(e,{childList:true})}})}
 const _dpM=window.drawPages;window.drawPages=function(){if(_dpM)_dpM();try{drawPm()}catch(e){console.error(e)}};
 try{drawPm()}catch(e){}
+}
+/* v149 Adegan Bacaan semua pasal: menggantikan latar cerita per hari (cerita-2027.json) dengan adegan SVG bergerak untuk setiap pasal Kej 1–Why 22.
+   adegan-map.js (BOOKS + sceneFor) dan adegan-engine.js (ADEGAN.render, ADEGAN.CSS) dimuat lazy saat layar bacaan pertama kali menampilkan banner; service worker menyimpan salinannya.
+   Banner: pasal PB dulu, lalu PL; tombol "ganti" memutar pasal lain hari itu. Hanya satu adegan beranimasi; berhenti saat tidak terlihat, saat aplikasi di latar belakang, dan saat lembar terbuka.
+   Pengaturan (Tampilan): Animasi adegan Aktif/Diam/Mati (Mati = tombol Latar lama mati) dan Suasana Ikut jam HP/Pagi/Siang/Senja/Malam.
+   Bagikan ke story: gambar 1080×1920 dengan kalimat story "selesai membaca" yang sudah ada. */
+{const D=document,I=()=>L==="id";
+const AX={id:{share:"↗ Bagikan",swap:"ganti",swapA:"Ganti ke adegan pasal lain hari ini",shT:"Bagikan ke story",pick:"Pilih adegan",mood:"Suasana",note:"Catatan singkat (opsional)",noteP:"Misalnya: Tuhan menyediakan secukupnya hari ini",thisCh:"Pasal ini",go:"📤 Bagikan ke story",save:"⬇ Simpan gambar",hold:"Gambar siap. Tekan lama gambar untuk menyimpan, lalu unggah ke story.",making:"Menyiapkan gambar…",doneBtn:"🎬 Bagikan adegan ke story",
+  anim:"Animasi adegan",animS:"Gambar adegan di layar bacaan",aOn:"Aktif",aStill:"Diam",aOff:"Mati",mood2:"Suasana adegan",auto:"Ikut jam HP",t:{pagi:"Pagi",siang:"Siang",senja:"Senja",malam:"Malam"},
+  kick:(n,l)=>"HARI KE-"+n+" DARI 365 · "+l,streak:(s,p)=>"🔥 "+s+" hari berturut-turut · "+p+"% Alkitab selesai",preview:"Pratinjau gambar story"},
+ en:{share:"↗ Share",swap:"switch",swapA:"Switch to another chapter's scene for today",shT:"Share to story",pick:"Choose a scene",mood:"Mood",note:"Short note (optional)",noteP:"For example: God gave just enough today",thisCh:"This chapter",go:"📤 Share to story",save:"⬇ Save image",hold:"Image ready. Press and hold the image to save it, then post it to your story.",making:"Preparing the image…",doneBtn:"🎬 Share the scene to your story",
+  anim:"Scene animation",animS:"Pictures on the reading screen",aOn:"On",aStill:"Still",aOff:"Off",mood2:"Scene mood",auto:"Follow phone clock",t:{pagi:"Morning",siang:"Day",senja:"Dusk",malam:"Night"},
+  kick:(n,l)=>"DAY "+n+" OF 365 · "+l,streak:(s,p)=>"🔥 "+s+" day streak · "+p+"% of the Bible read",preview:"Story image preview"}};
+const AT=()=>AX[I()?"id":"en"];
+const TIMES=["pagi","siang","senja","malam"];
+const ls=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+let ANIM=ls("alkitabAdgAnim","on")==="still"?"still":"on",WKT=ls("alkitabAdgWaktu","auto");if(WKT!=="auto"&&!TIMES.includes(WKT))WKT="auto";
+const lsW=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* ---- lazy load (sekali) ---- */
+let ADP=null;const ok=()=>typeof ADEGAN!=="undefined"&&typeof sceneFor==="function";
+function adgLoad(){if(ok())return Promise.resolve(true);if(ADP)return ADP;
+ const one=src=>new Promise((res,rej)=>{const s=D.createElement("script");s.src=src;s.async=false;s.onload=res;s.onerror=rej;D.head.appendChild(s)});
+ ADP=one("adegan-map.js?v=149").then(()=>one("adegan-engine.js?v=149")).then(()=>{if(!$("adgCss")){const st=D.createElement("style");st.id="adgCss";st.textContent=ADEGAN.CSS;D.head.appendChild(st)}return true}).catch(()=>{ADP=null;return false});
+ return ADP}
+/* ---- data hari ini ---- */
+function chs(m,d){const l=dayChapters(m,d).filter(([b,c])=>ok()&&BOOKS[b]&&c>=1&&c<=BOOKS[b][0]),seen=new Set();return l.filter(([b,c])=>{const k=b+c;if(seen.has(k))return false;seen.add(k);return true})}
+function pickIdx(m,d,l){const id=key(m,d);let s=scnSel[id];if(s==null||s>=l.length){s=l.findIndex(x=>x[2]==="pb");if(s<0)s=l.findIndex(x=>x[2]==="pl");if(s<0)s=0}return s}
+const ref=(b,c)=>(BK[b]||b)+" "+c;
+function ketOf(b,c,sc){if(!I()&&CR&&CR.b[b]&&CR.b[b][c-1]&&CR.b[b][c-1][3])return CR.b[b][c-1][3];return sc.ket}
+/* ---- banner ---- */
+const MEMO=new Map();
+function svgFor(sc,opt){const k=JSON.stringify([sc.latar,sc.props,sc.efek,sc.waktu,opt]);let v=MEMO.get(k);if(!v){v=ADEGAN.render(sc,opt);if(MEMO.size>40)MEMO.clear();MEMO.set(k,v)}return v}
+function banner(m,d){if(!ok()){adgLoad().then(r=>{if(r)fillScn()});return`<div class="adgB adgWait" aria-hidden="true"></div>`}
+ const l=chs(m,d);if(!l.length)return"";const x=AT(),id=key(m,d),i=pickIdx(m,d,l),[b,c]=l[i],sc=sceneFor(b,c);
+ const se=seasonOf(new Date(2027,m,d)),S2=se&&SEAS[se];
+ return`<div class="adgB" data-adgday="${id}"><div class="adgSv">${svgFor(sc,{h:210,waktu:WKT,still:ANIM!=="on"})}</div><span class="adgL">${esc(ref(b,c))}</span><button type="button" class="adgS" data-adgshare="${id}">${esc(x.share)}</button>`+
+  `${S2?`<span class="adgSea" style="background:${S2.c[0]}">${S2.e} ${esc(S2[L])}</span>`:""}${l.length>1?`<button type="button" class="adgG" data-adgswap="${id}" aria-label="${esc(x.swapA)}">⇄ ${esc(x.swap)} · ${i+1}/${l.length}</button>`:""}</div>`+
+  `<div class="adgT"><small>${esc(ref(b,c))}</small><b>${esc(ketOf(b,c,sc))}</b></div>`+
+  (status(m,d)==="f"?`<button type="button" class="adgDone" data-adgshare="${id}">${esc(x.doneBtn)}</button>`:"")}
+scnHtml=function(m,d){return banner(m,d)};
+fillScn=function(){D.querySelectorAll(".scn").forEach(el=>{if(!BGON){el.innerHTML="";el.hidden=true;return}const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=banner(m,d);el.innerHTML=h;el.hidden=!h});drawSeason();watchAnim()};
+/* ---- hemat baterai: satu animasi, berhenti bila tak terlihat ---- */
+const VIS=new WeakMap();let io=null;
+function upd(){ovWatch();let first=true;const ov=$("ov"),hid=D.hidden||!!(ov&&!ov.hidden);D.querySelectorAll(".adgB svg.adg").forEach(s=>{if(s.classList.contains("still"))return;const b=s.closest(".adgB"),v=VIS.get(b)&&!hid&&b.offsetParent!==null;if(v&&first){first=false;s.classList.remove("paused")}else s.classList.add("paused")})}
+function watchAnim(){if(!("IntersectionObserver" in window)){upd();return}if(!io)io=new IntersectionObserver(es=>{es.forEach(e=>VIS.set(e.target,e.isIntersecting));upd()});D.querySelectorAll(".adgB").forEach(b=>{if(!VIS.has(b)){VIS.set(b,false);io.observe(b)}});upd()}
+D.addEventListener("visibilitychange",upd);
+let ovW=false;const ovWatch=()=>{const o=$("ov");if(o&&!ovW){ovW=true;new MutationObserver(upd).observe(o,{attributes:true,attributeFilter:["hidden"]})}};
+/* ---- klik: ganti & bagikan ---- */
+D.addEventListener("click",e=>{const g=e.target.closest("[data-adgswap]");if(g){const id=g.dataset.adgswap,m=+id.slice(0,2)-1,d=+id.slice(2),l=chs(m,d);if(l.length<2)return;scnSel[id]=(pickIdx(m,d,l)+1)%l.length;const el=$("s"+id);if(el){el.innerHTML=banner(m,d);watchAnim();const nb=el.querySelector("[data-adgswap]");if(nb)nb.focus({preventScroll:true})}return}
+ const s=e.target.closest("[data-adgshare]");if(s){const id=s.dataset.adgshare;openShare(+id.slice(0,2)-1,+id.slice(2))}});
+/* ---- angka progres ---- */
+function pct(){const seen=new Set();for(let m=0;m<12;m++)for(let d=1;d<=S[m].length;d++){const v=st[key(m,d)]||"";if(!v)continue;const r=reading(m,d).raw;["pb","pl"].forEach(k=>{if(v.includes(k))chaptersOf(r[k]).forEach(([b,c])=>seen.add(b+" "+c))})}return Math.min(100,Math.round(seen.size/1189*100))}
+/* ---- bagikan ke story ---- */
+const POP=[["MZM",23],["MAT",5],["LUK",2],["YOH",20],["KEL",14],["MZM",8],["WHY",22],["YES",40]];
+let SH=null;
+async function openShare(m,d){if(!me){askLogin();return}if(!await adgLoad())return;const x=AT(),l=chs(m,d);if(!l.length)return;const i=pickIdx(m,d,l),[b,c]=l[i],sc=sceneFor(b,c);
+ const ch=[{b,c,sc,nm:x.thisCh}].concat(POP.filter(([pb,pc])=>!(pb===b&&pc===c)).map(([pb,pc])=>({b:pb,c:pc,sc:sceneFor(pb,pc),nm:shortBk(pb)+" "+pc})));
+ const w0=WKT!=="auto"?WKT:(ADEGAN.classify(sc).waktu||ADEGAN.timeAuto());
+ SH={m,d,ch,i:0,w:TIMES.includes(w0)?w0:"siang",tk:0};
+ sheet(`<h3>${esc(x.shT)}</h3><div class="adgSh"><div class="adgPv"><canvas id="adgCv" width="1080" height="1920" role="img" aria-label="${esc(x.preview)}"></canvas></div>
+  <div class="adgOp"><span class="adgLb">${esc(x.pick)}</span><div class="adgRow" id="adgOS">${ch.map((o,k)=>`<button type="button" class="adgO" data-adgo="${k}" aria-pressed="${k===0}"><span class="adgTh">${svgFor(o.sc,{h:540,still:true,noPeople:true,waktu:"auto"})}</span><small>${esc(o.nm)}</small></button>`).join("")}</div>
+  <span class="adgLb">${esc(x.mood)}</span><div class="adgSeg adgSeg4" id="adgOT" role="group">${TIMES.map(t=>`<button type="button" data-adgt="${t}" aria-pressed="${t===SH.w}">${esc(x.t[t])}</button>`).join("")}</div>
+  <label class="adgLb" for="adgNote">${esc(x.note)}</label><input id="adgNote" class="adgIn" maxlength="90" autocomplete="off" placeholder="${esc(x.noteP)}">
+  <div class="shb"><button class="btn pri" id="adgGo">${esc(x.go)}</button><button class="btn" id="adgSave">${esc(x.save)}</button></div>
+  <p class="adgMsg" id="adgMsg" role="status"></p><img id="adgOut" class="adgOut" alt="" hidden></div></div>`);
+ const os=$("adgOS"),ot=$("adgOT"),note=$("adgNote");
+ os.onclick=e=>{const bt=e.target.closest("[data-adgo]");if(!bt)return;SH.i=+bt.dataset.adgo;os.querySelectorAll("[data-adgo]").forEach(z=>z.setAttribute("aria-pressed",z===bt));draw()};
+ ot.onclick=e=>{const bt=e.target.closest("[data-adgt]");if(!bt)return;SH.w=bt.dataset.adgt;ot.querySelectorAll("[data-adgt]").forEach(z=>z.setAttribute("aria-pressed",z===bt));draw()};
+ let nt=0;note.oninput=()=>{clearTimeout(nt);nt=setTimeout(draw,250)};
+ $("adgGo").onclick=()=>doShare(true);$("adgSave").onclick=()=>doShare(false);
+ draw()}
+function fitWrap(g,t,x,y,mw,lh,max){const ws=String(t).split(" "),ln=[];let cur="";for(const w of ws){const tt=cur?cur+" "+w:w;if(g.measureText(tt).width>mw&&cur){ln.push(cur);cur=w}else cur=tt}if(cur)ln.push(cur);if(max&&ln.length>max){ln.length=max;let s=ln[max-1];while(s.length>1&&g.measureText(s+"…").width>mw)s=s.slice(0,-1);ln[max-1]=s+"…"}ln.forEach((s,k)=>g.fillText(s,x,y+k*lh));return y+ln.length*lh}
+async function draw(){if(!SH)return;const tk=++SH.tk,cv=$("adgCv");if(!cv)return;const o=SH.ch[SH.i],{m,d}=SH,x=AT(),dk=SH.w==="malam";
+ const svg=svgFor(o.sc,{h:407,waktu:SH.w,still:true}).replace("<svg ",'<svg width="1080" height="1100" ');
+ const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});if(tk!==SH.tk)return;
+ const g=cv.getContext("2d");g.clearRect(0,0,1080,1920);g.fillStyle=dk?"#141b3a":"#faf7f2";g.fillRect(0,0,1080,1920);try{g.drawImage(im,0,0,1080,1100)}catch(_){}
+ g.fillStyle=dk?"#141b3a":"#faf7f2";rr(g,0,1056,1080,900,44);g.fill();
+ const ink=dk?"#ffffff":"#2d2a26",acc=dk?"#ffd27a":"#c0563b",mute=dk?"rgba(255,255,255,.82)":"#5e564e",X0=80,MW=920,r=reading(m,d),n=doy(m,d),dd=X();
+ const lbl=K.filter(k=>r[k]).map(k=>r[k]).join(" · ");
+ g.textBaseline="alphabetic";g.fillStyle=acc;g.font="700 32px Figtree, system-ui, sans-serif";let y=fitWrap(g,x.kick(n,lbl).toUpperCase(),X0,1150,MW,42,2);
+ g.fillStyle=ink;g.font="700 76px Literata, Georgia, serif";y=fitWrap(g,dd.dayDone(n)+" 🎉",X0,y+62,MW,88,2);
+ const ket=ketOf(o.b,o.c,o.sc);
+ g.fillStyle=ink;g.font="600 42px Figtree, system-ui, sans-serif";y=fitWrap(g,"🎬 "+ket,X0,y+30,MW,56,2);
+ g.fillStyle=mute;g.font="500 38px Figtree, system-ui, sans-serif";y=fitWrap(g,x.streak(streakNow(),pct()),X0,y+14,MW,52,2);
+ const nv=($("adgNote")&&$("adgNote").value||"").trim().slice(0,90);if(nv){g.fillStyle=ink;g.font="italic 500 42px Literata, Georgia, serif";fitWrap(g,"“"+nv+"”",X0,y+40,MW,58,3)}
+ g.fillStyle=mute;g.font="700 32px Figtree, system-ui, sans-serif";g.fillText("📖 Bible Reading 2027",X0,1806);g.font="500 28px Figtree, system-ui, sans-serif";g.fillText(APPURL,X0,1850)}
+async function doShare(share){if(!SH)return;const x=AT(),msg=$("adgMsg"),out=$("adgOut"),cv=$("adgCv");if(!cv)return;msg.textContent=x.making;await draw();
+ const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob){msg.textContent="";return}const nm="alkitab2027-adegan-"+key(SH.m,SH.d)+".png",file=new File([blob],nm,{type:"image/png"});
+ if(share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});msg.textContent="";return}catch(e){if(e&&e.name==="AbortError"){msg.textContent="";return}}}
+ const u=URL.createObjectURL(blob);out.src=u;out.alt=x.preview;out.hidden=false;msg.textContent=x.hold;
+ if(!share){const a=D.createElement("a");a.href=u;a.download=nm;D.body.appendChild(a);a.click();a.remove()}
+ out.scrollIntoView({block:"nearest",behavior:"smooth"})}
+/* ---- tombol juga muncul di kartu "Kerja bagus" Beranda setelah bacaan hari ini tuntas ---- */
+function homeBtn(){const gd=$("gdDone");if(!gd)return;let b=gd.querySelector(".adgHome");const want=inYear&&status(tM,tD)==="f",box=gd.querySelector(".gdDt");
+ if(!want||!box){if(b)b.remove();return}if(!b||b.parentElement!==box){if(b)b.remove();b=D.createElement("button");b.type="button";b.className="adgHome";b.dataset.adgshare=key(tM,tD);box.appendChild(b)}const t=AT().doneBtn;if(b.textContent!==t)b.textContent=t}
+let hmT=0;const hmo=new MutationObserver(()=>{if(hmT)return;hmT=requestAnimationFrame(()=>{hmT=0;try{homeBtn()}catch(e){}})});
+function hmWatch(){const gd=$("gdDone");if(gd&&!gd.dataset.adgobs){gd.dataset.adgobs="1";hmo.observe(gd,{childList:true})}}
+const _dpA=window.drawPages;window.drawPages=function(){if(_dpA)_dpA();try{hmWatch();homeBtn()}catch(e){console.error(e)}};
+/* ---- pengaturan ---- */
+function setBlock(){const x=AT(),cur=!BGON?"off":ANIM;return`<div class="stBl adgSet" id="adgSet"><span class="stL" id="adgAnL">${esc(x.anim)}</span><div class="seg adgSeg3" role="group" aria-labelledby="adgAnL">${[["on",x.aOn],["still",x.aStill],["off",x.aOff]].map(([v,t])=>`<button type="button" data-adga="${v}" aria-pressed="${cur===v}">${esc(t)}</button>`).join("")}</div>
+ <span class="stL" id="adgWkL" style="margin-top:12px">${esc(x.mood2)}</span><div class="seg adgSeg5" role="group" aria-labelledby="adgWkL">${["auto",...TIMES].map(v=>`<button type="button" data-adgw="${v}" aria-pressed="${WKT===v}">${esc(v==="auto"?x.auto:x.t[v])}</button>`).join("")}</div></div>`}
+function injSet(){const h=$("stK3");if(!h)return;const c=h.parentElement&&h.parentElement.querySelector(".stC");if(!c)return;const old=$("adgSet"),html=setBlock();if(old){if(old.outerHTML!==html)old.outerHTML=html;return}c.insertAdjacentHTML("beforeend",html)}
+const smo=new MutationObserver(()=>{try{injSet()}catch(e){}});
+function smWatch(){const s=$("dSet");if(s&&!s.dataset.adgobs){s.dataset.adgobs="1";smo.observe(s,{childList:true})}}
+const _dpB=window.drawPages;window.drawPages=function(){if(_dpB)_dpB();try{smWatch();injSet()}catch(e){console.error(e)}};
+D.addEventListener("click",e=>{const a=e.target.closest("[data-adga]");if(a){const v=a.dataset.adga;if(v==="off"){if(BGON)$("bgBtn").click()}else{ANIM=v;lsW("alkitabAdgAnim",v);if(!BGON)$("bgBtn").click();else fillScn()}injSet();const n=D.querySelector(`[data-adga="${v}"]`);if(n)n.focus();return}
+ const w=e.target.closest("[data-adgw]");if(w){WKT=w.dataset.adgw;lsW("alkitabAdgWaktu",WKT);fillScn();injSet();const n=D.querySelector(`[data-adgw="${WKT}"]`);if(n)n.focus()}});
+/* the old "Latar" button keeps working: it turns the scenes on/off */
+D.addEventListener("click",e=>{if(e.target.closest("#bgBtn"))setTimeout(()=>{try{injSet()}catch(_){}},0)});
+try{smWatch();hmWatch();homeBtn();fillScn()}catch(e){}
 }
 }
 </script>
