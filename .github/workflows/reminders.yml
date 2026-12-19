@@ -3,7 +3,7 @@ name: Daily reading reminders (push)
 # Needs the repo secret FIREBASE_SERVICE_ACCOUNT. Without it the job does nothing.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 concurrency:
   group: reminders

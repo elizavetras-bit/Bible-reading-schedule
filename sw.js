@@ -1,4 +1,4 @@
-const C="alkitab2027-v151";
+const C="alkitab2027-v152";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="alkitab-rem").map(k=>caches.delete(k)))));self.clients.claim()});
@@ -20,7 +20,7 @@ self.addEventListener("fetch",e=>{
 /* v90 daily reminder: tap opens the app; best-effort background check on installed Android (periodic sync); push handler ready for a future server */
 self.addEventListener("notificationclick",e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.url)||"./";e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(ws=>{for(const w of ws){if("focus" in w){if(u!=="./"&&"navigate" in w)return w.navigate(u).then(x=>(x||w).focus()).catch(()=>w.focus());return w.focus()}}return clients.openWindow(u)}))});
 async function remCheck(){try{const c=await caches.open("alkitab-rem"),r=await c.match("./rem-state.json");if(!r)return;const s=await r.json();if(!s||!s.on)return;
- if(s.srv)return;/* server push is on for this device: no local copy */
+ /* server push is slow (GitHub Actions), so the local copy stays as a backup; same tag = no second notification */
  const n=new Date(),p=v=>String(v).padStart(2,"0"),ds=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate()),day=s.days&&s.days[ds];if(!day)return;
  const mins=t=>{const q=String(t).split(":");return(+q[0]||0)*60+(+q[1]||0)},nm=n.getHours()*60+n.getMinutes();
  const slots=[["a",s.t,!s.only||!day.r]];if(s.eve&&mins(s.t)<mins("20:00"))slots.push(["e","20:00",!day.r]);
