@@ -1858,6 +1858,9 @@ body.cgon #days .day .scb.scb2{min-height:92px}
 .wlBt .p{background:#c0563b;color:#fff;border-color:#c0563b}.wlBt .p:disabled{background:#fbefea;color:#a0442c;border-color:#f0cfc4;cursor:default}
 .wlWv{font-size:12.5px;color:#7d746b;margin-top:8px;overflow-wrap:anywhere}
 .wlEd{margin-top:8px;font-size:12px;min-height:32px}
+/* v151 sambutan Tahun Baru */
+.nyc .nyGate .wlSign{font-size:16px;padding:2px 14px;letter-spacing:.06em}
+.nySkip{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;text-align:center;color:#fff;font:600 12.5px/1.4 Figtree,system-ui,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.5);opacity:.85;pointer-events:none}
 /* daftar anggota baru di lembar Kebun */
 .wlNew{border:1px solid var(--line,#ece4d8);border-radius:16px;padding:10px 12px;margin:10px 0;background:var(--card,#fff)}
 .wlNew>b{display:block;font-size:14px;margin-bottom:4px}
@@ -5134,7 +5137,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v149";
+window.APPV="v151";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6165,7 +6168,7 @@ function autoSelf(){clearTimeout(wlAutoT);const m=myM();if(!m||!m.baru||seenBy(m
 const _okW=openKebun;openKebun=function(){const r=_okW.apply(this,arguments);try{if(me&&!(typeof leftGrp==="function"&&leftGrp())){newList();const u=pending();if(u)setTimeout(()=>{if(!$("wlc")&&!$("hbr"))showWel(u)},350)}}catch(e){console.error(e)}return r};
 const GARDEN={latar:"taman",props:["pohon","pohon","bunga","pohon"],efek:["burung"],waktu:"pagi"};
 let W=null;
-async function showWel(u){if(!me||$("wlc"))return;const ok=await loadAdg();if(!ok||$("wlc"))return;const x=HT(),self=u===me,rm=RM();markSeen(u);
+async function showWel(u){if(!me||$("wlc"))return;/* v151: pada 1 Jan 2027 sambutan tahun baru menggantikan sambutan diri sendiri */if(u===me&&typeof window.nyClaim==="function"&&window.nyClaim())return;const ok=await loadAdg();if(!ok||$("wlc"))return;const x=HT(),self=u===me,rm=RM();markSeen(u);
  const el=D.createElement("div");el.className="wlc";el.id="wlc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",x.welcome(memName(u)));
  el.innerHTML=`<div class="hbBg">${ADEGAN.render(GARDEN,{h:sceneH(),noPeople:true})}</div>
  <div class="hbTop"><b>${esc(x.grd)}</b><span><button type="button" class="hbX" id="wlX" aria-label="${esc(x.close)}">×</button></span></div>
@@ -6218,6 +6221,125 @@ function newList(){const sh=$("ov").querySelector(".sh");if(!sh||!me)return;cons
  if(box.innerHTML!==h)box.innerHTML=h}
 D.addEventListener("click",e=>{const w=e.target.closest("[data-wlw]");if(w){wave(w.dataset.wlw,w);return}const r=e.target.closest("[data-wlr]");if(r){showWel(r.dataset.wlr)}});
 function refreshOpen(){try{if(W)drawCard();const sh=$("ov").querySelector(".sh .wlNew");if(sh)newList()}catch(e){}}
+/* v151: dipakai sambutan Tahun Baru (hanya baca + markSeen) */
+window.wlApi={markSeen,myM,mem:()=>MEM,name:memName};
+}
+/* v151 Sambutan Tahun Baru 1 Januari 2027 untuk SEMUA anggota (memakai ADEGAN dari adegan-engine.js).
+   Muncul hanya tanggal 1 Jan 2027 (jam HP), sekali per pengguna, saat app pertama kali dibuka hari itu. Tidak bergantung pada seen/alkitabWelSeen:
+   penanda sendiri groups/komsel/members/{uid}.tahunBaru2027 (waktu) + localStorage alkitabTahunBaru2027 ({uid:waktu}).
+   Akun yang dibuat tanggal 1 Jan: sambutan anggota baru biasa diganti versi "pengguna baru" ini (window.nyClaim dipanggil showWel v150),
+   seen untuk dirinya tetap ditandai, dan anggota lain tetap bisa menyapanya. ?tglUji=YYYY-MM-DD = pura-pura hari ini tanggal itu, tanpa menyimpan penanda.
+   Tidak ada data yang dihapus atau direset. */
+{const D=document,I=()=>L==="id",GID="komsel",NYK="alkitabTahunBaru2027",TGT="2027-01-01";
+const p2=n=>String(n).padStart(2,"0"),ymdL=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const TEST=(()=>{try{const v=new URLSearchParams(location.search).get("tglUji");return v&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null}catch(e){return null}})();
+const isDay=()=>(TEST||ymdL(new Date()))===TGT;
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WL=()=>window.wlApi||null;
+const NX={id:{top:"🎉 1 Januari 2027",kick:"Selamat Tahun Baru 2027",close:"Tutup",skip:"Ketuk untuk melewati",
+  oldH:n=>"Selamat datang kembali, "+n+"! 🌅",oldB:"Hari ini perjalanan 365 hari membaca seluruh Alkitab dimulai. Terima kasih sudah bersama sejak awal. Pohonmu siap tumbuh di tahun yang baru.",
+  newH:n=>"Selamat datang, "+n+"! 🌱",newB:c=>"Kamu memulai di hari yang tepat. Hari ini bacaan pertama dimulai dari "+c+". Satu hari, satu langkah.",
+  vr:"Yesaya 43:19",vt:"Lihat, Aku hendak membuat sesuatu yang baru, yang sekarang sudah tumbuh, belumkah kamu mengetahuinya? Ya, Aku hendak membuat jalan di padang gurun dan sungai-sungai di padang belantara.",
+  started:(n,t)=>"🌳 "+n+" dari "+t+" anggota sudah memulai hari ini",read:"📖 Mulai Hari 1",share:"↗ Bagikan",friend:"Teman",
+  stLine:"Saya memulai perjalanan membaca Alkitab 2027! 🎉",stKick:"1 JANUARI 2027 · HARI 1 DARI 365",shT:"Bagikan ke story",go:"📤 Bagikan ke story",dl:"⬇ Simpan gambar",
+  making:"Menyiapkan gambar…",hold:"Gambar siap. Tekan lama gambar untuk menyimpan, lalu unggah ke story."},
+ en:{top:"🎉 1 January 2027",kick:"Happy New Year 2027",close:"Close",skip:"Tap to skip",
+  oldH:n=>"Welcome back, "+n+"! 🌅",oldB:"Today the 365-day journey through the whole Bible begins. Thank you for being here from the start. Your tree is ready to grow in the new year.",
+  newH:n=>"Welcome, "+n+"! 🌱",newB:c=>"You're starting on exactly the right day. Today's first reading begins with "+c+". One day, one step.",
+  vr:"Isaiah 43:19",vt:"See, I am doing a new thing! Now it springs up; do you not perceive it? I am making a way in the wilderness and streams in the wasteland.",
+  started:(n,t)=>"🌳 "+n+" of "+t+" members have started today",read:"📖 Start Day 1",share:"↗ Share",friend:"Friend",
+  stLine:"I'm starting my 2027 Bible reading journey! 🎉",stKick:"1 JANUARY 2027 · DAY 1 OF 365",shT:"Share to story",go:"📤 Share to story",dl:"⬇ Save image",
+  making:"Preparing the image…",hold:"Image ready. Press and hold the image to save it, then post it to your story."}};
+const NT=()=>NX[I()?"id":"en"];
+const NIGHT={latar:"taman",props:["pohon","bunga","pohon"],efek:[],waktu:"malam"},DAWN={latar:"taman",props:["pohon","bunga","pohon"],efek:["cahaya","burung"],waktu:"pagi"};
+const sceneH=()=>Math.max(300,Math.min(1400,Math.round(400*innerHeight/Math.max(280,innerWidth))));
+const loadAdg=()=>typeof window.adgLoad==="function"?window.adgLoad():Promise.resolve(typeof ADEGAN!=="undefined");
+const SHOWN=new Set();let NY=null,chkT=0,chkN=0;
+/* akun dibuat pada hari 1 Januari (mode uji: dibuat pada hari ini menurut jam HP) */
+function newToday(){try{const u=auth&&auth.currentUser;if(!u||u.uid!==me)return false;const c=Date.parse(u.metadata&&u.metadata.creationTime);if(!c)return false;return ymdL(new Date(c))===(TEST?ymdL(new Date()):TGT)}catch(e){return false}}
+function lsDone(){const m=lsGet(NYK,{});return!!(m&&typeof m==="object"&&m[me])}
+function markDone(){if(TEST||!me)return;const uid=me,t=Date.now();const m=lsGet(NYK,{});const o=m&&typeof m==="object"?m:{};o[uid]=t;lsSet(NYK,o);
+ /* update (bukan set): tidak pernah membuat dokumen anggota baru, dan welcomedBy tidak disentuh */
+ let n=0;const go=()=>{if(me!==uid||!db)return;db.doc(`groups/${GID}/members/${uid}`).update({tahunBaru2027:t}).catch(()=>{if(++n<6)setTimeout(go,3000)})};go()}
+async function fsDone(){if(!db||!me)return false;try{const s=await db.doc(`groups/${GID}/members/${me}`).get();return!!(s.exists&&s.data()&&s.data().tahunBaru2027)}catch(e){return false}}
+const busy=()=>{const ov=$("ov");return!!((ov&&!ov.hidden)||$("hbr")||$("wlc")||D.hidden)};
+/* dipanggil sesudah masuk dan saat app kembali dibuka */
+async function check(){clearTimeout(chkT);if(!me||!isDay()||SHOWN.has(me)||$("nyc"))return;const uid=me;
+ if(!TEST){if(lsDone()){SHOWN.add(uid);return}if(await fsDone()){if(me===uid){SHOWN.add(uid);const m=lsGet(NYK,{});lsSet(NYK,{...(m&&typeof m==="object"?m:{}),[uid]:Date.now()})}return}}
+ if(me!==uid||SHOWN.has(uid))return;
+ if(busy()){if(chkN++<60)chkT=setTimeout(check,1500);return}
+ showNY()}
+/* v150 memanggil ini sebelum memutar sambutan anggota baru untuk diri sendiri. true = sambutan tahun baru yang tampil. */
+window.nyClaim=function(){try{if(!me||!isDay())return false;if(!newToday())return!!$("nyc");/* sambutan lama ditunda selama layar tahun baru terbuka */const w=WL();if(!TEST&&w&&w.markSeen)w.markSeen(me);if(!SHOWN.has(me)&&!$("nyc")){chkN=0;setTimeout(check,0)}return true}catch(e){return false}};
+function myName(){const w=WL();let n="";try{n=w&&w.name?w.name(me):""}catch(e){}return(n||nick[me]||names[me]||NT().friend).slice(0,24)}
+function firstCh(){try{const l=dayChapters(0,1);if(!l.length)return"";const[b,c]=l[0];return((typeof BK!=="undefined"&&BK&&BK[b])||b)+" "+c}catch(e){return""}}
+function counts(){const w=WL(),M=w&&w.mem?w.mem():{},ids=new Set(Object.keys(M||{}));if(me)ids.add(me);const k=key(0,1);let n=0;
+ ids.forEach(u=>{if(u===me){if(st[k])n++}else if(typeof SEEN!=="undefined"&&SEEN&&SEEN[u]&&SEEN[u][k])n++});return[n,ids.size]}
+function petals(el){const c=["#f7d34a","#ffffff","#f48fb1","#ffd27a"];for(let i=0;i<40;i++){const p=D.createElement("div");p.className="wlPet";p.style.left=(Math.random()*100)+"%";p.style.background=c[i%4];p.style.setProperty("--dx",(Math.random()*80-40)+"px");p.style.animationDuration=(3+Math.random()*3)+"s";p.style.animationDelay=(Math.random()*1.5)+"s";el.appendChild(p);NY.timers.push(setTimeout(()=>p.remove(),7000))}}
+async function showNY(){if(!me||$("nyc"))return;const ok=await loadAdg();if(!ok||$("nyc")||!me)return;
+ const x=NT(),rm=RM(),fresh=newToday(),nm=myName();SHOWN.add(me);markDone();
+ const el=D.createElement("div");el.className="wlc nyc";el.id="nyc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",x.kick);
+ const h=sceneH();
+ el.innerHTML=`<div class="hbBg" id="nyA">${rm?"":ADEGAN.render(NIGHT,{h,noPeople:true})}</div><div class="hbBg" id="nyB" style="opacity:${rm?1:0}">${ADEGAN.render(DAWN,{h,noPeople:true})}</div>
+ <div class="hbTop"><b>${esc(x.top)}</b><span><button type="button" class="hbX" id="nyX" aria-label="${esc(x.close)}">×</button></span></div>
+ <div class="wlGate nyGate${rm?" open":""}" id="nyGate" aria-hidden="true"><div class="wlArch"><span class="wlSign">2027</span></div><div class="wlDoor l"></div><div class="wlDoor r"></div></div>
+ <div class="wlSap${rm?" on":""}" id="nySap" aria-hidden="true"><svg viewBox="0 0 90 110"><path d="M43 110 Q44 80 42 60 L48 60 Q46 80 47 110Z" fill="#7a5636"/><circle cx="45" cy="44" r="26" fill="#5aa556"/><circle cx="28" cy="56" r="16" fill="#6db667"/><circle cx="62" cy="56" r="16" fill="#6db667"/><circle cx="40" cy="34" r="12" fill="#7cc274"/><circle cx="35" cy="50" r="3" fill="#f48fb1"/><circle cx="56" cy="40" r="3" fill="#f7d34a"/><circle cx="50" cy="60" r="3" fill="#fff"/></svg><br><span class="wlTag">${esc(nm)}</span></div>
+ <div class="wlCard${rm?" on":""}" id="nyCard"></div>${rm?"":`<div class="nySkip" id="nySkip" aria-hidden="true">${esc(x.skip)}</div>`}`;
+ D.body.appendChild(el);D.body.style.overflow="hidden";NY={el,timers:[],fresh,nm,done:rm};
+ drawCard();
+ el.querySelector("#nyX").onclick=closeNY;
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-ny]");if(b){onBtn(b.dataset.ny);return}if(!e.target.closest("#nyX"))skip()});
+ if(!rm){const T=(f,ms)=>NY.timers.push(setTimeout(f,ms));
+  T(()=>{el.querySelector("#nyB").style.opacity="1";el.querySelector("#nyA").style.opacity="0"},700);
+  T(()=>el.querySelector("#nyGate").classList.add("open"),2300);
+  T(()=>{el.querySelector("#nySap").classList.add("on");petals(el)},3600);
+  T(finish,5200)}
+ NY.iv=setInterval(()=>{if(NY&&NY.done)drawCount()},4000);
+ el.querySelector("#nyX").focus()}
+/* sekali ketuk = lewati animasi, langsung ke keadaan akhir */
+function skip(){if(!NY||NY.done)return;NY.timers.forEach(clearTimeout);NY.timers=[];const el=NY.el;
+ el.querySelectorAll(".hbBg,.wlDoor,.wlSap svg,.wlTag,.wlCard").forEach(z=>z.style.transition="none");
+ el.querySelector("#nyB").style.opacity="1";el.querySelector("#nyA").style.opacity="0";el.querySelector("#nyGate").classList.add("open");el.querySelector("#nySap").classList.add("on");finish()}
+function finish(){if(!NY)return;NY.done=true;const s=NY.el.querySelector("#nySkip");if(s)s.remove();NY.el.querySelector("#nyCard").classList.add("on");const a=NY.el.querySelector("#nyA");setTimeout(()=>{if(a&&a.style.opacity==="0")a.innerHTML=""},1800)}
+function drawCount(){if(!NY)return;const c=NY.el.querySelector("#nyCnt");if(!c)return;const[n,t]=counts(),s=t>0?NT().started(n,t):"";if(c.textContent!==s)c.textContent=s;c.hidden=!s}
+function drawCard(){if(!NY)return;const x=NT(),f=NY.fresh,c=NY.el.querySelector("#nyCard");
+ c.innerHTML=`<div class="g">${esc(x.kick)}</div><h3>${esc(f?x.newH(NY.nm):x.oldH(NY.nm))}</h3>
+ <div class="wlMsg"><div>${esc(f?x.newB(firstCh()):x.oldB)}</div></div>
+ <div class="wlVs"><b>${esc(x.vr)}</b> ${esc(x.vt)}</div>
+ <div class="wlWv" id="nyCnt" role="status"></div>
+ <div class="wlBt"><button type="button" class="p" data-ny="read">${esc(x.read)}</button><button type="button" data-ny="share">${esc(x.share)}</button></div>`;drawCount()}
+function closeNY(){const el=$("nyc");if(NY){NY.timers.forEach(clearTimeout);clearInterval(NY.iv)}if(el)el.remove();NY=null;if(!$("hbr")&&!$("wlc")&&$("ov").hidden)D.body.style.overflow=""}
+function onBtn(k){if(k==="read"){closeNY();closeSheet();try{setView("home");scrollTo(0,0);setTimeout(()=>{try{show(0,1)}catch(_){}},120)}catch(_){}return}
+ if(k==="share"){closeNY();openStory()}}
+D.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nyc")){const ov=$("ov");if(ov&&!ov.hidden)return;closeNY()}});
+/* story: adegan Kejadian 1 */
+let SV=null;
+function wrapT(g,t,x0,y,mw,lh,max){const ws=String(t).split(" "),ln=[];let cur="";for(const w of ws){const tt=cur?cur+" "+w:w;if(g.measureText(tt).width>mw&&cur){ln.push(cur);cur=w}else cur=tt}if(cur)ln.push(cur);
+ if(max&&ln.length>max){ln.length=max;let s=ln[max-1];while(s.length>1&&g.measureText(s+"…").width>mw)s=s.slice(0,-1);ln[max-1]=s+"…"}ln.forEach((s,k)=>g.fillText(s,x0,y+k*lh));return y+ln.length*lh}
+async function openStory(){if(!me){askLogin();return}if(!await loadAdg())return;const x=NT();SV={tk:0};
+ sheet(`<h3>${esc(x.shT)}</h3><div class="adgSh"><div class="adgPv"><canvas id="nyCv" width="1080" height="1920" role="img" aria-label="${esc(x.shT)}"></canvas></div>
+ <div class="adgOp"><div class="shb"><button class="btn pri" id="nyGo">${esc(x.go)}</button><button class="btn" id="nyDl">${esc(x.dl)}</button></div><p class="adgMsg" id="nyMsg" role="status"></p><img id="nyOut" class="adgOut" alt="" hidden></div></div>`);
+ $("nyGo").onclick=()=>doShare(true);$("nyDl").onclick=()=>doShare(false);drawCv()}
+async function drawCv(){if(!SV)return;const tk=++SV.tk,cv=$("nyCv");if(!cv)return;const x=NT();
+ const sc=typeof sceneFor==="function"?sceneFor("KEJ",1):{latar:"taman",props:["pohon"],efek:["cahaya"],waktu:"pagi"};
+ const svg=ADEGAN.render(sc,{h:407,waktu:"pagi",still:true,noPeople:true}).replace("<svg ",'<svg width="1080" height="1100" ');
+ const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});if(!SV||tk!==SV.tk)return;
+ const g=cv.getContext("2d"),bg="#faf7f2";g.clearRect(0,0,1080,1920);g.fillStyle=bg;g.fillRect(0,0,1080,1920);try{g.drawImage(im,0,0,1080,1100)}catch(_){}
+ g.fillStyle=bg;rr(g,0,1056,1080,900,44);g.fill();
+ const ink="#2d2a26",acc="#c0563b",mute="#5e564e",X0=80,MW=920,bk=((typeof BK!=="undefined"&&BK&&BK.KEJ)||"Kejadian")+" 1";
+ g.textBaseline="alphabetic";g.fillStyle=acc;g.font="700 32px Figtree, system-ui, sans-serif";let y=wrapT(g,x.stKick,X0,1150,MW,42,2);
+ g.fillStyle=ink;g.font="700 76px Literata, Georgia, serif";y=wrapT(g,x.stLine,X0,y+62,MW,88,3);
+ const ket=I()&&sc.ket?bk+": "+sc.ket:bk;g.fillStyle=ink;g.font="600 42px Figtree, system-ui, sans-serif";y=wrapT(g,"🎬 "+ket,X0,y+30,MW,56,2);
+ g.fillStyle=mute;g.font="italic 500 38px Literata, Georgia, serif";wrapT(g,"“"+x.vt+"” "+x.vr,X0,y+30,MW,52,Math.max(1,Math.min(5,Math.floor((1740-y)/52))));
+ g.fillStyle=mute;g.font="700 32px Figtree, system-ui, sans-serif";g.fillText("📖 Bible Reading 2027",X0,1806);g.font="500 28px Figtree, system-ui, sans-serif";g.fillText(APPURL,X0,1850)}
+async function doShare(share){if(!SV)return;const x=NT(),msg=$("nyMsg"),out=$("nyOut"),cv=$("nyCv");if(!cv)return;msg.textContent=x.making;await drawCv();
+ const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob){msg.textContent="";return}const nm="alkitab2027-tahun-baru.png",file=new File([blob],nm,{type:"image/png"});
+ if(share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});msg.textContent="";return}catch(e){if(e&&e.name==="AbortError"){msg.textContent="";return}}}
+ const u=URL.createObjectURL(blob);out.src=u;out.alt=x.shT;out.hidden=false;msg.textContent=x.hold;
+ if(!share){const l=D.createElement("a");l.href=u;l.download=nm;D.body.appendChild(l);l.click();l.remove()}
+ out.scrollIntoView({block:"nearest",behavior:"smooth"})}
+if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(u=>{clearTimeout(chkT);closeNY();chkN=0;if(u)chkT=setTimeout(()=>{if(auth.currentUser&&auth.currentUser.uid===u.uid)check()},1800)});
+D.addEventListener("visibilitychange",()=>{if(!D.hidden&&me&&!SHOWN.has(me)){chkN=0;clearTimeout(chkT);chkT=setTimeout(check,800)}});
 }
 }
 </script>
