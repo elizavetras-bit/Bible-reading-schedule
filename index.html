@@ -23,7 +23,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-html.aw #dGr,html.aw #dAcc,html.aw #dAcc2{visibility:hidden}
+/* v153 header akun: MEMUAT (skeleton) / MASUK (avatar + nama) / BELUM MASUK (tombol Masuk). Selama MEMUAT semua tombol Masuk disembunyikan. */
+html.aload [data-login],html.aload #login,html.aload .rnlog,html.aload #dSib,html.aload .dlk,html.aload .plog,html.aload .vLoc,html.aload .bk:has(>[data-login]),html.aload .gbx{display:none!important}
+.dav.dsk{background:var(--empty)!important;animation:dskP 1.2s ease-in-out infinite}
+@keyframes dskP{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.dav.dsk{animation:none}}
+.dav.dph{overflow:hidden;padding:0}.dav.dph img{width:100%;height:100%;object-fit:cover;display:block}
+.dacc.load{cursor:default}.dsh .dgr.dsw{font:600 13px Figtree,sans-serif;color:var(--mute)}
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top{background:var(--band);padding-block:28px 24px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
 h1{font:700 clamp(32px,6vw,46px)/1.05 Literata,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
@@ -1050,7 +1056,7 @@ body.dsh.dsig .dsib{display:none!important}
 .ntb{position:relative;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;font:inherit}
 .ntb:focus-visible,.nti:focus-visible,.ntc:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
 .ntd{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#D6336C;color:#fff;font-size:11px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid var(--card);box-sizing:content-box}
-html.aw .ntb{visibility:hidden}
+html.aload .ntb{visibility:hidden}
 .ntsr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ov .sh.ntp{display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--card);max-height:75%;border-radius:24px 24px 0 0}
 .ntp>.shx{display:none}
@@ -1447,7 +1453,7 @@ html.aw .ntb{visibility:hidden}
 .stSh ol{padding-left:20px;line-height:1.55;margin:6px 0 0}.stSh ol li{margin:0 0 8px}
 body.novid a[href*="youtube.com/watch"],body.novid a[href*="youtube.com/results"],body.novid a[href*="bibleproject.com/videos"],body.novid a[href*="stream.mux.com"]{display:none!important}
 </style>
-<script>try{if(localStorage.getItem("alkitabWasIn")==="1"){document.documentElement.classList.add("aw");setTimeout(()=>document.documentElement.classList.remove("aw"),5000)}}catch(e){}try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
+<script>/* v153: keadaan MEMUAT sampai status login pertama terbaca */document.documentElement.classList.add("aload");try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2446,7 +2452,7 @@ document.addEventListener("click",e=>{
   const it=e.target.closest(".chk[data-k]");if(it){toggle(it.dataset.k,+it.dataset.m,+it.dataset.d);return}
   const c=e.target.closest(".c[data-d]");if(c){show(+c.dataset.m,+c.dataset.d);return}
   const t=e.target.closest(".tab,.gm");if(t){cur=+t.dataset.m;render();return}
-  const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);try{localStorage.setItem("alkitabLang",L)}catch(_){ }goLbl();if(typeof acct==="function"&&auth!==undefined)acct(auth?auth.currentUser:null);render();return}
+  const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);try{localStorage.setItem("alkitabLang",L)}catch(_){ }goLbl();if(typeof acct==="function"&&auth!==undefined)acct(auth&&AUST==="load"?undefined:auth?auth.currentUser:null);render();return}
   const b=e.target.closest("[data-bk]");if(b){const k=b.dataset.bk;open.has(k)?open.delete(k):open.add(k);drawDays();return}
   const s=e.target.closest("[data-send]");if(s){send(s.dataset.send,s);return}
   const x=e.target.closest("[data-del]");if(x){const[u,nk]=x.dataset.del.split("|");if(x.dataset.ok){delNote(u,nk)}else{x.dataset.ok=1;x.textContent=T.delOk}return}
@@ -3227,6 +3233,7 @@ let unsub=null;
 function acct(u){
   const a=$("acct");
   if(!auth){a.textContent=T.offline;$("sync").textContent=T.local;return}
+  if(u===undefined){a.innerHTML="";return}
   if(u){a.innerHTML=`<span>${T.signed} <b id="myNm"></b></span><button class="btn alt" id="editNm">✏️ ${L==="id"?"Ganti nama":"Change name"}</button><button class="btn alt" id="logout">${T.logout}</button>`;$("myNm").textContent=nick[u.uid]||u.displayName||u.email||"";$("logout").onclick=()=>auth.signOut();$("editNm").onclick=openName}
   else{a.innerHTML=`<button class="btn" id="login">${T.login}</button><span>${T.why}</span>`;$("login").onclick=login}
 }
@@ -3242,34 +3249,51 @@ function openName(){if(!me)return;const id=L==="id",cur=nick[me]||names[me]||"";
     catch(e){b.disabled=false;b.textContent=id?"Simpan":"Save";er.textContent=T.fail;er.hidden=false}}}
 function gateHtml(){return`<div class="gbx"><div style="font-size:44px">📖</div><h2 id="gH">${T.gateH}</h2><p>${T.gateP}</p><div><button class="gbtn" data-login><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M17.6 12.2c0-.4 0-.8-.1-1.2H12v2.3h3.2a2.7 2.7 0 0 1-1.2 1.8v1.5h1.9c1.1-1 1.7-2.5 1.7-4.4z" fill="#4285F4"/><path d="M12 18c1.6 0 2.9-.5 3.9-1.4L14 15.1c-.5.4-1.2.6-2 .6-1.5 0-2.8-1-3.3-2.4H6.8v1.5A6 6 0 0 0 12 18z" fill="#34A853"/><path d="M8.7 13.3a3.6 3.6 0 0 1 0-2.6V9.2H6.8a6 6 0 0 0 0 5.6z" fill="#FBBC05"/><path d="M12 8.4c.9 0 1.6.3 2.2.9l1.7-1.7A6 6 0 0 0 6.8 9.2l1.9 1.5c.5-1.4 1.8-2.3 3.3-2.3z" fill="#EA4335"/></svg>${T.login}</button></div><p class="gmsg" id="gMsg"></p><p class="gn">${T.gateN}</p></div>`}
 const LOCKSEL="#setBtn,[data-ks],#tree,.abtn,[data-hafal],[data-setor],[data-quiz],[data-scn],.rfc,[data-kebun],[data-kbdoa],[data-kbbuah],[data-kbpetik],[data-favday],[data-tool],[data-nubuat],[data-kitab],[data-wk],.wlk";
-function askLogin(){sheet(gateHtml())}
+function askLogin(){/* v153: status login belum terbaca: tunggu, jangan tampilkan Masuk */if(AUST==="load"){ASKQ=1;return}sheet(gateHtml())}
 function lockHit(e){if(me)return;const t=e.target.closest&&e.target.closest(LOCKSEL);if(!t||t.closest(".sh,.ov"))return;e.preventDefault();e.stopImmediatePropagation();askLogin()}
 document.addEventListener("click",lockHit,true);
 document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")lockHit(e)},true);
-function setLog(u,fromAuth){document.body.classList.toggle("nolog",!u);if(fromAuth||!auth){document.documentElement.classList.remove("aw");if(auth)try{localStorage.setItem("alkitabWasIn",u?"1":"0")}catch(_){}}if(u){const g=document.getElementById("gH");if(g&&typeof closeSheet==="function")closeSheet()}}
-function authMsg(e){const c=(e&&e.code)||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;const s=document.createElement("span");s.style.color="var(--wine)";s.textContent=AUTHERR()[c]||T.eFail(c||"error");$("acct").appendChild(s);const gm=document.getElementById("gMsg");if(gm)gm.textContent=s.textContent}
+function setLog(u,fromAuth){document.body.classList.toggle("nolog",!u);if(fromAuth||!auth){document.documentElement.classList.remove("aload");if(auth)try{localStorage.setItem("alkitabWasIn",u?"1":"0")}catch(_){}}if(u){const g=document.getElementById("gH");if(g&&typeof closeSheet==="function")closeSheet()}}
+function authMsg(e){const c=(e&&e.code)||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;$("acct").querySelectorAll(".authE").forEach(x=>x.remove());const s=document.createElement("span");s.className="authE";s.style.color="var(--wine)";s.textContent=AUTHERR()[c]||T.eFail(c||"error");$("acct").appendChild(s);const gm=document.getElementById("gMsg");if(gm)gm.textContent=s.textContent}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function login(){const p=new firebase.auth.GoogleAuthProvider();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||""))auth.signInWithRedirect(p).catch(authMsg);else authMsg(e)})}
 if(auth)auth.getRedirectResult().catch(authMsg);
 document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login()});
 document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.id==="tree"){e.preventDefault();openTree()}});
-acct(null);setLog(null);
+/* v153: header akun tiga keadaan + cache cepat (alkitabMe = {u,n,i,c,p} akun terakhir) */
+let AUST=auth?"load":"out",ASKQ=0,MEPH="",MEC=null;
+try{MEC=JSON.parse(localStorage.getItem("alkitabMe")||"null");if(!MEC||typeof MEC.u!=="string"||typeof MEC.n!=="string")MEC=null}catch(_){MEC=null}
+let MESW=false;try{MESW=sessionStorage.getItem("alkitabSw")==="1"}catch(_){}
+const AVC=["#F5BCCF","#A9CBEF","#C3B4E8","#F6C3A2","#A8DDBF","#F3DB8E","#D7BFA6","#9FD6DC"];
+function avColor(uid){let h=0;for(const c of String(uid||""))h=(h*31+c.charCodeAt(0))>>>0;return AVC[h%AVC.length]}
+function accView(){const id=L==="id";
+  if(AUST==="load"&&!(MEC&&!MESW))return{s:"load",n:"",lbl:id?"Memuat akun…":"Loading account…",h:`<span class="dav dsk" aria-hidden="true"></span>`,sw:MESW?(id?"Menyiapkan akunmu…":"Setting up your account…"):""};
+  if(!me&&AUST!=="load")return{s:"out",n:"",lbl:T.login,h:esc(T.login)};
+  const c=me?null:MEC,full=me?(nick[me]||names[me]||""):c.n,nm=(full||"").split(" ")[0]||(me?who(me):"").split(" ")[0],ini=me?(nm||"?").charAt(0).toUpperCase():(c.i||"?"),col=me?avColor(me):(c.c||avColor(c.u)),ph=me?MEPH:(c.p||"");
+  if(me&&full){const r={u:me,n:full.slice(0,40),i:ini,c:col,p:ph};const j=JSON.stringify(r);if(j!==accView._j){accView._j=j;MEC=r;try{localStorage.setItem("alkitabMe",j)}catch(_){}}}
+  const av=ph?`<span class="dav dph" aria-hidden="true" style="background:${col};color:#263042"><img src="${esc(ph)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('dph');this.parentNode.textContent='${esc(ini).replace(/'/g,"")}'"></span>`:`<span class="dav" aria-hidden="true" style="background:${col};color:#263042">${esc(ini)}</span>`;
+  return{s:"in",n:nm,lbl:(id?"Akun: ":"Account: ")+nm,h:`${av}<span class="dan">${esc(nm)}</span> ▾`}}
+function accHdr(){if(typeof window.drawDash==="function")try{window.drawDash()}catch(e){console.error(e)}}
+function accLoading(sw){AUST="load";MEC=null;MESW=!!sw;document.documentElement.classList.add("aload");try{localStorage.removeItem("alkitabMe");if(sw)sessionStorage.setItem("alkitabSw","1")}catch(_){}const keep=me;me=null;acct(undefined);accHdr();me=keep}
+acct(auth?undefined:null);if(!auth)setLog(null);
 /* v130: data pribadi di HP ini milik satu akun (alkitabOwner). Masuk dengan akun lain = hapus data pribadi lokal akun sebelumnya dulu; keluar = hapus data pribadi lokal (tetap aman di akun). Jadi data satu akun tidak pernah tercampur ke akun lain. */
 const OWNKEEP=new Set(["alkitabLang","alkitabTheme","alkitabColor","alkitabMusic","alkitabBg","alkitabTr","alkitabVidOff","alkitabDesign","alkitabWasIn","alkitabUpd","alkitabOwner","alkitabB2i","alkitabDoaTab","alkitabBelajarTab"]);
 let LSOK=false;
 if(auth)auth.onAuthStateChanged(async u=>{
   if(u){let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
-    if(prev&&prev!==u.uid){try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&!OWNKEEP.has(k)).forEach(k=>localStorage.removeItem(k));localStorage.setItem("alkitabOwner",u.uid)}catch(_){}window.__ownSw=1;location.reload();return}
+    if(prev&&prev!==u.uid){accLoading(1);try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&!OWNKEEP.has(k)).forEach(k=>localStorage.removeItem(k));localStorage.setItem("alkitabOwner",u.uid)}catch(_){}window.__ownSw=1;location.reload();return}
     LSOK=prev===u.uid;try{localStorage.setItem("alkitabOwner",u.uid)}catch(_){}
     if(!LSOK){DOA=[];FAV=[];lsSet("alkitabDoa",DOA);lsSet("alkitabFav",FAV)}}
   else{let prev=null;try{prev=localStorage.getItem("alkitabOwner")}catch(_){}
-    if(prev){try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&!OWNKEEP.has(k)).forEach(k=>localStorage.removeItem(k));localStorage.removeItem("alkitabOwner")}catch(_){}window.__ownSw=1;location.reload();return}
+    if(prev){accLoading(0);try{Object.keys(localStorage).filter(k=>/^alkitab/.test(k)&&!OWNKEEP.has(k)).forEach(k=>localStorage.removeItem(k));localStorage.removeItem("alkitabOwner")}catch(_){}window.__ownSw=1;location.reload();return}
     DOA=[];FAV=[];lsSet("alkitabDoa",DOA);lsSet("alkitabFav",FAV)}
+  AUST=u?"in":"out";MESW=false;try{sessionStorage.removeItem("alkitabSw")}catch(_){}
+  if(!u){MEC=null;MEPH="";try{localStorage.removeItem("alkitabMe")}catch(_){}}else{MEPH=u.photoURL||"";if(!nick[u.uid]&&MEC&&MEC.u===u.uid&&MEC.n)nick[u.uid]=MEC.n}
   acct(u);setLog(u,1);if(unsub){unsub();unsub=null}
-  if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;return}
+  if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;accHdr();if(ASKQ){ASKQ=0;askLogin()}return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
-  if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);subSocial(u);subReports(u);drawDays();drawAch();
+  if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);ASKQ=0;accHdr();subSocial(u);subReports(u);drawDays();drawAch();
   unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};const hd=b.hide&&typeof b.hide==="object"?b.hide:{};if(d.id===me&&window.shrSync)shrSync(hd);nn[d.id]=d.id!==me&&hd.b?{}:b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=d.id!==me&&hd.t?null:cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else if(d.id!==me||!hd.t)delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);PETA[d.id]=cleanPetik(b.petik);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
@@ -3577,7 +3601,7 @@ const _show=show;show=function(m,d){setView("cal");_show(m,d)};
 /* events */
 D.addEventListener("click",e=>{const a=e.target.closest("[data-da]");if(a){e.preventDefault();const k=a.dataset.da;if(a.classList.contains("dg")||a.classList.contains("drb"))glow(a);ACT[k]();return}
  const mc=e.target.closest("[data-dmo]");if(mc){show(+mc.dataset.dmo);return}
- if(e.target.closest("[data-acc]")){if(!me){const b=$("login");if(b)b.click();else askLogin();return}$("dDisp").hidden=true;$("dAccP").hidden=true;openProfile(me);return}
+ if(e.target.closest("[data-acc]")){if(!me&&AUST==="load")return;if(!me){const b=$("login");if(b)b.click();else askLogin();return}$("dDisp").hidden=true;$("dAccP").hidden=true;openProfile(me);return}
  if(e.target.closest("[data-disp]")){$("dAccP").hidden=true;$("dDisp").hidden=!$("dDisp").hidden;return}
  if(e.target.closest("[data-dmus]")){$("mus").click();setTimeout(drawDash,0);return}
  const dpb=e.target.closest("#dDisp [data-dx]");if(dpb){const x=dpb.dataset.dx;if(x==="bg")$("bgBtn").click();else if(x==="dark")dk.click();setTimeout(drawDash,0);return}
@@ -3601,9 +3625,10 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  $("mus").setAttribute("aria-label",x.music);
  const bgOn=$("bgBtn").getAttribute("aria-pressed")==="true";
  setH($("dDisp"),`<button data-dx="bg" aria-pressed="${bgOn}">🖼️ ${esc(x.scenes)}</button><button data-dx="dark" aria-pressed="${isDark()}">${isDark()?"☀️ "+esc(x.light):"🌙 "+esc(x.dark)}</button><div class="lang" role="group" aria-label="Language"><button data-lang="id" aria-pressed="${L==="id"}">ID</button><button data-lang="en" aria-pressed="${L==="en"}">EN</button></div>`);
- const nm=me?(who(me)||"").split(" ")[0]:"";
- ["dAcc","dAcc2"].forEach(id=>{const b=$(id);if(!b)return;b.innerHTML=me?`<span class="dav" aria-hidden="true">${esc((nm||"?")[0].toUpperCase())}</span><span class="dan">${esc(nm)}</span> ▾`:esc(x.login);b.classList.toggle("out",!me);b.setAttribute("aria-label",me?(I()?"Akun: ":"Account: ")+nm:x.login)});
- const h=new Date().getHours();$("dGr").textContent=me?x.g[h<11?0:h<15?1:h<18?2:3]+", "+nm:x.welcome;
+ /* v153: tiga keadaan akun (lihat accView) */
+ const AV=accView(),nm=AV.n;
+ ["dAcc","dAcc2"].forEach(id=>{const b=$(id);if(!b)return;if(b._ah!==AV.h){b._ah=AV.h;b.innerHTML=AV.h}b.classList.toggle("out",AV.s==="out");b.classList.toggle("load",AV.s==="load");b.setAttribute("aria-label",AV.lbl);if(AV.s==="load")b.setAttribute("aria-busy","true");else b.removeAttribute("aria-busy")});
+ const h=new Date().getHours();$("dGr").textContent=AV.s==="in"?x.g[h<11?0:h<15?1:h<18?2:3]+", "+nm:AV.s==="load"?AV.sw:x.welcome;$("dGr").classList.toggle("dsw",!!(AV.s==="load"&&AV.sw));
  {const sea=$("seaTag");if(sea&&sea.parentNode!==$("dWl"))$("dWl").appendChild(sea)}
  const w=wNow(),vi=(w-1)*2+(new Date().getDay()%2);let vlb="";
  {const dd=WK[vi],rf=L==="en"&&dd[1]?dd[1]:dd[0];vlb=L==="id"&&VLBL_ID[vi]?VLBL_ID[vi]:rf.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");if(L==="en")vlb=vlb.replace(/^Psalms /,"Psalm ");
@@ -5135,7 +5160,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v152";
+window.APPV="v153";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
