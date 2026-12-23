@@ -2085,6 +2085,8 @@ let st={};
 try{st=JSON.parse(localStorage.getItem("alkitab2027")||"{}")||{}}catch(e){}
 /* v154: ?tglUji=YYYY-MM-DD = pura-pura hari ini tanggal itu (untuk mengecek tampilan, jam tetap jam HP). Tanpa parameter: tanggal HP. */
 const TGLUJI=(()=>{try{const v=new URLSearchParams(location.search).get("tglUji");return v&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null}catch(e){return null}})();
+/* v162: ?tglUji=...&tekun=N = pura-pura N hari pertama 2027 sudah tuntas semua (365 = tamat; 59 = Januari dan Februari). Selalu mulai dari keadaan yang sama tiap dibuka, tidak disimpan di mana pun. */
+const TEKUN=(()=>{try{const v=new URLSearchParams(location.search).get("tekun");return TGLUJI&&/^\d{1,3}$/.test(v||"")?Math.min(365,+v):0}catch(e){return 0}})();
 function todayD(){const d=new Date();if(TGLUJI){const[y,m,dd]=TGLUJI.split("-").map(Number);d.setFullYear(y,m-1,dd)}return d}
 const now=todayD();
 /* v160: bacaan hanya bisa dicentang mulai tanggalnya, dan lencana hanya dari kegiatan mulai 1 Januari 2027.
@@ -2095,8 +2097,8 @@ const started27=()=>dayOpen(0,1);
 const lockTxt=(m,d)=>L==="id"?"Bacaan ini bisa dicentang mulai "+d+" "+TX.id.mon[m]+" 2027.":"You can check this reading from "+TX.en.mon[m]+" "+d+", 2027.";
 /* kotak centang; hari yang belum tiba: abu-abu dengan 🔒 */
 const chkBtn=(k,m,d,on,lbl)=>{const lk=!on&&!dayOpen(m,d);return`<button class="chk${lk?" lkd":""}" data-k="${k}" data-m="${m}" data-d="${d}" ${lk?'aria-disabled="true"':`aria-pressed="${on}"`} aria-label="${lbl}${lk?". "+lockTxt(m,d):""}"><i class="bx">${lk?"🔒":""}</i></button>`};
-const UJI=TGLUJI?(()=>{let o=null;try{o=JSON.parse(localStorage.getItem("alkitabUji")||"null")}catch(e){}if(!o||typeof o!=="object"||!(o.t<=TGLUJI))o={};o.t=TGLUJI;return o})():null;
-function ujiSave(k,v){UJI[k]=v;try{localStorage.setItem("alkitabUji",JSON.stringify(UJI))}catch(e){}}
+const UJI=TGLUJI?(()=>{let o=null;if(TEKUN){o={t:TGLUJI,st:{},b2:{v:27,eb:[],pm:[]}};let y=0;for(let m=0;m<12;m++)for(let d=1;d<=S[m].length;d++)if(++y<=TEKUN&&dayOpen(m,d)){o.st[key(m,d)]=items(m,d).join("");/* tujuh pagi dan tujuh malam, untuk lencana Embun Pagi dan Pelita Malam */if(y<=14)o.b2[y<=7?"eb":"pm"].push("2027-"+pad(m+1)+"-"+pad(d))}return o}try{o=JSON.parse(localStorage.getItem("alkitabUji")||"null")}catch(e){}if(!o||typeof o!=="object"||!(o.t<=TGLUJI))o={};o.t=TGLUJI;return o})():null;
+function ujiSave(k,v){UJI[k]=v;if(TEKUN)return;try{localStorage.setItem("alkitabUji",JSON.stringify(UJI))}catch(e){}}
 /* Waktu kegiatan yang dihitung untuk lencana. Di mode uji, kegiatan sejak halaman dibuka ikut dihitung. */
 const in27=t=>+t>=Y27||!!(UJI&&started27()&&+t>=LOADT);
 /* Centang yang sah dari sebuah salinan (at = waktu simpan terakhir): sebelum 2027 tidak ada; sesudahnya tidak mungkin untuk hari setelah waktu simpan (UTC+14 = zona waktu paling awal). */
@@ -2362,7 +2364,7 @@ function cleanPetik(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.f==="stri
 function kbMine(){const t=treeState();const b=achState().books.size;const tf=inYear&&status(tM,tD)==="f";const q=myOpts(t);return{n:t.n,g:t.gap,p:t.prev,b,t:tf?1:0,a:TODN(),o:{nm:q.nm||"",sh:q.sh||0,fl:q.fl||0,fi:q.fi||0,fg:q.fg||0,q:q.lush?1:0,f:q.ff?FFE:0},s:myStreak(),al:albumFrames().map(f=>f?[f.n,f.gap,f.prev,f.dead?1:0].join("."):"").join(";")}}
 function myStreak(){if(!inYear&&now.getFullYear()<2027)return 0;let sm=inYear?tM:11,sd=inYear?tD:S[11].length,k=0;if(inYear&&status(sm,sd)!=="f"){sd--;if(sd<1){sm--;sd=sm>=0?S[sm].length:0}}while(sm>=0&&status(sm,sd)==="f"){k++;sd--;if(sd<1){sm--;if(sm>=0)sd=S[sm].length}}return k}
 function kbPublish(){if(!me||!db||UJI)return;clearTimeout(KBt);KBt=setTimeout(()=>{const k=kbMine(),j=JSON.stringify(k);if(j===KBpub)return;KBpub=j;KBA[me]=k;if(window.shareOK&&!shareOK("t"))return;const body={kebun:k};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{merge:true}).catch(()=>{KBpub=""})},1500)}
-function kbNow(x){if(!x)return null;const today=TODN(),y0=dnum(new Date(2027,0,1));let g=x.g,n=x.n,p=x.p,dead=false;
+function kbNow(x,T){if(!x)return null;const today=T||TODN(),y0=dnum(new Date(2027,0,1));let g=x.g,n=x.n,p=x.p,dead=false;
   /* sebelum 2027 kebun belum dihitung: tidak ada layu/mati; data lama sebelum 2027 dianggap mulai dari nol */
   if(today<y0)return{n:0,g:0,p:0,dead:false,b:x.b,td:false,act:today-x.a<=14,o:x.o||{},ag:today-x.a};
   if(x.a<y0){g=Math.max(0,today-y0);n=0;p=0}else{const lag=today-x.a;if(lag>0)g=x.g+(x.t?lag-1:lag)}if(g>=7&&n>0){p=n;n=0;dead=true}else if(g>=7&&n===0&&p>0)dead=true;return{n,g,p,dead,b:x.b,td:x.a===today&&x.t===1,act:today-x.a<=14,o:x.o||{},ag:today-x.a}}
@@ -2371,7 +2373,7 @@ function kbBf(u){const now=Date.now();let c=0;const n=notes[u]||{};for(const k i
 function kbName(u){return u===me?(L==="id"?"Kamu":"You"):(nick[u]||names[u]||(L==="id"?"Anggota":"Member")).slice(0,14)}
 function kbNoah(){for(let m=0;m<3;m++)for(let d=1;d<=S[m].length;d++)if(dayChapters(m,d).some(c=>c[0]==="KEJ"&&c[1]===9))return[m,d];return null}
 function kbStrip(svg){return svg.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"").replace(/<circle cx="100" cy="100" r="98" fill="url\(#[^)]*sky\)"\/>/,"").replace(/<ellipse cx="100" cy="192"[^>]*\/>/,"").replace(/ clip-path="url\([^)]*\)"/,"").replace(/<path class="tsp"[^>]*\/>/g,"")}
-function kbMembers(){const list=[];const mine=me?(KBA[me]||kbMine()):kbMine();const mm=kbNow({...mine,a:TODN()});mm.u=me||"_me";list.push(mm);
+function kbMembers(){const list=[];const mine=me&&!UJI?(KBA[me]||kbMine()):kbMine();const T=UJI?dnum(todayD()):TODN(),mm=kbNow({...mine,a:T},T);mm.u=me||"_me";list.push(mm);
   if(me)for(const u in KBA){if(u===me)continue;const s=kbNow(KBA[u]);if(!s||!s.act)continue;s.u=u;list.push(s)}
   const rest=list.slice(1).sort((a,b)=>(b.dead?b.p:b.n)-(a.dead?a.p:a.n)).slice(0,99);return[list[0],...rest]}
 function kbOpts(m){const mine=m.u==="_me"||m.u===me;if(mine){const o=myOpts({n:m.n,dead:m.dead});o.nt=1;return o}const o=m.o||{};return{nm:o.nm||"",sh:o.sh||0,fl:o.fl||0,fi:o.fi||0,fg:o.fg||0,lush:!!o.q&&(m.ag||0)<=7,ff:(o.f||0)>Date.now(),nt:1,roh:m.dead?0:Math.min(9,Math.floor(m.n/40))}}
@@ -2626,9 +2628,9 @@ function achState(){
 }
 function streakNow(){return +($("sStreak").textContent||0)}
 let lastBadge=null;
-try{lastBadge=JSON.parse(localStorage.getItem("alkitabLastBadge")||"null")}catch(e){}
-function setLast(b){lastBadge=b;try{localStorage.setItem("alkitabLastBadge",JSON.stringify(b))}catch(e){}}
-function celSeen(id){try{const s=JSON.parse(localStorage.getItem("alkitabCel")||"[]");if(s.includes(id))return true;s.push(id);localStorage.setItem("alkitabCel",JSON.stringify(s))}catch(e){}return false}
+try{lastBadge=UJI?UJI.lb||null:JSON.parse(localStorage.getItem("alkitabLastBadge")||"null")}catch(e){}
+function setLast(b){lastBadge=b;if(UJI){ujiSave("lb",b);return}try{localStorage.setItem("alkitabLastBadge",JSON.stringify(b))}catch(e){}}
+function celSeen(id){if(UJI){const s=UJI.cel||[];if(s.includes(id))return true;ujiSave("cel",[...s,id]);return false}try{const s=JSON.parse(localStorage.getItem("alkitabCel")||"[]");if(s.includes(id))return true;s.push(id);localStorage.setItem("alkitabCel",JSON.stringify(s))}catch(e){}return false}
 function afterToggle(before,m,d){
   const a=achState();
   const nm=a.miles.find(x=>!before.miles.includes(x));
@@ -2885,7 +2887,7 @@ async function drawCert(cv,name){
   g.fillStyle="#263042";g.font="700 96px Literata, Georgia, serif";g.fillText(name||"…",W/2,820);
   g.strokeStyle="#f5bccf";g.lineWidth=4;g.beginPath();g.moveTo(W/2-520,860);g.lineTo(W/2+520,860);g.stroke();
   g.fillStyle="#45506a";g.font="500 44px Figtree, sans-serif";wrapText2(g,x.certBody,W/2,950,1400,62);
-  const dt=new Date();g.fillStyle="#66708a";g.font="600 36px Figtree, sans-serif";g.fillText(dt.getDate()+" "+MON[dt.getMonth()]+" "+dt.getFullYear()+"  ·  "+APPURL,W/2,H-170);
+  const dt=todayD();g.fillStyle="#66708a";g.font="600 36px Figtree, sans-serif";g.fillText(dt.getDate()+" "+MON[dt.getMonth()]+" "+dt.getFullYear()+"  ·  "+APPURL,W/2,H-170);
   g.textAlign="left";
 }
 function wrapText2(g,txt,cx,y,maxW,lh){for(const para of String(txt).split("\n")){const words=para.split(" ");let line="";for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,cx,y);y+=lh;line=w}else line=t}if(line){g.fillText(line,cx,y);y+=lh}}return y}
@@ -3499,7 +3501,7 @@ function openKolase(m,mine){if(!me){askLogin();return}const I=I2(),all=myMonth(m
   $("klS").onclick=e=>shareCanvas(cv,"kolase-berkat-"+(m+1)+"-2027.png",e.currentTarget);$("klSv").onclick=e=>saveCanvas(cv,"kolase-berkat-"+(m+1)+"-2027.png",e.currentTarget)}
 /* --- 6. Backup pribadi tiap 7 hari (di HP) + unduh/pulihkan --- */
 function myBackup(){return{app:"Baca Alkitab 2027",v:1,at:Date.now(),checks:{...st},fav:FAV,doa:DOA,tamat:TAMAT,diskusi:DSK}}
-function autoMyBackup(){const h=lsGet("alkitabMyBk",[]),last=h[0]?h[0].at:0;if(Date.now()-last<7*864e5||!Object.keys(st).length)return;h.unshift(myBackup());lsSet("alkitabMyBk",h.slice(0,4))}
+function autoMyBackup(){if(UJI)return;/* centang uji jangan masuk salinan asli */const h=lsGet("alkitabMyBk",[]),last=h[0]?h[0].at:0;if(Date.now()-last<7*864e5||!Object.keys(st).length)return;h.unshift(myBackup());lsSet("alkitabMyBk",h.slice(0,4))}
 function restoreBk(b){if(!b||typeof b!=="object"||!b.checks)return false;const ok=sahCk(b.checks,+b.at||0);for(const k in ok){if(!/^\d{4}$/.test(k)||!dayOpen(+k.slice(0,2)-1,+k.slice(2)))continue;const a=new Set([...(st[k]||""),...String(b.checks[k])].join("").match(/pb|pl|mz|am/g)||[]);if(a.size)st[k]=[...a].join("")}
   const mg=(loc,cl)=>{const m=new Map();(Array.isArray(cl)?cl:[]).forEach(e=>{if(e&&e.id)m.set(e.id,e)});loc.forEach(e=>m.set(e.id,e));return[...m.values()].sort((a,b)=>b.t-a.t)};
   FAV=mg(FAV,b.fav);DOA=mg(DOA,b.doa);saveStudy("fav");saveStudy("doa");if(b.tamat)TAMAT={...b.tamat,...TAMAT};lsSet("alkitabTamat",TAMAT);if(b.diskusi)DSK={...b.diskusi,...DSK};lsSet("alkitabDiskusi",DSK);save();render();return true}
@@ -3752,7 +3754,7 @@ function dNext(m,d){const r=reading(m,d),v=st[key(m,d)]||"",it=items(m,d),k=it.f
  return{k,t:r[k],url:passUrl(r.raw[k]),n:it.some(z=>v.includes(z)),tr:(TRP||(L==="id"?"tb":"niv")).toUpperCase()}}
 window.dNext=()=>{const[m,d]=tday();return dNext(m,d)};
 const DADG=D.createElement("div");DADG.id="dAdgH";DADG.className="dAdgH";DADG.hidden=true;
-if(TGLUJI){const tb=D.createElement("div");tb.className="tglUji";tb.textContent="🧪 "+(L==="id"?"Tanggal uji ":"Test date ")+TGLUJI;D.body.appendChild(tb)}
+if(TGLUJI){const tb=D.createElement("div");tb.className="tglUji";tb.textContent="🧪 "+(L==="id"?"Tanggal uji ":"Test date ")+TGLUJI+(TEKUN?" · "+Object.keys(UJI.st).length+(L==="id"?" hari dibaca":" days read"):"");D.body.appendChild(tb)}
 function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  /* v123: rewrite the menu and header only when they change. Rewriting them on every redraw swallowed taps (bell and bottom menu needed several taps). */
  const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
@@ -5312,7 +5314,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v161";
+window.APPV="v162";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5646,8 +5648,8 @@ function ext(n,dead,o,uid){let h="";
 window.V146={deco,ext};
 /* ---- record dew and story items when a day becomes full ---- */
 const _at=afterToggle;afterToggle=function(before,m,d){const r=_at.apply(this,arguments);try{if(status(m,d)==="f"&&inYear){let ch=false;
-  if(m===tM&&d===tD&&new Date().getHours()<7&&EMB!==TODN()){EMB=TODN();LS("alkitabEmbun",EMB);ch=true}
-  KS.forEach(k=>{const[km,kd]=ksDay(k[0]);if(km===m&&kd===d&&!KIS[k[0]]){KIS[k[0]]=Math.max(TODN(),dOf(m,d));ch=true}});if(ch){LS("alkitabKisah",KIS);setTimeout(drawTree,0)}}}catch(e){}return r};
+  if(m===tM&&d===tD&&new Date().getHours()<7&&EMB!==TODN()){EMB=TODN();if(!UJI)LS("alkitabEmbun",EMB);ch=true}
+  KS.forEach(k=>{const[km,kd]=ksDay(k[0]);if(km===m&&kd===d&&!KIS[k[0]]){KIS[k[0]]=Math.max(TODN(),dOf(m,d));ch=true}});if(ch){if(!UJI)LS("alkitabKisah",KIS);setTimeout(drawTree,0)}}}catch(e){}return r};
 /* ---- birth month + greetings data from berkat ---- */
 const _ns=newSnap;newSnap=function(d,b){_ns(d,b);try{const u=b&&b.utp;if(u&&typeof u==="object"){const o={};for(const k in u){const e=u[k];if(e&&typeof e==="object"&&typeof k==="string"&&k.length<80)o[k]={a:Math.round(+e.a)||0,k:Math.round(+e.k)||0,t:typeof e.t==="string"?e.t.slice(0,140):""}}UTP[d]=o}else delete UTP[d];
  if(d===me&&b&&Number.isFinite(+b.pohonBm)&&+b.pohonBm!==BM){BM=Math.max(0,Math.min(12,Math.round(+b.pohonBm)));LS("alkitabPohonBm",BM);setTimeout(drawTree,0)}}catch(e){}};
@@ -6633,7 +6635,7 @@ function load(f,k){if(DATA[k])return Promise.resolve(DATA[k]);return DP[k]||(DP[
 const loadK=()=>load("kilas-2027.json","minggu"),loadB=()=>load("kitab-2027.json","kitab");
 const weekD=n=>(DATA.minggu||[]).find(w=>+w.minggu===n)||null,bookD=b=>(DATA.kitab||[]).find(k=>k.kode===b)||null;
 const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
-const rd=k=>{if(!TGLUJI)return obj(lsGet(k,{}));try{return obj(JSON.parse(sessionStorage.getItem(k+"Uji")||"{}"))}catch(e){return{}}},wr=(k,v)=>{if(!TGLUJI){lsSet(k,v);return}try{sessionStorage.setItem(k+"Uji",JSON.stringify(v))}catch(e){}};
+const rd=k=>{if(!TGLUJI)return obj(lsGet(k,{}));if(TEKUN)return{};try{return obj(JSON.parse(sessionStorage.getItem(k+"Uji")||"{}"))}catch(e){return{}}},wr=(k,v)=>{if(!TGLUJI){lsSet(k,v);return}if(TEKUN)return;try{sessionStorage.setItem(k+"Uji",JSON.stringify(v))}catch(e){}};
 let KIL=rd("alkitabKilas"),RK=rd("alkitabRkitab"),cT={};
 /* v159: sisa penyimpanan lembar "Ada ayat yang berkesan?" yang sudah dihapus */
 try{["alkitabFavOff","alkitabFavAsk"].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem("alkitabFavAskUji")}catch(e){}
@@ -6667,6 +6669,8 @@ const wDays=n=>{const h=(weekD(n)||{}).hari,[a,z]=Array.isArray(h)&&h.length===2
 const wFull=n=>wDays(n).filter(([m,d])=>status(m,d)==="f").length;
 const rng=n=>{const l=wDays(n),a=l[0],z=l[l.length-1];return a[0]===z[0]?a[1]+"–"+z[1]+" "+MON[a[0]]:a[1]+" "+MON[a[0]]+" – "+z[1]+" "+MON[z[0]]};
 const rounds=b=>monthsFor(trkOf(b))+(plSet(b).size>=nBook(b)?1:0);
+/* ?tekun: kitab yang sudah tamat dianggap sudah dibuka rangkumannya, dengan nomor urut menurut hari tamatnya */
+if(TEKUN){const e=b=>trkOf(b)?31:Math.max(...BI[b].map(([m,d])=>doy(m,d)));[...achState().books].map(b=>[b,e(b)]).sort((a,b)=>a[1]-b[1]).forEach(([b,y],i)=>{const[m,d]=mdO(y);RK[b]={t:+new Date(2027,m,d,12),x:i+1,r:trkOf(b)?rounds(b):0}})}
 /* minggu yang tampil hari ini (0 = tidak ada) */
 const dayNo=(y,m,d)=>Math.round(Date.UTC(y,m,d)/864e5),END27=dayNo(2027,11,31);
 /* Minggu 52: Sabtu berikutnya sudah 2028, jadi tampil begitu 31 Desember tuntas (paling awal 31 Des 2027), selama 7 hari. Hari selesainya disimpan di KIL[52].e. */
