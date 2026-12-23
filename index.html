@@ -1812,6 +1812,9 @@ body.cgon #days .day .scb.scb2{min-height:92px}
 .hbTop b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hbTop span{display:flex;gap:8px;flex:none}
 .hbTop button{border:0;background:rgba(255,255,255,.9);color:#2d2a26;border-radius:999px;min-height:36px;min-width:36px;padding:0 12px;font:600 13px/1 Figtree,system-ui,sans-serif;cursor:pointer;text-shadow:none}
 .hbTop .hbX{font-size:20px;padding:0}
+/* v161: pilihan bahasa di kartu sambutan */
+.hbTop .wlLg{gap:0;background:rgba(255,255,255,.9);border-radius:999px;padding:0 2px;align-items:center}
+.hbTop .wlLg button{background:none;min-width:38px;padding:0 8px;font-weight:700}.hbTop .wlLg button[aria-pressed=true]{background:#2d2a26;color:#fff}
 .hbFeel{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 14px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(250,247,242,0),rgba(250,247,242,.96) 24px);transition:transform .5s ease}
 .hbFeel.off{transform:translateY(110%);pointer-events:none}
 .hbFeel h3{margin:0 0 2px;font:700 18px/1.3 Figtree,system-ui,sans-serif;color:#2d2a26}.hbFeel p{margin:0 0 10px;font-size:13px;color:#7d746b}
@@ -5309,7 +5312,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v160";
+window.APPV="v161";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6204,7 +6207,7 @@ const HX={id:{t:"Ayat Penghibur",entryS:"Bagaimana perasaanmu sekarang?",q:"Baga
   grd:"🌳 Kebun komsel",newM:"Anggota baru",welcome:n=>"Selamat datang, "+n+"! 🌱",sign:"Selamat datang",lead:"pemimpin kelompok",leadDef:"Pemimpin kelompok",
   msgDef:"Senang sekali kamu bergabung. Pohonmu sudah ditanam di kebun kita. Yuk mulai dari bacaan hari ini!",wave:n=>"👋 Sapa "+n,waved:"👋 Sudah menyapa",read:"📖 Mulai membaca",
   wavers:(l,n)=>"👋 "+l+" menyapa "+n,wYou:"kamu",noWave:n=>"Belum ada yang menyapa "+n+". Jadilah yang pertama!",noWaveMe:"Teman-teman kelompok bisa menyapamu di sini.",you:"Kamu",
-  edit:"✏️ Atur pesan sambutan",edT:"✏️ Atur pesan sambutan",edS:"Tampil di kartu sambutan anggota baru dan sambutan Tahun Baru. Hanya admin yang bisa mengubahnya.",edN:"Nama yang tampil",edF:"Foto",fG:"Pakai foto akun Google",fC:"Ganti foto",fN:"Tanpa foto",fErr:"Foto tidak bisa dibaca. Coba gambar lain.",edB:"Sebutan",edBP:"misalnya: pemimpin Kebun komsel",sbDef:"pemimpin Kebun komsel",edO:"Ayat lain (tulis sendiri)",edRf:"Referensi ayat",edM:"Pesan dari pemimpin",edR:"Ayat sambutan",edV:"Teks ayat",saveB:"Simpan",reset:"Kembali ke bawaan",
+  edit:"✏️ Atur pesan sambutan",edT:"✏️ Atur pesan sambutan",edS:"Tampil di kartu sambutan anggota baru dan sambutan Tahun Baru. Hanya admin yang bisa mengubahnya.",edN:"Nama yang tampil",edF:"Foto",fG:"Pakai foto akun Google",fC:"Ganti foto",fN:"Tanpa foto",fErr:"Foto tidak bisa dibaca. Coba gambar lain.",edB:"Sebutan",edBP:"misalnya: pemimpin Kebun komsel",sbDef:"pemimpin Kebun komsel",edO:"Ayat lain (tulis sendiri)",edRf:"Referensi ayat",edM:"Pesan dari pemimpin",edR:"Ayat sambutan",edV:"Teks ayat",lgI:"Indonesia",lgE:"Inggris",edL:"Anggota melihat pesan sesuai bahasa aplikasinya. Bagian yang dikosongkan memakai teks bawaan.",saveB:"Simpan",reset:"Kembali ke bawaan",
   newList:"🌱 Anggota baru",joined:d=>"bergabung "+d,replay:"▶ Sambutan",rulesOff:"Sapaan belum bisa dikirim. Pengelola perlu memperbarui aturan Firestore."},
  en:{t:"Comfort Verses",entryS:"How are you feeling right now?",q:"How are you feeling right now?",qs:"12 feelings, 12 verses each.",back:"← Choose again",close:"Close",
   in:"Breathe in…",out:"…breathe out slowly",when:f=>"When you feel "+f.toLowerCase(),nth:(i,n)=>"Verse "+i+" of "+n,prev:"Previous verse",next:"Next verse",rnd:"🔀 Shuffle",
@@ -6215,7 +6218,7 @@ const HX={id:{t:"Ayat Penghibur",entryS:"Bagaimana perasaanmu sekarang?",q:"Baga
   grd:"🌳 Group garden",newM:"New member",welcome:n=>"Welcome, "+n+"! 🌱",sign:"Welcome",lead:"group leader",leadDef:"Group leader",
   msgDef:"We're so glad you joined. Your tree is already planted in our garden. Start with today's reading!",wave:n=>"👋 Wave to "+n,waved:"👋 Waved",read:"📖 Start reading",
   wavers:(l,n)=>"👋 "+l+" waved to "+n,wYou:"you",noWave:n=>"No one has waved to "+n+" yet. Be the first!",noWaveMe:"Your group friends can wave to you here.",you:"You",
-  edit:"✏️ Edit welcome message",edT:"✏️ Edit welcome message",edS:"Shown on the new member welcome and the New Year welcome. Only the admin can change it.",edN:"Display name",edF:"Photo",fG:"Use Google account photo",fC:"Change photo",fN:"No photo",fErr:"Couldn't read that photo. Try another image.",edB:"Title",edBP:"for example: leader of Kebun komsel",sbDef:"pemimpin Kebun komsel",edO:"Other verse (type it)",edRf:"Verse reference",edM:"Message from the leader",edR:"Welcome verse",edV:"Verse text",saveB:"Save",reset:"Back to default",
+  edit:"✏️ Edit welcome message",edT:"✏️ Edit welcome message",edS:"Shown on the new member welcome and the New Year welcome. Only the admin can change it.",edN:"Display name",edF:"Photo",fG:"Use Google account photo",fC:"Change photo",fN:"No photo",fErr:"Couldn't read that photo. Try another image.",edB:"Title",edBP:"for example: group garden leader",sbDef:"group garden leader",edO:"Other verse (type it)",edRf:"Verse reference",edM:"Message from the leader",edR:"Welcome verse",edV:"Verse text",lgI:"Indonesian",lgE:"English",edL:"Members see the message in their app language. Anything left empty uses the default text.",saveB:"Save",reset:"Back to default",
   newList:"🌱 New members",joined:d=>"joined "+d,replay:"▶ Welcome",rulesOff:"Waves can't be sent yet. The admin needs to update the Firestore rules."}};
 const HT=()=>HX[I()?"id":"en"];
 const SL=(s,n)=>typeof s==="string"?s.slice(0,n):"";
@@ -6377,10 +6380,15 @@ D.addEventListener("visibilitychange",()=>{if(!D.hidden&&me)kick()});
 const _okW=openKebun;openKebun=function(){const r=_okW.apply(this,arguments);try{if(me&&!(typeof leftGrp==="function"&&leftGrp())){newList();const u=pending();if(u)setTimeout(()=>{if(!$("wlc")&&!$("hbr"))showWel(u)},350)}}catch(e){console.error(e)}return r};
 const GARDEN={latar:"taman",props:["pohon","pohon","bunga","pohon"],efek:["burung"],waktu:"pagi"};
 let W=null;
+/* v161: tombol ID/EN di kartu sambutan (kartu menutupi tombol bahasa di header). Klik ditangani listener [data-lang] utama, lalu kartu yang terbuka digambar ulang. */
+const langBtn=()=>`<span class="wlLg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button type="button" data-lang="id" aria-pressed="${I()}" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-pressed="${!I()}" aria-label="English">EN</button></span>`;
+function relang(){if(!W)return;const x=HT(),u=W.u,n=memName(u),q=s=>W.el.querySelector(s);W.err="";W.el.setAttribute("aria-label",x.welcome(n));q(".hbTop b").textContent=x.grd;q(".wlLg").setAttribute("aria-label",I()?"Bahasa":"Language");q("#wlX").setAttribute("aria-label",x.close);
+ q(".wlSign").textContent=x.sign;q(".wlTag").textContent=u===me?x.you+" · "+n:n;drawCard()}
+D.addEventListener("click",e=>{if(!e.target.closest("[data-lang]"))return;try{relang();if(window.nyRelang)window.nyRelang()}catch(_){console.error(_)}});
 function showWel(u){if(!me||$("wlc")||$("nyc"))return;/* v152: kartu langsung tampil; adegan dimuat di belakang (gagal = tanpa adegan) */const ok=typeof ADEGAN!=="undefined",x=HT(),self=u===me,rm=RM();if(self)SELFDONE=true;
  const el=D.createElement("div");el.className="wlc";el.id="wlc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",x.welcome(memName(u)));
  el.innerHTML=`<div class="hbBg${ok?"":" noAdg"}" id="wlBg">${ok?ADEGAN.render(GARDEN,{h:sceneH(),noPeople:true}):""}</div>
- <div class="hbTop"><b>${esc(x.grd)}</b><span><button type="button" class="hbX" id="wlX" aria-label="${esc(x.close)}">×</button></span></div>
+ <div class="hbTop"><b>${esc(x.grd)}</b><span>${langBtn()}<button type="button" class="hbX" id="wlX" aria-label="${esc(x.close)}">×</button></span></div>
  <div class="wlGate${rm?" open":""}" id="wlGate" aria-hidden="true"><div class="wlArch"><span class="wlSign">${esc(x.sign)}</span></div><div class="wlDoor l"></div><div class="wlDoor r"></div></div>
  <div class="wlSap${rm?" on":""}" id="wlSap" aria-hidden="true"><svg viewBox="0 0 90 110"><path d="M43 110 Q44 80 42 60 L48 60 Q46 80 47 110Z" fill="#7a5636"/><circle cx="45" cy="44" r="26" fill="#5aa556"/><circle cx="28" cy="56" r="16" fill="#6db667"/><circle cx="62" cy="56" r="16" fill="#6db667"/><circle cx="40" cy="34" r="12" fill="#7cc274"/><circle cx="35" cy="50" r="3" fill="#f48fb1"/><circle cx="56" cy="40" r="3" fill="#f7d34a"/><circle cx="50" cy="60" r="3" fill="#fff"/></svg><span class="wlTag">${esc(self?x.you+" · "+memName(u):memName(u))}</span></div>
  <div class="wlCard now on" id="wlCard"></div>`;
@@ -6405,11 +6413,16 @@ const AYS=[["Roma 15:7",ROM157.id[1],"Romans 15:7",ROM157.en[1]],
  ["Ibrani 10:24","Dan marilah kita saling memperhatikan supaya kita saling mendorong dalam kasih dan dalam pekerjaan baik.","Hebrews 10:24","And let us consider how we may spur one another on toward love and good deeds."],
  ["Yeremia 29:11","Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.","Jeremiah 29:11","“For I know the plans I have for you,” declares the LORD, “plans to prosper you and not to harm you, plans to give you hope and a future.”"]];
 const fotoOk=f=>typeof f==="string"&&f.length<200000&&(/^https:\/\/[^\s"'<>]+$/.test(f)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f))?f:"";
+/* v161: teks sambutan per bahasa. sebutan/pesan/ayat/ayatT = Indonesia (nama kolom lama), sebutanEn/pesanEn/ayatEn/ayatTEn = Inggris.
+   Kolom yang kosong atau sama dengan teks bawaan memakai teks bawaan dalam bahasa yang sedang dipilih, jadi teks satu bahasa tidak muncul di bahasa lain. */
+const isDef=(k,v)=>!v||["id","en"].some(l=>[HX[l][k],k==="sbDef"?HX[l].lead:""].includes(v));
+const ownTx=(v,k)=>{v=String(v||"").trim();return isDef(k,v)?"":v};
 /* groups/komsel.sambutan = {nama, foto, sebutan, pesan, ayat, ayatT?, fotoG?} (v154). Sebelum diisi: nama pemimpin lama + huruf awal. */
 function sbRaw(){return GRP.sambutan&&typeof GRP.sambutan==="object"?GRP.sambutan:{}}
-function welVerse(){const s=sbRaw(),r=SL(s.ayat,40);if(r){const k=AYS.find(a=>a[0]===r);if(k)return I()?[k[0],k[1]]:[k[2],k[3]];const t=SL(s.ayatT,400);if(t)return[r,t]}
- const r2=SL(GRP.ayat,40),t2=SL(GRP.ayatT,400);if(r2&&t2)return[r2,t2];return ROM157[I()?"id":"en"]}
-function leader(){const s=sbRaw(),x=HT();return{nama:SL(s.nama,40).trim()||leadName(),foto:fotoOk(s.foto),sebutan:SL(s.sebutan,40).trim()||x.lead,pesan:SL(s.pesan,300).trim()||SL(GRP.pesan,300)||x.msgDef}}
+function welVerse(){const s=sbRaw(),en=!I(),r=SL(s.ayat,40),k=AYS.find(a=>a[0]===r);if(k)return en?[k[2],k[3]]:[k[0],k[1]];
+ const c=(a,b)=>{const x=SL(a,40).trim(),y=SL(b,400).trim();return x&&y?[x,y]:null};
+ return(en?c(s.ayatEn,s.ayatTEn):c(s.ayat,s.ayatT)||c(GRP.ayat,GRP.ayatT))||ROM157[en?"en":"id"]}
+function leader(){const s=sbRaw(),x=HT();return{nama:SL(s.nama,40).trim()||leadName(),foto:fotoOk(s.foto),sebutan:ownTx(SL(I()?s.sebutan:s.sebutanEn,40),"sbDef")||(s.sebutan?x.sbDef:x.lead),pesan:ownTx(SL(I()?(s.pesan||GRP.pesan):s.pesanEn,300),"msgDef")||x.msgDef}}
 function avHtml(l){return`<span class="wlAv ph" aria-hidden="true">${esc(ini1(l.nama))}${l.foto?`<img src="${esc(l.foto)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:""}</span>`}
 const canEdit=()=>!!(me&&((typeof owner!=="undefined"&&owner)||(typeof isLead==="function"&&isLead())));
 function waveLine(u){const x=HT(),m=MEM[u]||{welcomedBy:[]},l=m.welcomedBy.filter(z=>z!==u);
@@ -6430,16 +6443,22 @@ function onWel(e){const b=e.target.closest("[data-wl]");if(!b||!W)return;const k
  if(k==="wave"){wave(W.u,b);return}
  if(k==="read"){const nx=window.dNext&&window.dNext();if(nx)try{window.open(nx.url,"_blank","noopener")}catch(_){}closeWel();closeSheet();try{setView("home");scrollTo(0,0)}catch(_){}return}
  if(k==="edit")editMsg()}
-function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=leader(),[vr]=welVerse(),rIdx=AYS.findIndex(a=>a[0]===SL(s0.ayat,40)||a[0]===vr||a[2]===vr);
+function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=leader(),r0=SL(s0.ayat,40)||SL(GRP.ayat,40)||AYS[0][0],rIdx=AYS.findIndex(a=>a[0]===r0);
  const ED={foto:l.foto,g:s0.fotoG==null?!s0.foto:!!s0.fotoG};if(!s0.nama&&!s0.foto){ED.g=true;ED.foto=fotoOk(MEPH)}
- const cust=rIdx<0,cr=cust?vr:"",ct=cust?welVerse()[1]:"";
+ const cust=rIdx<0,cr=cust?r0:"",ct=cust?SL(s0.ayatT,400)||SL(GRP.ayatT,400):"";
+ /* v161: isian Indonesia dan Inggris selalu tampil berdampingan, apa pun bahasa aplikasinya */
+ const LB=(f,t,en)=>`<label class="shs" for="${f}">${esc(t)} · ${esc(en?x.lgE:x.lgI)}</label>`;
  sheet(`<h3>${esc(x.edT)}</h3><p class="shs">${esc(x.edS)}</p><div class="frm wlSet">
  <label class="shs" for="wlEN">${esc(x.edN)}</label><input id="wlEN" maxlength="40" autocomplete="off" value="${esc(SL(s0.nama,40)||nick[me]||names[me]||"")}">
  <span class="shs">${esc(x.edF)}</span><div class="wlPh"><span id="wlEP"></span><div class="wlPhB" role="group" aria-label="${esc(x.edF)}"><button type="button" data-wlf="g">${esc(x.fG)}</button><button type="button" data-wlf="c">${esc(x.fC)}</button><button type="button" data-wlf="n">${esc(x.fN)}</button></div></div><input type="file" id="wlEF" accept="image/*" hidden>
- <label class="shs" for="wlEB">${esc(x.edB)}</label><input id="wlEB" maxlength="40" autocomplete="off" placeholder="${esc(x.edBP)}" value="${esc(SL(s0.sebutan,40)||x.sbDef)}">
- <label class="shs" for="wlEM">${esc(x.edM)}</label><textarea id="wlEM" maxlength="300">${esc(l.pesan)}</textarea>
+ <p class="shs">${esc(x.edL)}</p>
+ ${LB("wlEB",x.edB)}<input id="wlEB" lang="id" maxlength="40" autocomplete="off" placeholder="${esc(HX.id.sbDef)}" value="${esc(ownTx(s0.sebutan,"sbDef")||HX.id.sbDef)}">
+ ${LB("wlEB2",x.edB,1)}<input id="wlEB2" lang="en" maxlength="40" autocomplete="off" placeholder="${esc(HX.en.sbDef)}" value="${esc(ownTx(s0.sebutanEn,"sbDef")||HX.en.sbDef)}">
+ ${LB("wlEM",x.edM)}<textarea id="wlEM" lang="id" maxlength="300" placeholder="${esc(HX.id.msgDef)}">${esc(ownTx(s0.pesan||GRP.pesan,"msgDef")||HX.id.msgDef)}</textarea>
+ ${LB("wlEM2",x.edM,1)}<textarea id="wlEM2" lang="en" maxlength="300" placeholder="${esc(HX.en.msgDef)}">${esc(ownTx(s0.pesanEn,"msgDef")||HX.en.msgDef)}</textarea>
  <label class="shs" for="wlER">${esc(x.edR)}</label><select id="wlER">${AYS.map((a,i)=>`<option value="${i}"${i===rIdx||(rIdx<0&&!cust&&i===0)?" selected":""}>${esc(I()?a[0]:a[2])}</option>`).join("")}<option value="c"${cust?" selected":""}>${esc(x.edO)}</option></select>
- <div id="wlEC"${cust?"":" hidden"}><label class="shs" for="wlERf">${esc(x.edRf)}</label><input id="wlERf" maxlength="40" value="${esc(cr)}"><label class="shs" for="wlEV">${esc(x.edV)}</label><textarea id="wlEV" maxlength="400">${esc(ct)}</textarea></div>
+ <div id="wlEC"${cust?"":" hidden"}>${LB("wlERf",x.edRf)}<input id="wlERf" lang="id" maxlength="40" value="${esc(cr)}">${LB("wlEV",x.edV)}<textarea id="wlEV" lang="id" maxlength="400">${esc(ct)}</textarea>
+ ${LB("wlERf2",x.edRf,1)}<input id="wlERf2" lang="en" maxlength="40" value="${esc(cust?SL(s0.ayatEn,40):"")}">${LB("wlEV2",x.edV,1)}<textarea id="wlEV2" lang="en" maxlength="400">${esc(cust?SL(s0.ayatTEn,400):"")}</textarea></div>
  <p class="sterr" id="wlEE" hidden></p><div class="shb"><button class="btn pri" id="wlES">${esc(x.saveB)}</button><button class="btn" id="wlED">${esc(x.reset)}</button></div></div>`);
  const pv=()=>{const nm=$("wlEN").value.trim()||leadName(),f=ED.g?fotoOk(MEPH):ED.foto;$("wlEP").innerHTML=avHtml({nama:nm,foto:f});D.querySelectorAll("[data-wlf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.wlf==="g"?ED.g:b.dataset.wlf==="c"?(!ED.g&&!!ED.foto):(!ED.g&&!ED.foto)))};pv();
  $("wlEN").oninput=pv;$("wlER").onchange=()=>{$("wlEC").hidden=$("wlER").value!=="c"};
@@ -6449,11 +6468,11 @@ function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=lea
   im.onload=()=>{try{const S=160,c=D.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d"),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);ED.foto=c.toDataURL("image/jpeg",.85);ED.g=false;pv()}catch(_){er(x.fErr)}URL.revokeObjectURL(u)};
   im.onerror=()=>{er(x.fErr);URL.revokeObjectURL(u)};im.src=u};
  const put=async(sb,legacy)=>{const b=$("wlES");b.disabled=true;try{const body={sambutan:sb,...legacy,by:me,byNm:(nick[me]||names[me]||"").slice(0,40),at:Date.now()};await db.doc(`groups/${GID}`).set(body,{merge:true});GRP={...GRP,...body};closeSheet();refreshOpen();if(typeof toastMsg==="function")toastMsg(I()?"✅ Pesan sambutan tersimpan":"✅ Welcome message saved")}catch(e){b.disabled=false;er(T.fail||"Gagal")}};
- $("wlES").onclick=()=>{const v=$("wlER").value;let ayat,ayatT="";if(v==="c"){ayat=$("wlERf").value.trim().slice(0,40);ayatT=$("wlEV").value.trim().slice(0,400);if(!ayat||!ayatT){ayat=AYS[0][0];ayatT=""}}else ayat=AYS[+v][0];
-  const k=AYS.find(a=>a[0]===ayat),p=$("wlEM").value.trim().slice(0,300);
-  put({nama:$("wlEN").value.trim().slice(0,40),foto:ED.g?fotoOk(MEPH):ED.foto,fotoG:ED.g,sebutan:$("wlEB").value.trim().slice(0,40),pesan:p,ayat,ayatT},{pesan:p,ayat,ayatT:k?k[1]:ayatT})};
+ $("wlES").onclick=()=>{const v=$("wlER").value;let ayat,ayatT="",ayatEn="",ayatTEn="";if(v==="c"){ayatEn=$("wlERf2").value.trim().slice(0,40);ayatTEn=$("wlEV2").value.trim().slice(0,400);ayat=$("wlERf").value.trim().slice(0,40);ayatT=$("wlEV").value.trim().slice(0,400);if(!ayat||!ayatT){ayat=AYS[0][0];ayatT=""}}else ayat=AYS[+v][0];
+  const k=AYS.find(a=>a[0]===ayat),p=ownTx($("wlEM").value.slice(0,300),"msgDef");
+  put({nama:$("wlEN").value.trim().slice(0,40),foto:ED.g?fotoOk(MEPH):ED.foto,fotoG:ED.g,sebutan:$("wlEB").value.trim().slice(0,40)||HX.id.sbDef,sebutanEn:ownTx($("wlEB2").value.slice(0,40),"sbDef"),pesan:p,pesanEn:ownTx($("wlEM2").value.slice(0,300),"msgDef"),ayat,ayatT,ayatEn,ayatTEn},{pesan:p,ayat,ayatT:k?k[1]:ayatT})};
  $("wlED").onclick=()=>put(defSb(),{pesan:"",ayat:"",ayatT:""})}
-function defSb(){return{nama:(nick[me]||names[me]||"").slice(0,40),foto:fotoOk(MEPH),fotoG:true,sebutan:HX.id.sbDef,pesan:"",ayat:AYS[0][0],ayatT:""}}
+function defSb(){return{nama:(nick[me]||names[me]||"").slice(0,40),foto:fotoOk(MEPH),fotoG:true,sebutan:HX.id.sbDef,sebutanEn:"",pesan:"",pesanEn:"",ayat:AYS[0][0],ayatT:"",ayatEn:"",ayatTEn:""}}
 /* admin pertama kali (belum ada data sambutan): isi otomatis dengan nama + foto akun Google admin. Foto Google yang berganti ikut diperbarui. */
 let SBW=false;function syncLead(){if(SBW||!me||!db||!(typeof owner!=="undefined"&&owner)||!uG)return;if(!GRPL)return;const s=sbRaw(),ph=fotoOk(MEPH);
  if(!GRP.sambutan){SBW=true;const sb={...defSb(),pesan:SL(GRP.pesan,300)};const r=SL(GRP.ayat,40),t=SL(GRP.ayatT,400);if(r&&t&&!AYS.some(a=>a[0]===r)){sb.ayat=r;sb.ayatT=t}else if(r&&AYS.some(a=>a[0]===r))sb.ayat=r;
@@ -6470,7 +6489,7 @@ function newList(){const sh=$("ov").querySelector(".sh");if(!sh||!me)return;cons
 D.addEventListener("click",e=>{const w=e.target.closest("[data-wlw]");if(w){wave(w.dataset.wlw,w);return}const r=e.target.closest("[data-wlr]");if(r){showWel(r.dataset.wlr)}});
 function refreshOpen(){try{if(window.nyRefresh)window.nyRefresh()}catch(e){}try{if(W)drawCard();const sh=$("ov").querySelector(".sh .wlNew");if(sh)newList()}catch(e){}}
 /* v151: dipakai sambutan Tahun Baru (hanya baca + markSeen) */
-window.wlApi={markSeen,myM,mem:()=>MEM,name:memName,selfDone:()=>{SELFDONE=true},leader,avHtml,canEdit,editMsg:()=>editMsg()};
+window.wlApi={langBtn,markSeen,myM,mem:()=>MEM,name:memName,selfDone:()=>{SELFDONE=true},leader,avHtml,canEdit,editMsg:()=>editMsg()};
 }
 /* v151 Sambutan Tahun Baru 1 Januari 2027 untuk SEMUA anggota (memakai ADEGAN dari adegan-engine.js).
    Muncul hanya tanggal 1 Jan 2027 (jam HP), sekali per pengguna, saat app pertama kali dibuka hari itu. Tidak bergantung pada seen/alkitabWelSeen:
@@ -6513,6 +6532,8 @@ function markDone(){if(TEST||!me)return;const uid=me,t=Date.now();const m=lsGet(
 function want(){if(!me||!isDay()||SHOWN.has(me)||$("nyc"))return false;if(TEST)return true;if(lsDone())return false;const w=WL(),m=w&&w.myM?w.myM():null;if(m&&m.tb27){const o=lsGet(NYK,{});lsSet(NYK,{...(o&&typeof o==="object"?o:{}),[me]:m.tb27});return false}return true}
 window.nyApi={want,show:()=>showNY()};
 window.nyRefresh=()=>{if(NY)drawCard()};
+/* v161: bahasa diganti saat kartu terbuka */
+window.nyRelang=()=>{if(!NY)return;const x=NT(),q=s=>NY.el.querySelector(s);NY.nm=myName();NY.el.setAttribute("aria-label",x.kick);q(".hbTop b").textContent=x.top;q(".wlLg").setAttribute("aria-label",I()?"Bahasa":"Language");q("#nyX").setAttribute("aria-label",x.close);q(".wlTag").textContent=NY.nm;const s=q("#nySkip");if(s)s.textContent=x.skip;drawCard()};
 function myName(){const w=WL();let n="";try{n=w&&w.name?w.name(me):""}catch(e){}return(n||nick[me]||names[me]||NT().friend).slice(0,24)}
 function firstCh(){try{const l=dayChapters(0,1);if(!l.length)return"";const[b,c]=l[0];return((typeof BK!=="undefined"&&BK&&BK[b])||b)+" "+c}catch(e){return""}}
 function counts(){const w=WL(),M=w&&w.mem?w.mem():{},ids=new Set(Object.keys(M||{}));if(me)ids.add(me);const k=key(0,1);let n=0;
@@ -6523,7 +6544,7 @@ function showNY(){if(!me||$("nyc")||$("wlc"))return;const ok=typeof ADEGAN!=="un
  const el=D.createElement("div");el.className="wlc nyc";el.id="nyc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",x.kick);
  const h=sceneH();
  el.innerHTML=`<div class="hbBg" id="nyA">${rm?"":ADEGAN.render(NIGHT,{h,noPeople:true})}</div><div class="hbBg${ok?"":" noAdg"}" id="nyB" style="opacity:${rm?1:0}">${ok?ADEGAN.render(DAWN,{h,noPeople:true}):""}</div>
- <div class="hbTop"><b>${esc(x.top)}</b><span><button type="button" class="hbX" id="nyX" aria-label="${esc(x.close)}">×</button></span></div>
+ <div class="hbTop"><b>${esc(x.top)}</b><span>${window.wlApi.langBtn()}<button type="button" class="hbX" id="nyX" aria-label="${esc(x.close)}">×</button></span></div>
  <div class="wlGate nyGate${rm?" open":""}" id="nyGate" aria-hidden="true"><div class="wlArch"><span class="wlSign">2027</span></div><div class="wlDoor l"></div><div class="wlDoor r"></div></div>
  <div class="wlSap${rm?" on":""}" id="nySap" aria-hidden="true"><svg viewBox="0 0 90 110"><path d="M43 110 Q44 80 42 60 L48 60 Q46 80 47 110Z" fill="#7a5636"/><circle cx="45" cy="44" r="26" fill="#5aa556"/><circle cx="28" cy="56" r="16" fill="#6db667"/><circle cx="62" cy="56" r="16" fill="#6db667"/><circle cx="40" cy="34" r="12" fill="#7cc274"/><circle cx="35" cy="50" r="3" fill="#f48fb1"/><circle cx="56" cy="40" r="3" fill="#f7d34a"/><circle cx="50" cy="60" r="3" fill="#fff"/></svg><br><span class="wlTag">${esc(nm)}</span></div>
  <div class="wlCard now on" id="nyCard"></div>${rm?"":`<div class="nySkip" id="nySkip" aria-hidden="true">${esc(x.skip)}</div>`}`;
@@ -6534,7 +6555,7 @@ function showNY(){if(!me||$("nyc")||$("wlc"))return;const ok=typeof ADEGAN!=="un
  const sw=()=>{if(!el.isConnected)return;if(D.hidden){D.addEventListener("visibilitychange",sw,{once:true});return}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!el.isConnected||me!==uid)return;markDone();const w=WL();if(fresh&&!TEST&&w&&w.markSeen)w.markSeen(uid)}))};sw();
  if(fresh&&WL()&&WL().selfDone)WL().selfDone();
  el.querySelector("#nyX").onclick=closeNY;
- el.addEventListener("click",e=>{const b=e.target.closest("[data-ny]");if(b){onBtn(b.dataset.ny);return}if(!e.target.closest("#nyX"))skip()});
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-ny]");if(b){onBtn(b.dataset.ny);return}if(!e.target.closest("#nyX,.wlLg"))skip()});
  if(!rm){const T=(f,ms)=>NY.timers.push(setTimeout(f,ms));
   T(()=>{el.querySelector("#nyB").style.opacity="1";el.querySelector("#nyA").style.opacity="0"},700);
   T(()=>el.querySelector("#nyGate").classList.add("open"),2300);
