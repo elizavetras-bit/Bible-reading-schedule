@@ -1,0 +1,961 @@
+{
+ "catatan": "Rangkuman kitab yang selesai Januari–Maret 2027. Mazmur dan Amsal dibaca berulang tiap bulan (putaran:true): tampilkan rangkuman penuh hanya pada putaran pertama, putaran berikutnya cukup notifikasi kecil \"Putaran ke-n selesai\".",
+ "kitab": [
+  {
+   "kode": "KEJ",
+   "nama": "Kejadian",
+   "selesai": "2027-01-21",
+   "pasal": 50,
+   "tokoh": [
+    {
+     "ikon": "🍎",
+     "nama": "Adam dan Hawa",
+     "ref": "Kej 1–5",
+     "ket": "manusia pertama, jatuh ke dalam dosa"
+    },
+    {
+     "ikon": "🚢",
+     "nama": "Nuh",
+     "ref": "Kej 6–9",
+     "ket": "membangun bahtera, diselamatkan dari air bah"
+    },
+    {
+     "ikon": "⛺",
+     "nama": "Abraham",
+     "ref": "Kej 12–25",
+     "ket": "dipanggil Allah, bapa orang beriman"
+    },
+    {
+     "ikon": "🐑",
+     "nama": "Ishak",
+     "ref": "Kej 21–28",
+     "ket": "anak perjanjian"
+    },
+    {
+     "ikon": "🪜",
+     "nama": "Yakub (Israel)",
+     "ref": "Kej 25–50",
+     "ket": "bergulat dengan Allah, bapa 12 suku"
+    },
+    {
+     "ikon": "🌾",
+     "nama": "Yusuf",
+     "ref": "Kej 37–50",
+     "ket": "dijual saudaranya, menyelamatkan banyak orang"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Penciptaan",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Kejatuhan manusia",
+     "ref": "3"
+    },
+    {
+     "teks": "Kain dan Habel",
+     "ref": "4"
+    },
+    {
+     "teks": "Air bah",
+     "ref": "6–9"
+    },
+    {
+     "teks": "Menara Babel",
+     "ref": "11"
+    },
+    {
+     "teks": "Panggilan Abram",
+     "ref": "12"
+    },
+    {
+     "teks": "Ishak di Gunung Moria",
+     "ref": "22"
+    },
+    {
+     "teks": "Tangga Yakub",
+     "ref": "28"
+    },
+    {
+     "teks": "Yusuf dijual ke Mesir",
+     "ref": "37"
+    },
+    {
+     "teks": "Keluarga Yakub pindah ke Mesir",
+     "ref": "46"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Kej 1:1",
+     "teks": "Pada mulanya Allah menciptakan langit dan bumi.",
+     "ket": "awal segalanya"
+    },
+    {
+     "ref": "Kej 12:3",
+     "teks": "…olehmu semua kaum di muka bumi akan mendapat berkat.",
+     "ket": "janji kepada Abram"
+    },
+    {
+     "ref": "Kej 50:20",
+     "teks": "Memang kamu telah mereka-rekakan yang jahat terhadap aku, tetapi Allah telah mereka-rekakannya untuk kebaikan…",
+     "ket": "akhir kisah Yusuf"
+    }
+   ],
+   "kitabBerikutnya": "Keluaran: Israel di Mesir, bayi Musa di Sungai Nil, dan semak duri yang menyala."
+  },
+  {
+   "kode": "KEL",
+   "nama": "Keluaran",
+   "selesai": "2027-02-06",
+   "pasal": 40,
+   "tokoh": [
+    {
+     "ikon": "🔥",
+     "nama": "Musa",
+     "ref": "Kel 2–40",
+     "ket": "dipanggil memimpin Israel keluar dari Mesir"
+    },
+    {
+     "ikon": "🪔",
+     "nama": "Harun",
+     "ref": "Kel 4–40",
+     "ket": "juru bicara Musa, imam besar pertama"
+    },
+    {
+     "ikon": "🥁",
+     "nama": "Miryam",
+     "ref": "Kel 2; 15",
+     "ket": "kakak Musa, memimpin pujian"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Firaun",
+     "ref": "Kel 5–14",
+     "ket": "raja yang mengeraskan hati"
+    },
+    {
+     "ikon": "🧔",
+     "nama": "Yitro",
+     "ref": "Kel 18",
+     "ket": "mertua Musa yang bijak"
+    },
+    {
+     "ikon": "⚔️",
+     "nama": "Yosua",
+     "ref": "Kel 17; 24; 33",
+     "ket": "abdi Musa, pemimpin pasukan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Israel diperbudak",
+     "ref": "1"
+    },
+    {
+     "teks": "Bayi Musa di Sungai Nil",
+     "ref": "2"
+    },
+    {
+     "teks": "Semak duri yang menyala",
+     "ref": "3"
+    },
+    {
+     "teks": "Sepuluh tulah",
+     "ref": "7–11"
+    },
+    {
+     "teks": "Paskah",
+     "ref": "12"
+    },
+    {
+     "teks": "Laut Teberau terbelah",
+     "ref": "14"
+    },
+    {
+     "teks": "Manna dari surga",
+     "ref": "16"
+    },
+    {
+     "teks": "Sepuluh Firman",
+     "ref": "20"
+    },
+    {
+     "teks": "Anak lembu emas",
+     "ref": "32"
+    },
+    {
+     "teks": "Kemah Suci dipenuhi kemuliaan",
+     "ref": "40"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Kel 3:14",
+     "teks": "AKU ADALAH AKU.",
+     "ket": "nama Allah"
+    },
+    {
+     "ref": "Kel 14:14",
+     "teks": "TUHAN akan berperang untuk kamu, dan kamu akan diam saja.",
+     "ket": "di tepi laut"
+    },
+    {
+     "ref": "Kel 20:2",
+     "teks": "Akulah TUHAN, Allahmu, yang membawa engkau keluar dari tanah Mesir, dari tempat perbudakan.",
+     "ket": "pembuka Sepuluh Firman"
+    }
+   ],
+   "kitabBerikutnya": "Imamat: korban persembahan, para imam, dan panggilan untuk hidup kudus."
+  },
+  {
+   "kode": "MAT",
+   "nama": "Matius",
+   "selesai": "2027-02-15",
+   "pasal": 28,
+   "tokoh": [
+    {
+     "ikon": "👶",
+     "nama": "Yusuf dan Maria",
+     "ref": "Mat 1–2",
+     "ket": "orang tua Yesus di bumi"
+    },
+    {
+     "ikon": "🌊",
+     "nama": "Yohanes Pembaptis",
+     "ref": "Mat 3; 11; 14",
+     "ket": "menyiapkan jalan bagi Yesus"
+    },
+    {
+     "ikon": "🔑",
+     "nama": "Petrus",
+     "ref": "Mat 4–26",
+     "ket": "murid yang mengaku Yesus adalah Mesias"
+    },
+    {
+     "ikon": "💰",
+     "nama": "Matius",
+     "ref": "Mat 9:9",
+     "ket": "pemungut cukai yang menjadi murid"
+    },
+    {
+     "ikon": "🪙",
+     "nama": "Yudas Iskariot",
+     "ref": "Mat 26–27",
+     "ket": "murid yang mengkhianati Yesus"
+    },
+    {
+     "ikon": "🌅",
+     "nama": "Maria Magdalena",
+     "ref": "Mat 27–28",
+     "ket": "saksi kebangkitan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kelahiran Yesus dan orang Majus",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Baptisan dan pencobaan",
+     "ref": "3–4"
+    },
+    {
+     "teks": "Khotbah di Bukit",
+     "ref": "5–7"
+    },
+    {
+     "teks": "Mukjizat di Galilea",
+     "ref": "8–9"
+    },
+    {
+     "teks": "Perumpamaan Kerajaan Sorga",
+     "ref": "13"
+    },
+    {
+     "teks": "Lima ribu orang diberi makan",
+     "ref": "14"
+    },
+    {
+     "teks": "Pengakuan Petrus",
+     "ref": "16"
+    },
+    {
+     "teks": "Masuk Yerusalem",
+     "ref": "21"
+    },
+    {
+     "teks": "Penyaliban",
+     "ref": "27"
+    },
+    {
+     "teks": "Kebangkitan dan Amanat Agung",
+     "ref": "28"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mat 1:23",
+     "teks": "…mereka akan menamakan Dia Imanuel, yang berarti: Allah menyertai kita.",
+     "ket": "Allah datang"
+    },
+    {
+     "ref": "Mat 6:33",
+     "teks": "Tetapi carilah dahulu Kerajaan Allah dan kebenarannya, maka semuanya itu akan ditambahkan kepadamu.",
+     "ket": "Khotbah di Bukit"
+    },
+    {
+     "ref": "Mat 28:20",
+     "teks": "…Dan ketahuilah, Aku menyertai kamu senantiasa sampai kepada akhir zaman.",
+     "ket": "penutup Injil"
+    }
+   ],
+   "kitabBerikutnya": "Markus: Injil yang paling singkat dan cepat, dibuka dengan Yohanes Pembaptis."
+  },
+  {
+   "kode": "IM",
+   "nama": "Imamat",
+   "selesai": "2027-02-18",
+   "pasal": 27,
+   "tokoh": [
+    {
+     "ikon": "🪔",
+     "nama": "Harun",
+     "ref": "Im 8–10; 16",
+     "ket": "imam besar"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Nadab dan Abihu",
+     "ref": "Im 10",
+     "ket": "membawa api asing"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Musa",
+     "ref": "Im 1–27",
+     "ket": "menerima hukum dari Tuhan"
+    },
+    {
+     "ikon": "🐐",
+     "nama": "Imam besar pada Hari Pendamaian",
+     "ref": "Im 16",
+     "ket": "masuk ke balik tabir sekali setahun"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Lima macam korban",
+     "ref": "1–7"
+    },
+    {
+     "teks": "Para imam ditahbiskan",
+     "ref": "8–9"
+    },
+    {
+     "teks": "Nadab dan Abihu",
+     "ref": "10"
+    },
+    {
+     "teks": "Halal dan haram",
+     "ref": "11"
+    },
+    {
+     "teks": "Penyakit kulit dan pentahiran",
+     "ref": "13–14"
+    },
+    {
+     "teks": "Hari Pendamaian",
+     "ref": "16"
+    },
+    {
+     "teks": "Kasihilah sesamamu",
+     "ref": "19"
+    },
+    {
+     "teks": "Hari-hari raya",
+     "ref": "23"
+    },
+    {
+     "teks": "Tahun Sabat dan Yobel",
+     "ref": "25"
+    },
+    {
+     "teks": "Berkat dan janji penyertaan",
+     "ref": "26"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Im 11:44",
+     "teks": "…haruslah kamu kudus, sebab Aku ini kudus.",
+     "ket": "panggilan hidup kudus"
+    },
+    {
+     "ref": "Im 19:18",
+     "teks": "…kasihilah sesamamu manusia seperti dirimu sendiri; Akulah TUHAN.",
+     "ket": "dikutip Yesus"
+    },
+    {
+     "ref": "Im 26:12",
+     "teks": "Aku akan hadir di tengah-tengahmu dan Aku akan menjadi Allahmu dan kamu akan menjadi umat-Ku.",
+     "ket": "janji Allah"
+    }
+   ],
+   "kitabBerikutnya": "Bilangan: sensus, perjalanan dari Sinai, dan 40 tahun di padang gurun."
+  },
+  {
+   "kode": "BIL",
+   "nama": "Bilangan",
+   "selesai": "2027-03-05",
+   "pasal": 36,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Musa",
+     "ref": "Bil 1–36",
+     "ket": "memimpin dan berdoa bagi bangsa"
+    },
+    {
+     "ikon": "🪔",
+     "nama": "Harun",
+     "ref": "Bil 12–20",
+     "ket": "wafat di Gunung Hor"
+    },
+    {
+     "ikon": "🥁",
+     "nama": "Miryam",
+     "ref": "Bil 12; 20",
+     "ket": "dihukum lalu dipulihkan, wafat di Kadesh"
+    },
+    {
+     "ikon": "🍇",
+     "nama": "Kaleb dan Yosua",
+     "ref": "Bil 13–14",
+     "ket": "pengintai yang percaya"
+    },
+    {
+     "ikon": "⚡",
+     "nama": "Korah",
+     "ref": "Bil 16",
+     "ket": "memberontak"
+    },
+    {
+     "ikon": "🫏",
+     "nama": "Bileam",
+     "ref": "Bil 22–24",
+     "ket": "memberkati Israel"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Sensus",
+     "ref": "1"
+    },
+    {
+     "teks": "Berkat imam",
+     "ref": "6"
+    },
+    {
+     "teks": "Mengikuti tiang awan",
+     "ref": "9"
+    },
+    {
+     "teks": "Burung puyuh",
+     "ref": "11"
+    },
+    {
+     "teks": "Dua belas pengintai",
+     "ref": "13–14"
+    },
+    {
+     "teks": "Pemberontakan Korah",
+     "ref": "16"
+    },
+    {
+     "teks": "Tongkat Harun bertunas",
+     "ref": "17"
+    },
+    {
+     "teks": "Air dari batu",
+     "ref": "20"
+    },
+    {
+     "teks": "Ular tembaga",
+     "ref": "21"
+    },
+    {
+     "teks": "Bileam",
+     "ref": "22–24"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Bil 6:24–26",
+     "teks": "TUHAN memberkati engkau dan melindungi engkau…",
+     "ket": "berkat imam"
+    },
+    {
+     "ref": "Bil 14:9",
+     "teks": "…TUHAN menyertai kita; janganlah takut kepada mereka.",
+     "ket": "Yosua dan Kaleb"
+    },
+    {
+     "ref": "Bil 23:19",
+     "teks": "Allah bukanlah manusia, sehingga Ia berdusta…",
+     "ket": "nubuat Bileam"
+    }
+   ],
+   "kitabBerikutnya": "Ulangan: pesan terakhir Musa di dataran Moab."
+  },
+  {
+   "kode": "MRK",
+   "nama": "Markus",
+   "selesai": "2027-03-17",
+   "pasal": 16,
+   "tokoh": [
+    {
+     "ikon": "🔑",
+     "nama": "Petrus",
+     "ref": "Mrk 1–16",
+     "ket": "murid yang menyangkal lalu dipulihkan"
+    },
+    {
+     "ikon": "🌊",
+     "nama": "Yohanes Pembaptis",
+     "ref": "Mrk 1; 6",
+     "ket": "pembuka Injil"
+    },
+    {
+     "ikon": "🏠",
+     "nama": "Yairus",
+     "ref": "Mrk 5",
+     "ket": "anaknya dibangkitkan"
+    },
+    {
+     "ikon": "🧵",
+     "nama": "Perempuan yang sakit pendarahan",
+     "ref": "Mrk 5",
+     "ket": "sembuh karena iman"
+    },
+    {
+     "ikon": "👁️",
+     "nama": "Bartimeus",
+     "ref": "Mrk 10",
+     "ket": "pengemis buta yang mengikut Yesus"
+    },
+    {
+     "ikon": "✝️",
+     "nama": "Simon dari Kirene",
+     "ref": "Mrk 15",
+     "ket": "memikul salib Yesus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Baptisan dan pencobaan",
+     "ref": "1"
+    },
+    {
+     "teks": "Orang lumpuh diturunkan dari atap",
+     "ref": "2"
+    },
+    {
+     "teks": "Badai diredakan",
+     "ref": "4"
+    },
+    {
+     "teks": "Anak Yairus",
+     "ref": "5"
+    },
+    {
+     "teks": "Lima ribu orang",
+     "ref": "6"
+    },
+    {
+     "teks": "Pengakuan Petrus",
+     "ref": "8"
+    },
+    {
+     "teks": "Yesus dimuliakan",
+     "ref": "9"
+    },
+    {
+     "teks": "Bartimeus",
+     "ref": "10"
+    },
+    {
+     "teks": "Getsemani",
+     "ref": "14"
+    },
+    {
+     "teks": "Penyaliban dan kebangkitan",
+     "ref": "15–16"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mrk 1:15",
+     "teks": "Waktunya telah genap; Kerajaan Allah sudah dekat. Bertobatlah dan percayalah kepada Injil!",
+     "ket": "pesan pertama Yesus"
+    },
+    {
+     "ref": "Mrk 10:45",
+     "teks": "Karena Anak Manusia juga datang bukan untuk dilayani, melainkan untuk melayani…",
+     "ket": "inti Injil Markus"
+    },
+    {
+     "ref": "Mrk 16:6",
+     "teks": "…Ia telah bangkit. Ia tidak ada di sini.",
+     "ket": "kubur kosong"
+    }
+   ],
+   "kitabBerikutnya": "Lukas: kisah yang disusun dengan teliti, dari kelahiran Yohanes sampai kenaikan Yesus."
+  },
+  {
+   "kode": "UL",
+   "nama": "Ulangan",
+   "selesai": "2027-03-19",
+   "pasal": 34,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Musa",
+     "ref": "Ul 1–34",
+     "ket": "mengajar generasi baru"
+    },
+    {
+     "ikon": "⚔️",
+     "nama": "Yosua",
+     "ref": "Ul 31; 34",
+     "ket": "penerus Musa"
+    },
+    {
+     "ikon": "👨‍👩‍👧",
+     "nama": "Generasi baru Israel",
+     "ref": "Ul 1–30",
+     "ket": "yang akan masuk ke tanah perjanjian"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Musa mengingat perjalanan",
+     "ref": "1–3"
+    },
+    {
+     "teks": "Sepuluh Firman diulang",
+     "ref": "5"
+    },
+    {
+     "teks": "\"Dengarlah, hai orang Israel\"",
+     "ref": "6"
+    },
+    {
+     "teks": "Bukan dari roti saja",
+     "ref": "8"
+    },
+    {
+     "teks": "Mengasihi orang asing",
+     "ref": "10"
+    },
+    {
+     "teks": "Tangan yang terbuka bagi orang miskin",
+     "ref": "15"
+    },
+    {
+     "teks": "Nabi seperti Musa",
+     "ref": "18"
+    },
+    {
+     "teks": "Berkat dan kutuk",
+     "ref": "28"
+    },
+    {
+     "teks": "Pilihlah kehidupan",
+     "ref": "30"
+    },
+    {
+     "teks": "Musa wafat di Nebo",
+     "ref": "34"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ul 6:4–5",
+     "teks": "Dengarlah, hai orang Israel: TUHAN itu Allah kita, TUHAN itu esa! Kasihilah TUHAN, Allahmu…",
+     "ket": "Syema"
+    },
+    {
+     "ref": "Ul 8:3",
+     "teks": "…manusia hidup bukan dari roti saja, tetapi manusia hidup dari segala yang diucapkan TUHAN.",
+     "ket": "dikutip Yesus"
+    },
+    {
+     "ref": "Ul 31:8",
+     "teks": "Sebab TUHAN, Dia sendiri akan berjalan di depanmu… Dia tidak akan membiarkan engkau…",
+     "ket": "peneguhan"
+    }
+   ],
+   "kitabBerikutnya": "Yosua: memasuki tanah perjanjian."
+  },
+  {
+   "kode": "YOS",
+   "nama": "Yosua",
+   "selesai": "2027-03-29",
+   "pasal": 24,
+   "tokoh": [
+    {
+     "ikon": "⚔️",
+     "nama": "Yosua",
+     "ref": "Yos 1–24",
+     "ket": "memimpin Israel masuk Kanaan"
+    },
+    {
+     "ikon": "🧶",
+     "nama": "Rahab",
+     "ref": "Yos 2; 6",
+     "ket": "menyembunyikan pengintai"
+    },
+    {
+     "ikon": "⛰️",
+     "nama": "Kaleb",
+     "ref": "Yos 14–15",
+     "ket": "tetap setia sampai tua"
+    },
+    {
+     "ikon": "🪙",
+     "nama": "Akhan",
+     "ref": "Yos 7",
+     "ket": "mengambil barang yang dikhususkan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Yosua dipanggil",
+     "ref": "1"
+    },
+    {
+     "teks": "Rahab dan pengintai",
+     "ref": "2"
+    },
+    {
+     "teks": "Menyeberangi Yordan",
+     "ref": "3–4"
+    },
+    {
+     "teks": "Tembok Yerikho runtuh",
+     "ref": "6"
+    },
+    {
+     "teks": "Dosa Akhan",
+     "ref": "7"
+    },
+    {
+     "teks": "Tipu daya Gibeon",
+     "ref": "9"
+    },
+    {
+     "teks": "Matahari berhenti",
+     "ref": "10"
+    },
+    {
+     "teks": "Kaleb meminta gunung",
+     "ref": "14"
+    },
+    {
+     "teks": "Kemah Suci di Silo",
+     "ref": "18"
+    },
+    {
+     "teks": "\"Aku dan seisi rumahku\"",
+     "ref": "24"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yos 1:9",
+     "teks": "…kuatkan dan teguhkanlah hatimu? Janganlah kecut dan tawar hati, sebab TUHAN, Allahmu, menyertai engkau, ke manapun engkau pergi.",
+     "ket": "peneguhan"
+    },
+    {
+     "ref": "Yos 21:45",
+     "teks": "Dari segala yang baik yang dijanjikan TUHAN kepada kaum Israel, tidak ada yang tidak dipenuhi; semuanya terpenuhi.",
+     "ket": "janji ditepati"
+    },
+    {
+     "ref": "Yos 24:15",
+     "teks": "…Tetapi aku dan seisi rumahku, kami akan beribadah kepada TUHAN!",
+     "ket": "pilihan Yosua"
+    }
+   ],
+   "kitabBerikutnya": "Hakim-hakim (sudah dimulai): Debora, Gideon, Simson."
+  },
+  {
+   "kode": "MZM",
+   "nama": "Mazmur",
+   "selesai": "2027-01-30",
+   "pasal": 150,
+   "putaran": true,
+   "tokoh": [
+    {
+     "ikon": "🎵",
+     "nama": "Daud",
+     "ref": "73 mazmur",
+     "ket": "raja dan pemazmur"
+    },
+    {
+     "ikon": "🎶",
+     "nama": "Asaf",
+     "ref": "Mzm 50; 73–83",
+     "ket": "pemimpin pujian"
+    },
+    {
+     "ikon": "🎼",
+     "nama": "Bani Korah",
+     "ref": "Mzm 42–49; 84–88",
+     "ket": "penyanyi Bait Allah"
+    },
+    {
+     "ikon": "⏳",
+     "nama": "Musa",
+     "ref": "Mzm 90",
+     "ket": "doa abdi Allah"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Salomo",
+     "ref": "Mzm 72; 127",
+     "ket": "raja yang bijak"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Mazmur pujian, misalnya 100 dan 150",
+     "ref": "pujian"
+    },
+    {
+     "teks": "Mazmur ratapan, misalnya 13 dan 22",
+     "ref": "ratapan"
+    },
+    {
+     "teks": "Mazmur pengakuan dosa, misalnya 32 dan 51",
+     "ref": "pengakuan"
+    },
+    {
+     "teks": "Mazmur kepercayaan, misalnya 23 dan 91",
+     "ref": "kepercayaan"
+    },
+    {
+     "teks": "Nyanyian ziarah, Mazmur 120–134",
+     "ref": "ziarah"
+    },
+    {
+     "teks": "Mazmur hikmat, misalnya 1 dan 119",
+     "ref": "hikmat"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mzm 23:1",
+     "teks": "TUHAN adalah gembalaku, takkan kekurangan aku.",
+     "ket": "kepercayaan"
+    },
+    {
+     "ref": "Mzm 46:11",
+     "teks": "Diamlah dan ketahuilah, bahwa Akulah Allah!",
+     "ket": "di tengah kekacauan"
+    },
+    {
+     "ref": "Mzm 150:6",
+     "teks": "Biarlah segala yang bernafas memuji TUHAN! Haleluya!",
+     "ket": "penutup"
+    }
+   ],
+   "kitabBerikutnya": "Mazmur dibaca sebulan sekali. Besok mulai lagi dari Mazmur 1."
+  },
+  {
+   "kode": "AMS",
+   "nama": "Amsal",
+   "selesai": "2027-01-31",
+   "pasal": 31,
+   "putaran": true,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Salomo",
+     "ref": "Ams 1–29",
+     "ket": "raja yang meminta hikmat"
+    },
+    {
+     "ikon": "📝",
+     "nama": "Agur",
+     "ref": "Ams 30",
+     "ket": "penulis doa yang rendah hati"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Raja Lemuel",
+     "ref": "Ams 31",
+     "ket": "mencatat nasihat ibunya"
+    },
+    {
+     "ikon": "💡",
+     "nama": "Hikmat",
+     "ref": "Ams 8–9",
+     "ket": "digambarkan sebagai pribadi yang berseru"
+    },
+    {
+     "ikon": "👩",
+     "nama": "Isteri yang cakap",
+     "ref": "Ams 31:10–31",
+     "ket": "teladan hidup bijak"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Takut akan Tuhan",
+     "ref": "1:7"
+    },
+    {
+     "teks": "Menjaga hati dan perkataan",
+     "ref": "4:23"
+    },
+    {
+     "teks": "Persahabatan",
+     "ref": "17:17"
+    },
+    {
+     "teks": "Kerja keras",
+     "ref": "6:6"
+    },
+    {
+     "teks": "Uang dan kemurahan hati",
+     "ref": "11:25"
+    },
+    {
+     "teks": "Keluarga",
+     "ref": "22:6"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ams 1:7",
+     "teks": "Takut akan TUHAN adalah permulaan pengetahuan…",
+     "ket": "dasar hikmat"
+    },
+    {
+     "ref": "Ams 3:5–6",
+     "teks": "Percayalah kepada TUHAN dengan segenap hatimu…",
+     "ket": "bimbingan"
+    },
+    {
+     "ref": "Ams 4:23",
+     "teks": "Jagalah hatimu dengan segala kewaspadaan, karena dari situlah terpancar kehidupan.",
+     "ket": "hati"
+    }
+   ],
+   "kitabBerikutnya": "Amsal dibaca sebulan sekali. Besok mulai lagi dari Amsal 1."
+  }
+ ]
+}

@@ -1,0 +1,2769 @@
+{
+ "catatan": "Isi kilas balik Minggu 1–13 (1 Januari – 1 April 2027), disusun dari dayChapters() app. Kutipan ayat (teks) dari TB dan sebagian disingkat dengan …; tampilkan dengan atribusi \"Dikutip dari ALKITAB (TB) © LAI 1974\" dan cocokkan dengan teks TB sebelum rilis. Kalau petaId null, kartu peta dilewati.",
+ "minggu": [
+  {
+   "minggu": 1,
+   "tanggal": "1–7 Januari",
+   "bacaan": {
+    "pl": "Kejadian 1–19",
+    "pb": "Matius 1–6",
+    "mz": "Mazmur 1–35",
+    "am": "Amsal 1–7"
+   },
+   "pl": [
+    {
+     "judul": "Penciptaan",
+     "teks": "Allah menciptakan segala sesuatu dalam enam hari, lalu berhenti pada hari ketujuh. Manusia dibentuk menurut gambar-Nya.",
+     "ref": "Kej 1–2"
+    },
+    {
+     "judul": "Kejatuhan",
+     "teks": "Adam dan Hawa memakan buah larangan. Allah menjanjikan keturunan perempuan yang akan meremukkan kepala ular (3:15).",
+     "ref": "Kej 3"
+    },
+    {
+     "judul": "Kain dan Habel; silsilah Adam",
+     "teks": "Pembunuhan pertama. Metusalah hidup paling lama: 969 tahun (5:27).",
+     "ref": "Kej 4–5"
+    },
+    {
+     "judul": "Air bah",
+     "teks": "Hujan 40 hari 40 malam. Nuh dan keluarganya, delapan orang, selamat di bahtera. Pelangi menjadi tanda perjanjian.",
+     "ref": "Kej 6–9"
+    },
+    {
+     "judul": "Menara Babel",
+     "teks": "Manusia ingin mencari nama bagi dirinya; Allah mengacaukan bahasa mereka.",
+     "ref": "Kej 11"
+    },
+    {
+     "judul": "Abram berangkat",
+     "teks": "Dipanggil keluar dari Haran, singgah di Mesir, berpisah dengan Lot, lalu bertemu Melkisedek.",
+     "ref": "Kej 12–14"
+    },
+    {
+     "judul": "Perjanjian",
+     "teks": "Janji keturunan sebanyak bintang. Hagar melahirkan Ismael. Abram menjadi Abraham, Sarai menjadi Sara.",
+     "ref": "Kej 15–17"
+    },
+    {
+     "judul": "Mamre dan Sodom",
+     "teks": "Tiga tamu menjanjikan Ishak; Sara tertawa. Abraham berdoa bagi Sodom. Istri Lot menoleh dan menjadi tiang garam.",
+     "ref": "Kej 18–19"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Silsilah Yesus",
+     "teks": "Dari Abraham sampai Yesus: 3 × 14 keturunan (1:17). Selain Maria, disebut empat perempuan: Tamar, Rahab, Rut, dan istri Uria.",
+     "ref": "Mat 1"
+    },
+    {
+     "judul": "Orang Majus dan pelarian ke Mesir",
+     "teks": "Mereka membawa emas, kemenyan, dan mur (2:11).",
+     "ref": "Mat 2"
+    },
+    {
+     "judul": "Yesus dibaptis",
+     "teks": "Suara dari surga: \"Inilah Anak-Ku yang Kukasihi\" (3:17).",
+     "ref": "Mat 3"
+    },
+    {
+     "judul": "Pencobaan dan murid pertama",
+     "teks": "Berpuasa 40 hari, menang atas pencobaan dengan firman, lalu memanggil Petrus, Andreas, Yakobus, dan Yohanes.",
+     "ref": "Mat 4"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Ucapan bahagia",
+     "ref": "Mat 5:3–12"
+    },
+    {
+     "judul": "Garam dan terang",
+     "ref": "Mat 5:13–16"
+    },
+    {
+     "judul": "Kasihilah musuhmu",
+     "ref": "Mat 5:44"
+    },
+    {
+     "judul": "Doa Bapa Kami",
+     "ref": "Mat 6:9–13"
+    },
+    {
+     "judul": "Harta di surga",
+     "ref": "Mat 6:19–21"
+    },
+    {
+     "judul": "Jangan kuatir",
+     "ref": "Mat 6:25–34"
+    }
+   ],
+   "petaId": "abram1",
+   "petaFakta": "Jarak Ur ke Kanaan sekitar 1.500 km, sebagian besar menyusuri Sungai Efrat.",
+   "tokoh": {
+    "nama": "Abram → Abraham",
+    "ikon": "⛺",
+    "ref": "Kej 11–19",
+    "fakta": [
+     {
+      "ref": "Kej 12:4",
+      "teks": "Berangkat dari Haran pada umur 75 tahun."
+     },
+     {
+      "ref": "Kej 15:5–6",
+      "teks": "Diajak menghitung bintang, dan ia percaya kepada janji Allah."
+     },
+     {
+      "ref": "Kej 17:5",
+      "teks": "Namanya diganti menjadi Abraham, \"bapa sejumlah besar bangsa\"."
+     },
+     {
+      "ref": "Kej 18:23–32",
+      "teks": "Tawar-menawar dalam doa bagi Sodom."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Nuh",
+      "ikon": "🚢",
+      "ket": "Kej 6–9 · \"hidup bergaul dengan Allah\" (6:9)"
+     },
+     {
+      "nama": "Hagar",
+      "ikon": "🧺",
+      "ket": "Kej 16 · menamai Tuhan El-Roi, Dia \"yang telah melihat aku\" (16:13)"
+     },
+     {
+      "nama": "Yohanes Pembaptis",
+      "ikon": "🌊",
+      "ket": "Mat 3 · menyiapkan jalan bagi Yesus"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 1",
+     "teks": "Dua jalan: seperti pohon di tepi aliran air."
+    },
+    {
+     "ref": "Mzm 8",
+     "teks": "\"Apakah manusia, sehingga Engkau mengingatnya?\""
+    },
+    {
+     "ref": "Mzm 19",
+     "teks": "Langit menceritakan kemuliaan Allah."
+    },
+    {
+     "ref": "Mzm 22",
+     "teks": "\"Allahku, Allahku…\", kelak diucapkan Yesus di kayu salib."
+    },
+    {
+     "ref": "Mzm 23",
+     "teks": "Tuhan adalah gembalaku."
+    },
+    {
+     "ref": "Mzm 34",
+     "teks": "Kecaplah dan lihatlah, betapa baiknya Tuhan."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 1:7",
+     "teks": "Takut akan Tuhan adalah permulaan pengetahuan."
+    },
+    {
+     "ref": "Ams 3:5–6",
+     "teks": "Percayalah dengan segenap hati, Ia akan meluruskan jalanmu."
+    },
+    {
+     "ref": "Ams 4:23",
+     "teks": "Jagalah hatimu dengan segala kewaspadaan."
+    },
+    {
+     "ref": "Ams 6:6",
+     "teks": "Belajarlah dari semut."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Kej 3",
+      "teks": "Adam dan Hawa dicobai di taman yang berlimpah, dan jatuh."
+     },
+     "pb": {
+      "ref": "Mat 4",
+      "teks": "Yesus dicobai di padang gurun setelah 40 hari berpuasa, dan menang dengan firman."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Kej 12:3",
+      "teks": "\"Olehmu semua kaum di muka bumi akan mendapat berkat.\""
+     },
+     "pb": {
+      "ref": "Mat 1:1",
+      "teks": "Yesus disebut \"anak Abraham\": janji itu tergenapi di dalam Dia."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Mzm 2:7",
+      "teks": "\"Anak-Ku engkau! Engkau telah Kuperanakkan pada hari ini.\""
+     },
+     "pb": {
+      "ref": "Mat 3:17",
+      "teks": "\"Inilah Anak-Ku yang Kukasihi.\""
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Kej 15:6",
+    "teks": "Lalu percayalah Abram kepada TUHAN, maka TUHAN memperhitungkan hal itu kepadanya sebagai kebenaran."
+   },
+   "mingguDepan": {
+    "pl": "Kejadian 20–35: Ishak lahir, Abraham di Gunung Moria, Ribka di sumur, Esau dan Yakub, tangga Yakub, Yakub bergulat.",
+    "pb": "Matius 7–11: rumah di atas batu, badai diredakan, dua belas murid diutus, \"Marilah kepada-Ku\".",
+    "mz": "Mazmur 36–70",
+    "am": "Amsal 8–14"
+   }
+  },
+  {
+   "minggu": 2,
+   "tanggal": "8–14 Januari",
+   "bacaan": {
+    "pl": "Kejadian 20–35",
+    "pb": "Matius 7–11",
+    "mz": "Mazmur 36–70",
+    "am": "Amsal 8–14"
+   },
+   "pl": [
+    {
+     "judul": "Ishak lahir",
+     "teks": "Janji Allah tergenapi; Sara tertawa bahagia. Hagar dan Ismael diusir, tetapi Allah mendengar suara anak itu (21:17).",
+     "ref": "Kej 21"
+    },
+    {
+     "judul": "Gunung Moria",
+     "teks": "Abraham diuji untuk mempersembahkan Ishak. Allah menyediakan seekor domba jantan; tempat itu dinamai \"TUHAN menyediakan\" (22:14).",
+     "ref": "Kej 22"
+    },
+    {
+     "judul": "Ribka di sumur",
+     "teks": "Hamba Abraham berdoa, dan Ribka datang memberi minum dia serta untanya. Ribka menjawab, \"Mau\" (24:58).",
+     "ref": "Kej 24"
+    },
+    {
+     "judul": "Hak kesulungan",
+     "teks": "Esau menukar hak kesulungannya dengan semangkuk sup kacang merah.",
+     "ref": "Kej 25:29–34"
+    },
+    {
+     "judul": "Berkat yang dicuri",
+     "teks": "Atas rencana Ribka, Yakub menyamar menjadi Esau dan menerima berkat Ishak, lalu lari dari kemarahan Esau.",
+     "ref": "Kej 27"
+    },
+    {
+     "judul": "Tangga di Betel",
+     "teks": "Yakub bermimpi melihat tangga ke langit. Allah berjanji: \"Aku menyertai engkau\" (28:15).",
+     "ref": "Kej 28"
+    },
+    {
+     "judul": "Di rumah Laban",
+     "teks": "Yakub bekerja tujuh tahun untuk Rahel, tetapi ditipu dan diberi Lea, lalu bekerja tujuh tahun lagi.",
+     "ref": "Kej 29–31"
+    },
+    {
+     "judul": "Bergulat dan berdamai",
+     "teks": "Di Pniel Yakub bergulat semalaman; namanya menjadi Israel (32:28). Esau menyambutnya dengan pelukan.",
+     "ref": "Kej 32–33"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Rumah di atas batu",
+     "teks": "Penutup Khotbah di Bukit: mendengar dan melakukan firman.",
+     "ref": "Mat 7:24–27"
+    },
+    {
+     "judul": "Mukjizat di Galilea",
+     "teks": "Orang kusta disembuhkan, hamba perwira, lalu badai diredakan: \"angin dan danaupun taat kepada-Nya\" (8:27).",
+     "ref": "Mat 8"
+    },
+    {
+     "judul": "Matius dipanggil",
+     "teks": "Pemungut cukai diajak mengikut Yesus, lalu makan bersama orang berdosa (9:9–13).",
+     "ref": "Mat 9"
+    },
+    {
+     "judul": "Dua belas murid diutus",
+     "teks": "Yesus mengutus mereka memberitakan Kerajaan Sorga.",
+     "ref": "Mat 10"
+    },
+    {
+     "judul": "\"Marilah kepada-Ku\"",
+     "teks": "Undangan bagi yang letih lesu dan berbeban berat (11:28).",
+     "ref": "Mat 11"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Mintalah, carilah, ketoklah",
+     "ref": "Mat 7:7"
+    },
+    {
+     "judul": "Hukum emas",
+     "ref": "Mat 7:12"
+    },
+    {
+     "judul": "Tuaian banyak, pekerja sedikit",
+     "ref": "Mat 9:37–38"
+    },
+    {
+     "judul": "Kuk yang enak",
+     "ref": "Mat 11:29–30"
+    }
+   ],
+   "petaId": "yakub1",
+   "petaFakta": "Dari Bersyeba ke Haran sekitar 800 km, ditempuh Yakub seorang diri.",
+   "tokoh": {
+    "nama": "Yakub",
+    "ikon": "🪜",
+    "ref": "Kej 25–35",
+    "fakta": [
+     {
+      "ref": "Kej 25:26",
+      "teks": "Lahir sambil memegang tumit Esau."
+     },
+     {
+      "ref": "Kej 27",
+      "teks": "Menipu ayahnya untuk mendapat berkat."
+     },
+     {
+      "ref": "Kej 28:12–15",
+      "teks": "Bermimpi tangga dan menerima janji penyertaan Allah."
+     },
+     {
+      "ref": "Kej 32:28",
+      "teks": "Namanya diganti menjadi Israel."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Ribka",
+      "ikon": "💧",
+      "ket": "Kej 24 · cepat menolong orang asing di sumur"
+     },
+     {
+      "nama": "Matius",
+      "ikon": "💰",
+      "ket": "Mat 9:9 · pemungut cukai yang langsung mengikut Yesus"
+     },
+     {
+      "nama": "Perwira di Kapernaum",
+      "ikon": "🛡️",
+      "ket": "Mat 8:10 · imannya dipuji Yesus"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 37:4",
+     "teks": "Bergembiralah karena Tuhan."
+    },
+    {
+     "ref": "Mzm 42",
+     "teks": "Seperti rusa merindukan sungai."
+    },
+    {
+     "ref": "Mzm 46:11",
+     "teks": "\"Diamlah dan ketahuilah, bahwa Akulah Allah.\""
+    },
+    {
+     "ref": "Mzm 51",
+     "teks": "Doa pertobatan Daud."
+    },
+    {
+     "ref": "Mzm 62:2",
+     "teks": "Hanya dekat Allah aku tenang."
+    },
+    {
+     "ref": "Mzm 63",
+     "teks": "Jiwaku haus kepada-Mu."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 9:10",
+     "teks": "Takut akan Tuhan adalah permulaan hikmat."
+    },
+    {
+     "ref": "Ams 10:12",
+     "teks": "Kasih menutupi segala pelanggaran."
+    },
+    {
+     "ref": "Ams 12:25",
+     "teks": "Perkataan yang baik menggembirakan hati yang kuatir."
+    },
+    {
+     "ref": "Ams 14:12",
+     "teks": "Ada jalan yang disangka lurus, tetapi ujungnya menuju maut."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Kej 21–35",
+      "teks": "Allah setia kepada Abraham, Ishak, dan Yakub, walaupun mereka penuh kelemahan."
+     },
+     "pb": {
+      "ref": "Mat 8:11",
+      "teks": "Yesus berkata, banyak orang akan duduk makan bersama Abraham, Ishak, dan Yakub dalam Kerajaan Sorga."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Mzm 51",
+      "teks": "Daud mengaku dosanya dan memohon hati yang tahir."
+     },
+     "pb": {
+      "ref": "Mat 9:13",
+      "teks": "\"Aku datang bukan untuk memanggil orang benar, melainkan orang berdosa.\""
+     }
+    },
+    {
+     "pl": {
+      "ref": "Kej 22:8",
+      "teks": "\"Allah yang akan menyediakan anak domba.\""
+     },
+     "pb": {
+      "ref": "Mat 11:28",
+      "teks": "Yesus sendiri menyediakan kelegaan bagi yang berbeban berat."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Kej 28:15",
+    "teks": "Sesungguhnya Aku menyertai engkau dan Aku akan melindungi engkau, ke manapun engkau pergi…"
+   },
+   "mingguDepan": {
+    "pl": "Kejadian 36–50: Yusuf dijual, di rumah Potifar, di penjara, menafsir mimpi Firaun, lalu berdamai dengan saudara-saudaranya.",
+    "pb": "Matius 12–15: perumpamaan penabur, memberi makan 5.000 orang, berjalan di atas air.",
+    "mz": "Mazmur 71–105",
+    "am": "Amsal 15–21"
+   }
+  },
+  {
+   "minggu": 3,
+   "tanggal": "15–21 Januari",
+   "bacaan": {
+    "pl": "Kejadian 36–50",
+    "pb": "Matius 12–15",
+    "mz": "Mazmur 71–105",
+    "am": "Amsal 15–21"
+   },
+   "pl": [
+    {
+     "judul": "Mimpi Yusuf",
+     "teks": "Anak kesayangan dengan jubah maha indah. Saudara-saudaranya iri dan menjualnya seharga 20 syikal perak.",
+     "ref": "Kej 37"
+    },
+    {
+     "judul": "Di rumah Potifar",
+     "teks": "Difitnah istri Potifar dan dipenjara, tetapi \"TUHAN menyertai Yusuf\" (39:2, 21).",
+     "ref": "Kej 39"
+    },
+    {
+     "judul": "Menafsir mimpi",
+     "teks": "Mimpi juru minuman dan juru roti tergenapi; juru minuman lupa kepada Yusuf selama dua tahun.",
+     "ref": "Kej 40"
+    },
+    {
+     "judul": "Penguasa Mesir",
+     "teks": "Yusuf menafsir mimpi Firaun: tujuh tahun kelimpahan dan tujuh tahun kelaparan. Ia diangkat pada umur 30 tahun (41:46).",
+     "ref": "Kej 41"
+    },
+    {
+     "judul": "Saudara-saudara datang",
+     "teks": "Mereka sujud kepada Yusuf tanpa mengenalinya. Yehuda menawarkan diri menggantikan Benyamin (44:33).",
+     "ref": "Kej 42–44"
+    },
+    {
+     "judul": "\"Akulah Yusuf\"",
+     "teks": "Yusuf membuka jati dirinya dan menangis memeluk saudara-saudaranya.",
+     "ref": "Kej 45"
+    },
+    {
+     "judul": "Pindah ke Mesir",
+     "teks": "Yakub dan keluarganya, 70 orang, menetap di Gosyen.",
+     "ref": "Kej 46–47"
+    },
+    {
+     "judul": "Berkat dan pengampunan",
+     "teks": "Yakub memberkati anak-anaknya, lalu wafat. Yusuf berkata, \"Allah telah mereka-rekakannya untuk kebaikan\" (50:20).",
+     "ref": "Kej 48–50"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Tuhan atas hari Sabat",
+     "teks": "Yesus menyembuhkan pada hari Sabat dan ditentang orang Farisi.",
+     "ref": "Mat 12"
+    },
+    {
+     "judul": "Perumpamaan Kerajaan Sorga",
+     "teks": "Penabur, biji sesawi, ragi, harta terpendam, dan mutiara.",
+     "ref": "Mat 13"
+    },
+    {
+     "judul": "Lima ribu orang dan berjalan di atas air",
+     "teks": "Lima roti dan dua ikan cukup untuk semua; Petrus berjalan di atas air lalu tenggelam karena takut.",
+     "ref": "Mat 14"
+    },
+    {
+     "judul": "Perempuan Kanaan",
+     "teks": "Imannya dipuji Yesus: \"Hai ibu, besar imanmu\" (15:28).",
+     "ref": "Mat 15"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Perumpamaan penabur",
+     "ref": "Mat 13:3–23"
+    },
+    {
+     "judul": "Biji sesawi",
+     "ref": "Mat 13:31–32"
+    },
+    {
+     "judul": "Harta dan mutiara",
+     "ref": "Mat 13:44–46"
+    },
+    {
+     "judul": "Yang menajiskan datang dari hati",
+     "ref": "Mat 15:18–20"
+    }
+   ],
+   "petaId": "yusuf",
+   "petaFakta": "Dotan terletak di jalur dagang ke Mesir; kafilah membawa damar, balsam, dan damar ladan (37:25).",
+   "tokoh": {
+    "nama": "Yusuf",
+    "ikon": "🌾",
+    "ref": "Kej 37–50",
+    "fakta": [
+     {
+      "ref": "Kej 37:3",
+      "teks": "Diberi jubah maha indah oleh ayahnya."
+     },
+     {
+      "ref": "Kej 39:2",
+      "teks": "\"TUHAN menyertai Yusuf\", bahkan di rumah Potifar dan di penjara."
+     },
+     {
+      "ref": "Kej 41:46",
+      "teks": "Berdiri di hadapan Firaun pada umur 30 tahun."
+     },
+     {
+      "ref": "Kej 50:20",
+      "teks": "Mengampuni saudara-saudaranya."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Yehuda",
+      "ikon": "🦁",
+      "ket": "Kej 44:33 · rela menjadi budak menggantikan Benyamin"
+     },
+     {
+      "nama": "Petrus",
+      "ikon": "🌊",
+      "ket": "Mat 14:29–31 · berjalan di atas air, lalu ditolong Yesus"
+     },
+     {
+      "nama": "Perempuan Kanaan",
+      "ikon": "🙏",
+      "ket": "Mat 15:28 · imannya dipuji Yesus"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 73:26",
+     "teks": "Allah gunung batuku dan bagianku selamanya."
+    },
+    {
+     "ref": "Mzm 84",
+     "teks": "Betapa disenangi tempat kediaman-Mu."
+    },
+    {
+     "ref": "Mzm 90:12",
+     "teks": "Ajarlah kami menghitung hari-hari kami."
+    },
+    {
+     "ref": "Mzm 91",
+     "teks": "Berlindung di bawah naungan Yang Mahakuasa."
+    },
+    {
+     "ref": "Mzm 100",
+     "teks": "Bersorak-soraklah bagi Tuhan."
+    },
+    {
+     "ref": "Mzm 103",
+     "teks": "Pujilah Tuhan, hai jiwaku."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 15:1",
+     "teks": "Jawaban yang lemah lembut meredakan amarah."
+    },
+    {
+     "ref": "Ams 16:3",
+     "teks": "Serahkanlah perbuatanmu kepada Tuhan."
+    },
+    {
+     "ref": "Ams 16:9",
+     "teks": "Hati manusia memikir-mikirkan jalannya, Tuhan yang menentukan arah."
+    },
+    {
+     "ref": "Ams 17:17",
+     "teks": "Seorang sahabat menaruh kasih setiap waktu."
+    },
+    {
+     "ref": "Ams 18:10",
+     "teks": "Nama Tuhan adalah menara yang kuat."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Kej 41–42",
+      "teks": "Yusuf membagikan gandum dan menyelamatkan banyak orang dari kelaparan."
+     },
+     "pb": {
+      "ref": "Mat 14:13–21",
+      "teks": "Yesus memberi makan lima ribu orang sampai semua kenyang."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Mzm 78:2",
+      "teks": "\"Aku mau membuka mulut mengatakan amsal.\""
+     },
+     "pb": {
+      "ref": "Mat 13:35",
+      "teks": "Matius mengutip ayat ini untuk menjelaskan mengapa Yesus mengajar dengan perumpamaan."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Kej 50:20",
+    "teks": "Memang kamu telah mereka-rekakan yang jahat terhadap aku, tetapi Allah telah mereka-rekakannya untuk kebaikan…"
+   },
+   "mingguDepan": {
+    "pl": "Keluaran 1–18: bayi Musa, semak duri menyala, sepuluh tulah, Paskah, laut terbelah, manna.",
+    "pb": "Matius 15–19: Petrus mengaku Mesias, Yesus dimuliakan, domba yang hilang, mengampuni tujuh puluh kali tujuh.",
+    "mz": "Mazmur 106–140",
+    "am": "Amsal 22–28"
+   }
+  },
+  {
+   "minggu": 4,
+   "tanggal": "22–28 Januari",
+   "bacaan": {
+    "pl": "Keluaran 1–18",
+    "pb": "Matius 15–19",
+    "mz": "Mazmur 106–140",
+    "am": "Amsal 22–28"
+   },
+   "pl": [
+    {
+     "judul": "Diperbudak di Mesir",
+     "teks": "Firaun yang baru menindas Israel dan memerintahkan bayi laki-laki dibuang ke Sungai Nil.",
+     "ref": "Kel 1"
+    },
+    {
+     "judul": "Bayi Musa",
+     "teks": "Disembunyikan dalam keranjang di Sungai Nil, dibesarkan putri Firaun, lalu lari ke Midian.",
+     "ref": "Kel 2"
+    },
+    {
+     "judul": "Semak duri yang menyala",
+     "teks": "Allah memanggil Musa dan menyatakan nama-Nya: \"AKU ADALAH AKU\" (3:14).",
+     "ref": "Kel 3–4"
+    },
+    {
+     "judul": "Sepuluh tulah",
+     "teks": "Air menjadi darah sampai kematian anak sulung; hati Firaun tetap keras.",
+     "ref": "Kel 7–11"
+    },
+    {
+     "judul": "Paskah",
+     "teks": "Darah anak domba di ambang pintu; Israel keluar dari Mesir.",
+     "ref": "Kel 12"
+    },
+    {
+     "judul": "Laut Teberau terbelah",
+     "teks": "Tiang awan dan tiang api memimpin. \"TUHAN akan berperang untuk kamu\" (14:14).",
+     "ref": "Kel 13–15"
+    },
+    {
+     "judul": "Manna dan air",
+     "teks": "Roti dari surga setiap pagi, burung puyuh, dan air dari gunung batu.",
+     "ref": "Kel 16–17"
+    },
+    {
+     "judul": "Nasihat Yitro",
+     "teks": "Musa belajar membagi tugas memimpin bangsa.",
+     "ref": "Kel 18"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Pengakuan Petrus",
+     "teks": "\"Engkau adalah Mesias, Anak Allah yang hidup!\" (16:16).",
+     "ref": "Mat 16"
+    },
+    {
+     "judul": "Yesus dimuliakan",
+     "teks": "Wajah-Nya bercahaya; Musa dan Elia tampak bersama Dia di atas gunung.",
+     "ref": "Mat 17"
+    },
+    {
+     "judul": "Domba yang hilang dan pengampunan",
+     "teks": "Mengampuni bukan tujuh kali, melainkan tujuh puluh kali tujuh kali (18:22).",
+     "ref": "Mat 18"
+    },
+    {
+     "judul": "Anak-anak dan orang muda yang kaya",
+     "teks": "\"Biarkanlah anak-anak itu, janganlah menghalang-halangi mereka datang kepada-Ku\" (19:14).",
+     "ref": "Mat 19"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Menjadi seperti anak kecil",
+     "ref": "Mat 18:3–4"
+    },
+    {
+     "judul": "Domba yang hilang",
+     "ref": "Mat 18:12–14"
+    },
+    {
+     "judul": "Mengampuni 70 × 7",
+     "ref": "Mat 18:21–22"
+    },
+    {
+     "judul": "Bagi Allah segala sesuatu mungkin",
+     "ref": "Mat 19:26"
+    }
+   ],
+   "petaId": "keluaran",
+   "petaFakta": "Rute keluaran tidak dapat dipastikan; titik-titik di peta adalah perkiraan para ahli.",
+   "tokoh": {
+    "nama": "Musa",
+    "ikon": "🔥",
+    "ref": "Kel 1–18",
+    "fakta": [
+     {
+      "ref": "Kel 2:10",
+      "teks": "Dinamai Musa, \"karena aku telah menariknya dari air\"."
+     },
+     {
+      "ref": "Kel 3:11",
+      "teks": "Bertanya, \"Siapakah aku ini?\" saat dipanggil."
+     },
+     {
+      "ref": "Kel 4:10",
+      "teks": "Merasa tidak pandai bicara."
+     },
+     {
+      "ref": "Kel 14:13",
+      "teks": "Berkata kepada bangsa: \"Janganlah takut, berdirilah tetap.\""
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Miryam",
+      "ikon": "🥁",
+      "ket": "Kel 15:20–21 · memimpin perempuan menari dengan rebana"
+     },
+     {
+      "nama": "Yitro",
+      "ikon": "🧔",
+      "ket": "Kel 18 · menasihati Musa membagi tugas"
+     },
+     {
+      "nama": "Petrus",
+      "ikon": "🔑",
+      "ket": "Mat 16:16 · mengaku Yesus adalah Mesias"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 107",
+     "teks": "Bersyukurlah kepada Tuhan; Ia meredakan badai."
+    },
+    {
+     "ref": "Mzm 119:105",
+     "teks": "Firman-Mu pelita bagi kakiku."
+    },
+    {
+     "ref": "Mzm 121",
+     "teks": "Pertolonganku dari Tuhan."
+    },
+    {
+     "ref": "Mzm 122",
+     "teks": "Mari kita pergi ke rumah Tuhan."
+    },
+    {
+     "ref": "Mzm 133",
+     "teks": "Betapa baiknya diam bersama-sama."
+    },
+    {
+     "ref": "Mzm 139",
+     "teks": "Engkau menyelidiki dan mengenal aku."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 22:6",
+     "teks": "Didiklah orang muda menurut jalan yang patut baginya."
+    },
+    {
+     "ref": "Ams 24:16",
+     "teks": "Orang benar jatuh tujuh kali, tetapi bangun kembali."
+    },
+    {
+     "ref": "Ams 25:11",
+     "teks": "Perkataan yang tepat waktu seperti buah apel emas."
+    },
+    {
+     "ref": "Ams 27:17",
+     "teks": "Besi menajamkan besi."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Kel 3",
+      "teks": "Di gunung Horeb, Musa melihat kemuliaan Allah dalam semak duri yang menyala."
+     },
+     "pb": {
+      "ref": "Mat 17:3",
+      "teks": "Musa muncul lagi di atas gunung, kali ini bersama Yesus yang dimuliakan."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Kel 16",
+      "teks": "Allah memberi makan bangsa Israel di padang gurun."
+     },
+     "pb": {
+      "ref": "Mat 15:32–38",
+      "teks": "Di tempat sunyi, Yesus memberi makan empat ribu orang."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Kel 14:14",
+    "teks": "TUHAN akan berperang untuk kamu, dan kamu akan diam saja."
+   },
+   "mingguDepan": {
+    "pl": "Keluaran 19–36: Sepuluh Firman di Sinai, anak lembu emas, rancangan Kemah Suci.",
+    "pb": "Matius 20–23: Yesus masuk Yerusalem, menyucikan Bait Allah, perjamuan kawin, hukum yang terutama.",
+    "mz": "Mazmur 141–150, lalu putaran baru Mazmur 1–20",
+    "am": "Amsal 29–31, lalu Amsal 1–4"
+   }
+  },
+  {
+   "minggu": 5,
+   "tanggal": "29 Januari – 4 Februari",
+   "bacaan": {
+    "pl": "Keluaran 19–36",
+    "pb": "Matius 20–23",
+    "mz": "Mazmur 141–150 dan 1–20",
+    "am": "Amsal 29–31 dan 1–4"
+   },
+   "pl": [
+    {
+     "judul": "Di kaki Gunung Sinai",
+     "teks": "Gunung berasap dan bergemuruh; bangsa menyucikan diri.",
+     "ref": "Kel 19"
+    },
+    {
+     "judul": "Sepuluh Firman",
+     "teks": "\"Akulah TUHAN, Allahmu, yang membawa engkau keluar dari tanah Mesir\" (20:2).",
+     "ref": "Kel 20"
+    },
+    {
+     "judul": "Hukum untuk hidup bersama",
+     "teks": "Aturan tentang budak, ganti rugi, dan perlindungan bagi orang asing, janda, dan yatim.",
+     "ref": "Kel 21–23"
+    },
+    {
+     "judul": "Perjanjian dimeteraikan",
+     "teks": "Darah perjanjian dipercikkan; Musa naik ke gunung selama 40 hari.",
+     "ref": "Kel 24"
+    },
+    {
+     "judul": "Rancangan Kemah Suci",
+     "teks": "Tabut, kaki dian, mezbah, dan pakaian imam. Bezaleel dipenuhi Roh Allah untuk berkarya (31:2–3).",
+     "ref": "Kel 25–31"
+    },
+    {
+     "judul": "Anak lembu emas",
+     "teks": "Bangsa menyembah patung; Musa memecahkan loh batu, lalu memohon pengampunan bagi mereka.",
+     "ref": "Kel 32"
+    },
+    {
+     "judul": "Kemuliaan Tuhan",
+     "teks": "\"Aku sendiri hendak membimbing engkau\" (33:14). Wajah Musa bercahaya setelah berbicara dengan Allah (34:29).",
+     "ref": "Kel 33–34"
+    },
+    {
+     "judul": "Persembahan berlimpah",
+     "teks": "Bangsa memberi dengan rela sampai harus dihentikan (36:5–7).",
+     "ref": "Kel 35–36"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Pekerja di kebun anggur",
+     "teks": "Upah yang sama bagi yang datang terakhir: kemurahan Allah.",
+     "ref": "Mat 20"
+    },
+    {
+     "judul": "Masuk Yerusalem",
+     "teks": "Yesus naik keledai, lalu menyucikan Bait Allah.",
+     "ref": "Mat 21"
+    },
+    {
+     "judul": "Hukum yang terutama",
+     "teks": "Mengasihi Allah dan sesama (22:37–39).",
+     "ref": "Mat 22"
+    },
+    {
+     "judul": "Ratapan atas Yerusalem",
+     "teks": "\"Berkali-kali Aku rindu mengumpulkan anak-anakmu\" (23:37).",
+     "ref": "Mat 23"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Pemimpin adalah pelayan",
+     "ref": "Mat 20:26–28"
+    },
+    {
+     "judul": "Iman yang memindahkan gunung",
+     "ref": "Mat 21:21–22"
+    },
+    {
+     "judul": "Berikan kepada Kaisar",
+     "ref": "Mat 22:21"
+    },
+    {
+     "judul": "Hukum yang terutama",
+     "ref": "Mat 22:37–40"
+    }
+   ],
+   "petaId": "keyerusalem",
+   "petaFakta": "Dari Yerikho ke Yerusalem jalannya menanjak sekitar 1.000 m dalam ±25 km.",
+   "tokoh": {
+    "nama": "Harun",
+    "ikon": "🪔",
+    "ref": "Kel 28–32",
+    "fakta": [
+     {
+      "ref": "Kel 28:1",
+      "teks": "Dipilih menjadi imam besar."
+     },
+     {
+      "ref": "Kel 28:29",
+      "teks": "Memakai tutup dada bertuliskan nama 12 suku Israel."
+     },
+     {
+      "ref": "Kel 32:4",
+      "teks": "Membuat anak lembu emas saat Musa di gunung."
+     },
+     {
+      "ref": "Kel 32:24",
+      "teks": "Berdalih, \"keluarlah anak lembu ini\"."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Musa",
+      "ikon": "🪨",
+      "ket": "Kel 33:11 · berbicara dengan Allah seperti dengan teman"
+     },
+     {
+      "nama": "Bezaleel",
+      "ikon": "🛠️",
+      "ket": "Kel 31:2–3 · dipenuhi Roh untuk berkarya seni"
+     },
+     {
+      "nama": "Dua orang buta di Yerikho",
+      "ikon": "👀",
+      "ket": "Mat 20:30–34 · berseru dan disembuhkan"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 145:9",
+     "teks": "Tuhan itu baik kepada semua orang."
+    },
+    {
+     "ref": "Mzm 147:3",
+     "teks": "Ia menyembuhkan orang yang patah hati."
+    },
+    {
+     "ref": "Mzm 150:6",
+     "teks": "Biarlah segala yang bernafas memuji Tuhan."
+    },
+    {
+     "ref": "Mzm 4:9",
+     "teks": "Dengan tenteram aku membaringkan diri, lalu tidur."
+    },
+    {
+     "ref": "Mzm 16:11",
+     "teks": "Engkau memberitahukan jalan kehidupan."
+    },
+    {
+     "ref": "Mzm 19:15",
+     "teks": "Kiranya ucapan mulutku berkenan kepada-Mu."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 29:18",
+     "teks": "Bila tidak ada wahyu, menjadi liarlah rakyat."
+    },
+    {
+     "ref": "Ams 30:8–9",
+     "teks": "Doa Agur: jangan beri aku kemiskinan atau kekayaan."
+    },
+    {
+     "ref": "Ams 31:10",
+     "teks": "Isteri yang cakap lebih berharga daripada permata."
+    },
+    {
+     "ref": "Ams 3:9",
+     "teks": "Muliakanlah Tuhan dengan hartamu."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Kel 20",
+      "teks": "Sepuluh Firman diberikan di Sinai."
+     },
+     "pb": {
+      "ref": "Mat 22:37–40",
+      "teks": "Yesus merangkum seluruh hukum dalam dua perintah: kasih kepada Allah dan sesama."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Kel 32:11–14",
+      "teks": "Musa memohon belas kasihan bagi bangsa yang berdosa."
+     },
+     "pb": {
+      "ref": "Mat 23:37",
+      "teks": "Yesus meratapi Yerusalem yang menolak-Nya."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Mzm 8:3",
+      "teks": "Pujian dari mulut bayi dan anak-anak."
+     },
+     "pb": {
+      "ref": "Mat 21:16",
+      "teks": "Yesus mengutip mazmur ini saat anak-anak bersorak di Bait Allah."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Mat 22:37",
+    "teks": "Kasihilah Tuhan, Allahmu, dengan segenap hatimu dan dengan segenap jiwamu dan dengan segenap akal budimu."
+   },
+   "mingguDepan": {
+    "pl": "Keluaran 37–40 dan Imamat 1–13: Kemah Suci dipenuhi kemuliaan, korban persembahan, Nadab dan Abihu.",
+    "pb": "Matius 23–26: tanda akhir zaman, gadis bijaksana, talenta, perjamuan terakhir.",
+    "mz": "Mazmur 21–55",
+    "am": "Amsal 5–11"
+   }
+  },
+  {
+   "minggu": 6,
+   "tanggal": "5–11 Februari",
+   "bacaan": {
+    "pl": "Keluaran 37–40 dan Imamat 1–13",
+    "pb": "Matius 23–26",
+    "mz": "Mazmur 21–55",
+    "am": "Amsal 5–11"
+   },
+   "pl": [
+    {
+     "judul": "Kemah Suci selesai",
+     "teks": "Semua dibuat \"tepat seperti yang diperintahkan TUHAN\" (39:42–43).",
+     "ref": "Kel 37–39"
+    },
+    {
+     "judul": "Kemuliaan memenuhi Kemah Suci",
+     "teks": "Awan menutupi Kemah Pertemuan; kitab Keluaran selesai.",
+     "ref": "Kel 40:34"
+    },
+    {
+     "judul": "Lima macam korban",
+     "teks": "Korban bakaran, sajian, keselamatan, penghapus dosa, dan penebus salah.",
+     "ref": "Im 1–7"
+    },
+    {
+     "judul": "Para imam ditahbiskan",
+     "teks": "Harun dan anak-anaknya ditahbiskan; api dari hadapan TUHAN menyambar korban (9:24).",
+     "ref": "Im 8–9"
+    },
+    {
+     "judul": "Nadab dan Abihu",
+     "teks": "Membawa api asing ke hadapan TUHAN, lalu mati.",
+     "ref": "Im 10"
+    },
+    {
+     "judul": "Halal dan haram",
+     "teks": "\"Haruslah kamu kudus, sebab Aku ini kudus\" (11:44).",
+     "ref": "Im 11"
+    },
+    {
+     "judul": "Najis dan tahir",
+     "teks": "Aturan sesudah melahirkan dan tentang penyakit kulit; orang kusta tinggal di luar perkemahan (13:46).",
+     "ref": "Im 12–13"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Tanda-tanda akhir zaman",
+     "teks": "\"Berjaga-jagalah\" (24:42).",
+     "ref": "Mat 24"
+    },
+    {
+     "judul": "Tiga perumpamaan",
+     "teks": "Gadis bijaksana, talenta, serta domba dan kambing.",
+     "ref": "Mat 25"
+    },
+    {
+     "judul": "Diurapi di Betania",
+     "teks": "Seorang perempuan menuangkan minyak mahal ke kepala Yesus, di rumah Simon si kusta.",
+     "ref": "Mat 26:6–13"
+    },
+    {
+     "judul": "Perjamuan dan Getsemani",
+     "teks": "Roti dan cawan, doa di taman, Yesus ditangkap, Petrus menyangkal.",
+     "ref": "Mat 26"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Berjaga-jagalah",
+     "ref": "Mat 24:42"
+    },
+    {
+     "judul": "Gadis bijaksana",
+     "ref": "Mat 25:1–13"
+    },
+    {
+     "judul": "Talenta",
+     "ref": "Mat 25:14–30"
+    },
+    {
+     "judul": "Untuk saudara-Ku yang paling hina",
+     "ref": "Mat 25:40"
+    },
+    {
+     "judul": "Roh penurut, daging lemah",
+     "ref": "Mat 26:41"
+    }
+   ],
+   "petaId": null,
+   "petaFakta": null,
+   "tokoh": {
+    "nama": "Petrus",
+    "ikon": "🐓",
+    "ref": "Mat 26",
+    "fakta": [
+     {
+      "ref": "Mat 26:33",
+      "teks": "Berjanji tidak akan tergoncang."
+     },
+     {
+      "ref": "Mat 26:40",
+      "teks": "Tertidur saat Yesus berdoa di Getsemani."
+     },
+     {
+      "ref": "Mat 26:69–74",
+      "teks": "Menyangkal Yesus tiga kali."
+     },
+     {
+      "ref": "Mat 26:75",
+      "teks": "Teringat perkataan Yesus, lalu menangis dengan sedihnya."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Perempuan di Betania",
+      "ikon": "🏺",
+      "ket": "Mat 26:6–13 · perbuatannya akan diceritakan di seluruh dunia"
+     },
+     {
+      "nama": "Yudas Iskariot",
+      "ikon": "💰",
+      "ket": "Mat 26:14–16 · menjual Yesus seharga 30 uang perak"
+     },
+     {
+      "nama": "Nadab dan Abihu",
+      "ikon": "🔥",
+      "ket": "Im 10:1–2 · mempersembahkan api asing"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 27:4",
+     "teks": "Satu hal telah kuminta: diam di rumah Tuhan."
+    },
+    {
+     "ref": "Mzm 30:6",
+     "teks": "Sepanjang malam tangisan, menjelang pagi sorak-sorai."
+    },
+    {
+     "ref": "Mzm 32:1",
+     "teks": "Berbahagialah orang yang diampuni pelanggarannya."
+    },
+    {
+     "ref": "Mzm 37:5",
+     "teks": "Serahkanlah hidupmu kepada Tuhan."
+    },
+    {
+     "ref": "Mzm 40:2–4",
+     "teks": "Aku sangat menanti-nantikan Tuhan; Ia memberi nyanyian baru."
+    },
+    {
+     "ref": "Mzm 55:23",
+     "teks": "Serahkanlah kuatirmu kepada Tuhan."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 8:17",
+     "teks": "Aku mengasihi orang yang mengasihi aku."
+    },
+    {
+     "ref": "Ams 10:19",
+     "teks": "Di dalam banyak bicara pasti ada pelanggaran."
+    },
+    {
+     "ref": "Ams 11:25",
+     "teks": "Siapa banyak memberi berkat, diberi kelimpahan."
+    },
+    {
+     "ref": "Ams 6:16–19",
+     "teks": "Enam perkara yang dibenci Tuhan."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Im 4–5",
+      "teks": "Korban penghapus dosa: darah dicurahkan supaya dosa diampuni."
+     },
+     "pb": {
+      "ref": "Mat 26:28",
+      "teks": "\"Inilah darah-Ku, darah perjanjian, yang ditumpahkan… untuk pengampunan dosa.\""
+     }
+    },
+    {
+     "pl": {
+      "ref": "Im 13:45–46",
+      "teks": "Orang kusta harus tinggal terasing di luar perkemahan."
+     },
+     "pb": {
+      "ref": "Mat 26:6",
+      "teks": "Yesus makan di rumah Simon si kusta."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Mat 25:40",
+    "teks": "…sesungguhnya segala sesuatu yang kamu lakukan untuk salah seorang dari saudara-Ku yang paling hina ini, kamu telah melakukannya untuk Aku."
+   },
+   "mingguDepan": {
+    "pl": "Imamat 14–27: Hari Pendamaian, \"kasihilah sesamamu\", hari-hari raya, Tahun Yobel.",
+    "pb": "Matius 26–28 dan Markus 1–2: penyaliban, kebangkitan, Amanat Agung.",
+    "mz": "Mazmur 56–90",
+    "am": "Amsal 12–18"
+   }
+  },
+  {
+   "minggu": 7,
+   "tanggal": "12–18 Februari",
+   "bacaan": {
+    "pl": "Imamat 14–27",
+    "pb": "Matius 26–28 dan Markus 1–2",
+    "mz": "Mazmur 56–90",
+    "am": "Amsal 12–18"
+   },
+   "pl": [
+    {
+     "judul": "Pentahiran",
+     "teks": "Orang yang sembuh dari penyakit kulit ditahirkan dan kembali ke perkemahan.",
+     "ref": "Im 14"
+    },
+    {
+     "judul": "Hari Pendamaian",
+     "teks": "Sekali setahun imam besar masuk ke balik tabir; seekor kambing jantan dilepas ke padang gurun.",
+     "ref": "Im 16"
+    },
+    {
+     "judul": "Nyawa ada dalam darah",
+     "teks": "Darah diberikan untuk mengadakan pendamaian (17:11).",
+     "ref": "Im 17"
+    },
+    {
+     "judul": "Kasihilah sesamamu",
+     "teks": "\"Kasihilah sesamamu manusia seperti dirimu sendiri\" (19:18); sisakan panen bagi orang miskin (19:9–10).",
+     "ref": "Im 19"
+    },
+    {
+     "judul": "Hari-hari raya",
+     "teks": "Paskah, hari raya Tujuh Minggu, hari raya Pondok Daun, dan lainnya.",
+     "ref": "Im 23"
+    },
+    {
+     "judul": "Tahun Sabat dan Yobel",
+     "teks": "Tanah beristirahat; setiap 50 tahun tanah kembali dan budak dibebaskan.",
+     "ref": "Im 25"
+    },
+    {
+     "judul": "Berkat dan janji",
+     "teks": "\"Aku akan hadir di tengah-tengahmu\" (26:12).",
+     "ref": "Im 26–27"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Yesus disalibkan",
+     "teks": "Diadili Pilatus, disalibkan, dan tabir Bait Suci terbelah dua (27:51).",
+     "ref": "Mat 27"
+    },
+    {
+     "judul": "Kebangkitan dan Amanat Agung",
+     "teks": "\"Pergilah, jadikanlah semua bangsa murid-Ku\" (28:19–20).",
+     "ref": "Mat 28"
+    },
+    {
+     "judul": "Awal Injil Markus",
+     "teks": "Yohanes Pembaptis; Yesus berdoa pagi-pagi benar (1:35) dan menyembuhkan banyak orang.",
+     "ref": "Mrk 1"
+    },
+    {
+     "judul": "Orang lumpuh diturunkan dari atap",
+     "teks": "Iman empat sahabat; Lewi dipanggil.",
+     "ref": "Mrk 2"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Amanat Agung",
+     "ref": "Mat 28:19–20"
+    },
+    {
+     "judul": "Waktunya telah genap: bertobatlah",
+     "ref": "Mrk 1:15"
+    },
+    {
+     "judul": "Bukan orang sehat yang memerlukan tabib",
+     "ref": "Mrk 2:17"
+    },
+    {
+     "judul": "Sabat untuk manusia",
+     "ref": "Mrk 2:27"
+    }
+   ],
+   "petaId": "sengsara",
+   "petaFakta": "Golgota pada zaman itu berada di luar tembok kota (Ibr 13:12).",
+   "tokoh": {
+    "nama": "Maria Magdalena",
+    "ikon": "🌅",
+    "ref": "Mat 27–28",
+    "fakta": [
+     {
+      "ref": "Mat 27:55–56",
+      "teks": "Melihat penyaliban dari jauh."
+     },
+     {
+      "ref": "Mat 27:61",
+      "teks": "Duduk di depan kubur bersama Maria yang lain."
+     },
+     {
+      "ref": "Mat 28:1",
+      "teks": "Datang ke kubur pagi-pagi benar."
+     },
+     {
+      "ref": "Mat 28:9",
+      "teks": "Termasuk yang pertama bertemu Yesus yang bangkit."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Yusuf dari Arimatea",
+      "ikon": "🪨",
+      "ket": "Mat 27:57–60 · menyediakan kuburnya bagi Yesus"
+     },
+     {
+      "nama": "Kepala pasukan",
+      "ikon": "🛡️",
+      "ket": "Mat 27:54 · \"Sungguh, Ia ini adalah Anak Allah\""
+     },
+     {
+      "nama": "Empat sahabat",
+      "ikon": "🤝",
+      "ket": "Mrk 2:3–5 · membongkar atap demi teman mereka"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 56:9",
+     "teks": "Air mataku Kautaruh ke dalam kirbat-Mu."
+    },
+    {
+     "ref": "Mzm 61:3",
+     "teks": "Tuntunlah aku ke gunung batu yang terlalu tinggi bagiku."
+    },
+    {
+     "ref": "Mzm 63:2",
+     "teks": "Jiwaku haus kepada-Mu."
+    },
+    {
+     "ref": "Mzm 84:11",
+     "teks": "Satu hari di pelataran-Mu lebih baik daripada seribu hari."
+    },
+    {
+     "ref": "Mzm 90:12",
+     "teks": "Ajarlah kami menghitung hari-hari kami."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 14:30",
+     "teks": "Hati yang tenang menyegarkan tubuh."
+    },
+    {
+     "ref": "Ams 16:24",
+     "teks": "Perkataan yang menyenangkan seperti sarang madu."
+    },
+    {
+     "ref": "Ams 17:22",
+     "teks": "Hati yang gembira adalah obat yang manjur."
+    },
+    {
+     "ref": "Ams 18:21",
+     "teks": "Hidup dan mati dikuasai lidah."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Im 16",
+      "teks": "Hanya imam besar yang boleh masuk ke balik tabir, sekali setahun."
+     },
+     "pb": {
+      "ref": "Mat 27:51",
+      "teks": "Saat Yesus wafat, tabir Bait Suci terbelah dua dari atas sampai ke bawah."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Im 14",
+      "teks": "Orang kusta hidup terasing sampai ditahirkan oleh imam."
+     },
+     "pb": {
+      "ref": "Mrk 1:40–42",
+      "teks": "Yesus menjamah orang kusta, dan ia menjadi tahir."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Mzm 69:22",
+      "teks": "\"Pada waktu aku haus, mereka memberi aku minum anggur asam.\""
+     },
+     "pb": {
+      "ref": "Mat 27:48",
+      "teks": "Yesus diberi bunga karang berisi anggur asam di kayu salib."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Mat 28:20",
+    "teks": "…Dan ketahuilah, Aku menyertai kamu senantiasa sampai kepada akhir zaman."
+   },
+   "mingguDepan": {
+    "pl": "Bilangan 1–15: sensus, berkat imam, berangkat dari Sinai, para pengintai.",
+    "pb": "Markus 3–6: dua belas rasul, badai diredakan, anak Yairus, lima ribu orang.",
+    "mz": "Mazmur 91–125",
+    "am": "Amsal 19–25"
+   }
+  },
+  {
+   "minggu": 8,
+   "tanggal": "19–25 Februari",
+   "bacaan": {
+    "pl": "Bilangan 1–15",
+    "pb": "Markus 3–6",
+    "mz": "Mazmur 91–125",
+    "am": "Amsal 19–25"
+   },
+   "pl": [
+    {
+     "judul": "Sensus",
+     "teks": "603.550 laki-laki yang sanggup berperang dihitung (1:46).",
+     "ref": "Bil 1–4"
+    },
+    {
+     "judul": "Berkat imam",
+     "teks": "\"TUHAN memberkati engkau dan melindungi engkau\" (6:24–26).",
+     "ref": "Bil 6"
+    },
+    {
+     "judul": "Mengikuti tiang awan",
+     "teks": "Bila awan naik, mereka berangkat; bila awan diam, mereka berkemah (9:17–23).",
+     "ref": "Bil 9"
+    },
+    {
+     "judul": "Berangkat dari Sinai",
+     "teks": "Setelah hampir setahun di Sinai, perjalanan dimulai (10:11–12).",
+     "ref": "Bil 10"
+    },
+    {
+     "judul": "Bersungut-sungut",
+     "teks": "Bangsa meminta daging; Allah mengirim burung puyuh. Tujuh puluh tua-tua menerima Roh.",
+     "ref": "Bil 11"
+    },
+    {
+     "judul": "Miryam dan Harun",
+     "teks": "Mengkritik Musa, padahal Musa \"seorang yang sangat lembut hatinya\" (12:3).",
+     "ref": "Bil 12"
+    },
+    {
+     "judul": "Dua belas pengintai",
+     "teks": "Sepuluh orang takut; hanya Yosua dan Kaleb yang percaya. Akibatnya 40 tahun di padang gurun.",
+     "ref": "Bil 13–14"
+    },
+    {
+     "judul": "Jumbai pengingat",
+     "teks": "Jumbai pada punca pakaian untuk mengingat perintah Tuhan (15:38–39).",
+     "ref": "Bil 15"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Dua belas rasul",
+     "teks": "Dipilih untuk menyertai Yesus dan diutus.",
+     "ref": "Mrk 3"
+    },
+    {
+     "judul": "Badai diredakan",
+     "teks": "\"Diam! Tenanglah!\" (4:39).",
+     "ref": "Mrk 4"
+    },
+    {
+     "judul": "Dua mukjizat dalam satu perjalanan",
+     "teks": "Perempuan yang sakit pendarahan 12 tahun, dan anak Yairus: \"Talita kum\" (5:41).",
+     "ref": "Mrk 5"
+    },
+    {
+     "judul": "Lima ribu orang",
+     "teks": "Yesus berbelas kasihan kepada orang banyak dan memberi mereka makan.",
+     "ref": "Mrk 6"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Pelita di atas kaki dian",
+     "ref": "Mrk 4:21"
+    },
+    {
+     "judul": "Benih yang tumbuh sendiri",
+     "ref": "Mrk 4:26–29"
+    },
+    {
+     "judul": "Jangan takut, percaya saja",
+     "ref": "Mrk 5:36"
+    },
+    {
+     "judul": "Kamu harus memberi mereka makan",
+     "ref": "Mrk 6:37"
+    }
+   ],
+   "petaId": "pengintai",
+   "petaFakta": "Para pengintai berjalan selama 40 hari (Bil 13:25), sampai ke Rehob di utara.",
+   "tokoh": {
+    "nama": "Kaleb",
+    "ikon": "🍇",
+    "ref": "Bil 13–14",
+    "fakta": [
+     {
+      "ref": "Bil 13:30",
+      "teks": "\"Kita akan maju dan menduduki negeri itu.\""
+     },
+     {
+      "ref": "Bil 14:6–9",
+      "teks": "Bersama Yosua berkata, \"TUHAN menyertai kita; janganlah takut kepada mereka.\""
+     },
+     {
+      "ref": "Bil 14:24",
+      "teks": "Allah berkata, ia \"mengikut Aku dengan sepenuhnya\"."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Yosua",
+      "ikon": "⚔️",
+      "ket": "Bil 13:16 · namanya diganti Musa dari Hosea"
+     },
+     {
+      "nama": "Perempuan yang sakit pendarahan",
+      "ikon": "🧵",
+      "ket": "Mrk 5:25–34 · \"imanmu telah menyelamatkan engkau\""
+     },
+     {
+      "nama": "Yairus",
+      "ikon": "🏠",
+      "ket": "Mrk 5:22–43 · kepala rumah ibadat yang anaknya dibangkitkan"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 91:1–2",
+     "teks": "Berlindung di bawah naungan Yang Mahakuasa."
+    },
+    {
+     "ref": "Mzm 95:1",
+     "teks": "Marilah kita bersorak-sorai untuk Tuhan."
+    },
+    {
+     "ref": "Mzm 100",
+     "teks": "Masuklah gerbang-Nya dengan nyanyian syukur."
+    },
+    {
+     "ref": "Mzm 103:12",
+     "teks": "Sejauh timur dari barat."
+    },
+    {
+     "ref": "Mzm 118:24",
+     "teks": "Inilah hari yang dijadikan Tuhan."
+    },
+    {
+     "ref": "Mzm 121:1–2",
+     "teks": "Pertolonganku dari Tuhan."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 19:21",
+     "teks": "Keputusan Tuhanlah yang terlaksana."
+    },
+    {
+     "ref": "Ams 21:1",
+     "teks": "Hati raja seperti batang air di tangan Tuhan."
+    },
+    {
+     "ref": "Ams 22:1",
+     "teks": "Nama baik lebih berharga daripada kekayaan besar."
+    },
+    {
+     "ref": "Ams 25:21",
+     "teks": "Jika seterumu lapar, berilah dia makan."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Bil 11",
+      "teks": "Di padang gurun Israel meminta makanan, dan Allah mengirim burung puyuh."
+     },
+     "pb": {
+      "ref": "Mrk 6:35–44",
+      "teks": "Di tempat yang sunyi Yesus memberi makan lima ribu orang."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Bil 15:38–39",
+      "teks": "Jumbai pakaian untuk mengingat perintah Tuhan."
+     },
+     "pb": {
+      "ref": "Mrk 6:56",
+      "teks": "Orang sakit menjamah jumbai jubah Yesus dan menjadi sembuh."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Bil 6:24",
+    "teks": "TUHAN memberkati engkau dan melindungi engkau."
+   },
+   "mingguDepan": {
+    "pl": "Bilangan 16–33: Korah, tongkat Harun bertunas, air dari batu, ular tembaga, Bileam.",
+    "pb": "Markus 6–10: perempuan Siro-Fenisia, Yesus dimuliakan, anak-anak, Bartimeus.",
+    "mz": "Mazmur 126–150, lalu putaran baru Mazmur 1–20",
+    "am": "Amsal 26–31, lalu Amsal 1–4"
+   }
+  },
+  {
+   "minggu": 9,
+   "tanggal": "26 Februari – 4 Maret",
+   "bacaan": {
+    "pl": "Bilangan 16–33",
+    "pb": "Markus 6–10",
+    "mz": "Mazmur 126–150 dan 1–20",
+    "am": "Amsal 26–31 dan 1–4"
+   },
+   "pl": [
+    {
+     "judul": "Pemberontakan Korah",
+     "teks": "Korah dan pengikutnya menentang Musa dan Harun; tanah terbelah.",
+     "ref": "Bil 16"
+    },
+    {
+     "judul": "Tongkat Harun bertunas",
+     "teks": "Dalam satu malam bertunas, berbunga, dan berbuah badam (17:8).",
+     "ref": "Bil 17"
+    },
+    {
+     "judul": "Air dari batu",
+     "teks": "Miryam wafat. Musa memukul batu dan tidak diizinkan masuk Kanaan (20:12). Harun wafat di Gunung Hor.",
+     "ref": "Bil 20"
+    },
+    {
+     "judul": "Ular tembaga",
+     "teks": "Siapa yang memandangnya tetap hidup (21:8–9).",
+     "ref": "Bil 21"
+    },
+    {
+     "judul": "Bileam",
+     "teks": "Keledainya berbicara; Bileam disuruh mengutuk, tetapi justru memberkati Israel.",
+     "ref": "Bil 22–24"
+    },
+    {
+     "judul": "Putri-putri Zelafehad",
+     "teks": "Lima bersaudara meminta warisan, dan Tuhan berkata perkataan mereka benar (27:7).",
+     "ref": "Bil 27"
+    },
+    {
+     "judul": "Yosua diangkat",
+     "teks": "Musa menumpangkan tangan atas Yosua sebagai penggantinya.",
+     "ref": "Bil 27:18–23"
+    },
+    {
+     "judul": "Daftar persinggahan",
+     "teks": "Catatan perjalanan dari Mesir sampai dataran Moab.",
+     "ref": "Bil 33"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Perempuan Siro-Fenisia",
+     "teks": "Imannya membuat anaknya sembuh.",
+     "ref": "Mrk 7"
+    },
+    {
+     "judul": "Menyangkal diri",
+     "teks": "Petrus mengaku Yesus Mesias; Yesus mengajak memikul salib (8:34).",
+     "ref": "Mrk 8"
+    },
+    {
+     "judul": "\"Tolonglah aku yang tidak percaya ini\"",
+     "teks": "Seorang ayah berseru, dan anaknya disembuhkan (9:24).",
+     "ref": "Mrk 9"
+    },
+    {
+     "judul": "Bartimeus",
+     "teks": "Pengemis buta berseru di Yerikho dan dapat melihat.",
+     "ref": "Mrk 10:46–52"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Yang menajiskan datang dari hati",
+     "ref": "Mrk 7:20–23"
+    },
+    {
+     "judul": "Menyangkal diri dan memikul salib",
+     "ref": "Mrk 8:34"
+    },
+    {
+     "judul": "Yang terdahulu menjadi pelayan",
+     "ref": "Mrk 9:35"
+    },
+    {
+     "judul": "Menyambut Kerajaan seperti anak kecil",
+     "ref": "Mrk 10:15"
+    },
+    {
+     "judul": "Datang untuk melayani",
+     "ref": "Mrk 10:45"
+    }
+   ],
+   "petaId": "kemoab",
+   "petaFakta": "Edom menolak memberi jalan, jadi Israel harus memutar (Bil 20:14–21).",
+   "tokoh": {
+    "nama": "Putri-putri Zelafehad",
+    "ikon": "👭",
+    "ref": "Bil 27",
+    "fakta": [
+     {
+      "ref": "Bil 27:1",
+      "teks": "Mahla, Noa, Hogla, Milka, dan Tirza."
+     },
+     {
+      "ref": "Bil 27:2–4",
+      "teks": "Berani menghadap Musa dan para pemimpin untuk meminta warisan."
+     },
+     {
+      "ref": "Bil 27:5–7",
+      "teks": "Musa membawa perkara mereka kepada Tuhan, dan Tuhan membenarkan mereka."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Bileam",
+      "ikon": "🫏",
+      "ket": "Bil 22–24 · disuruh mengutuk, malah memberkati"
+     },
+     {
+      "nama": "Bartimeus",
+      "ikon": "👁️",
+      "ket": "Mrk 10:46–52 · berseru sampai didengar Yesus"
+     },
+     {
+      "nama": "Ayah anak yang kerasukan",
+      "ikon": "🙏",
+      "ket": "Mrk 9:24 · jujur tentang imannya yang lemah"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 126:5",
+     "teks": "Menabur dengan mencucurkan air mata, menuai dengan bersorak-sorai."
+    },
+    {
+     "ref": "Mzm 127:1",
+     "teks": "Jikalau bukan Tuhan yang membangun rumah…"
+    },
+    {
+     "ref": "Mzm 139:14",
+     "teks": "Kejadianku dahsyat dan ajaib."
+    },
+    {
+     "ref": "Mzm 150:6",
+     "teks": "Biarlah segala yang bernafas memuji Tuhan."
+    },
+    {
+     "ref": "Mzm 8:4–5",
+     "teks": "Apakah manusia, sehingga Engkau mengingatnya?"
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 27:1",
+     "teks": "Jangan memuji diri karena esok hari."
+    },
+    {
+     "ref": "Ams 28:13",
+     "teks": "Siapa mengaku dan meninggalkan pelanggarannya akan disayangi."
+    },
+    {
+     "ref": "Ams 31:30",
+     "teks": "Kemolekan adalah bohong; yang takut akan Tuhan dipuji."
+    },
+    {
+     "ref": "Ams 4:18",
+     "teks": "Jalan orang benar seperti cahaya fajar."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Bil 27:17",
+      "teks": "Musa berdoa supaya umat Tuhan \"jangan hendaknya seperti domba-domba yang tidak mempunyai gembala\"."
+     },
+     "pb": {
+      "ref": "Mrk 6:34",
+      "teks": "Yesus melihat orang banyak \"seperti domba yang tidak mempunyai gembala\", lalu mengajar mereka."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Bil 20:12",
+      "teks": "Musa tidak diizinkan masuk ke tanah perjanjian."
+     },
+     "pb": {
+      "ref": "Mrk 9:4",
+      "teks": "Musa akhirnya berdiri di atas gunung, berbicara dengan Yesus yang dimuliakan."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Mrk 9:24",
+    "teks": "\"Aku percaya. Tolonglah aku yang tidak percaya ini!\""
+   },
+   "mingguDepan": {
+    "pl": "Bilangan 34–36 dan Ulangan 1–16: kota perlindungan, Musa mengulang perjalanan, \"Dengarlah, hai orang Israel\".",
+    "pb": "Markus 10–13: masuk Yerusalem, hukum yang terutama, persembahan janda miskin.",
+    "mz": "Mazmur 21–55",
+    "am": "Amsal 5–11"
+   }
+  },
+  {
+   "minggu": 10,
+   "tanggal": "5–11 Maret",
+   "bacaan": {
+    "pl": "Bilangan 34–36 dan Ulangan 1–16",
+    "pb": "Markus 10–13",
+    "mz": "Mazmur 21–55",
+    "am": "Amsal 5–11"
+   },
+   "pl": [
+    {
+     "judul": "Kota-kota perlindungan",
+     "teks": "Tempat aman bagi orang yang membunuh tanpa sengaja.",
+     "ref": "Bil 35"
+    },
+    {
+     "judul": "Musa mengingat perjalanan",
+     "teks": "Dari Horeb sampai dataran Moab, Allah menggendong umat-Nya seperti seorang ayah (1:31).",
+     "ref": "Ul 1–3"
+    },
+    {
+     "judul": "Sepuluh Firman diulang",
+     "teks": "Generasi baru mendengar lagi perjanjian Allah.",
+     "ref": "Ul 5"
+    },
+    {
+     "judul": "\"Dengarlah, hai orang Israel\"",
+     "teks": "Kasihilah Tuhan dengan segenap hati, dan ajarkan berulang-ulang kepada anak-anakmu (6:4–9).",
+     "ref": "Ul 6"
+    },
+    {
+     "judul": "Dipilih karena kasih",
+     "teks": "Bukan karena Israel besar, tetapi karena Tuhan mengasihi mereka (7:7–8).",
+     "ref": "Ul 7"
+    },
+    {
+     "judul": "Bukan dari roti saja",
+     "teks": "Manusia hidup dari setiap firman yang keluar dari mulut Tuhan (8:3).",
+     "ref": "Ul 8"
+    },
+    {
+     "judul": "Mengasihi orang asing",
+     "teks": "\"sebab kamupun dahulu adalah orang asing\" (10:19).",
+     "ref": "Ul 10"
+    },
+    {
+     "judul": "Tangan yang terbuka",
+     "teks": "Tahun penghapusan utang; bukalah tangan bagi orang miskin (15:11).",
+     "ref": "Ul 15–16"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Masuk Yerusalem",
+     "teks": "Yesus naik keledai, lalu menyucikan Bait Allah: \"rumah doa bagi segala bangsa\" (11:17).",
+     "ref": "Mrk 11"
+    },
+    {
+     "judul": "Hukum yang terutama",
+     "teks": "Yesus mengutip \"Dengarlah, hai orang Israel\" (12:29–30).",
+     "ref": "Mrk 12:28–34"
+    },
+    {
+     "judul": "Persembahan janda miskin",
+     "teks": "Dua peser yang lebih banyak dari semua persembahan lain (12:43–44).",
+     "ref": "Mrk 12:41–44"
+    },
+    {
+     "judul": "Berjaga-jagalah",
+     "teks": "Tanda-tanda akhir zaman.",
+     "ref": "Mrk 13"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Percaya dan berdoa",
+     "ref": "Mrk 11:22–24"
+    },
+    {
+     "judul": "Ampunilah ketika berdoa",
+     "ref": "Mrk 11:25"
+    },
+    {
+     "judul": "Hukum yang terutama",
+     "ref": "Mrk 12:29–31"
+    },
+    {
+     "judul": "Berjaga-jagalah",
+     "ref": "Mrk 13:33"
+    }
+   ],
+   "petaId": "keyerusalem",
+   "petaFakta": "Betania dan Betfage di lereng Bukit Zaitun, hanya sekitar 3 km dari Yerusalem.",
+   "tokoh": {
+    "nama": "Musa, sang pengajar",
+    "ikon": "📜",
+    "ref": "Ulangan",
+    "fakta": [
+     {
+      "ref": "Ul 1:3",
+      "teks": "Berbicara kepada bangsa pada tahun ke-40 perjalanan."
+     },
+     {
+      "ref": "Ul 3:23–26",
+      "teks": "Memohon masuk ke tanah perjanjian, tetapi tidak diizinkan."
+     },
+     {
+      "ref": "Ul 6:7",
+      "teks": "Mengajak orang tua mengajarkan firman kepada anak-anak."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Janda miskin",
+      "ikon": "🪙",
+      "ket": "Mrk 12:42 · memberi seluruh nafkahnya"
+     },
+     {
+      "nama": "Ahli Taurat yang bijak",
+      "ikon": "📖",
+      "ket": "Mrk 12:34 · \"tidak jauh dari Kerajaan Allah\""
+     },
+     {
+      "nama": "Bartimeus",
+      "ikon": "👁️",
+      "ket": "Mrk 10:52 · mengikut Yesus setelah dapat melihat"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 24:1",
+     "teks": "Tuhanlah yang empunya bumi."
+    },
+    {
+     "ref": "Mzm 25:4–5",
+     "teks": "Beritahukanlah jalan-jalan-Mu kepadaku."
+    },
+    {
+     "ref": "Mzm 31:6",
+     "teks": "Ke dalam tangan-Mu kuserahkan nyawaku."
+    },
+    {
+     "ref": "Mzm 37:23–24",
+     "teks": "Apabila ia jatuh, tidak sampai tergeletak."
+    },
+    {
+     "ref": "Mzm 46:2",
+     "teks": "Allah tempat perlindungan dan kekuatan."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 8:11",
+     "teks": "Hikmat lebih berharga daripada permata."
+    },
+    {
+     "ref": "Ams 10:9",
+     "teks": "Orang yang bersih kelakuannya aman jalannya."
+    },
+    {
+     "ref": "Ams 11:2",
+     "teks": "Pada orang yang rendah hati ada hikmat."
+    },
+    {
+     "ref": "Ams 6:16–19",
+     "teks": "Enam perkara yang dibenci Tuhan."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Ul 6:4–5",
+      "teks": "\"Dengarlah, hai orang Israel… Kasihilah TUHAN, Allahmu.\""
+     },
+     "pb": {
+      "ref": "Mrk 12:29–30",
+      "teks": "Yesus menyebut ayat ini sebagai hukum yang terutama."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Ul 10:18",
+      "teks": "Allah membela hak anak yatim dan janda."
+     },
+     "pb": {
+      "ref": "Mrk 12:40–44",
+      "teks": "Yesus mengecam yang \"menelan rumah janda-janda\", lalu memuji persembahan seorang janda miskin."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Ul 6:5",
+    "teks": "Kasihilah TUHAN, Allahmu, dengan segenap hatimu dan dengan segenap jiwamu dan dengan segenap kekuatanmu."
+   },
+   "mingguDepan": {
+    "pl": "Ulangan 17–32: nabi seperti Musa, berkat dan kutuk, \"pilihlah kehidupan\", nyanyian Musa.",
+    "pb": "Markus 14–16 dan Lukas 1: perjamuan, Getsemani, penyaliban, kebangkitan, kabar kepada Maria.",
+    "mz": "Mazmur 56–90",
+    "am": "Amsal 12–18"
+   }
+  },
+  {
+   "minggu": 11,
+   "tanggal": "12–18 Maret",
+   "bacaan": {
+    "pl": "Ulangan 17–32",
+    "pb": "Markus 14–16 dan Lukas 1",
+    "mz": "Mazmur 56–90",
+    "am": "Amsal 12–18"
+   },
+   "pl": [
+    {
+     "judul": "Raja yang membaca firman",
+     "teks": "Raja harus menyalin hukum Taurat dan membacanya seumur hidup (17:18–19).",
+     "ref": "Ul 17"
+    },
+    {
+     "judul": "Nabi seperti Musa",
+     "teks": "Allah akan membangkitkan seorang nabi; dengarkanlah dia (18:15).",
+     "ref": "Ul 18"
+    },
+    {
+     "judul": "Sisakan bagi orang miskin",
+     "teks": "Berkas gandum yang tertinggal untuk orang asing, yatim, dan janda (24:19).",
+     "ref": "Ul 24"
+    },
+    {
+     "judul": "Buah sulung",
+     "teks": "\"Bapaku dahulu seorang Aram, seorang pengembara\" (26:5): mengingat asal-usul.",
+     "ref": "Ul 26"
+    },
+    {
+     "judul": "Berkat dan kutuk",
+     "teks": "Ketaatan membawa berkat; ketidaktaatan membawa kutuk.",
+     "ref": "Ul 28"
+    },
+    {
+     "judul": "Pilihlah kehidupan",
+     "teks": "\"kepadamu kuperhadapkan kehidupan dan kematian… Pilihlah kehidupan\" (30:19).",
+     "ref": "Ul 30"
+    },
+    {
+     "judul": "Yosua diteguhkan",
+     "teks": "\"Dia tidak akan membiarkan engkau dan tidak akan meninggalkan engkau\" (31:8).",
+     "ref": "Ul 31"
+    },
+    {
+     "judul": "Nyanyian Musa",
+     "teks": "Tuhan disebut Gunung Batu yang sempurna pekerjaan-Nya (32:4).",
+     "ref": "Ul 32"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Diurapi dan perjamuan",
+     "teks": "Perempuan menuangkan minyak narwastu; Yesus makan Paskah bersama murid-murid.",
+     "ref": "Mrk 14"
+    },
+    {
+     "judul": "Getsemani",
+     "teks": "\"Ya Abba, ya Bapa… tetapi janganlah apa yang Aku kehendaki\" (14:36).",
+     "ref": "Mrk 14:32–42"
+    },
+    {
+     "judul": "Disalibkan",
+     "teks": "Simon dari Kirene dipaksa memikul salib (15:21).",
+     "ref": "Mrk 15"
+    },
+    {
+     "judul": "\"Ia telah bangkit\"",
+     "teks": "Para perempuan menemukan kubur kosong (16:6).",
+     "ref": "Mrk 16"
+    },
+    {
+     "judul": "Kabar kepada Zakharia dan Maria",
+     "teks": "\"Bagi Allah tidak ada yang mustahil\" (Luk 1:37).",
+     "ref": "Luk 1"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Berjaga-jaga dan berdoa",
+     "ref": "Mrk 14:38"
+    },
+    {
+     "judul": "Diingat di seluruh dunia",
+     "ref": "Mrk 14:9"
+    },
+    {
+     "judul": "Tidak ada yang mustahil bagi Allah",
+     "ref": "Luk 1:37"
+    },
+    {
+     "judul": "Aku ini hamba Tuhan",
+     "ref": "Luk 1:38"
+    }
+   ],
+   "petaId": "nebo",
+   "petaFakta": "Dari puncak Nebo terlihat Laut Mati, lembah Yordan, dan Yerikho.",
+   "tokoh": {
+    "nama": "Maria, ibu Yesus",
+    "ikon": "🕊️",
+    "ref": "Luk 1",
+    "fakta": [
+     {
+      "ref": "Luk 1:26–27",
+      "teks": "Seorang perawan di Nazaret, bertunangan dengan Yusuf."
+     },
+     {
+      "ref": "Luk 1:34",
+      "teks": "Bertanya dengan jujur, \"Bagaimana hal itu mungkin terjadi?\""
+     },
+     {
+      "ref": "Luk 1:38",
+      "teks": "\"Sesungguhnya aku ini adalah hamba Tuhan.\""
+     },
+     {
+      "ref": "Luk 1:46–55",
+      "teks": "Menyanyikan pujian bagi Allah."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Simon dari Kirene",
+      "ikon": "✝️",
+      "ket": "Mrk 15:21 · memikul salib Yesus"
+     },
+     {
+      "nama": "Zakharia",
+      "ikon": "🔇",
+      "ket": "Luk 1:20 · menjadi bisu sampai Yohanes lahir"
+     },
+     {
+      "nama": "Yosua",
+      "ikon": "⚔️",
+      "ket": "Ul 31:7–8 · diteguhkan untuk memimpin"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 57:2",
+     "teks": "Dalam naungan sayap-Mu aku berlindung."
+    },
+    {
+     "ref": "Mzm 63:4",
+     "teks": "Kasih setia-Mu lebih baik daripada hidup."
+    },
+    {
+     "ref": "Mzm 73:25",
+     "teks": "Siapa gerangan ada padaku di surga selain Engkau?"
+    },
+    {
+     "ref": "Mzm 86:11",
+     "teks": "Tunjukkanlah jalan-Mu kepadaku."
+    },
+    {
+     "ref": "Mzm 90:14",
+     "teks": "Kenyangkanlah kami di waktu pagi dengan kasih setia-Mu."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 12:18",
+     "teks": "Lidah orang bijak mendatangkan kesembuhan."
+    },
+    {
+     "ref": "Ams 13:20",
+     "teks": "Siapa bergaul dengan orang bijak menjadi bijak."
+    },
+    {
+     "ref": "Ams 15:22",
+     "teks": "Rancangan berhasil dengan banyak penasihat."
+    },
+    {
+     "ref": "Ams 16:18",
+     "teks": "Kecongkakan mendahului kehancuran."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Mzm 69:22",
+      "teks": "\"Pada waktu aku haus, mereka memberi aku minum anggur asam.\""
+     },
+     "pb": {
+      "ref": "Mrk 15:36",
+      "teks": "Seseorang memberi Yesus bunga karang berisi anggur asam."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Ul 31:7–8",
+      "teks": "Musa meneguhkan Yosua: \"janganlah takut\" sebelum ia memimpin."
+     },
+     "pb": {
+      "ref": "Luk 1:30",
+      "teks": "Malaikat berkata, \"Jangan takut, hai Maria\" sebelum tugas besarnya."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Luk 1:37",
+    "teks": "Sebab bagi Allah tidak ada yang mustahil."
+   },
+   "mingguDepan": {
+    "pl": "Ulangan 33–34 dan Yosua 1–15: Musa wafat di Nebo, menyeberangi Yordan, tembok Yerikho, matahari berhenti.",
+    "pb": "Lukas 1–4: kelahiran Yesus, Yesus berumur 12 tahun di Bait Allah, khotbah di Nazaret.",
+    "mz": "Mazmur 91–125",
+    "am": "Amsal 19–25"
+   }
+  },
+  {
+   "minggu": 12,
+   "tanggal": "19–25 Maret",
+   "bacaan": {
+    "pl": "Ulangan 33–34 dan Yosua 1–15",
+    "pb": "Lukas 1–4",
+    "mz": "Mazmur 91–125",
+    "am": "Amsal 19–25"
+   },
+   "pl": [
+    {
+     "judul": "Musa wafat",
+     "teks": "Pada umur 120 tahun di Gunung Nebo, \"matanya belum kabur\" (34:7). Kitab Taurat selesai.",
+     "ref": "Ul 33–34"
+    },
+    {
+     "judul": "\"Kuatkan dan teguhkanlah hatimu\"",
+     "teks": "Allah meneguhkan Yosua (1:9).",
+     "ref": "Yos 1"
+    },
+    {
+     "judul": "Rahab",
+     "teks": "Menyembunyikan para pengintai; tali kirmizi di jendelanya (2:18).",
+     "ref": "Yos 2"
+    },
+    {
+     "judul": "Menyeberangi Yordan",
+     "teks": "Air berhenti mengalir; dua belas batu peringatan didirikan.",
+     "ref": "Yos 3–4"
+    },
+    {
+     "judul": "Manna berhenti",
+     "teks": "Mereka makan hasil tanah Kanaan (5:12).",
+     "ref": "Yos 5"
+    },
+    {
+     "judul": "Tembok Yerikho runtuh",
+     "teks": "Setelah tujuh hari mengelilingi kota.",
+     "ref": "Yos 6"
+    },
+    {
+     "judul": "Akhan dan Ai",
+     "teks": "Dosa satu orang membuat Israel kalah; setelah dibereskan, mereka menang.",
+     "ref": "Yos 7–8"
+    },
+    {
+     "judul": "Matahari berhenti",
+     "teks": "Di Gibeon Tuhan berperang bagi Israel (10:12–14). Kaleb, umur 85, masih kuat (14:10–11).",
+     "ref": "Yos 9–15"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Kelahiran Yesus",
+     "teks": "Para gembala mendengar kabar sukacita untuk seluruh bangsa (2:10).",
+     "ref": "Luk 2:1–20"
+    },
+    {
+     "judul": "Simeon dan Hana",
+     "teks": "Dua orang tua yang menantikan Mesias.",
+     "ref": "Luk 2:25–38"
+    },
+    {
+     "judul": "Yesus berumur 12 tahun",
+     "teks": "Di Bait Allah, \"Aku harus berada di dalam rumah Bapa-Ku\" (2:49).",
+     "ref": "Luk 2:41–52"
+    },
+    {
+     "judul": "Dibaptis dan dicobai",
+     "teks": "Silsilah sampai kepada Adam (3:38); menang atas pencobaan.",
+     "ref": "Luk 3–4"
+    },
+    {
+     "judul": "Khotbah di Nazaret",
+     "teks": "Membaca Yesaya 61: \"Roh Tuhan ada pada-Ku\" (4:18), lalu ditolak.",
+     "ref": "Luk 4:16–30"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Kabar baik untuk seluruh bangsa",
+     "ref": "Luk 2:10"
+    },
+    {
+     "judul": "Bertambah hikmat dan besar",
+     "ref": "Luk 2:52"
+    },
+    {
+     "judul": "Buah yang sesuai dengan pertobatan",
+     "ref": "Luk 3:8"
+    },
+    {
+     "judul": "Roh Tuhan ada pada-Ku",
+     "ref": "Luk 4:18–19"
+    }
+   ],
+   "petaId": "yosua1",
+   "petaFakta": "Yerikho salah satu kota tertua di dunia, sekitar 250 m di bawah permukaan laut.",
+   "tokoh": {
+    "nama": "Rahab",
+    "ikon": "🧶",
+    "ref": "Yos 2; 6",
+    "fakta": [
+     {
+      "ref": "Yos 2:1",
+      "teks": "Tinggal di rumah pada tembok kota Yerikho."
+     },
+     {
+      "ref": "Yos 2:11",
+      "teks": "\"TUHAN, Allahmu, ialah Allah di langit di atas dan di bumi di bawah.\""
+     },
+     {
+      "ref": "Yos 2:18",
+      "teks": "Tali kirmizi menjadi tanda keselamatan."
+     },
+     {
+      "ref": "Yos 6:25",
+      "teks": "Diselamatkan bersama keluarganya. Kelak namanya tercatat di silsilah Yesus (Mat 1:5)."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Kaleb",
+      "ikon": "⛰️",
+      "ket": "Yos 14:10–12 · umur 85 tahun, masih minta gunung"
+     },
+     {
+      "nama": "Simeon dan Hana",
+      "ikon": "🕯️",
+      "ket": "Luk 2:25–38 · setia menanti bertahun-tahun"
+     },
+     {
+      "nama": "Para gembala",
+      "ikon": "🐑",
+      "ket": "Luk 2:8–20 · yang pertama mendengar kabar kelahiran"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 96:1",
+     "teks": "Nyanyikanlah nyanyian baru bagi Tuhan."
+    },
+    {
+     "ref": "Mzm 103:2",
+     "teks": "Jangan lupakan segala kebaikan-Nya."
+    },
+    {
+     "ref": "Mzm 112:7",
+     "teks": "Ia tidak takut kepada kabar celaka."
+    },
+    {
+     "ref": "Mzm 116:1",
+     "teks": "Aku mengasihi Tuhan, sebab Ia mendengarkan suaraku."
+    },
+    {
+     "ref": "Mzm 119:11",
+     "teks": "Dalam hatiku aku menyimpan janji-Mu."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 19:11",
+     "teks": "Akal budi membuat orang panjang sabar."
+    },
+    {
+     "ref": "Ams 21:21",
+     "teks": "Siapa mengejar kebenaran dan kasih akan memperoleh kehidupan."
+    },
+    {
+     "ref": "Ams 23:18",
+     "teks": "Masa depan sungguh ada, harapanmu tidak akan hilang."
+    },
+    {
+     "ref": "Ams 24:10",
+     "teks": "Jika engkau tawar hati pada masa kesesakan, kecillah kekuatanmu."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Ul 6:13, 16; 8:3",
+      "teks": "Ayat-ayat Ulangan yang baru saja selesai dibaca."
+     },
+     "pb": {
+      "ref": "Luk 4:4–12",
+      "teks": "Yesus menjawab Iblis tiga kali dengan mengutip kitab Ulangan."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Yosua",
+      "teks": "Nama Yosua (Ibrani: Yehosyua) berarti \"TUHAN menyelamatkan\"."
+     },
+     "pb": {
+      "ref": "Luk 1:31; 2:21",
+      "teks": "Yesus adalah bentuk Yunani dari nama yang sama."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Yos 1:9",
+    "teks": "…kuatkan dan teguhkanlah hatimu? Janganlah kecut dan tawar hati, sebab TUHAN, Allahmu, menyertai engkau, ke manapun engkau pergi."
+   },
+   "mingguDepan": {
+    "pl": "Yosua 16–24 dan Hakim-hakim 1–7: \"aku dan seisi rumahku\", Debora, Gideon.",
+    "pb": "Lukas 5–8: penjala manusia, anak janda di Nain, perempuan yang mengurapi kaki Yesus.",
+    "mz": "Mazmur 126–150, lalu Mazmur 1–5",
+    "am": "Amsal 26–31, lalu Amsal 1"
+   }
+  },
+  {
+   "minggu": 13,
+   "tanggal": "26 Maret – 1 April",
+   "bacaan": {
+    "pl": "Yosua 16–24 dan Hakim-hakim 1–7",
+    "pb": "Lukas 5–8",
+    "mz": "Mazmur 126–150 dan 1–5",
+    "am": "Amsal 26–31 dan 1"
+   },
+   "pl": [
+    {
+     "judul": "Kemah Suci di Silo",
+     "teks": "Seluruh umat berkumpul; sisa tanah dibagikan.",
+     "ref": "Yos 18–19"
+    },
+    {
+     "judul": "Janji yang ditepati",
+     "teks": "\"Dari segala yang baik yang dijanjikan TUHAN… tidak ada yang tidak dipenuhi\" (21:45).",
+     "ref": "Yos 21"
+    },
+    {
+     "judul": "Mezbah saksi",
+     "teks": "Suku-suku di timur Yordan membangun mezbah sebagai tanda kesatuan.",
+     "ref": "Yos 22"
+    },
+    {
+     "judul": "\"Aku dan seisi rumahku\"",
+     "teks": "Yosua mengajak bangsa memilih (24:15), lalu wafat pada umur 110 tahun (24:29).",
+     "ref": "Yos 24"
+    },
+    {
+     "judul": "Generasi yang lupa",
+     "teks": "\"bangkitlah sesudah mereka itu angkatan yang lain, yang tidak mengenal TUHAN\" (2:10). Lalu muncul pola: dosa, penindasan, seruan, penyelamatan.",
+     "ref": "Hak 1–2"
+    },
+    {
+     "judul": "Para hakim pertama",
+     "teks": "Otniel, Ehud yang kidal, dan Samgar.",
+     "ref": "Hak 3"
+    },
+    {
+     "judul": "Debora dan Barak",
+     "teks": "Seorang nabiah memimpin Israel; Yael mengalahkan Sisera.",
+     "ref": "Hak 4–5"
+    },
+    {
+     "judul": "Gideon",
+     "teks": "Dipanggil saat bersembunyi, minta tanda bulu domba, lalu menang dengan 300 orang.",
+     "ref": "Hak 6–7"
+    }
+   ],
+   "pb": [
+    {
+     "judul": "Penjala manusia",
+     "teks": "\"Karena Engkau menyuruhnya, aku akan menebarkan jala juga\" (5:5).",
+     "ref": "Luk 5"
+    },
+    {
+     "judul": "Khotbah di tanah datar",
+     "teks": "\"Hendaklah kamu murah hati, sama seperti Bapamu adalah murah hati\" (6:36).",
+     "ref": "Luk 6"
+    },
+    {
+     "judul": "Anak janda di Nain",
+     "teks": "Yesus tergerak oleh belas kasihan dan membangkitkan anaknya.",
+     "ref": "Luk 7:11–17"
+    },
+    {
+     "judul": "Perempuan yang mengurapi kaki Yesus",
+     "teks": "\"Dosanya yang banyak itu telah diampuni, sebab ia telah banyak berbuat kasih\" (7:47).",
+     "ref": "Luk 7:36–50"
+    },
+    {
+     "judul": "Badai dan anak Yairus",
+     "teks": "Angin pun taat; anak perempuan Yairus dibangkitkan.",
+     "ref": "Luk 8"
+    }
+   ],
+   "ajaran": [
+    {
+     "judul": "Menebarkan jala atas perkataan-Nya",
+     "ref": "Luk 5:5"
+    },
+    {
+     "judul": "Kasihilah musuhmu",
+     "ref": "Luk 6:27–28"
+    },
+    {
+     "judul": "Hendaklah kamu murah hati",
+     "ref": "Luk 6:36"
+    },
+    {
+     "judul": "Berilah, maka kamu akan diberi",
+     "ref": "Luk 6:38"
+    }
+   ],
+   "petaId": "gideon",
+   "petaFakta": "Mata air Harod di kaki Gunung Gilboa, tempat Gideon memilih pasukannya, masih mengalir sampai sekarang.",
+   "tokoh": {
+    "nama": "Gideon",
+    "ikon": "🏺",
+    "ref": "Hak 6–7",
+    "fakta": [
+     {
+      "ref": "Hak 6:11",
+      "teks": "Mengirik gandum sambil bersembunyi di tempat pemerasan anggur."
+     },
+     {
+      "ref": "Hak 6:12",
+      "teks": "Disapa malaikat: \"TUHAN menyertai engkau, ya pahlawan yang gagah berani.\""
+     },
+     {
+      "ref": "Hak 6:15",
+      "teks": "Merasa dirinya yang paling kecil di keluarganya."
+     },
+     {
+      "ref": "Hak 7:7",
+      "teks": "Tuhan memakai hanya 300 orang."
+     }
+    ],
+    "lain": [
+     {
+      "nama": "Debora",
+      "ikon": "🌴",
+      "ket": "Hak 4:4–5 · nabiah dan hakim, duduk di bawah pohon korma"
+     },
+     {
+      "nama": "Yosua",
+      "ikon": "⚔️",
+      "ket": "Yos 24:15 · memilih beribadah kepada Tuhan"
+     },
+     {
+      "nama": "Janda di Nain",
+      "ikon": "🕯️",
+      "ket": "Luk 7:11–15 · anaknya dibangkitkan"
+     }
+    ]
+   },
+   "mazmur": [
+    {
+     "ref": "Mzm 130:5",
+     "teks": "Aku menanti-nantikan Tuhan."
+    },
+    {
+     "ref": "Mzm 139:23–24",
+     "teks": "Selidikilah aku, ya Allah."
+    },
+    {
+     "ref": "Mzm 145:18",
+     "teks": "Tuhan dekat pada setiap orang yang berseru kepada-Nya."
+    },
+    {
+     "ref": "Mzm 3:6",
+     "teks": "Aku membaringkan diri, lalu tidur; aku bangun, sebab Tuhan menopang aku."
+    },
+    {
+     "ref": "Mzm 5:4",
+     "teks": "Tuhan, pada waktu pagi Engkau mendengar seruanku."
+    }
+   ],
+   "amsal": [
+    {
+     "ref": "Ams 27:6",
+     "teks": "Seorang kawan memukul dengan maksud baik."
+    },
+    {
+     "ref": "Ams 28:1",
+     "teks": "Orang benar merasa aman seperti singa muda."
+    },
+    {
+     "ref": "Ams 29:25",
+     "teks": "Takut kepada orang mendatangkan jerat."
+    },
+    {
+     "ref": "Ams 31:8–9",
+     "teks": "Bukalah mulutmu untuk orang yang tidak dapat berbicara."
+    }
+   ],
+   "benang": [
+    {
+     "pl": {
+      "ref": "Hak 6:12–15",
+      "teks": "Gideon merasa kecil dan takut, tetapi Allah memanggilnya \"pahlawan\"."
+     },
+     "pb": {
+      "ref": "Luk 5:8–10",
+      "teks": "Petrus berkata, \"aku ini seorang berdosa\", tetapi Yesus berkata, \"Jangan takut\", lalu memanggilnya."
+     }
+    },
+    {
+     "pl": {
+      "ref": "Yos 20",
+      "teks": "Kota perlindungan bagi orang yang dikejar penuntut balas."
+     },
+     "pb": {
+      "ref": "Luk 7:48–50",
+      "teks": "Perempuan yang berdosa menemukan perlindungan dan pengampunan pada Yesus."
+     }
+    }
+   ],
+   "ayatDefault": {
+    "ref": "Yos 24:15",
+    "teks": "…Tetapi aku dan seisi rumahku, kami akan beribadah kepada TUHAN!"
+   },
+   "mingguDepan": {
+    "pl": "Hakim-hakim 8–21 dan Rut: Simson, suku Dan, Rut dan Naomi.",
+    "pb": "Lukas 8–11: orang Samaria yang murah hati, Marta dan Maria, \"Ajarlah kami berdoa\".",
+    "mz": "Mazmur 6–40",
+    "am": "Amsal 2–8"
+   }
+  }
+ ]
+}
