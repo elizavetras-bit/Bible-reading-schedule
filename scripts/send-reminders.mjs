@@ -37,6 +37,8 @@ function localNow(tz) {
   const p = Object.fromEntries(f.formatToParts(new Date()).map(x => [x.type, x.value]));
   return { y: p.year, mmdd: p.month + p.day, date: `${p.year}-${p.month}-${p.day}`, min: (+p.hour % 24) * 60 + (+p.minute) };
 }
+// checks saved before 1 January 2027 (midnight in Papua, the earliest zone in Indonesia) do not count
+const Y27 = Date.parse("2026-12-31T15:00:00Z");
 const isRead = (checks, mmdd) => {
   const v = (checks && checks[mmdd]) || "";
   const need = +mmdd.slice(2) <= 30 ? ["pb", "pl", "mz", "am"] : ["pb", "pl", "am"];
@@ -124,7 +126,7 @@ for (const doc of snap.docs) {
       }
     }
     if (now.y === "2027" && DAYS.doy[now.mmdd] && p.rd !== false) {
-      const read = isRead(d.checks, now.mmdd), s = p.sent || {};
+      const read = isRead(+d.at >= Y27 ? d.checks : null, now.mmdd), s = p.sent || {};
       const slots = [["a", p.t || "06:00", !(p.only !== false) || !read]];
       if (p.eve && mins(p.t || "06:00") < mins("20:00")) slots.push(["e", "20:00", !read]);
       for (const [k, t, want] of slots) {
