@@ -82,13 +82,15 @@ async function lookup(r, cache) {
   }
   return verseText(cache[k], v);
 }
+// checks saved before 1 January 2027 (midnight in Papua, the earliest zone in Indonesia) do not count
+const Y27 = Date.parse("2026-12-31T15:00:00Z");
 export async function updateFavorit(db, look = lookup) {
   const ref = db.doc("groups/favorit"), cur = await ref.get(), old = cur.exists ? cur.data() : {}, start = Date.now();
   if (start - (+old.chk || 0) < EVERY) return "skipped";
-  const [ps, bs] = await Promise.all([db.collection("progress").select("fav", "checks").get(), db.collection("berkat").select("hide").get()]);
+  const [ps, bs] = await Promise.all([db.collection("progress").select("fav", "checks", "at").get(), db.collection("berkat").select("hide").get()]);
   const out = new Set(), quiet = new Set(); // quiet = hides their reading status in Settings › Privacy
   bs.forEach(d => { const h = (d.data() || {}).hide || {}; if (h.t && h.s && h.b) out.add(d.id); if (h.s) quiet.add(d.id); });
-  const members = []; ps.forEach(d => { if (!out.has(d.id)) members.push({ ...d.data(), quiet: quiet.has(d.id) }); });
+  const members = []; ps.forEach(d => { const v = d.data(); if (!out.has(d.id)) members.push({ fav: v.fav, checks: +v.at >= Y27 ? v.checks : null, quiet: quiet.has(d.id) }); });
   const T = tally(members), w = {}, cache = {};
   for (const n of T.weeks) {
     const top = [];
