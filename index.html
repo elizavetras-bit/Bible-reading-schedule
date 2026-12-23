@@ -5260,7 +5260,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v155";
+window.APPV="v156";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6597,6 +6597,10 @@ const wFull=n=>wDays(n).filter(([m,d])=>status(m,d)==="f").length;
 const rng=n=>{const l=wDays(n),a=l[0],z=l[l.length-1];return a[0]===z[0]?a[1]+"–"+z[1]+" "+MON[a[0]]:a[1]+" "+MON[a[0]]+" – "+z[1]+" "+MON[z[0]]};
 /* minggu yang tampil hari ini (0 = tidak ada) */
 function weekN(){if(!inYear)return 0;return Math.max(0,Math.floor((doy(tM,tD)-2)/7))}
+/* v156 percobaan: sebelum kilas balik pertama (9 Jan 2027), hanya di akun admin, minggu yang ketujuh harinya sudah dicentang langsung bisa dibuka. Statusnya tidak disimpan, jadi kartu Sabtu yang sebenarnya tetap tampil baru. */
+const PVK={},pvOn=()=>!!(me&&owner&&!weekN()&&now.getFullYear()<=2027&&(!inYear||tM===0)),pvDone=n=>n>0&&!!weekD(n)&&wFull(n)===wDays(n).length;
+function pvN(){if(!pvOn())return 0;for(let n=(DATA.minggu||[]).length;n>0;n--)if(pvDone(+DATA.minggu[n-1].minggu))return+DATA.minggu[n-1].minggu;return 0}
+const pvStr=n=>{let y=n===52?365:n*7,c=0;while(y>0&&status(...mdO(y))==="f"){c++;y--}return c};
 /* favorit yang berasal dari bacaan minggu n: hari bacaan yang disimpan (d), jadwal PL/PB, atau putaran Mazmur/Amsal di bulan saat disimpan. Sama dengan scripts/favorit.mjs. */
 function favIn(f,n){const ds=wDays(n),inW=(m,d)=>ds.some(x=>x[0]===m&&x[1]===d);if(typeof f.d==="string"&&/^\d{4}$/.test(f.d))return inW(+f.d.slice(0,2)-1,+f.d.slice(2));
  const k=trkOf(f.b);if(!k){const l=(chMap()[f.b]||{})[f.c];return!!l&&l.some(([m,d])=>inW(m,d))}
@@ -6653,7 +6657,7 @@ function trackH(n,w){const x=X5(),ds=wDays(n),z=ds[ds.length-1];return["pl","pb"
 function weekCards(n,w){const x=X5(),ds=wDays(n),first=k=>{for(const[m,d]of ds){const c=chaptersOf(reading(m,d).raw[k])[0];if(c)return c}return null},sr=(ref,k)=>{const p=refP(ref);return p?[p.b,p.c]:first(k||"pl")},g=GF&&GF.w[n]||null,out=[];
  const done=+(g&&g.done)||0,full=wFull(n);
  out.push({k:x.sum,t:x.sumT(n),sc:first("pl"),h:`<div class="klDy">${ds.map(([m,d])=>{const f=status(m,d)==="f";return`<div class="${f?"f":""}">${esc(WD[new Date(2027,m,d).getDay()].slice(0,3))}<b>${d}</b><i>${f?"✓":"–"}</i></div>`}).join("")}</div>
-  <div class="klSt"><div><b>${full}/${ds.length}</b>${esc(x.dF)}</div><div><b>${streakNow()}</b>${esc(x.str)}</div><div><b>${pcA(nRead())}%</b>${esc(x.pct)}</div></div>${done?`<p class="klMu">${esc(x.grp(done))}</p>`:""}${trackH(n,w)}`});
+  <div class="klSt"><div><b>${full}/${ds.length}</b>${esc(x.dF)}</div><div><b>${pvOn()?pvStr(n):streakNow()}</b>${esc(x.str)}</div><div><b>${pcA(nRead())}%</b>${esc(x.pct)}</div></div>${done?`<p class="klMu">${esc(x.grp(done))}</p>`:""}${trackH(n,w)}`});
  out.push({k:x.pl,t:w.bacaan.pl,sc:sr((w.pl[0]||{}).ref,"pl"),h:listH(w.pl,"pl")});
  if(w.petaId){const j=PMD&&PMD.perjalanan.find(e=>e.id===w.petaId),bb=j&&String(j.bab[0]||"").split(" ");
   if(!PMD||j)out.push({k:x.map,t:j?j.judul:x.map,sc:bb&&bb.length===2?[bb[0],+bb[1]]:first("pl"),h:(j?`<div class="klMp" role="button" tabindex="0" data-kl="map" data-id="${esc(j.id)}"><div class="pmw"></div><span class="go">🗺️ ${esc(x.mapGo)}</span></div>`:`<p class="klMu">${esc(x.mapNo)}</p>`)+(w.petaFakta?`<div class="bx">💡 ${esc(w.petaFakta)}</div>`:""),
@@ -6672,17 +6676,18 @@ function weekCards(n,w){const x=X5(),ds=wDays(n),first=k=>{for(const[m,d]of ds){
  return out}
 const btns=()=>`<div class="klBt"><button type="button" class="btn" data-kl="share">${esc(X5().share)}</button></div>`;/* "Selesai" ada di bilah bawah kartu terakhir */
 let PMD=null,OPN=0;
-async function openKilas(n){if(!me){askLogin();return}if(P||OPN)return;OPN=1;try{await loadK();const w=weekD(n);if(!w)return;
+async function openKilas(n,after){if(!me){askLogin();return}if(P||OPN){if(after)after();return}OPN=1;let ok=false;try{await loadK();const w=weekD(n);if(!w)return;
   const [pm]=await Promise.all([w.petaId&&window.pmApi?pmApi.load():null,loadG(),BGON&&window.adgLoad?Promise.race([adgLoad(),new Promise(r=>setTimeout(r,1500))]):null]);PMD=pm;if(!me||P)return;
-  const cards=weekCards(n,w),s=KIL[n]||(KIL[n]={o:0,c:0,f:0});const st=s.f?0:s.c;s.o=1;s.f=0;saveKil();
-  play({title:X5().kt(n)+" · "+w.tanggal,cards,start:st,onCard:i=>{if(s.c!==i){s.c=i;saveKil()}},onDone:()=>{s.f=1;s.c=0;saveKil()},share:()=>openStory({t:"kilas",w:n})})}finally{OPN=0}}
+  const pv=pvOn(),K=pv?PVK:KIL,sv=pv?()=>{}:saveKil,cards=weekCards(n,w),s=K[n]||(K[n]={o:0,c:0,f:0});const st=s.f||(pv&&after)?0:s.c;s.o=1;s.f=0;sv();
+  play({title:X5().kt(n)+" · "+w.tanggal,cards,start:st,onCard:i=>{if(s.c!==i){s.c=i;sv()}},onDone:()=>{s.f=1;s.c=0;sv()},share:()=>openStory({t:"kilas",w:n}),after});ok=true}finally{OPN=0;if(!ok&&after)after()}}
 /* ---- kartu di Beranda ---- */
-function drawHomeK(){const n=weekN(),row=$("gdRow")||D.querySelector("#dMn>.dhome.drow");let el=$("klHome");if(!row)return;const w=me&&n?weekD(n):null;
- if(me&&n&&!DATA.minggu&&!DP.minggu)loadK().then(r=>{if(r)drawHomeK()});if(!w){if(el)el.hidden=true;return}
+function drawHomeK(){const pv=pvOn(),n=pv?pvN():weekN(),row=$("gdRow")||D.querySelector("#dMn>.dhome.drow");let el=$("klHome");if(!row)return;const w=me&&n?weekD(n):null;
+ if(me&&(n||pv)&&!DATA.minggu&&!DP.minggu)loadK().then(r=>{if(r)drawHomeK()});if(!w){if(el)el.hidden=true;return}
  if(!el){el=D.createElement("div");el.id="klHome";el.className="dhome klH";row.before(el);el.addEventListener("click",e=>{const b=e.target.closest("[data-kln]");if(b)openKilas(+b.dataset.kln)})}
- const x=X5(),o=KIL[n]&&KIL[n].o,nc=w.petaId?9:8,h=o?`<button type="button" class="klCd sm" data-kln="${n}"><span class="ok" aria-hidden="true">✓</span><span class="tx"><b>${esc(x.kt(n))}</b></span><em>${esc(x.again)}</em></button>`
+ const x=X5(),o=((pv?PVK:KIL)[n]||{}).o,nc=w.petaId?9:8,h=o?`<button type="button" class="klCd sm" data-kln="${n}"><span class="ok" aria-hidden="true">✓</span><span class="tx"><b>${esc(x.kt(n))}</b></span><em>${esc(x.again)}</em></button>`
   :`<button type="button" class="klCd" data-kln="${n}"><span class="st" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>${esc(x.kh(n))}</b><small>${esc(x.ks(w.tanggal,nc))}</small></span></button>`;
  if(el._h!==h){el._h=h;el.innerHTML=h}el.hidden=false}
+const _da5=drawAdmin;drawAdmin=function(){const r=_da5.apply(this,arguments);setTimeout(drawHomeK,0);return r};
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();try{drawHomeK()}catch(e){console.error(e)}};
 /* ---- Rangkuman akhir kitab ---- */
 function bookCards(b,k){const x=X5(),nm=BK[b],isNT=NT.includes(b),fv=FAV.filter(f=>f.b===b).sort((a,c)=>c.t-a.t),pr=r=>/^\d/.test(r)?SAB[b]+" "+r:r,c1=ref=>{const p=refP(ref);return p&&p.b===b?[b,p.c]:[b,1]},days=new Set(),tk=trkOf(b);
@@ -6713,14 +6718,15 @@ function next(){const q=Q.shift();if(!q){RUN=false;return}PASS=true;let cb=null;
 function idle(cb){let t=0,n=0;const chk=()=>{clearTimeout(t);if(busyP()){n=0;return}t=setTimeout(()=>{if(busyP())return;mo.disconnect();cb()},260)},mo=new MutationObserver(chk);mo.observe(D.body,{childList:true});mo.observe($("ov"),{attributes:true,attributeFilter:["hidden"]});chk()}
 const favOn=()=>!lsGet("alkitabFavOff",0);
 const rounds=b=>monthsFor(trkOf(b));
-const _tg=toggle;toggle=function(k,m,d){const kk=key(m,d);if(!me||RUN||(st[kk]||"").includes(k))return _tg(k,m,d);
+const _tg=toggle;toggle=function(k,m,d){const kk=key(m,d);const pvQ=()=>{const n=Math.min(52,Math.floor((doy(m,d)-1)/7)+1);if(pvOn()&&pvDone(n))Q.push({w:1,f:()=>openKilas(n,()=>idle(next))})};
+ if(!me||(st[kk]||"").includes(k))return _tg(k,m,d);if(RUN){_tg(k,m,d);pvQ();return}
  const tb=k==="mz"?"MZM":k==="am"?"AMS":null,r0=tb?rounds(tb):0,b0=tb?null:achState().books;
  AUTO=true;Q=[];try{_tg(k,m,d)}finally{AUTO=false}const old=Q;Q=[];
  if(favOn()&&!(ASK[kk]||"").includes(k)){ASK[kk]=(ASK[kk]||"")+k;wr("alkitabFavAsk",ASK);Q.push({t:0,f:()=>favSheet(k,m,d)})}
  let msg=null;
  if(tb){const r1=rounds(tb),o=RK[tb]||{t:0,x:0,r:0};if(r1>r0&&r1>o.r){RK[tb]=o;o.r=r1;saveRK();if(r1===1&&!o.t)Q.push({w:1,f:()=>openBook(tb,()=>idle(next))});else if(r1>1)msg=X5().rn(BK[tb],r1)}}
  else{const nb=[...achState().books].find(b=>!b0.has(b));if(nb&&!trkOf(nb)&&!(RK[nb]&&RK[nb].t))Q.push({w:1,f:()=>openBook(nb,()=>idle(next))})}
- Q.push(...old);if(msg)Q.push({t:1,f:()=>toastMsg(msg)});
+ pvQ();Q.push(...old);if(msg)Q.push({t:1,f:()=>toastMsg(msg)});
  if(!Q.length)return;RUN=true;/* beri waktu animasi centang */if(Q[0].t)next();else setTimeout(next,old.length&&Q[0]===old[0]?0:380)};
 /* ---- lembar kecil simpan ayat favorit ---- */
 function favSheet(k,m,d){const x=X5(),r=reading(m,d),ch=chaptersOf(r.raw[k]);if(!ch.length)return;
