@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import admin from "firebase-admin";
 import { collectActivity, bundle, LANGSUNG } from "./activity.mjs";
+import { updateFavorit } from "./favorit.mjs";
 
 const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!raw) { console.log("No FIREBASE_SERVICE_ACCOUNT; skipping."); process.exit(0); }
@@ -140,3 +141,5 @@ for (const doc of snap.docs) {
   if (Object.keys(upd).length) await doc.ref.update(upd).catch(e => console.error("update", e.message));
 }
 console.log(`members with push: ${snap.size}, sent: ${sent}, skipped (already read): ${skipped}, friends' news sent at once: ${imm}, expired devices removed: ${off}`);
+// anonymous group numbers for Kilas balik Sabtu; after the reminders, so a problem here never delays them
+try { console.log("favorit:", await updateFavorit(db)); } catch (e) { console.error("favorit", e && e.message); }
