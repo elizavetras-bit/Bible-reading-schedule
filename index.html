@@ -1970,6 +1970,7 @@ body.cgon #days .day .scb.scb2{min-height:92px}
 .klB .bx{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-top:7px;color:var(--ink);text-decoration:none}
 .klB a.bx{cursor:pointer}.klB .bx b{display:block;font-size:15px;line-height:1.3}.klB .bx em{font-style:normal;font-weight:700;font-size:12.5px;color:var(--pl)}
 .klp .klB .bx b a{color:var(--wine);text-decoration:none}.klB .rf{display:block;font-weight:700;font-size:12.5px;color:var(--mute);margin-top:2px}
+.klB .rc{display:block;font-size:13.5px;line-height:1.5;color:var(--mute);margin-top:5px}
 .klB .pl{border-left:4px solid var(--pl)}.klB .pb{border-left:4px solid var(--pb)}.klB .pb em,.klB em.pbx{color:var(--pb)}
 .klSh{font:700 12.5px Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:16px 2px 4px}.klB>.klSh:first-child{margin-top:0}
 .klMu{color:var(--mute);font-size:13px;margin:8px 2px 0}
@@ -5132,7 +5133,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v163";
+window.APPV="v164";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6664,25 +6665,28 @@ D.addEventListener("click",e=>{const b=e.target.closest("[data-adgshare]");if(b)
    - Angka kelompok (tanpa nama) dari groups/favorit, ditulis scripts/favorit.mjs. Kalau belum ada, dipakai ayatDefault.
    - ?tglUji: status hanya disimpan di tab ini (sessionStorage), tidak ke akun. */
 {const D=document,I=()=>L==="id",RM=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
-const TX_={id:{kh:n=>"🔁 Kilas balik Minggu "+n,ks:(t,n)=>t+" · "+n+" kartu · ±4 menit",again:"Buka lagi ›",kt:n=>"Kilas balik Minggu "+n,rt:b=>"Rangkuman "+b,card:"Kartu",close:"Tutup",back:"‹ Kembali",next:"Lanjut ›",done:"Selesai",share:"↗ Bagikan",
+const TX_={id:{kh:n=>"🔁 Kilas balik Minggu "+n,ks:(t,n)=>t+" · "+n+" kartu · ±6 menit",again:"Buka lagi ›",kt:n=>"Kilas balik Minggu "+n,rt:b=>"Rangkuman "+b,card:"Kartu",close:"Tutup",back:"‹ Kembali",next:"Lanjut ›",done:"Selesai",share:"↗ Bagikan",
  sum:"Ringkasan",sumT:n=>"Minggu "+n+" sudah lewat",pl:"Perjanjian Lama",pb:"Perjanjian Baru",mz:"Mazmur",am:"Amsal",map:"Peta minggu ini",mapGo:"Buka peta lengkap ›",mapNo:"Peta belum bisa dimuat. Periksa koneksi lalu coba lagi.",teach:"Ajaran Yesus dan para rasul",
  who:"Tokoh",also:"Tokoh lain",wis:"Mazmur dan Amsal",wisT:"Lagu dan hikmat minggu ini",thr:"Benang merah",thrT:"Hubungan PL dan PB minggu ini",vs:"Ayat minggu ini",vsG:"Ayat favorit kelompok",vsD:"Ayat pilihan minggu ini",nx:"Minggu depan",end:"Penutup",endT:"Tahun 2027 selesai!",nxT:d=>"Yang akan kamu baca "+d,
  dF:"hari tuntas",str:"streak hari",pct:"dari Alkitab",ch:"pasal",rnd:n=>"Putaran ke-"+n,grp:n=>"👥 "+n+" anggota kelompok menuntaskan minggu ini",mem:n=>n+" anggota",sv:n=>"Disimpan "+n+" anggota",rk:"Peringkat berikutnya",mine:"Ayat favoritmu minggu ini",mineNo:"Belum ada ayat favorit dari minggu ini.",src:"Dikutip dari ALKITAB (TB) © LAI 1974",
  b1:"Tokoh utama",b2:"Peristiwa penting",b3:"Ayat kunci",b4:"Ayat favoritmu",b5:"Selesai",b1T:b=>"Siapa saja di "+b,b2T:b=>"Perjalanan "+b,b3T:b=>"Ayat kunci "+b,b4T:(n,b)=>n?"Kamu menyimpan "+n+" ayat di "+b:"Ayat favorit di "+b,b4N:b=>"Belum ada ayat favorit dari "+b+".",b4O:"⭐ Buka Ayat favorit",oth:n=>"👥 "+n+" anggota lain juga menyimpannya",b5T:b=>b+" selesai!",nth:x=>"Kitab ke-"+x+" dari 66",fvN:"ayat favorit",prog:(a,p)=>a+" dari 1.189 pasal sudah dibaca ("+p+"%)",prT:"Progres 2027",then:"Berikutnya",
  rn:(b,n)=>b+": putaran ke-"+n+" selesai",shelf:"Rak kitab",shAll:n=>"Lihat semua "+n+" kitab",shS:n=>n+" pasal · 5 kartu",openB:"📜 Buka rangkuman kitab"},
-en:{kh:n=>"🔁 Week "+n+" recap",ks:(t,n)=>t+" · "+n+" cards · ±4 min",again:"Open again ›",kt:n=>"Week "+n+" recap",rt:b=>b+" summary",card:"Card",close:"Close",back:"‹ Back",next:"Next ›",done:"Done",share:"↗ Share",
+en:{kh:n=>"🔁 Week "+n+" recap",ks:(t,n)=>t+" · "+n+" cards · ±6 min",again:"Open again ›",kt:n=>"Week "+n+" recap",rt:b=>b+" summary",card:"Card",close:"Close",back:"‹ Back",next:"Next ›",done:"Done",share:"↗ Share",
  sum:"Summary",sumT:n=>"Week "+n+" is behind you",pl:"Old Testament",pb:"New Testament",mz:"Psalms",am:"Proverbs",map:"This week's map",mapGo:"Open the full map ›",mapNo:"The map could not load. Check your connection and try again.",teach:"Teachings",
  who:"People",also:"Others",wis:"Psalms and Proverbs",wisT:"Songs and wisdom this week",thr:"Common thread",thrT:"How OT and NT connect this week",vs:"Verse of the week",vsG:"The group's favourite verse",vsD:"Chosen verse this week",nx:"Next week",end:"Closing",endT:"The year 2027 is complete!",nxT:d=>"What you will read "+d,
- dF:"days complete",str:"day streak",pct:"of the Bible",ch:"chapters",rnd:n=>"Round "+n,grp:n=>"👥 "+n+(n===1?" group member":" group members")+" completed this week",mem:n=>n+(n===1?" member":" members"),sv:n=>"Saved by "+n+(n===1?" member":" members"),rk:"Next in rank",mine:"Your favourites this week",mineNo:"No favourite verses from this week yet.",src:"Dikutip dari ALKITAB (TB) © LAI 1974",
+ dF:"days complete",str:"day streak",pct:"of the Bible",ch:"chapters",rnd:n=>"Round "+n,grp:n=>"👥 "+n+(n===1?" group member":" group members")+" completed this week",mem:n=>n+(n===1?" member":" members"),sv:n=>"Saved by "+n+(n===1?" member":" members"),rk:"Next in rank",mine:"Your favourites this week",mineNo:"No favourite verses from this week yet.",src:"Dikutip dari ALKITAB (TB) © LAI 1974",srcN:"Scripture taken from the Holy Bible, NIV®. © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.",
  b1:"Main people",b2:"Key events",b3:"Key verses",b4:"Your favourites",b5:"Finished",b1T:b=>"Who is in "+b,b2T:b=>"The journey of "+b,b3T:b=>"Key verses of "+b,b4T:(n,b)=>n?"You saved "+n+(n===1?" verse":" verses")+" in "+b:"Favourites in "+b,b4N:b=>"No favourite verses from "+b+" yet.",b4O:"⭐ Open Favourite verses",oth:n=>"👥 "+n+(n===1?" other member":" other members")+" saved it too",b5T:b=>b+" finished!",nth:x=>"Book "+x+" of 66",fvN:"favourites",prog:(a,p)=>a+" of 1,189 chapters read ("+p+"%)",prT:"2027 progress",then:"Next",
  rn:(b,n)=>b+": round "+n+" finished",shelf:"Bookshelf",shAll:n=>"Show all "+n+" books",shS:n=>n+" chapters · 5 cards",openB:"📜 Open the book summary"}};
 const X5=()=>TX_[I()?"id":"en"];
 /* ---- data & penyimpanan ---- */
 const DATA={},DP={};
-function load(f,k){if(DATA[k])return Promise.resolve(DATA[k]);return DP[k]||(DP[k]=fetch(f,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j[k]))DATA[k]=j[k];else DP[k]=null;return DATA[k]||null}).catch(()=>{DP[k]=null;return null}))}
-const loadK=()=>load("kilas-2027.json","minggu"),loadB=()=>load("kitab-2027.json","kitab");
+function load(f,a,k=a){if(DATA[k])return Promise.resolve(DATA[k]);return DP[k]||(DP[k]=fetch(f,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j[a]))DATA[k]=j[a];else DP[k]=null;return DATA[k]||null}).catch(()=>{DP[k]=null;return null}))}
+/* v164: isi Inggris (rujukan bernomor NIV) di kilas-2027-en.json, urutan butirnya sama dengan kilas-2027.json. Kalau gagal dimuat, dipakai isi Indonesia. */
+const loadE=()=>load("kilas-2027-en.json","minggu","en"),loadK=()=>load("kilas-2027.json","minggu"),loadB=()=>load("kitab-2027.json","kitab");
 const weekD=n=>(DATA.minggu||[]).find(w=>+w.minggu===n)||null,bookD=b=>(DATA.kitab||[]).find(k=>k.kode===b)||null;
 const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+/* isi minggu n dalam bahasa yang dipakai; ikon dan petaId tetap dari data Indonesia */
+function weekL(n){const w=weekD(n),e=I()?null:(DATA.en||[]).find(x=>+x.minggu===n);if(!w||!e)return w;return{...w,...e,niv:1,tokoh:{...w.tokoh,...e.tokoh,lain:(w.tokoh.lain||[]).map((l,i)=>({...l,...(e.tokoh.lain||[])[i]}))}}}
 const rd=k=>{if(!TGLUJI)return obj(lsGet(k,{}));try{return obj(JSON.parse(sessionStorage.getItem(k+"Uji")||"{}"))}catch(e){return{}}},wr=(k,v)=>{if(!TGLUJI){lsSet(k,v);return}try{sessionStorage.setItem(k+"Uji",JSON.stringify(v))}catch(e){}};
 let KIL=rd("alkitabKilas"),RK=rd("alkitabRkitab"),cT={};
 /* v159: sisa penyimpanan lembar "Ada ayat yang berkesan?" yang sudah dihapus */
@@ -6732,9 +6736,11 @@ const RFC={};
 const NUMX=new Set("1SAM 23,1SAM 24,1RAJ 22,NEH 8,AYB 38,AYB 39,AYB 40,AYB 41,PKH 5,YES 9,DAN 6,HOS 2,HOS 11,HOS 12,HOS 13,HOS 14,MI 5,HAG 2,2KOR 13".split(","));
 function codeOf(a){if(a in RFC)return RFC[a];const u=a.replace(/\s/g,"").toUpperCase();let c=BKS.id[u]?u:null;if(!c)for(const k in SAB)if(SAB[k].toUpperCase()===u)c=k;
  if(!c)for(const k in BKS.id)if(BKS.id[k].replace(/\s/g,"").toUpperCase()===u){c=k;break}return RFC[a]=c}
-function refP(ref){const m=/^\s*(\d?\s?[A-Za-z][A-Za-z -]*?)(?:\s+(\d.*))?$/.exec(String(ref||""));const b=m&&codeOf(m[1]);if(!b)return null;const r=(m[2]||"1").replace(/[–—]/g,"-").replace(/;\s*/g,"; ").trim();return{b,c:parseInt(r,10)||1,r:b==="MZM"||NUMX.has(b+" "+(parseInt(r,10)||1))?r.replace(/:[^;]*/g,""):r,full:!m[2]}}
+let NV=0;/* 1 = rujukan sudah bernomor NIV (isi Inggris), jadi ayatnya boleh ditautkan langsung */
+function refP(ref){const m=/^\s*(\d?\s?[A-Za-z][A-Za-z -]*?)(?:\s+(\d.*))?$/.exec(String(ref||""));const b=m&&codeOf(m[1]);if(!b)return null;const r=(m[2]||"1").replace(/[–—]/g,"-").replace(/;\s*/g,"; ").trim();return{b,c:parseInt(r,10)||1,r:!NV&&(b==="MZM"||NUMX.has(b+" "+(parseInt(r,10)||1)))?r.replace(/:[^;]*/g,""):r,full:!m[2]}}
 function url(ref){const p=refP(ref);if(!p)return"";const l=p.r.split("; ").map(x=>p.b+" "+x);/* satu pasal per bagian; ayat "8:3" tanpa kitab ikut kitab yang sama */return passUrl(l.join(";"))}
-const lab=ref=>{const p=refP(ref);return p?(I()?String(ref):(BK[p.b]||p.b)+(p.full?"":" "+String(ref).replace(/^\s*\d?\s?[A-Za-z][A-Za-z -]*?\s+/,""))):String(ref||"")};
+const labE=s=>{const p=refP(s);if(!p)return s;const r=p.full?"":s.replace(/^\s*\d?\s?[A-Za-z][A-Za-z -]*?\s+/,"");return(p.b==="MZM"&&r&&!/^\d+[–-]|;/.test(r)?"Psalm":BK[p.b]||p.b)+(r?" "+r:"")};
+const lab=ref=>{const s=String(ref||"");return I()?s:s.split(/;\s*(?=\d?\s?[A-Za-z])/).map(labE).join("; ")};
 const tag=(ref,cls,html)=>{const u=url(ref);return u?`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${html}</a>`:`<div class="${cls}">${html}</div>`};
 /* ---- pemutar kartu ---- */
 let P=null,PB=0;
@@ -6771,29 +6777,31 @@ const _cs=closeSheet;closeSheet=function(){const r=_cs.apply(this,arguments);if(
 /* ayat favorit bisa berubah selagi rangkuman terbuka: perbarui isi kartu yang berbeda */
 function renew(cs){cs.forEach((c,i)=>{const o=P.cards[i],el=P.tr.children[i];if(!o||(o.h===c.h&&o.t===c.t))return;o.h=c.h;o.t=c.t;el.querySelector(".klB").innerHTML=c.h;el.querySelector("h3").textContent=c.t})}
 /* ---- isi Kilas balik ---- */
-const listH=(l,c)=>(l||[]).map(e=>tag(e.ref,"bx "+c,`<b>${esc(e.judul)}</b>${esc(e.teks)}<span class="rf">${esc(lab(e.ref))} ›</span>`)).join("");
+const listH=(l,c)=>(l||[]).map(e=>tag(e.ref,"bx "+c,`<b>${esc(e.judul)}</b>${esc(e.teks)}${e.rinci?`<span class="rc">${esc(e.rinci)}</span>`:""}<span class="rf">${esc(lab(e.ref))} ›</span>`)).join("");
 const lineH=(l,c)=>(l||[]).map(e=>tag(e.ref,"bx "+(c||""),`<em>${esc(lab(e.ref))}</em> ${esc(e.teks)}`)).join("");
-const verseH=(ref,teks,sub)=>`<div class="klV">${teks?`<q>${esc(teks)}</q>`:""}${tag(ref,"r",esc(lab(ref))+" ›")}${sub?`<span class="k">${esc(sub)}</span>`:""}${teks?`<span class="src">${esc(X5().src)}</span>`:""}</div>`;
+const verseH=(ref,teks,sub,src)=>`<div class="klV">${teks?`<q>${esc(teks)}</q>`:""}${tag(ref,"r",esc(lab(ref))+" ›")}${sub?`<span class="k">${esc(sub)}</span>`:""}${teks?`<span class="src">${esc(src||X5().src)}</span>`:""}</div>`;
 const mineH=(f,cnt)=>`<div class="bx"><b>⭐ ${refLink(favK(f))}</b>${f.n?esc(f.n):""}<span class="rf">${esc(fmtD(f.t))}</span>${cnt?`<span class="rf">${esc(X5().oth(cnt))}</span>`:""}</div>`;
 function trackH(n,w){const x=X5(),ds=wDays(n),z=ds[ds.length-1];return["pl","pb","mz","am"].map(k=>{let a=0,t=0,sub;
   if(k==="mz"||k==="am"){const b=k==="mz"?"MZM":"AMS";a=monthCh(z[0],k).size;t=nBook(b);const rn=rounds(b)+(a<t?1:0);sub=(rn>1?x.rnd(rn)+": ":"")+a+"/"+t+" "+x.ch}
   else{const bs=[];ds.forEach(([m,d])=>chaptersOf(reading(m,d).raw[k]).forEach(c=>{if(!bs.includes(c[0]))bs.push(c[0])}));sub=bs.map(b=>{const r=(trkOf(b)?plSet(b):readSet(b)).size,q=nBook(b);a+=r;t+=q;return(bs.length>1?BK[b]+" ":"")+r+"/"+q}).join(" · ")+" "+x.ch}
   const p=t?Math.round(a/t*100):0;return`<div class="bx klTk"><small>${esc(x[k])}</small><b>${esc(w.bacaan[k])}</b><u><i style="width:${p}%"></i></u><small>${esc(sub)} · ${p}%</small></div>`}).join("")}
-function weekCards(n,w){const x=X5(),ds=wDays(n),first=k=>{for(const[m,d]of ds){const c=chaptersOf(reading(m,d).raw[k])[0];if(c)return c}return null},sr=(ref,k)=>{const p=refP(ref);return p?[p.b,p.c]:first(k||"pl")},g=GF&&GF.w[n]||null,out=[];
+function weekCards(n,w){NV=w.niv||0;try{return weekC(n,w)}finally{NV=0}}
+function weekC(n,w){const x=X5(),ds=wDays(n),first=k=>{for(const[m,d]of ds){const c=chaptersOf(reading(m,d).raw[k])[0];if(c)return c}return null},sr=(ref,k)=>{const p=refP(ref);return p?[p.b,p.c]:first(k||"pl")},g=GF&&GF.w[n]||null,out=[];
  const done=+(g&&g.done)||0,full=wFull(n);
  out.push({k:x.sum,t:x.sumT(n),sc:first("pl"),h:`<div class="klDy${ds.length>7?" d8":""}">${ds.map(([m,d])=>{const f=status(m,d)==="f";return`<div class="${f?"f":""}">${esc(WD[new Date(2027,m,d).getDay()].slice(0,3))}<b>${d}</b><i>${f?"✓":"–"}</i></div>`}).join("")}</div>
   <div class="klSt"><div><b>${full}/${ds.length}</b>${esc(x.dF)}</div><div><b>${streakNow()}</b>${esc(x.str)}</div><div><b>${pcA(nRead())}%</b>${esc(x.pct)}</div></div>${done?`<p class="klMu">${esc(x.grp(done))}</p>`:""}${trackH(n,w)}`});
  out.push({k:x.pl,t:w.bacaan.pl,sc:sr((w.pl[0]||{}).ref,"pl"),h:listH(w.pl,"pl")});
  if(w.petaId){const j=PMD&&PMD.perjalanan.find(e=>e.id===w.petaId),bb=j&&String(j.bab[0]||"").split(" ");
-  if(!PMD||j)out.push({k:x.map,t:j?j.judul:x.map,sc:bb&&bb.length===2?[bb[0],+bb[1]]:first("pl"),h:(j?`<div class="klMp" role="button" tabindex="0" data-kl="map" data-id="${esc(j.id)}"><div class="pmw"></div><span class="go">🗺️ ${esc(x.mapGo)}</span></div>`:`<p class="klMu">${esc(x.mapNo)}</p>`)+(w.petaFakta?`<div class="bx">💡 ${esc(w.petaFakta)}</div>`:""),
+  if(!PMD||j)out.push({k:x.map,t:j?w.petaJudul||j.judul:x.map,sc:bb&&bb.length===2?[bb[0],+bb[1]]:first("pl"),h:(j?`<div class="klMp" role="button" tabindex="0" data-kl="map" data-id="${esc(j.id)}"><div class="pmw"></div><span class="go">🗺️ ${esc(x.mapGo)}</span></div>`:`<p class="klMu">${esc(x.mapNo)}</p>`)+(w.petaFakta?`<div class="bx">💡 ${esc(w.petaFakta)}</div>`:""),
    on:j?el=>{const box=el.querySelector(".pmw");pmApi.viewer(box).open(j);box.querySelectorAll("button").forEach(b=>b.tabIndex=-1);el.querySelector(".klMp").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pmApi.open(j.id)}}}:null})}
- out.push({k:x.pb,t:w.bacaan.pb,sc:sr((w.pb[0]||{}).ref,"pb"),h:listH(w.pb,"pb")+(w.ajaran&&w.ajaran.length?`<div class="klSh">${esc(x.teach)}</div><div class="klTe">${w.ajaran.map(a=>tag(a.ref,"bx",`<b>${esc(a.judul)}</b><span class="rf">${esc(lab(a.ref))}</span>`)).join("")}</div>`:"")});
+ out.push({k:x.pb,t:w.bacaan.pb,sc:sr((w.pb[0]||{}).ref,"pb"),h:listH(w.pb,"pb")+(w.ajaran&&w.ajaran.length?`<div class="klSh">${esc(x.teach)}</div><div class="klTe">${w.ajaran.map(a=>tag(a.ref,"bx",`<b>${esc(a.judul)}</b>${a.teks?`<span class="rc">${esc(a.teks)}</span>`:""}<span class="rf">${esc(lab(a.ref))} ›</span>`)).join("")}</div>`:"")});
  const t=w.tokoh;if(t)out.push({k:x.who,t:t.nama,sc:sr(t.ref,"pl"),h:`<div class="bx klWh"><span class="ic" aria-hidden="true">${esc(t.ikon)}</span><div><b>${esc(t.nama)}</b><span class="rf">${esc(lab(t.ref))}</span></div></div>${lineH(t.fakta)}${t.lain&&t.lain.length?`<div class="klSh">${esc(x.also)}</div>${t.lain.map(l=>`<div class="bx klWh"><span class="ic" aria-hidden="true">${esc(l.ikon)}</span><div><b>${esc(l.nama)}</b>${esc(l.ket)}</div></div>`).join("")}`:""}`});
  out.push({k:x.wis,t:x.wisT,sc:sr((w.mazmur[0]||{}).ref,"mz"),h:`<div class="klSh">🎵 ${esc(x.mz)}</div>${lineH(w.mazmur)}<div class="klSh">💡 ${esc(x.am)}</div>${lineH(w.amsal)}`});
  out.push({k:x.thr,t:x.thrT,sc:sr(((w.benang[0]||{}).pl||{}).ref,"pl"),h:w.benang.map(b=>`<div class="klPr">${tag(b.pl.ref,"bx pl",`<em>${esc(lab(b.pl.ref))}</em>${esc(b.pl.teks)}`)}<span aria-hidden="true">↔</span>${tag(b.pb.ref,"bx pb",`<em>${esc(lab(b.pb.ref))}</em>${esc(b.pb.teks)}`)}</div>`).join("")});
- const top=g&&Array.isArray(g.top)?g.top.filter(e=>e&&typeof e.r==="string"&&e.r.includes(" ")):[],mine=FAV.filter(f=>favIn(f,n)),v0=top[0],key0=v0&&v0.r.split(" "),dRef=w.ayatDefault.ref;
+ const top=g&&Array.isArray(g.top)?g.top.filter(e=>e&&typeof e.r==="string"&&e.r.includes(" ")):[],mine=FAV.filter(f=>favIn(f,n)),v0=top[0],key0=v0&&v0.r.split(" "),dRef=w.ayatDefault.ref,srcD=w.niv?x.srcN:x.src;/* teks favorit kelompok hanya ada dalam TB; di isi Inggris dipakai teks NIV bila ayatnya sama dengan ayat pilihan, selain itu cukup tautannya */
+ const tb0=weekD(n).ayatDefault.ref,gT=!v0?"":w.niv?(refP(tb0)&&v0.r===refP(tb0).b+" "+tb0.replace(/^\S+ /,"").replace(/–/g,"-")?w.ayatDefault.teks:""):v0.t||"";
  const rf=r=>`<a href="${passUrl(r)}" target="_blank" rel="noopener">${esc(refLbl(r))}</a>`;
- out.push({k:x.vs,t:v0?x.vsG:x.vsD,sc:v0?[key0[0],parseInt(key0[1],10)||1]:sr(dRef,"pl"),h:(v0?`<div class="klV">${v0.t?`<q>${esc(v0.t)}</q>`:""}<a class="r" href="${passUrl(v0.r)}" target="_blank" rel="noopener">${esc(refLbl(v0.r))} ›</a><span class="k">${esc(x.sv(+v0.n||1))}</span>${v0.t?`<span class="src">${esc(x.src)}</span>`:""}</div>`:verseH(dRef,w.ayatDefault.teks))+
+ out.push({k:x.vs,t:v0?x.vsG:x.vsD,sc:v0?[key0[0],parseInt(key0[1],10)||1]:sr(dRef,"pl"),h:(v0?`<div class="klV">${gT?`<q>${esc(gT)}</q>`:""}<a class="r" href="${passUrl(v0.r)}" target="_blank" rel="noopener">${esc(refLbl(v0.r))} ›</a><span class="k">${esc(x.sv(+v0.n||1))}</span>${gT?`<span class="src">${esc(srcD)}</span>`:""}</div>`:verseH(dRef,w.ayatDefault.teks,"",srcD))+
   (top.length>1?`<div class="klSh">${esc(x.rk)}</div>${top.slice(1,4).map((e,i)=>`<div class="bx klRk"><span>${i+2}</span><b>${rf(e.r)}</b><small>${esc(x.mem(+e.n||1))}</small></div>`).join("")}`:"")+
   `<div class="klSh">${esc(x.mine)}</div>${mine.length?mine.map(f=>mineH(f)).join(""):`<p class="klMu">${esc(x.mineNo)}</p>`}`});
  const nd=w.mingguDepan||{};
@@ -6803,16 +6811,16 @@ function weekCards(n,w){const x=X5(),ds=wDays(n),first=k=>{for(const[m,d]of ds){
  return out}
 const btns=()=>`<div class="klBt"><button type="button" class="btn" data-kl="share">${esc(X5().share)}</button></div>`;/* "Selesai" ada di bilah bawah kartu terakhir */
 let PMD=null,OPN=0;
-async function openKilas(n){if(!me){askLogin();return}if(P||OPN)return;OPN=1;try{await loadK();const w=weekD(n);if(!w)return;
+async function openKilas(n){if(!me){askLogin();return}if(P||OPN)return;OPN=1;try{await Promise.all([loadK(),I()?null:loadE()]);const w=weekL(n);if(!w)return;
   const [pm]=await Promise.all([w.petaId&&window.pmApi?pmApi.load():null,loadG(),BGON&&window.adgLoad?Promise.race([adgLoad(),new Promise(r=>setTimeout(r,1500))]):null]);PMD=pm;if(!me||P)return;
   const cards=weekCards(n,w),s=KIL[n]||(KIL[n]={o:0,c:0,f:0});const st=s.f?0:s.c;s.o=1;s.f=0;saveKil();
-  play({title:X5().kt(n)+" · "+w.tanggal,cards,start:st,onCard:i=>{if(s.c!==i){s.c=i;saveKil()}},onDone:()=>{s.f=1;s.c=0;saveKil()},share:()=>openStory({t:"kilas",w:n})})}finally{OPN=0}}
+  play({title:X5().kt(n)+" · "+(I()?w.tanggal:rng(n)),cards,start:st,onCard:i=>{if(s.c!==i){s.c=i;saveKil()}},onDone:()=>{s.f=1;s.c=0;saveKil()},share:()=>openStory({t:"kilas",w:n})})}finally{OPN=0}}
 /* ---- kartu di Beranda ---- */
 function drawHomeK(){const n=weekN(),row=$("gdRow")||D.querySelector("#dMn>.dhome.drow");let el=$("klHome");if(!row)return;const w=me&&n?weekD(n):null;
  if(me&&n&&!DATA.minggu&&!DP.minggu)loadK().then(r=>{if(r)drawHomeK()});if(!w){if(el)el.hidden=true;return}
  if(!el){el=D.createElement("div");el.id="klHome";el.className="dhome klH";row.before(el);el.addEventListener("click",e=>{const b=e.target.closest("[data-kln]");if(b)openKilas(+b.dataset.kln)})}
  const x=X5(),o=KIL[n]&&KIL[n].o,nc=w.petaId?9:8,h=o?`<button type="button" class="klCd sm" data-kln="${n}"><span class="ok" aria-hidden="true">✓</span><span class="tx"><b>${esc(x.kt(n))}</b></span><em>${esc(x.again)}</em></button>`
-  :`<button type="button" class="klCd" data-kln="${n}"><span class="st" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>${esc(x.kh(n))}</b><small>${esc(x.ks(w.tanggal,nc))}</small></span></button>`;
+  :`<button type="button" class="klCd" data-kln="${n}"><span class="st" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>${esc(x.kh(n))}</b><small>${esc(x.ks(I()?w.tanggal:rng(n),nc))}</small></span></button>`;
  if(el._h!==h){el._h=h;el.innerHTML=h}el.hidden=false}
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();try{drawHomeK()}catch(e){console.error(e)}};
 /* ---- Rangkuman akhir kitab ---- */
