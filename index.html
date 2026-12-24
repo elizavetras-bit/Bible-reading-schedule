@@ -5134,7 +5134,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v165";
+window.APPV="v166";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5709,15 +5709,18 @@ D.addEventListener("pointerover",ev=>{if(ev.pointerType!=="mouse")return;const b
 let PM=null,PMP=null;
 /* v165: saat app dalam EN, nama tempat dan judul perjalanan diambil dari rangkuman-bulanan-2027.json (namaTempat, judulPerjalanan). PM = salinan menurut bahasa; tanpa file itu tetap ID. */
 let PMI=null,PME=null,RBD=null,RBP=null,RBF=0;
+/* v166: cerita per titik dan latar sejarah EN dari peta-2027-en.json {perjalanan:{id:{sejarah,titik:[teks]}}}, urutan titik sama dengan peta-2027.json. */
+let PMT=null,PMTP=null;
+const pmTeks=()=>PMT?Promise.resolve(PMT):PMTP||(PMTP=fetch("peta-2027-en.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{PMTP=null;if(j&&j.perjalanan){PMT=j.perjalanan;PME=null}return PMT}).catch(()=>{PMTP=null;return null}));
 window.rbData=()=>RBD?Promise.resolve(RBD):RBP||(RBP=fetch("rangkuman-bulanan-2027.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{RBP=null;if(j&&Array.isArray(j.bulan)&&j.namaTempat&&j.judulPerjalanan)RBD=j;return RBD}).catch(()=>{RBP=null;return null}));
 const ABE={Kej:"Gen",Kel:"Exod",Im:"Lev",Bil:"Num",Ul:"Deut",Yos:"Josh",Hak:"Judg",Rut:"Ruth","1Sam":"1 Sam","2Sam":"2 Sam","1Raj":"1 Kgs","2Raj":"2 Kgs","1Taw":"1 Chr","2Taw":"2 Chr",Ezr:"Ezra",Est:"Esth",Yer:"Jer",Yes:"Isa",Yeh:"Ezek",Yun:"Jonah",Yunus:"Jonah",Mat:"Matt",Mrk:"Mark",Luk:"Luke",Yoh:"John",Kis:"Acts",Why:"Rev",Wahyu:"Rev",Injil:"Gospels"};
 const refEN=r=>String(r||"").replace(/(?:[1-3] ?)?[A-Z][a-z]+/g,b=>ABE[b.replace(" ","")]||b);
-function pmLang(){if(!PMI)return PM=null;if(I()||!RBD)return PM=PMI;if(!PME){const t={};for(const k in PMI.tempat){const p=PMI.tempat[k],n=RBD.namaTempat[k];t[k]=[n&&n.en||p[0],...p.slice(1)]}PME={...PMI,tempat:t,perjalanan:PMI.perjalanan.map(j=>({...j,judul:(RBD.judulPerjalanan[j.id]||{}).en||j.judul,ref:refEN(j.ref),titik:j.titik.map(q=>[q[0],refEN(q[1]),...q.slice(2)])}))}}return PM=PME}
+function pmLang(){if(!PMI)return PM=null;if(I()||!RBD)return PM=PMI;if(!PME){const t={};for(const k in PMI.tempat){const p=PMI.tempat[k],n=RBD.namaTempat[k];t[k]=[n&&n.en||p[0],...p.slice(1)]}PME={...PMI,tempat:t,perjalanan:PMI.perjalanan.map(j=>{const e=PMT&&PMT[j.id],ok=e&&Array.isArray(e.titik)&&e.titik.length===j.titik.length;return{...j,judul:(RBD.judulPerjalanan[j.id]||{}).en||j.judul,ref:refEN(j.ref),sejarah:ok&&e.sejarah||j.sejarah,titik:j.titik.map((q,i)=>[q[0],refEN(q[1]),ok&&e.titik[i]||q[2]])}})}}return PM=PME}
 /* sudah siap dalam bahasa app? (RBF = nama EN gagal dimuat: pakai ID) */
-const pmOk=()=>!!PMI&&(I()||!!RBD||RBF>Date.now()-6e4)&&!!pmLang();
+const pmOk=()=>!!PMI&&(I()||!!RBD&&!!PMT||RBF>Date.now()-6e4)&&!!pmLang();
 function pmLoad(){if(pmOk())return Promise.resolve(PM);
  if(!PMI&&!PMP)PMP=fetch("peta-2027.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{PMP=null;if(j&&j.tempat&&Array.isArray(j.perjalanan))PMI=j}).catch(()=>{PMP=null});
- return Promise.all([PMP,I()?null:rbData().then(j=>{if(!j)RBF=Date.now()})]).then(()=>pmLang())}
+ return Promise.all([PMP,I()?null:Promise.all([rbData(),pmTeks()]).then(l=>{if(l.includes(null))RBF=Date.now()})]).then(()=>pmLang())}
 const PX={id:{today:"Peta hari ini",open:"Buka",all:"Semua peta",allS:n=>(n?n+" perjalanan, ":"Perjalanan ")+"dari Kejadian sampai Wahyu",trips:n=>n+" perjalanan",pick:"Pilih perjalanan",q:"Pasal, mis. KIS 27",qL:"Cari pasal",none:"Tidak ada peta untuk pasal ini.",
   pl:"Perjanjian Lama",pb:"Perjanjian Baru",pos:(a,n)=>"Titik "+a+" dari "+n,whole:"Lihat seluruh rute",prev:"Sebelumnya",play:"Putar",pause:"Jeda",next:"Berikutnya",story:"Cerita",hist:"Sejarah",ap:"≈ lokasi perkiraan",
   pts:n=>n+" titik",bg:"Latar sejarah",apNote:"Titik bergaris putus-putus = lokasinya diperkirakan; para ahli belum sepakat.",map:"Peta",fail:"Peta belum bisa dimuat. Periksa koneksi lalu coba lagi.",tabs:"Perjalanan hari ini",chips:"Titik perjalanan"},
