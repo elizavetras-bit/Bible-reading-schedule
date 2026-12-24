@@ -1679,14 +1679,14 @@ html .rl.p{background:light-dark(color-mix(in srgb,var(--wine) 14%,#fff),color-m
 (function(){try{const q=new URLSearchParams(location.search).get("tglUji"),T=q&&/^\d{4}-\d{2}-\d{2}$/.test(q)?q:null,d=new Date(),p=n=>String(n).padStart(2,"0"),day=T||(d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));
  const D=document,G=k=>{try{return localStorage.getItem(k)}catch(e){return null}},J=k=>{try{return JSON.parse(G(k)||"null")}catch(e){return null}};
  let el=null,fs=0;const id=(G("alkitabLang")||((navigator.language||"").toLowerCase().startsWith("id")?"id":"en"))==="id";
- /* v178: up("wl") = tirai sambutan anggota baru (kebun pagi), dipakai sesudah baru masuk dengan Google */
+ /* v179: up("wl") = tirai sambutan anggota baru (kebun pagi), dipakai sesudah baru masuk dengan Google */
  const up=k=>{const wl=k==="wl"&&day!=="2027-01-01";if(el||(!wl&&day!=="2027-01-01")||D.getElementById("nyc")||D.getElementById("wlc"))return;el=D.createElement("div");el.id="nyCur";if(wl)el.className="wl";el.setAttribute("role","status");el.setAttribute("aria-label",wl?(id?"Selamat datang":"Welcome"):(id?"Selamat Tahun Baru 2027":"Happy New Year 2027"));
   el.innerHTML=wl?'<div class="t">🌳 '+(id?"Kebun komsel":"Group garden")+'</div><div class="k">'+(id?"Selamat datang":"Welcome")+'</div><div class="y">🌱</div><div class="d" aria-hidden="true"><i></i><i></i><i></i></div>'
    :'<div class="t">🎉 '+(id?"1 Januari 2027":"1 January 2027")+'</div><div class="k">'+(id?"Selamat Tahun Baru":"Happy New Year")+'</div><div class="y">2027</div><div class="d" aria-hidden="true"><i></i><i></i><i></i></div>';
   (D.body||D.documentElement).appendChild(el);clearTimeout(fs);fs=setTimeout(down,15000)};
  const down=k=>{if(k&&el&&(el.className==="wl")!==(k==="wl"))return;/* down("ny") hanya melepas tirai Tahun Baru */clearTimeout(fs);if(el){el.remove();el=null}};
  window.nyCur={up,down,on:()=>!!el,day:()=>day};
- /* v178: kembali dari halaman login Google (signInWithRedirect): tirai sambutan sampai status login terbaca */
+ /* v179: kembali dari halaman login Google (signInWithRedirect): tirai sambutan sampai status login terbaca */
  try{if(sessionStorage.getItem("alkitabRedir")){sessionStorage.removeItem("alkitabRedir");up("wl")}}catch(e){}
  if(day!=="2027-01-01")return;
  const me=J("alkitabMe"),uid=G("alkitabOwner")||(me&&me.u),done=J("alkitabTahunBaru2027");
@@ -2068,7 +2068,7 @@ html .rl.p{background:light-dark(color-mix(in srgb,var(--wine) 14%,#fff),color-m
 /* foto pemimpin di kartu sambutan */
 .wlAv.ph{display:inline-block;position:relative;overflow:hidden;background:#e07a5f;width:40px;height:40px;line-height:40px;font-size:15px}
 .wlAv.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.wlMsg .wlSb{color:var(--mute,#6b6f76);font-size:12px}b:has(role-t .rl)+.wlSb{display:none}/* v178: sudah ada tanda Admin/Pemimpin, sebutan tidak perlu */
+.wlMsg .wlSb{color:var(--mute,#6b6f76);font-size:12px}b:has(role-t .rl)+.wlSb{display:none}/* v179: sudah ada tanda Admin/Pemimpin, sebutan tidak perlu */
 .wlSet .wlPh{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
 .wlSet .wlPh>span{flex:none;display:flex}.wlSet .wlPh .wlAv{width:56px;height:56px;line-height:56px;font-size:20px}
 .wlSet .wlPhB{display:flex;flex-wrap:wrap;gap:6px}
@@ -3336,7 +3336,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")lockHit(
 function setLog(u,fromAuth){document.body.classList.toggle("nolog",!u);if(fromAuth||!auth){document.documentElement.classList.remove("aload");if(auth)try{localStorage.setItem("alkitabWasIn",u?"1":"0")}catch(_){}}if(u){const g=document.getElementById("gH");if(g&&typeof closeSheet==="function")closeSheet()}}
 function authMsg(e){const c=(e&&e.code)||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;$("acct").querySelectorAll(".authE").forEach(x=>x.remove());const s=document.createElement("span");s.className="authE";s.style.color="var(--wine)";s.textContent=AUTHERR()[c]||T.eFail(c||"error");$("acct").appendChild(s);const gm=document.getElementById("gMsg");if(gm)gm.textContent=s.textContent}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-function login(){const p=new firebase.auth.GoogleAuthProvider();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});/* v178: adegan sambutan dimuat sambil menunggu login */try{if(window.adgLoad)window.adgLoad()}catch(_){}auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||"")){try{sessionStorage.setItem("alkitabRedir","1")}catch(_){}auth.signInWithRedirect(p).catch(er=>{try{sessionStorage.removeItem("alkitabRedir")}catch(_){}authMsg(er)})}else authMsg(e)})}
+function login(){const p=new firebase.auth.GoogleAuthProvider();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});/* v179: adegan sambutan dimuat sambil menunggu login */try{if(window.adgLoad)window.adgLoad()}catch(_){}auth.signInWithPopup(p).catch(e=>{if(e&&/popup-blocked|operation-not-supported/.test(e.code||"")){try{sessionStorage.setItem("alkitabRedir","1")}catch(_){}auth.signInWithRedirect(p).catch(er=>{try{sessionStorage.removeItem("alkitabRedir")}catch(_){}authMsg(er)})}else authMsg(e)})}
 if(auth)auth.getRedirectResult().catch(authMsg);
 document.addEventListener("click",e=>{if(e.target.closest("[data-login]"))login()});
 document.addEventListener("click",e=>{if(e.target.closest("#tree"))openTree()});
@@ -5210,7 +5210,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v178";
+window.APPV="v179";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6176,7 +6176,7 @@ async function startSub(u){stopSub();if(!u||!db)return;mU=u.uid;const uid=u.uid;
  uG=db.doc(`groups/${GID}`).onSnapshot(s=>{GRP=s.exists?(s.data()||{}):{};GRPL=true;refreshOpen();try{syncLead()}catch(e){}},()=>{});
  LOADED=true;const ps=Object.assign({},PSEEN);for(const k in PSEEN)delete PSEEN[k];if(Object.keys(ps).length){if(MEM[uid])Object.assign(MEM[uid].seen,ps);myRef.set({seen:ps},{merge:true}).catch(()=>{})}kick()}
 if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(u=>{closeWel();frReset(u);if(u)loadAdg();/* v152: langsung, tanpa jeda */startSub(u).catch(()=>{}).then(()=>{if(!u||!db)release()});if(u)try{fastSelf(u)}catch(e){console.error(e)}});
-/* v178: sesudah baru masuk, halaman lain tidak terlihat sebelum sambutan.
+/* v179: sesudah baru masuk, halaman lain tidak terlihat sebelum sambutan.
    Akun yang baru dibuat (≤ 15 menit, sesudah LAUNCH): kartu sambutan langsung tampil begitu status login terbaca, tanpa menunggu data anggota.
    Akun lain yang mungkin anggota baru (dibuat sesudah LAUNCH, belum ada tanda dilihat di HP ini): tirai sambutan sampai data anggota dimuat, lalu kartu atau halaman biasa. */
 function fastSelf(u){const cu=window.nyCur,ny=window.nyApi&&window.nyApi.isDay&&window.nyApi.isDay();if(ny||!me||me!==u.uid)return;
@@ -6186,7 +6186,7 @@ function fastSelf(u){const cu=window.nyCur,ny=window.nyApi&&window.nyApi.isDay&&
  if(cu&&!$("wlc"))cu.up("wl")}
 const seenBy=u=>{const m=myM();return!!((m&&m.seen&&m.seen[u])||SEENL[(me||"")+">"+u])};
 function markSeen(u){if(UJI&&u===me)return;const t=Date.now();SEENL[(me||"")+">"+u]=t;lsSet("alkitabWelSeen",SEENL);const m=myM();if(m)m.seen[u]=t;
- /* v178: sambutan bisa tampil sebelum dokumen anggota dibuat; tulisan ke server ditunda sampai dokumen siap (supaya joinedAt/baru tidak hilang) */
+ /* v179: sambutan bisa tampil sebelum dokumen anggota dibuat; tulisan ke server ditunda sampai dokumen siap (supaya joinedAt/baru tidak hilang) */
  if(myRef&&LOADED)myRef.set({seen:{[u]:t}},{merge:true}).catch(()=>{});else PSEEN[u]=t}
 /* anggota yang perlu disambut oleh saya: dirinya sendiri (sekali), atau anggota baru yang bergabung sesudah saya, belum pernah saya lihat, 30 hari terakhir */
 function pending(){if(!me)return null;const m=myM();if(m&&m.baru&&!seenBy(me))return me;const mj=m?m.joinedAt:0,now=Date.now();
@@ -6436,7 +6436,7 @@ D.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nyc")){const ov=$("ov")
 const CU=()=>window.nyCur||null;
 if(typeof auth!=="undefined"&&auth)auth.onAuthStateChanged(u=>{closeNY();const c=CU();if(!u){if(c)c.down();return}
  if(!isDay()||SHOWN.has(u.uid)){if(c)c.down("ny");return}if(!TEST&&lsDone()){if(c)c.down("ny");return}if(c)c.up();
- /* v178: akun yang baru dibuat (≤ 15 menit) juga langsung, tanpa menunggu data anggota */
+ /* v179: akun yang baru dibuat (≤ 15 menit) juga langsung, tanpa menunggu data anggota */
  const ct=Date.parse(u.metadata&&u.metadata.creationTime)||0,fresh=Date.now()-ct<15*6e4;
  if(TEST||fresh){const go=()=>{if(me===u.uid&&!$("nyc")&&!SHOWN.has(u.uid)&&!$("wlc"))showNY()};if(typeof ADEGAN!=="undefined")go();else Promise.race([loadAdg(),new Promise(r=>setTimeout(r,600))]).then(go,go)}});
 }
