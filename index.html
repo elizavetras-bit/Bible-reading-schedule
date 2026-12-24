@@ -2068,7 +2068,7 @@ html .rl.p{background:light-dark(color-mix(in srgb,var(--wine) 14%,#fff),color-m
 /* foto pemimpin di kartu sambutan */
 .wlAv.ph{display:inline-block;position:relative;overflow:hidden;background:#e07a5f;width:40px;height:40px;line-height:40px;font-size:15px}
 .wlAv.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.wlMsg .wlSb{color:var(--mute,#6b6f76);font-size:12px}
+.wlMsg .wlSb{color:var(--mute,#6b6f76);font-size:12px}b:has(role-t .rl)+.wlSb{display:none}/* v178: sudah ada tanda Admin/Pemimpin, sebutan tidak perlu */
 .wlSet .wlPh{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
 .wlSet .wlPh>span{flex:none;display:flex}.wlSet .wlPh .wlAv{width:56px;height:56px;line-height:56px;font-size:20px}
 .wlSet .wlPhB{display:flex;flex-wrap:wrap;gap:6px}
@@ -6303,8 +6303,6 @@ function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=lea
  <label class="shs" for="wlEN">${esc(x.edN)}</label><input id="wlEN" maxlength="40" autocomplete="off" value="${esc((SL(s0.nama,40)&&l.nama)||nick[me]||names[me]||"")}">
  <span class="shs">${esc(x.edF)}</span><div class="wlPh"><span id="wlEP"></span><div class="wlPhB" role="group" aria-label="${esc(x.edF)}"><button type="button" data-wlf="g">${esc(x.fG)}</button><button type="button" data-wlf="c">${esc(x.fC)}</button><button type="button" data-wlf="n">${esc(x.fN)}</button></div></div><input type="file" id="wlEF" accept="image/*" hidden>
  <p class="shs">${esc(x.edL)}</p>
- ${LB("wlEB",x.edB)}<input id="wlEB" lang="id" maxlength="40" autocomplete="off" placeholder="${esc(HX.id.sbDef)}" value="${esc(ownTx(s0.sebutan,"sbDef")||HX.id.sbDef)}">
- ${LB("wlEB2",x.edB,1)}<input id="wlEB2" lang="en" maxlength="40" autocomplete="off" placeholder="${esc(HX.en.sbDef)}" value="${esc(ownTx(s0.sebutanEn,"sbDef")||HX.en.sbDef)}">
  ${LB("wlEM",x.edM)}<textarea id="wlEM" lang="id" maxlength="300" placeholder="${esc(HX.id.msgDef)}">${esc(ownTx(s0.pesan||GRP.pesan,"msgDef")||HX.id.msgDef)}</textarea>
  ${LB("wlEM2",x.edM,1)}<textarea id="wlEM2" lang="en" maxlength="300" placeholder="${esc(HX.en.msgDef)}">${esc(ownTx(s0.pesanEn,"msgDef")||HX.en.msgDef)}</textarea>
  <label class="shs" for="wlER">${esc(x.edR)}</label><select id="wlER">${AYS.map((a,i)=>`<option value="${i}"${i===rIdx||(rIdx<0&&!cust&&i===0)?" selected":""}>${esc(I()?a[0]:a[2])}</option>`).join("")}<option value="c"${cust?" selected":""}>${esc(x.edO)}</option></select>
@@ -6321,7 +6319,7 @@ function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=lea
  const put=async(sb,legacy)=>{const b=$("wlES");b.disabled=true;try{const body={sambutan:sb,...legacy,by:me,byNm:(nick[me]||names[me]||"").slice(0,40),at:Date.now()};await db.doc(`groups/${GID}`).set(body,{merge:true});GRP={...GRP,...body};closeSheet();refreshOpen();if(typeof toastMsg==="function")toastMsg(I()?"✅ Pesan sambutan tersimpan":"✅ Welcome message saved")}catch(e){b.disabled=false;er(T.fail||"Gagal")}};
  $("wlES").onclick=()=>{const v=$("wlER").value;let ayat,ayatT="",ayatEn="",ayatTEn="";if(v==="c"){ayatEn=$("wlERf2").value.trim().slice(0,40);ayatTEn=$("wlEV2").value.trim().slice(0,400);ayat=$("wlERf").value.trim().slice(0,40);ayatT=$("wlEV").value.trim().slice(0,400);if(!ayat||!ayatT){ayat=AYS[0][0];ayatT=""}}else ayat=AYS[+v][0];
   const k=AYS.find(a=>a[0]===ayat),p=ownTx($("wlEM").value.slice(0,300),"msgDef");
-  put({nama:$("wlEN").value.trim().slice(0,40),namaG:$("wlEN").value.trim()===(nick[me]||names[me]||"").trim(),foto:ED.g?fotoOk(MEPH):ED.foto,fotoG:ED.g,sebutan:$("wlEB").value.trim().slice(0,40)||HX.id.sbDef,sebutanEn:ownTx($("wlEB2").value.slice(0,40),"sbDef"),pesan:p,pesanEn:ownTx($("wlEM2").value.slice(0,300),"msgDef"),ayat,ayatT,ayatEn,ayatTEn},{pesan:p,ayat,ayatT:k?k[1]:ayatT})};
+  put({nama:$("wlEN").value.trim().slice(0,40),namaG:$("wlEN").value.trim()===(nick[me]||names[me]||"").trim(),foto:ED.g?fotoOk(MEPH):ED.foto,fotoG:ED.g,sebutan:SL(s0.sebutan,40)||HX.id.sbDef,sebutanEn:SL(s0.sebutanEn,40),pesan:p,pesanEn:ownTx($("wlEM2").value.slice(0,300),"msgDef"),ayat,ayatT,ayatEn,ayatTEn},{pesan:p,ayat,ayatT:k?k[1]:ayatT})};
  $("wlED").onclick=()=>put(defSb(),{pesan:"",ayat:"",ayatT:""})}
 function defSb(){return{nama:(nick[me]||names[me]||"").slice(0,40),namaG:true,foto:fotoOk(MEPH),fotoG:true,sebutan:HX.id.sbDef,sebutanEn:"",pesan:"",pesanEn:"",ayat:AYS[0][0],ayatT:"",ayatEn:"",ayatTEn:""}}
 /* admin pertama kali (belum ada data sambutan): isi otomatis dengan nama + foto akun Google admin. Foto Google yang berganti ikut diperbarui. */
