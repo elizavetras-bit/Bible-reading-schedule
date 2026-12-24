@@ -1657,6 +1657,18 @@ body.cgon #days .day .scb.scb2{min-height:92px}
 .rkC:focus-visible,.rkL button:focus-visible{outline:3px solid var(--wine);outline-offset:2px}.rkH{margin-top:20px}.rkH+.klH,.rkH+.rkH{margin-top:12px}.rkC.b{background:linear-gradient(135deg,#1f4a63,#24304f)}.rkC.b.sm{background:var(--card)}.rkC.b .go{color:#1f4a63}.rbAll .pmhi{font-size:22px}.rkL .lk{display:flex;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:10px 14px;min-height:56px}.rkL .lk .ic{opacity:.75}@media (max-width:767px){.rkH{margin-top:0}}.rcH.rkHid{display:none!important}
 .rkLd{margin:0 0 12px;font-size:14px;line-height:1.45}.rkL{display:grid;gap:8px}.rkL button{display:flex;gap:12px;align-items:center;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:56px;text-align:left;font:inherit;cursor:pointer}.rkL .ic{font-size:22px}.rkL .tx{flex:1;min-width:0}.rkL b{display:block;font-size:15px}.rkL small{display:block;font-size:13px;opacity:.8}.rkL i{font:700 11.5px/1 Figtree,sans-serif;background:var(--wine);color:var(--card);border-radius:999px;padding:5px 9px}
 </style>
+<style id="v172css">/* v172: tanda Admin / Pemimpin di samping nama. display:inline supaya tanda menempel pada kata terakhir nama dan tidak pindah baris sendiri. */
+role-t{display:inline!important}role-t:empty,role-i:empty{display:none!important}role-i{display:block}
+html .rl{display:inline!important;vertical-align:1px;margin:0 0 0 5px!important;font:700 10.5px/1 Figtree,system-ui,sans-serif!important;letter-spacing:.02em;text-transform:none;padding:3px 6px!important;border-radius:6px;white-space:nowrap!important;overflow-wrap:normal}
+html .rl.a{background:var(--ink)!important;color:light-dark(#fff,#15161a)!important}
+html .rl.p{background:light-dark(color-mix(in srgb,var(--wine) 14%,#fff),color-mix(in srgb,var(--wine) 25%,transparent))!important;color:light-dark(#2f5f97,var(--wine))!important}
+.pmr b:has(.rl){white-space:normal;overflow-wrap:anywhere}
+.wlTag{max-width:92vw}.wlTag:has(.rl){display:inline-flex;align-items:center}
+.wlTag,.wlCard{color-scheme:light}/* kartu sambutan selalu putih, juga di mode gelap */
+.rlF{display:flex!important;align-items:center}.rlN{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rlF>role-t,.wlTag>role-t,.wpm .wpd{flex:none}
+.wpm>role-t{flex:none;margin-left:-8px}.pnm>role-t{flex:none;margin-left:-6px}
+.sgp{width:64px}.sgp .rl{margin:0!important}
+.rinfo{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;line-height:1.45}.rinfo b{display:block;margin-bottom:2px}</style>
 </head><body>
 
 <div class="top"><div class="wrap">
@@ -2530,7 +2542,7 @@ function openKebun(){if(!me){askLogin();return}const id=L==="id",M=kbMembers(),t
   <details class="kbh"><summary>${id?"Cara kerja kebun":"How the garden works"}</summary><ol>${(id?["Setiap anggota punya satu pohon. Makin setia membaca, makin besar pohonnya.","Sungai mengalir kalau semua anggota aktif sudah tuntas hari ini.","Burung datang bersarang setelah 50 hari.","Kebun ikut kalender gereja: salju di Adven dan Natal, kelopak bunga di Paskah.","Pohon teman layu? Ketuk Doakan, awan doa muncul di atas pohonnya.","Setiap berkat yang kamu tulis minggu ini menjadi kupu-kupu.","Petik satu buah sehari dari pohonmu untuk dikirim ke teman, dan satu buah sehari dari pohon teman untuk dirimu sendiri.","Rumahmu bertambah bata setiap satu kitab selesai. 66 kitab, rumahnya jadi.","Langit kebun ikut jam di HP: pagi, siang, senja, malam.","Pelangi muncul seminggu setelah kamu membaca kisah Nuh.","Hujan berkat turun kalau semua anggota menulis berkat di hari yang sama.","Nama pohon, domba, bunga hafalan, kolam doa, buah Roh, pupuk kuis dan kunang-kunang dari Pohonku juga terlihat di kebun."]:["Each member has one tree. The more faithfully you read, the bigger it grows.","The river flows when every active member has finished today.","Birds build a nest after 50 days.","The garden follows the church calendar: snow at Advent and Christmas, petals at Easter.","A friend's tree wilting? Tap Pray and a prayer cloud appears over it.","Each blessing you write this week becomes a butterfly.","Pick one fruit a day from your tree to send to a friend, and one a day from a friend's tree for yourself.","Your house gains bricks with each book finished. 66 books and it's complete.","The sky follows your phone's clock: morning, midday, dusk, night.","A rainbow appears for a week after you read the story of Noah.","Blessing rain falls when every member writes a blessing on the same day.","Tree names, sheep, memory flowers, prayer ponds, fruit of the Spirit, quiz fertiliser and fireflies from My tree also show in the garden."]).map(t=>`<li>${t}</li>`).join("")}</ol></details>`);
   const sh=$("ov").querySelector(".sh");if(sh)sh.classList.add("shw");kbShotBind()}
 function kbBuahForm(to){const id=L==="id";const ch=inYear?dayChapters(tM,tD):[];
-  sheet(`<h3>🍎 ${id?"Kirim buah ke":"Send fruit to"} ${esc(kbName(to))}</h3><p class="shs">${id?"Pilih ayat penyemangat. Buah ini terlihat oleh anggota kebun.":"Pick an encouraging verse. Garden members can see it."}</p><div class="frm"><input id="kbR" maxlength="30" placeholder="${id?"Ayat, mis. Yoh 15:8":"Verse, e.g. John 15:8"}" value="${ch.length?esc(shortBk(ch[0][0])+" "+ch[0][1]+":"):""}"><textarea id="kbN" maxlength="140" placeholder="${id?"Pesan singkat (boleh kosong)":"Short note (optional)"}"></textarea><p class="sterr" id="kbE" hidden></p><button class="btn pri" id="kbS">🍎 ${id?"Kirim":"Send"}</button></div>`);
+  sheet(`<h3>🍎 ${id?"Kirim buah ke":"Send fruit to"} ${esc(kbName(to))}${roleT(to)}</h3><p class="shs">${id?"Pilih ayat penyemangat. Buah ini terlihat oleh anggota kebun.":"Pick an encouraging verse. Garden members can see it."}</p><div class="frm"><input id="kbR" maxlength="30" placeholder="${id?"Ayat, mis. Yoh 15:8":"Verse, e.g. John 15:8"}" value="${ch.length?esc(shortBk(ch[0][0])+" "+ch[0][1]+":"):""}"><textarea id="kbN" maxlength="140" placeholder="${id?"Pesan singkat (boleh kosong)":"Short note (optional)"}"></textarea><p class="sterr" id="kbE" hidden></p><button class="btn pri" id="kbS">🍎 ${id?"Kirim":"Send"}</button></div>`);
   $("kbS").onclick=async()=>{const r=$("kbR").value.trim();if(!/\d/.test(r)||r.length<4){const e=$("kbE");e.textContent=id?"Tulis ayatnya, misalnya Yoh 15:8":"Write the verse, e.g. John 15:8";e.hidden=false;return}
     const b=$("kbS");b.disabled=true;const arr=[...(BUAHA[me]||[]),{to,r,n:$("kbN").value.trim().slice(0,140),a:TODN()}].slice(-30);
     try{await db.doc("berkat/"+me).set({buah:arr},{merge:true});BUAHA[me]=arr;if(typeof confetti==="function")confetti();openKebun()}catch(e){b.disabled=false;const er=$("kbE");er.textContent=T.fail;er.hidden=false}}}
@@ -2540,16 +2552,26 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-kebun]");i
   const d=e.target.closest("[data-kbdoa]");if(d){kbDoa(d.dataset.kbdoa,d);return}
   const b=e.target.closest("[data-kbbuah]");if(b){kbBuahForm(b.dataset.kbbuah);return}},true);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let notes={},names={},nick={},me=null,owner=false,canW=false,shared=false;const open=new Set();
+let notes={},names={},nick={},me=null,LEAD={},ADMUID="",owner=false,canW=false,shared=false;const open=new Set();
 function dayNotes(kk){const out=[];for(const u in notes)for(const nk in notes[u]){if(nk.startsWith(kk+"-")){const n=notes[u][nk];if(n&&typeof n.t==="string")out.push({u,nk,k:nk.split("-")[1],t:n.t,at:+n.at||0})}}return out.sort((a,b)=>a.at-b.at)}
 const who=u=>nick[u]||names[u]||T.someone;
+/* v172 tanda peran di samping nama. Admin = peran/admin {uid,nama} (ditulis otomatis oleh akun pengelola), Pemimpin = pemimpin/{uid}. Admin menang atas pemimpin.
+   Hanya untuk tampilan HTML: jangan dipakai di <option>, aria-label, teks notifikasi HP, dan gambar canvas.
+   roleT(u) = tempat tanda yang ikut berubah lewat roleDraw() tanpa menggambar ulang layar (isian yang sedang ditulis tidak hilang). */
+const roleOf=u=>!u?"":u===ADMUID?"admin":Object.prototype.hasOwnProperty.call(LEAD,u)?"lead":"";
+function roleTag(u){const k=roleOf(u);return k==="admin"?`<span class="rl a">Admin</span>`:k?`<span class="rl p">${L==="id"?"Pemimpin":"Leader"}</span>`:""}
+function roleInfo(u){const k=roleOf(u),I=L==="id";if(!k)return"";const[t,x]=k==="admin"?["Admin",I?"Pengelola app Bible Reading 2027. Mengatur jadwal, pemimpin, dan laporan.":"Runs the Bible Reading 2027 app. Manages the schedule, leaders and reports."]:I?["Pemimpin komsel","Menjawab pertanyaan di Tanya pemimpin dan mengatur sambutan kelompok."]:["Group leader","Answers questions in Ask a leader and sets the group welcome."];return`<div class="rinfo"><b>${t}</b>${x}</div>`}
+const roleT=u=>u?`<role-t data-u="${esc(u)}">${roleTag(u)}</role-t>`:"",roleI=u=>`<role-i data-u="${esc(u)}">${roleInfo(u)}</role-i>`;
+function roleDraw(){document.querySelectorAll("role-t,role-i").forEach(e=>{const h=(e.localName==="role-t"?roleTag:roleInfo)(e.dataset.u);if(e.innerHTML!==h)e.innerHTML=h});if(window.wlRole)wlRole()}
+/* isi kalimat yang memuat nama: f menerima penanda, lalu penanda diganti HTML nama yang sudah aman */
+const nmFill=(f,...h)=>esc(f(...h.map((_,i)=>String.fromCharCode(57344+i)))).replace(/[\ue000-\ue003]/g,c=>h[c.charCodeAt(0)-57344]??"");
 function bkHtml(m,d){
   if(!shared)return"";
   if(!me)return`<div class="bk"><button class="bkbtn" data-login>${T.bkLogin}</button></div>`;
   const kk=key(m,d),list=dayNotes(kk).filter(n=>!isHidden(n)||n.u===me||owner),r=reading(m,d);
   const rc=readCount(kk);let h=`<div class="bk"><button class="bkbtn" data-bk="${kk}" aria-expanded="${open.has(kk)}">${T.bk} (${list.length}) ${open.has(kk)?"▴":"▾"}</button>${rc?`<span class="cnt">${T.readers(rc)}</span>`:""}`;
   if(!open.has(kk))return h+"</div>";
-  h+=`<div class="bkp">`+(list.length?list.map(n=>`<div class="note"><b>${esc(who(n.u))}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${n.u===me&&me&&started27()?`<button class="del krB" data-bkshare="${esc(n.nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:""}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${me&&n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`).join(""):`<div class="empty">${T.empty}</div>`);
+  h+=`<div class="bkp">`+(list.length?list.map(n=>`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${n.u===me&&me&&started27()?`<button class="del krB" data-bkshare="${esc(n.nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:""}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${me&&n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`).join(""):`<div class="empty">${T.empty}</div>`);
   if(canW)h+=`<div class="frm">${nick[me]||names[me]?"":`<input id="nm" placeholder="${T.name}" maxlength="40">`}<select id="sel${kk}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="ta${kk}" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn" data-send="${kk}">${T.send}</button></div>`;
   else h+=`<div class="ro">${T.ro}</div>`;
   return h+"</div></div>";
@@ -2808,8 +2830,8 @@ function respHtml(n){
   const id=n.u+"__"+n.nk,l=respList(id),pr=l.filter(x=>x.pray),mine=l.find(x=>x.u===me);
   const reps=[];l.forEach(x=>{const r=x.r&&typeof x.r==="object"?x.r:{};for(const ts in r){const v=r[ts];if(v&&typeof v.t==="string")reps.push({u:x.u,ts,t:v.t,at:+v.at||0})}});reps.sort((a,b)=>a.at-b.at);
   const pn=pr.map(x=>x.u===me?(L==="id"?"kamu":"you"):who(x.u));
-  let h=`<div class="rx"><button class="pray" data-pray="${esc(id)}" aria-pressed="${!!(mine&&mine.pray)}" aria-label="${T.prayL}" title="${pn.length?esc(T.prayBy+pn.join(", ")):T.prayL}">🙏${pr.length?" "+pr.length:""}</button><button class="rbtn" data-rep="${esc(id)}">${T.reply}${reps.length?" ("+reps.length+")":""}</button>${pn.length?`<span class="pnames">${esc(pn.slice(0,3).join(", ")+(pn.length>3?" +"+(pn.length-3):""))}</span>`:""}</div>`;
-  if(reps.length)h+=`<div class="reps">`+reps.map(r=>`<div class="rep"><b>${esc(who(r.u))}${r.u===me?T.you:""}</b><p>${esc(r.t)}</p>${r.u===me?`<button class="del" data-rdel="${esc(id)}|${esc(r.ts)}">${T.del}</button>`:""}</div>`).join("")+`</div>`;
+  let h=`<div class="rx"><button class="pray" data-pray="${esc(id)}" aria-pressed="${!!(mine&&mine.pray)}" aria-label="${T.prayL}" title="${pn.length?esc(T.prayBy+pn.join(", ")):T.prayL}">🙏${pr.length?" "+pr.length:""}</button><button class="rbtn" data-rep="${esc(id)}">${T.reply}${reps.length?" ("+reps.length+")":""}</button>${pn.length?`<span class="pnames">${pr.slice(0,3).map((x,i)=>esc(pn[i])+(x.u===me?"":roleT(x.u))).join(", ")+(pn.length>3?" +"+(pn.length-3):"")}</span>`:""}</div>`;
+  if(reps.length)h+=`<div class="reps">`+reps.map(r=>`<div class="rep"><b>${esc(who(r.u))}${roleT(r.u)}${r.u===me?T.you:""}</b><p>${esc(r.t)}</p>${r.u===me?`<button class="del" data-rdel="${esc(id)}|${esc(r.ts)}">${T.del}</button>`:""}</div>`).join("")+`</div>`;
   if(ropen.has(id))h+=`<div class="rfrm"><input id="ri${esc(id)}" maxlength="1000" placeholder="${T.rph}"><button class="btn" data-rsend="${esc(id)}">${T.rsend}</button></div>`;
   return h;
 }
@@ -2957,15 +2979,15 @@ let DPA={},DIDA={},DOAPUB=false;
 function cleanDoaP(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.id==="string"&&e.id.length<40&&typeof e.x==="string").slice(0,40).map(e=>({id:e.id,t:+e.t||0,x:e.x.slice(0,500),a:+e.a||0})):[]}
 function cleanDid(x){const o={};if(x&&typeof x==="object")for(const k in x)if(k.length<120&&Number.isFinite(+x[k]))o[k]=+x[k];return o}
 function pubDoa(){if(!me||!db)return;const pub=DOA.filter(e=>e.p).slice(0,40).map(e=>({id:e.id,t:e.t,x:e.x,a:e.a||0}));if(JSON.stringify(pub)===JSON.stringify(DPA[me]||[]))return;DPA[me]=pub;const body={doaP:pub};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{mergeFields:Object.keys(body)}).catch(()=>{})}
-function prayWho(o,id){const k=o+"~"+id,r=[];for(const u in DIDA)if(u!==o&&DIDA[u][k])r.push(u===me?(L==="id"?"kamu":"you"):(nick[u]||names[u]||T.someone).slice(0,40));return r}
-function prayNames(o,id){const w=prayWho(o,id);return w.length?`<span class="wpc">🙏 ${L==="id"?"Didoakan oleh":"Prayed for by"} ${w.map(n=>"<b>"+esc(n)+"</b>").join(", ")}</span>`:""}
+function prayWho(o,id){const k=o+"~"+id,r=[];for(const u in DIDA)if(u!==o&&DIDA[u][k])r.push(u===me?(L==="id"?"kamu":"you"):esc((nick[u]||names[u]||T.someone).slice(0,40))+roleT(u));return r}
+function prayNames(o,id){const w=prayWho(o,id);return w.length?`<span class="wpc">🙏 ${L==="id"?"Didoakan oleh":"Prayed for by"} ${w.map(n=>"<b>"+n+"</b>").join(", ")}</span>`:""}
 function prayN(o,id){const k=o+"~"+id;let n=0;for(const u in DIDA)if(u!==o&&DIDA[u][k])n++;return n}
 function wallList(){const out=[],old=Date.now()-60*864e5;for(const u in DPA){if(u===me)continue;for(const e of DPA[u])if(!e.a||e.a>old)out.push({...e,o:u})}return out.sort((a,b)=>(!!a.a-!!b.a)||b.t-a.t)}
 function wallItem(e,x){const nm=(nick[e.o]||names[e.o]||T.someone).slice(0,40),k=e.o+"~"+e.id,on=!!(DIDA[me]||{})[k],n=prayN(e.o,e.id);
-  return`<div class="wpi${e.a?" ok":""}"><div class="wpm"><span class="wpa" aria-hidden="true">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</span><b>${esc(nm)}</b><span class="wpd">${fmtD(e.t)}</span></div><p>${esc(e.x)}</p><div class="wpf">${e.a?`<span class="wpok">${x.wAns}</span>`:`<button class="wpb${on?" on":""}" data-pray="${esc(k)}" aria-pressed="${on}">🙏 ${on?x.wPrayed:x.wPray}</button>`}${prayNames(e.o,e.id)}</div></div>`}
+  return`<div class="wpi${e.a?" ok":""}"><div class="wpm"><span class="wpa" aria-hidden="true">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</span><b>${esc(nm)}</b>${roleT(e.o)}<span class="wpd">${fmtD(e.t)}</span></div><p>${esc(e.x)}</p><div class="wpf">${e.a?`<span class="wpok">${x.wAns}</span>`:`<button class="wpb${on?" on":""}" data-pray="${esc(k)}" aria-pressed="${on}">🙏 ${on?x.wPrayed:x.wPray}</button>`}${prayNames(e.o,e.id)}</div></div>`}
 function wallHtml(){if(!me)return"";const x=PT(),l=wallList(),open=l.filter(e=>!e.a).length;
   const av=[...new Set(l.filter(e=>!e.a).map(e=>e.o))].slice(0,3).map(u=>`<span class="wpa">${esc(((nick[u]||names[u]||"?").trim().charAt(0)||"?").toUpperCase())}</span>`).join(""),f=l.find(e=>!e.a)||l[0];
-  const mini=`<button class="wpmini" data-wall="1"><span class="wpav">${av||'<span class="wpa">🙏</span>'}</span><span class="wpmt"><b>🙏 ${x.wT}${open?` <span class="wprn">${open}</span>`:""}</b><span>${f?esc((nick[f.o]||names[f.o]||T.someone).slice(0,20)+": "+f.x):x.wNone}</span></span><span class="wpch" aria-hidden="true">›</span></button>`;
+  const mini=`<button class="wpmini" data-wall="1"><span class="wpav">${av||'<span class="wpa">🙏</span>'}</span><span class="wpmt"><b>🙏 ${x.wT}${open?` <span class="wprn">${open}</span>`:""}</b><span>${f?esc((nick[f.o]||names[f.o]||T.someone).slice(0,20))+roleT(f.o)+esc(": "+f.x):x.wNone}</span></span><span class="wpch" aria-hidden="true">›</span></button>`;
   return mini+`<div class="wpr"><div class="wprh"><small>🙏 ${x.wT}</small>${open?`<span class="wprn">${open}</span>`:""}</div>${l.length?l.slice(0,2).map(e=>wallItem(e,x)).join("")+`<button class="wpall" data-wall="1">${x.wAll(l.length)}</button>`:`<p class="wpe">${x.wNone}</p><button class="wpall" data-tool="doa">${x.wMine}</button>`}</div>`}
 function openWall(){if(!me){askLogin();return}const x=PT(),l=wallList();WALLOPEN=true;
   sheet(`<h3>🙏 ${x.wT}</h3><p class="shs">${x.wSub}</p><div class="wps">${l.length?l.map(e=>wallItem(e,x)).join(""):`<p class="wpe">${x.wNone}</p>`}</div><button class="wpall" data-tool="doa">${x.wMine}</button>`)}
@@ -3091,7 +3113,7 @@ function drawWeek(){
 function setorItem(r,x,admin){const del=r.o===me||owner?`<button class="tx2" data-stdel="${esc(r.o)}|${r.w}">${T.del}</button>`:"";
   const when=r.t?" · "+new Date(+r.t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"}):"";
   const media=isCld(r.u)?`<video class="stv" controls playsinline preload="none" poster="${esc(cldPoster(r.u))}" src="${esc(cldPlay(r.u))}"></video>`:`<a href="${esc(r.u)}" target="_blank" rel="noopener">${x.stOpen}</a>`;
-  return`<div class="sti"><div class="sth"><b>${esc(r.nm)}${r.o===me?T.you:""}</b><span class="shs">${admin?x.wkTitle(r.w):""}${when}</span>${del}</div>${media}</div>`}
+  return`<div class="sti"><div class="sth"><b>${esc(r.nm)}${roleT(r.o)}${r.o===me?T.you:""}</b><span class="shs">${admin?x.wkTitle(r.w):""}${when}</span>${del}</div>${media}</div>`}
 function openSetor(w){if(!me){askLogin();return}const x=WXT(),e=me&&SV[w];
   if(!me){sheet(`<h3>${x.stT}</h3><p class="shs">${x.wkTitle(w)}</p><p>${x.stIntro}</p><p class="shs">${x.stLogin}</p>`);return}
   const up=canUp(),list=weekSetor(w);
@@ -3155,9 +3177,11 @@ function openReport(u,nk){
     try{await db.doc("report/"+id+"__"+me).set(doc);(REP[id]=REP[id]||[]).push(doc);$("ov").querySelector(".frm").innerHTML=`<p>${T.rDone}</p>`;drawDays()}catch(e){$("rSend").disabled=false;$("rSend").textContent=T.fail}};
 }
 document.addEventListener("click",e=>{const r=e.target.closest("[data-report]");if(r&&me){const[u,nk]=r.dataset.report.split("|");openReport(u,nk)}});
-function subReports(u){if(unsubP){unsubP();unsubP=null}REP={};owner=false;drawAdmin();if(!u)return;
+function subReports(u){if(unsubP){unsubP();unsubP=null}REP={};owner=false;ADMUID="";drawAdmin();if(!u)return;
   unsubP=db.collection("report").onSnapshot(s=>{const R={};s.docs.forEach(d=>{const x=d.data()||{};if(typeof x.o==="string"&&typeof x.nk==="string"&&typeof x.u==="string")(R[x.o+"__"+x.nk]=R[x.o+"__"+x.nk]||[]).push(x)});REP=R;drawDays();drawAdmin()},()=>{});
-  db.doc("admin/check").get().then(()=>{owner=true;drawDays();drawAdmin()}).catch(()=>{owner=false});
+  /* v172: peran/admin dibaca sekali saat masuk; akun pengelola mengisinya sendiri kalau belum ada atau uid-nya berbeda */
+  const adm=db.doc("peran/admin").get().then(s=>{const v=(s.exists&&s.data())||{},a=typeof v.uid==="string"?v.uid:"";if(me===u.uid&&!owner){ADMUID=a;roleDraw()}return a}).catch(()=>null);
+  db.doc("admin/check").get().then(()=>{if(me!==u.uid)return;owner=true;ADMUID=me;roleDraw();drawDays();drawAdmin();adm.then(a=>{if(a!==null&&a!==u.uid&&me===u.uid)db.doc("peran/admin").set({uid:me,nama:who(me)}).catch(()=>{})})}).catch(()=>{owner=false});
 }
 function drawAdmin(){if(typeof V68!=="undefined")drawTanyaAdm();let b=$("admBtn");const ids=Object.keys(REP);
   if(!owner){if(b)b.remove();const k=$("bkpBtn");if(k)k.remove();const ra=$("raBtn");if(ra)ra.remove();const v=$("stAdmBtn");if(v)v.remove();return}
@@ -3188,7 +3212,7 @@ async function openReadAdm(m,d){if(!owner)return;if(m==null){[m,d]=raDef()}RAM=m
   for(const u in RAD){const v=RAD[u][k]||"",got=it.filter(x=>v.includes(x));const r={u,nm:who(u)===T.someone?(I?"Anggota ":"Member ")+u.slice(0,5):who(u),got,miss:it.filter(x=>!v.includes(x))};(got.length===it.length?done:got.length?part:none).push(r)}
   const srt=a=>a.sort((x,y)=>x.nm.localeCompare(y.nm));[done,part,none].forEach(srt);
   const dt=new Date(2027,m,d),wd=TX[L].wd[dt.getDay()],isT=inYear&&m===tM&&d===tD;
-  const row=(r,c)=>`<div class="rai"><span class="raic">${c}</span><b>${esc(r.nm)}${r.u===me?T.you:""}</b>${r.got.length&&r.miss.length?`<small>${I?"belum":"not yet"}: ${r.miss.map(x=>esc(lb[x])).join(", ")}</small>`:""}</div>`;
+  const row=(r,c)=>`<div class="rai"><span class="raic">${c}</span><b>${esc(r.nm)}${roleT(r.u)}${r.u===me?T.you:""}</b>${r.got.length&&r.miss.length?`<small>${I?"belum":"not yet"}: ${r.miss.map(x=>esc(lb[x])).join(", ")}</small>`:""}</div>`;
   const grp=(t,a,c)=>`<div class="rag"><div class="ragh">${t} <span>${a.length}</span></div>${a.length?a.map(r=>row(r,c)).join(""):`<p class="shs">—</p>`}</div>`;
   const first=m===0&&d===1,last=m===11&&d===31;
   sheet(`<h3>${ttl}</h3>
@@ -3205,7 +3229,7 @@ function toastMsg(msg,ic){const t=$("toast");t.innerHTML=`<span>${ic||"✅"} ${e
 function noteText(id){const i=id.indexOf("__"),u=id.slice(0,i),nk=id.slice(i+2);return{u,nk,n:(notes[u]||{})[nk]}}
 function openAdmin(){const ids=Object.keys(REP).sort((a,b)=>repList(b).length-repList(a).length);
   sheet(`<h3>${T.admT}</h3>`+(ids.length?ids.map(id=>{const{u,nk,n}=noteText(id),l=repList(id),kk=nk.split("-")[0];const why=[...new Set(l.map(r=>T.rWhys[r.why]||""))].join(", ");
-    return`<div class="note"><b>${esc(who(u))}</b><small>${kk.slice(2)}/${kk.slice(0,2)} · ${T.admBy(l.length)} · ${esc(why)}</small><p>${n?esc(n.t):"<i>(sudah dihapus)</i>"}</p>${n?`<button class="btn" data-admdel="${esc(id)}">${T.admDel}</button> `:""}<button class="btn alt" data-admkeep="${esc(id)}">${T.admKeep}</button></div>`}).join(""):`<p class="empty">${T.admNone}</p>`));
+    return`<div class="note"><b>${esc(who(u))}${roleT(u)}</b><small>${kk.slice(2)}/${kk.slice(0,2)} · ${T.admBy(l.length)} · ${esc(why)}</small><p>${n?esc(n.t):"<i>(sudah dihapus)</i>"}</p>${n?`<button class="btn" data-admdel="${esc(id)}">${T.admDel}</button> `:""}<button class="btn alt" data-admkeep="${esc(id)}">${T.admKeep}</button></div>`}).join(""):`<p class="empty">${T.admNone}</p>`));
   $("ov").onclick=async e=>{if(e.target===$("ov")){closeSheet();return}
     const dl=e.target.closest("[data-admdel]"),kp=e.target.closest("[data-admkeep]");const id=(dl||kp)&&(dl||kp).dataset[dl?"admdel":"admkeep"];if(!id)return;
     (dl||kp).disabled=true;try{if(dl){const{u,nk}=noteText(id);const n=myNotes(u);delete n[nk];await writeUser(u,n);notes[u]=n}
@@ -3221,7 +3245,7 @@ function sumText(m,l){return MON[m]+" 2027 · "+SX[L].n(l.length)+" · "+SX[L].p
 function openSummary(m){if(!me){askLogin();return}
   const x=SX[L],l=myMonth(m);
   sheet(`<h3>📖 ${x.t}</h3><div class="chips" id="smPick">${MS.map((n,i)=>`<button class="chip" data-sm="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
-  <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}${l.length?" · "+x.ppl(ppl(l)):""}</p>`+(l.length?l.map(n=>`<div class="note"><b>${esc(n.nm)}${n.u===me?T.you:""}</b><small>${n.d} ${MS[m]} · ${esc(n.ref)}</small><p>${esc(n.t)}</p></div>`).join("")+`<div class="shb" style="margin-top:12px">${l.some(n=>n.u===me)?`<button class="btn pri" id="smCard">📤 ${L==="id"?"Bagikan berkatku":"Share my blessings"}</button>`:""}<button class="btn" id="smKol">🖼 ${L==="id"?"Kolase":"Collage"}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div>`:`<p class="empty">${x.none}</p>`));
+  <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}${l.length?" · "+x.ppl(ppl(l)):""}</p>`+(l.length?l.map(n=>`<div class="note"><b>${esc(n.nm)}${roleT(n.u)}${n.u===me?T.you:""}</b><small>${n.d} ${MS[m]} · ${esc(n.ref)}</small><p>${esc(n.t)}</p></div>`).join("")+`<div class="shb" style="margin-top:12px">${l.some(n=>n.u===me)?`<button class="btn pri" id="smCard">📤 ${L==="id"?"Bagikan berkatku":"Share my blessings"}</button>`:""}<button class="btn" id="smKol">🖼 ${L==="id"?"Kolase":"Collage"}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div>`:`<p class="empty">${x.none}</p>`));
   $("smPick").onclick=e=>{const b=e.target.closest("[data-sm]");if(b)openSummary(+b.dataset.sm)};
   if(!l.length)return;
   $("smKol").onclick=()=>openKolase(m,false);
@@ -3403,9 +3427,9 @@ function cleanProf(p){if(!p||typeof p!=="object")return null;return{ic:typeof p.
 function profIc(u){return(PRA[u]&&PRA[u].ic)||(u===me?PROF.ic:"")}
 function avHtml(u){const ic=profIc(u);return`<span class="kav" aria-hidden="true">${ic?esc(ic):esc((who(u).trim().charAt(0)||"?").toUpperCase())}</span>`}
 function openProfile(u){if(!me){askLogin();return}const I=I2(),mine=u===me;
-  if(!mine){const p=PRA[u];sheet(`<div class="pfh">${avHtml(u)}<div><h3 style="margin:0">${esc(who(u))}</h3>${p&&p.ks?`<p class="shs">${esc(p.ks)}</p>`:""}</div></div>${p?(p.ay?`<div class="pfa"><small>${I?"Ayat favorit":"Favourite verse"}</small><p>${esc(p.ay)}</p></div>`:""):`<p class="empty">${I?"Profil ini belum dibagikan.":"This profile isn't shared yet."}</p>`}${kbStatLine(u)}`);return}
+  if(!mine){const p=PRA[u];sheet(`<div class="pfh">${avHtml(u)}<div><h3 style="margin:0">${esc(who(u))}${roleT(u)}</h3>${p&&p.ks?`<p class="shs">${esc(p.ks)}</p>`:""}</div></div>${roleI(u)}${p?(p.ay?`<div class="pfa"><small>${I?"Ayat favorit":"Favourite verse"}</small><p>${esc(p.ay)}</p></div>`:""):`<p class="empty">${I?"Profil ini belum dibagikan.":"This profile isn't shared yet."}</p>`}${kbStatLine(u)}`);return}
   const a=achState();
-  sheet(`<div class="pfh">${avHtml(me)}<div><h3 style="margin:0">${esc(who(me))}</h3><p class="shs">${a.full} ${I?"hari tuntas":"days done"} · ${a.books.size} ${I?"kitab tamat":"books done"}</p></div></div>
+  sheet(`<div class="pfh">${avHtml(me)}<div><h3 style="margin:0">${esc(who(me))}${roleT(me)}</h3><p class="shs">${a.full} ${I?"hari tuntas":"days done"} · ${a.books.size} ${I?"kitab tamat":"books done"}</p></div></div>${roleI(me)}
   <div class="frm"><span class="shs">${I?"Ikon":"Icon"}</span><div class="pfi" id="pfI">${ICONS.map(x=>`<button type="button" data-ic="${x}" aria-pressed="${x===PROF.ic}">${x}</button>`).join("")}</div>
   <input id="pfA" maxlength="200" placeholder="${I?"Ayat favorit, contoh: Mzm 119:105":"Favourite verse, e.g. Psalm 119:105"}" value="${esc(PROF.ay||"")}">
   <input id="pfK" maxlength="40" placeholder="${I?"Komsel / gereja (boleh kosong)":"Small group / church (optional)"}" value="${esc(PROF.ks||"")}">
@@ -3430,20 +3454,20 @@ function openSemangat(){if(!me){askLogin();return}smgPublish();const I=I2(),w=we
   const msgs=[];const old=Date.now()-14*864e5;for(const u in SMGT)for(const e of SMGT[u])if(e.at>old&&(e.to==="*"||e.to===me||u===me))msgs.push({...e,o:u});msgs.sort((a,b)=>b.at-a.at);
   sheet(`<h3>🤝 ${I?"Papan semangat grup":"Group encouragement"}</h3><p class="shs">${I?"Saling menyemangati lewat pesan singkat.":"Cheer each other on with short messages."}</p>${smgHead()}
   
-  <div class="sgm">${mem.map(u=>`<button class="sgp" data-prof="${esc(u)}">${avHtml(u)}<span>${esc(who(u).split(" ")[0].slice(0,12))}</span></button>`).join("")}</div>
+  <div class="sgm">${mem.map(u=>`<button class="sgp" data-prof="${esc(u)}">${avHtml(u)}<span>${esc(who(u).split(" ")[0].slice(0,12))}</span>${roleT(u)}</button>`).join("")}</div>
   <div class="frm"><div class="row2"><select id="sgTo"><option value="*">${I?"Untuk semua":"To everyone"}</option>${mem.filter(u=>u!==me).map(u=>`<option value="${esc(u)}">${I?"Untuk ":"To "}${esc(who(u))}</option>`).join("")}</select></div><textarea id="sgX" maxlength="300" style="min-height:56px" placeholder="${I?"Tulis kata penyemangat…":"Write an encouraging word…"}"></textarea><button class="btn pri" id="sgS">💌 ${I?"Kirim semangat":"Send"}</button></div>
-  <h4>${I?"Pesan semangat":"Encouragement"}</h4>${msgs.length?msgs.slice(0,30).map(e=>`<div class="sgi">${avHtml(e.o)}<div><b>${esc(who(e.o))}</b> <small>${e.to==="*"?(I?"untuk semua":"to everyone"):(I?"untuk ":"to ")+esc(e.to===me?(I?"kamu":"you"):who(e.to))} · ${fmtD(e.at)}</small><p>${esc(e.x)}</p>${e.o===me?`<button class="tx2" data-sgdel="${esc(e.id)}">${T.del}</button>`:""}</div></div>`).join(""):`<p class="empty">${I?"Belum ada pesan. Jadilah yang pertama menyemangati!":"No messages yet. Be the first to encourage someone!"}</p>`}`);
+  <h4>${I?"Pesan semangat":"Encouragement"}</h4>${msgs.length?msgs.slice(0,30).map(e=>`<div class="sgi">${avHtml(e.o)}<div><b>${esc(who(e.o))}${roleT(e.o)}</b> <small>${e.to==="*"?(I?"untuk semua":"to everyone"):(I?"untuk ":"to ")+(e.to===me?(I?"kamu":"you"):esc(who(e.to))+roleT(e.to))} · ${fmtD(e.at)}</small><p>${esc(e.x)}</p>${e.o===me?`<button class="tx2" data-sgdel="${esc(e.id)}">${T.del}</button>`:""}</div></div>`).join(""):`<p class="empty">${I?"Belum ada pesan. Jadilah yang pertama menyemangati!":"No messages yet. Be the first to encourage someone!"}</p>`}`);
   $("sgS").onclick=async e=>{const x=$("sgX").value.trim();if(!x){$("sgX").focus();return}const b=e.currentTarget;b.disabled=true;const l=[{id:nid2(),to:$("sgTo").value,x:x.slice(0,300),at:Date.now()},...(SMGT[me]||[])].slice(0,20);
     try{await db.doc("berkat/"+me).set({smgt:l},{merge:true});SMGT[me]=l;openSemangat()}catch(_){b.disabled=false;b.textContent=T.fail}};
   $("ov").querySelectorAll("[data-sgdel]").forEach(b=>b.onclick=async()=>{const l=(SMGT[me]||[]).filter(e=>e.id!==b.dataset.sgdel);try{await db.doc("berkat/"+me).set({smgt:l},{merge:true});SMGT[me]=l;openSemangat()}catch(_){}})}
 let DSK=lsGet("alkitabDiskusi",{});
 /* --- 11. Tanya pemimpin: tanya/{id} {u,q,r,an,nm,t,a,at,by,byNm,pub}; pemimpin/{uid} {nama} ditunjuk pengelola. Cadangan lama: progress/{uid}.tanya --- */
-let TANYA=lsGet("alkitabTanya",[]),JWB={},LEAD={},TQ={},leadUnsub=null;
+let TANYA=lsGet("alkitabTanya",[]),JWB={},TQ={},leadUnsub=null;
 function cleanJwb(x){const o={};if(x&&typeof x==="object")for(const k in x){const v=x[k];if(k.length<30&&v&&typeof v.a==="string")o[k]={a:v.a.slice(0,2000),at:+v.at||0,pub:v.pub?1:0,q:typeof v.q==="string"?v.q.slice(0,500):""}}return o}
 function jwbFor(id){const t=TQ[id];if(t&&typeof t.a==="string"&&t.a)return{a:t.a,at:+t.at||0,by:t.by||"",byNm:t.byNm||""};for(const u in JWB)if(JWB[u][id])return{...JWB[u][id],by:u};return null}
 const isLead=()=>!!(me&&LEAD[me]);
 function subLead(u){if(leadUnsub){leadUnsub();leadUnsub=null}LEAD={};TQ={};if(!u||!db)return;
-  leadUnsub=db.collection("pemimpin").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const n=d.data()&&d.data().nama;o[d.id]=typeof n==="string"?n.slice(0,40):""});LEAD=o;drawTanyaAdm();drawKomsel()},()=>{});
+  leadUnsub=db.collection("pemimpin").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const n=d.data()&&d.data().nama;o[d.id]=typeof n==="string"?n.slice(0,40):""});LEAD=o;roleDraw();drawTanyaAdm();drawKomsel()},()=>{});
   db.collection("tanya").where("u","==",u.uid).get().then(s=>{s.docs.forEach(d=>TQ[d.id]=d.data());migrateTanya()}).catch(()=>{})}
 function migrateTanya(){if(!db||!me)return;TANYA.forEach(q=>{if(q&&q.id&&!TQ[q.id]&&!q.mig){db.collection("tanya").doc(q.id).set({u:me,q:q.q,r:q.r||"",an:q.an?1:0,nm:q.nm||"",t:q.t||Date.now()}).then(()=>{q.mig=1;TQ[q.id]={u:me,q:q.q,r:q.r||"",an:q.an?1:0,nm:q.nm||"",t:q.t};lsSet("alkitabTanya",TANYA)}).catch(()=>{})}})}
 function myQs(){const m=new Map();TANYA.forEach(q=>{if(q&&q.id)m.set(q.id,q)});for(const id in TQ){const t=TQ[id];m.set(id,{id,q:t.q,r:t.r,an:t.an,t:+t.t||0})}return[...m.values()].sort((a,b)=>b.t-a.t)}
@@ -3451,8 +3475,8 @@ const leadNames=()=>Object.keys(LEAD).map(u=>LEAD[u]||who(u)).filter(Boolean);
 function openTanya(){if(!me){askLogin();return}const I=I2();const faq=[];for(const u in JWB)for(const id in JWB[u]){const j=JWB[u][id];if(j.pub&&j.q)faq.push({...j,by:u})}faq.sort((a,b)=>b.at-a.at);const ln=leadNames(),mq=myQs();
   sheet(`<h3>📮 ${I?"Tanya pemimpin":"Ask a leader"}</h3><p class="shs">🔒 ${I?"Pertanyaanmu hanya bisa dibaca olehmu dan pemimpin komsel.":"Only you and the group leader can read your question."}</p>
   <div class="frm"><textarea id="tqX" maxlength="500" style="min-height:64px" placeholder="${I?"Contoh: Kenapa di Kejadian 22 Allah meminta Abraham mempersembahkan Ishak?":"e.g. Why did God ask Abraham to offer Isaac in Genesis 22?"}"></textarea><div class="row2"><input id="tqR" maxlength="40" placeholder="${I?"Ayat (boleh kosong)":"Verse (optional)"}"><label class="opt"><input type="checkbox" id="tqA"> ${I?"Tanpa nama":"Anonymous"}</label></div><button class="btn pri" id="tqS">${I?"Kirim":"Send"}</button></div>
-  <h4>${I?"Pertanyaanku":"My questions"}</h4>${mq.length?mq.map(q=>{const j=jwbFor(q.id);return`<div class="tqi"><p>❓ ${esc(q.q)}${q.r?` <small>· ${esc(q.r)}</small>`:""}</p>${j?`<div class="tqa"><small>${I?"Jawaban":"Answer"} · ${esc(j.byNm||who(j.by))}</small><p>${esc(j.a)}</p></div>`:`<span class="tqw">${I?"menunggu jawaban":"waiting for an answer"}</span>`}</div>`}).join(""):`<p class="empty">${I?"Belum ada pertanyaan.":"No questions yet."}</p>`}
-  ${faq.length?`<h4>${I?"Tanya-jawab komsel":"Group Q&A"}</h4>`+faq.slice(0,20).map(j=>`<div class="tqi"><p>❓ ${esc(j.q)}</p><div class="tqa"><small>${esc(who(j.by))}</small><p>${esc(j.a)}</p></div></div>`).join(""):""}`);
+  <h4>${I?"Pertanyaanku":"My questions"}</h4>${mq.length?mq.map(q=>{const j=jwbFor(q.id);return`<div class="tqi"><p>❓ ${esc(q.q)}${q.r?` <small>· ${esc(q.r)}</small>`:""}</p>${j?`<div class="tqa"><small>${I?"Jawaban":"Answer"} · ${esc(j.byNm||who(j.by))}${roleT(j.by)}</small><p>${esc(j.a)}</p></div>`:`<span class="tqw">${I?"menunggu jawaban":"waiting for an answer"}</span>`}</div>`}).join(""):`<p class="empty">${I?"Belum ada pertanyaan.":"No questions yet."}</p>`}
+  ${faq.length?`<h4>${I?"Tanya-jawab komsel":"Group Q&A"}</h4>`+faq.slice(0,20).map(j=>`<div class="tqi"><p>❓ ${esc(j.q)}</p><div class="tqa"><small>${esc(who(j.by))}${roleT(j.by)}</small><p>${esc(j.a)}</p></div></div>`).join(""):""}`);
   $("tqS").onclick=async e=>{const q=$("tqX").value.trim();if(!q){$("tqX").focus();return}const b=e.currentTarget;b.disabled=true;const an=$("tqA").checked?1:0;const it={id:nid2(),q:q.slice(0,500),r:$("tqR").value.trim().slice(0,40),an,nm:an?"":who(me),t:Date.now()};
     try{await db.collection("tanya").doc(it.id).set({u:me,q:it.q,r:it.r,an,nm:it.nm,t:it.t});TQ[it.id]={u:me,...it};it.mig=1}
     catch(_){try{await ref2.set({tanya:[it,...TANYA].slice(0,30)},{mergeFields:["tanya"]})}catch(e2){b.disabled=false;b.textContent=T.fail;return}}
@@ -3464,7 +3488,7 @@ async function openTanyaAdmin(){if(!owner&&!isLead())return;const I=I2();sheet(`
   const ans=q=>q.src==="t"&&q.a?{a:q.a,by:q.by,byNm:q.byNm,pub:q.pub}:jwbFor(q.id);
   all.sort((a,b)=>(!!ans(a)-!!ans(b))||b.t-a.t);
   const ldr="";
-  sheet(`<h3>📮 ${I?"Pertanyaan anggota":"Members' questions"}</h3>${ldr}<p class="shs" style="margin-top:8px">${all.filter(q=>!ans(q)).length} ${I?"belum dijawab":"unanswered"}</p>`+(all.length?all.map(q=>{const j=ans(q);return`<div class="tqi"><small>${q.an?(I?"Tanpa nama":"Anonymous"):esc(q.nm||who(q.u))} · ${fmtD(q.t)}${q.r?" · "+esc(q.r):""}</small><p>❓ ${esc(q.q)}</p>${j?`<div class="tqa"><small>${esc(j.byNm||who(j.by))}</small><p>${esc(j.a)}</p>${j.pub?`<small>🌍 ${I?"tampil di tanya-jawab":"shown in Q&A"}</small>`:""}</div>`:`<div class="frm"><textarea id="ja_${esc(q.id)}" maxlength="2000" style="min-height:56px" placeholder="${I?"Tulis jawaban…":"Write an answer…"}"></textarea><label class="opt"><input type="checkbox" id="jp_${esc(q.id)}"> ${I?"Tampilkan di tanya-jawab komsel (tanpa nama penanya)":"Show in group Q&A (without the asker's name)"}</label><button class="btn" data-jsend="${esc(q.id)}">${I?"Kirim jawaban":"Send answer"}</button></div>`}</div>`}).join(""):`<p class="empty">${I?"Belum ada pertanyaan.":"No questions yet."}</p>`));
+  sheet(`<h3>📮 ${I?"Pertanyaan anggota":"Members' questions"}</h3>${ldr}<p class="shs" style="margin-top:8px">${all.filter(q=>!ans(q)).length} ${I?"belum dijawab":"unanswered"}</p>`+(all.length?all.map(q=>{const j=ans(q);return`<div class="tqi"><small>${q.an?(I?"Tanpa nama":"Anonymous"):esc(q.nm||who(q.u))+roleT(q.u)} · ${fmtD(q.t)}${q.r?" · "+esc(q.r):""}</small><p>❓ ${esc(q.q)}</p>${j?`<div class="tqa"><small>${esc(j.byNm||who(j.by))}${roleT(j.by)}</small><p>${esc(j.a)}</p>${j.pub?`<small>🌍 ${I?"tampil di tanya-jawab":"shown in Q&A"}</small>`:""}</div>`:`<div class="frm"><textarea id="ja_${esc(q.id)}" maxlength="2000" style="min-height:56px" placeholder="${I?"Tulis jawaban…":"Write an answer…"}"></textarea><label class="opt"><input type="checkbox" id="jp_${esc(q.id)}"> ${I?"Tampilkan di tanya-jawab komsel (tanpa nama penanya)":"Show in group Q&A (without the asker's name)"}</label><button class="btn" data-jsend="${esc(q.id)}">${I?"Kirim jawaban":"Send answer"}</button></div>`}</div>`}).join(""):`<p class="empty">${I?"Belum ada pertanyaan.":"No questions yet."}</p>`));
   if(0)$("ov").querySelectorAll("[data-lead]").forEach(c=>c.onchange=async()=>{const u=c.dataset.lead;c.disabled=true;try{if(c.checked)await db.doc("pemimpin/"+u).set({nama:who(u)});else await db.doc("pemimpin/"+u).delete()}catch(_){c.checked=!c.checked;toastMsg(I?"Gagal. Pastikan aturan Firebase baru sudah dipasang.":"Failed. Make sure the new Firebase rules are published.")}c.disabled=false});
   $("ov").querySelectorAll("[data-jsend]").forEach(b=>b.onclick=async()=>{const id=b.dataset.jsend,a=$("ja_"+id).value.trim();if(!a)return;const q=all.find(x=>x.id===id),pub=$("jp_"+id).checked;b.disabled=true;
     try{if(q.src==="t")await db.doc("tanya/"+id).set({a:a.slice(0,2000),at:Date.now(),by:me,byNm:who(me),pub:pub?1:0},{merge:true});
@@ -3838,7 +3862,7 @@ async function kbPetik(u,btn){const x=P(),id=I(),M=kbMembers(),m=M.find(q=>uOf(q
  const arr=[...(PETA[me]||[]),{f:u,a:TODN(),m:mi}].slice(-30);
  try{await db.doc("berkat/"+me).set({petik:arr},{merge:true});PETA[me]=arr}catch(e){if(btn)btn.disabled=false;const n=D.createElement("p");n.className="sterr";n.textContent=x.pkFail;btn&&btn.parentNode&&btn.parentNode.after(n);return}
  const q=MOT[mi],ref=q[2].replace(/^(\S+)/,b=>BK[b]||b).replace(/-/g,"–"),nm=mName(u),pick=canPickFrom();
- sheet(`<button class="pback" data-kbm="${esc(u)}">‹ ${esc(nm)}</button><div class="pkf" aria-hidden="true">🍇</div><h3 style="text-align:center">${esc(x.pkT(nm))}</h3><p class="shs" style="text-align:center">${esc(x.pkS)}</p>
+ sheet(`<button class="pback" data-kbm="${esc(u)}">‹ ${esc(nm)}</button><div class="pkf" aria-hidden="true">🍇</div><h3 style="text-align:center">${nmFill(x.pkT,esc(nm)+roleT(u))}</h3><p class="shs" style="text-align:center">${esc(x.pkS)}</p>
  <section class="pcard" style="text-align:center"><p class="pkv">“${esc(id?q[0]:q[1])}”</p><b>${esc(ref)}</b></section>
  <div class="pact" style="justify-content:center">${pick?`<button class="pbtn pri" data-kbbuah="${esc(u)}">🍎 ${esc(x.pkSendTo(nm))}</button>`:""}<button class="pbtn" data-kebun>🏡 ${esc(x.back)}</button></div>`);
  if(typeof confetti==="function")confetti();if(typeof drawAch==="function")setTimeout(drawAch,0)}
@@ -3856,7 +3880,7 @@ openKebun=function(){if(!me){askLogin();return}const x=P(),id=I(),M=kbMembers(),
  const sub=[x.mem(M.length),S2?S2[L]:"",x.books(bk)].filter(Boolean).join(" · ");
  const uids=M.map(uOf),rd=M.filter(m=>m.td).length,wr=uids.filter(kbWrote).length;
  const rows=[...M].map((m,i)=>({m,i,s:mStreak(uOf(m))})).sort((a,b)=>a.i===0?-1:b.i===0?1:(b.s-a.s)||((b.m.n||0)-(a.m.n||0))).map(({m})=>{const u=uOf(m),me1=u===me,nm=mName(u),[sc,stx]=mStatus(m);const pr=me1?[]:kbPrayers(u);
-  return`<button class="pmr" data-kbm="${esc(u)}" aria-label="${esc(me1?x.openMe:x.open(nm))}"><span class="pav ${avc(u)}" aria-hidden="true">${esc(ini(nm||x.you))}</span><div><b>${esc(me1?`${x.you}${nm?" ("+nm+")":""}`:nm)}</b><small>${esc(mSub(m))}${pr.length?` · 🙏 ${pr.length}`:""}</small></div><span class="pch ${sc}">${esc(stx)}</span><span class="pgo" aria-hidden="true">›</span></button>`}).join("");
+  return`<button class="pmr" data-kbm="${esc(u)}" aria-label="${esc(me1?x.openMe:x.open(nm))}"><span class="pav ${avc(u)}" aria-hidden="true">${esc(ini(nm||x.you))}</span><div><b>${esc(me1?`${x.you}${nm?" ("+nm+")":""}`:nm)}${me1&&!nm?"":roleT(u)}</b><small>${esc(mSub(m))}${pr.length?` · 🙏 ${pr.length}`:""}</small></div><span class="pch ${sc}">${esc(stx)}</span><span class="pgo" aria-hidden="true">›</span></button>`}).join("");
  const got=[];for(const f in BUAHA)(BUAHA[f]||[]).forEach(e=>{if(e.to===me&&today-e.a<=30)got.push({...e,f})});got.sort((a,b)=>b.a-a.a);
  const prMe=kbPrayers(me);
  const info=(id?["Setiap anggota punya satu pohon. Makin setia membaca, makin besar pohonnya.","Sungai mengalir kalau semua anggota aktif sudah tuntas hari ini.","Burung datang bersarang setelah 50 hari.","Kebun ikut kalender gereja: salju di Adven dan Natal, kelopak bunga di Paskah.","Pohon teman layu? Buka pohonnya lalu ketuk Doakan, awan doa muncul di atas pohonnya.","Setiap berkat yang kamu tulis minggu ini menjadi kupu-kupu.","Petik satu buah sehari dari pohonmu untuk dikirim ke teman, dan satu buah sehari dari pohon teman untuk dirimu sendiri.","Rumahmu bertambah bata setiap satu kitab selesai. 66 kitab, rumahnya jadi.","Langit kebun ikut jam di HP: pagi, siang, senja, malam.","Pelangi muncul seminggu setelah kamu membaca kisah Nuh.","Hujan berkat turun kalau semua anggota menulis berkat di hari yang sama.","Ketuk pohon atau nama teman untuk melihat pohonnya."]:["Each member has one tree. The more faithfully you read, the bigger it grows.","The river flows when every active member has finished today.","Birds build a nest after 50 days.","The garden follows the church calendar: snow at Advent and Christmas, petals at Easter.","A friend's tree wilting? Open it and tap Pray, and a prayer cloud appears over it.","Each blessing you write this week becomes a butterfly.","Pick one fruit a day from your tree to send to a friend, and one a day from a friend's tree for yourself.","Your house gains bricks with each book finished. 66 books and it's complete.","The sky follows your phone's clock: morning, midday, dusk, night.","A rainbow appears for a week after you read the story of Noah.","Blessing rain falls when every member writes a blessing on the same day.","Tap a friend's tree or name to see their tree."]);
@@ -3865,10 +3889,10 @@ openKebun=function(){if(!me){askLogin();return}const x=P(),id=I(),M=kbMembers(),
  <div class="kbwrap"><div class="kbsv"><div class="kbin">${svg}<div class="kbov">${ov}</div></div></div></div><p class="kbzh">${id?"Cubit gambar dengan dua jari untuk memperbesar":"Pinch the picture with two fingers to zoom"}</p>
  <div class="pbr"><button class="pbtn" id="kbShot">📸 ${esc(x.shareP)}</button><button class="pbtn" id="kbSave">⬇ ${esc(x.saveP)}</button></div>
  <div class="pbx"><div><b>${rd} / ${M.length}</b><small>${esc(x.readT)}</small></div><div class="bl"><b>${wr} / ${M.length}</b><small>${esc(x.wroteT)}</small></div><div><b>${(()=>{const[bm,bd]=bgDay(),bk=key(bm,bd);return M.filter(q=>q.u===me||q.u==="_me"?!!BGMY[bk]:!!(BGA[q.u]||{})[bk]).length})()} / ${M.length}</b><small>${esc(id?"mendoakan bangsa Indonesia hari ini":"prayed for Indonesia today")}</small></div></div>
- ${prMe.length?`<p class="kbn">🙏 ${esc(prMe.map(kbName).join(", "))} ${id?"mendoakan pohonmu.":"prayed for your tree."}</p>`:""}
- ${(()=>{const by=[];for(const f in PETA)if(f!==me&&(PETA[f]||[]).some(e=>e.f===me&&today-e.a<=7))by.push(f);return by.length?`<p class="kbn">${esc(x.pkBy(by.map(kbName).join(", ")))}</p>`:""})()}
- ${(()=>{const mp=(PETA[me]||[]).filter(e=>today-e.a<=30).slice(-5).reverse();return mp.length?`<div class="kbg"><b>🍇 ${esc(x.pkMine)}</b>${mp.map(e=>{const q=MOT[e.m%MOT.length];return`<div class="kbf"><span>${esc(kbName(e.f))}:</span> <b>${esc(q[2].replace(/^(\S+)/,b=>BK[b]||b).replace(/-/g,"–"))}</b> <i>“${esc(id?q[0]:q[1])}”</i></div>`}).join("")}</div>`:""})()}
- ${got.length?`<div class="kbg"><b>🍎 ${id?"Buah untukmu":"Fruit for you"}</b>${got.slice(0,8).map(e=>`<div class="kbf"><span>${esc(kbName(e.f))}:</span> <b>${esc(e.r)}</b>${e.n?` <i>“${esc(e.n)}”</i>`:""}</div>`).join("")}</div>`:""}
+ ${prMe.length?`<p class="kbn">🙏 ${prMe.map(f=>esc(kbName(f))+roleT(f)).join(", ")} ${id?"mendoakan pohonmu.":"prayed for your tree."}</p>`:""}
+ ${(()=>{const by=[];for(const f in PETA)if(f!==me&&(PETA[f]||[]).some(e=>e.f===me&&today-e.a<=7))by.push(f);return by.length?`<p class="kbn">${nmFill(x.pkBy,by.map(f=>esc(kbName(f))+roleT(f)).join(", "))}</p>`:""})()}
+ ${(()=>{const mp=(PETA[me]||[]).filter(e=>today-e.a<=30).slice(-5).reverse();return mp.length?`<div class="kbg"><b>🍇 ${esc(x.pkMine)}</b>${mp.map(e=>{const q=MOT[e.m%MOT.length];return`<div class="kbf"><span>${esc(kbName(e.f))}${roleT(e.f)}:</span> <b>${esc(q[2].replace(/^(\S+)/,b=>BK[b]||b).replace(/-/g,"–"))}</b> <i>“${esc(id?q[0]:q[1])}”</i></div>`}).join("")}</div>`:""})()}
+ ${got.length?`<div class="kbg"><b>🍎 ${id?"Buah untukmu":"Fruit for you"}</b>${got.slice(0,8).map(e=>`<div class="kbf"><span>${esc(kbName(e.f))}${roleT(e.f)}:</span> <b>${esc(e.r)}</b>${e.n?` <i>“${esc(e.n)}”</i>`:""}</div>`).join("")}</div>`:""}
  <div class="pml">${rows}</div>
  ${M.length<2?`<p class="shs">${id?"Belum ada anggota lain di kebun. Pohon teman muncul setelah mereka membuka app.":"No other members yet. Friends' trees appear after they open the app."}</p>`:""}
  ${!myT.dead&&myT.n<7?`<div class="pnote"><span aria-hidden="true">🍎</span>${esc(x.fruitN)}</div>`:!myT.dead&&!canPickFrom()?`<div class="pnote"><span aria-hidden="true">🍎</span>${esc(x.fruitT)}</div>`:""}`);
@@ -3901,7 +3925,7 @@ function openMember(u){if(!me){askLogin();return}const x=P(),id=I(),M=kbMembers(
  const al=String(raw(u).al||"").split(";");const fr=Array.from({length:12},(_,i)=>{const v=al[i];if(!v)return null;const a=v.split(".").map(Number);return{n:a[0]||0,gap:a[1]||0,prev:a[2]||0,dead:!!a[3]}});
  const aSvg=(f,i)=>{const oo={nm:o.nm||"",roh:f.dead?0:Math.min(9,Math.floor(f.n/40))};return f.dead?treeSvg(f.prev,"dead","pa"+i,oo):treeSvg(f.n,f.n>0&&f.gap>=3,"pa"+i,oo)};
  const nb=(()=>{const nn=notes[u]||{},t0=Date.now()-7*864e5;let c=0;for(const q in nn){const e=nn[q];if(e&&+e.at>t0)c++}return c})();
- sheet(`<button class="pback" data-kebun>‹ ${esc(x.back)}</button><div class="pph"><span class="pav ${avc(u)}" aria-hidden="true">${esc(ini(nm))}</span><div><h3>${esc(nm)}</h3>${o.nm?`<small>🌳 ${esc(o.nm)}</small>`:""}</div></div>
+ sheet(`<button class="pback" data-kebun>‹ ${esc(x.back)}</button><div class="pph"><span class="pav ${avc(u)}" aria-hidden="true">${esc(ini(nm))}</span><div><h3>${esc(nm)}${roleT(u)}</h3>${o.nm?`<small>🌳 ${esc(o.nm)}</small>`:""}</div></div>${roleI(u)}
  <section class="pcard"><div class="trbig">${art}</div><div class="pst">${m.dead?`<b>${esc(x.dd)} 🥀</b>`:`<b>${esc(treeInfo(n).stage)}</b> <span>· ${esc(x.days(n))}</span>`}</div>${stepper(n,m.dead)}<div class="pmeta"><span class="pch">🔥 ${esc(x.streak(sk))}</span><span class="pch ${sc}">${esc(stx)}</span>${pr.length?`<span class="pch">🙏 ${pr.length}</span>`:""}</div>
  ${(m.dead||m.g>=3)||pick||pf==="ok"?`<div class="pact">${(m.dead||m.g>=3)?`<button class="pbtn" data-kbdoa="${esc(u)}" ${iPr?"disabled":""}>🙏 ${esc(iPr?x.prayed:x.pray)}</button>`:""}${pf==="ok"?`<button class="pbtn pri" data-kbpetik="${esc(u)}">🍇 ${esc(x.pick)}</button>`:""}${pick?`<button class="pbtn${pf==="ok"?"":" pri"}" data-kbbuah="${esc(u)}">🍎 ${esc(x.send)}</button>`:""}</div>`:""}${pf==="done"?`<div class="pnote"><span aria-hidden="true">🍇</span>${esc(x.pkDone)}</div>`:pf==="young"?`<div class="pnote"><span aria-hidden="true">🍇</span>${esc(x.pkYoung)}</div>`:""}</section>
  <div class="pcnt"><div><b>${o.fi||0}</b>${esc(x.prC)}</div><div><b>${nb}</b>${esc(x.bkC)}</div></div>
@@ -3996,7 +4020,7 @@ function prayStreak(){const[m,d]=today(),BM={...((me&&BGA[me])||{}),...BGMY};con
 function myBless(){if(!me)return[];const ns=notes[me]||{},out=[];for(const nk in ns){const n=ns[nk];if(!n||typeof n.t!=="string")continue;const kk=nk.slice(0,4),m=+kk.slice(0,2)-1,d=+kk.slice(2);if(!(m>=0&&m<12&&d>0))continue;out.push({nk,m,d,t:n.t,at:+n.at||0})}return out.sort((a,b)=>(b.m-a.m)||(b.d-a.d)||(b.at-a.at))}
 const avB=(u,nm)=>`<span class="av" aria-hidden="true">${ini(nm)}</span>`;
 function frRow(e,q){const nm=(nick[e.o]||names[e.o]||T.someone).slice(0,40),kk=e.o+"~"+e.id,p=!!(DIDA[me]||{})[kk];
- return`<div class="pfq">${avB(e.o,nm)}<div class="pfx"><button class="pnm" data-pa="mem" data-u="${esc(e.o)}">${esc(nm)}</button><span>${esc(e.x)}</span></div>${e.a?`<span class="pst ok">${esc(q.frAns)}</span>`:`<button class="pdk${p?" ok":""}" data-fpray="${esc(kk)}" aria-pressed="${p}" aria-label="${esc((p?q.fPrayed:q.fPray)+" · "+nm)}">${esc(p?q.fPrayed:q.fPray)}</button>`}</div>`}
+ return`<div class="pfq">${avB(e.o,nm)}<div class="pfx"><button class="pnm" data-pa="mem" data-u="${esc(e.o)}">${esc(nm)}${roleT(e.o)}</button><span>${esc(e.x)}</span></div>${e.a?`<span class="pst ok">${esc(q.frAns)}</span>`:`<button class="pdk${p?" ok":""}" data-fpray="${esc(kk)}" aria-pressed="${p}" aria-label="${esc((p?q.fPrayed:q.fPray)+" · "+nm)}">${esc(p?q.fPrayed:q.fPray)}</button>`}</div>`}
 function natCard(q,m,d,b,on,n){return`<section class="pc pnat" id="pNat" aria-labelledby="pNatH"><span class="pk">${FL} ${esc(q.natK(WD[b.wd]))}</span><h3 class="pnt" id="pNatH">${esc(I()?b.ttl[0]:b.ttl[1])}</h3><p class="pnx">${esc(I()?b.x[0]:b.x[1])}</p><p class="pvr">📖 ${refLink(b.ref)}</p>
  <button class="pb ${on?"ok":"pri"} w" data-pa="nat" aria-pressed="${on}">${esc(on?q.prayed:q.pray)}</button>${n?`<p class="pft">${esc(q.frN(n))}</p>`:""}</section>`}
 function newsBlock(q,desk){const w=newsWeek();
@@ -4612,7 +4636,7 @@ function ntWhen(t){const x=NX(),now=Date.now(),d=new Date(t),s=(now-t)/1e3,t0=ne
  if(t>=t0.getTime()){if(s<60)return x.now;if(s<3600)return x.min(Math.floor(s/60));return x.hr(Math.floor(s/3600))}
  if(t>=t0.getTime()-DAY)return x.yAt(p2(d.getHours())+":"+p2(d.getMinutes()));
  try{return d.toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"})}catch(_){return""}}
-function ntText(e){const x=NX(),a=C().akl,w=esc(e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend),t0=new Date();t0.setHours(0,0,0,0);
+function ntText(e){const x=NX(),a=C().akl,w=e.f&&e.f!=="_"?esc(who(e.f)||a.friend)+roleT(e.f):esc(a.friend),t0=new Date();t0.setHours(0,0,0,0);
  if(e.ty==="badge")return x.badge(esc(e.n||""));if(e.ty==="visi")return x.visi();if(e.ty==="rekap"||e.ty==="rangkum")return x[e.ty](esc(e.n||""));return x[e.ty](w,e.at>=t0.getTime())}
 let NTBELL=null,NTT=0;
 function ntGo(e){const tg=NTY[e.ty][2];if(tg==="tq")openTanya();else if(tg==="kb")openKebun();else if(tg==="my27")window.goMy27();else if(tg==="badge")openBadges();else if(tg==="rekap"){if(window.rkpOpen)rkpOpen(e.rk)}else if(tg==="rangkum"){if(window.rbOpen)rbOpen(e.rk)}else if(tg==="pEnc")window.goSec("pray",tg,'[data-ks="smg"]');else window.goSec("pray",tg)}
@@ -5139,7 +5163,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v171";
+window.APPV="v172";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5231,7 +5255,7 @@ function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.cla
   sec("stK6",x.bk,row({div:1,t:x.bkT,s:x.bkS(lastCopy()),r:`<button class="stBtn" id="stDl">⬇ ${esc(x.dl)}</button>`})+row({id:"stRs",t:x.rs,s:x.rsS})+row({div:1,t:x.off,s:OFFR?x.offS:x.offN,sid:"stOffS",r:`<span id="stOffV" class="${OFFR?"stOk":"stNo"}">${esc(OFFR?x.ready:OFFR===false?x.notR:"…")}</span>`}))+
   sec("stK7",x.help,row({id:"stHow",t:x.how})+row({href:"https://t.me/+hLKDgMfQBU43NmNl",t:x.contact,s:x.contactS})+row({id:"stVer",t:x.ver,r:`<span class="stVal">${esc(ver)}</span>`}))+(TECH?`<p class="stTech" id="stTech">${esc(window.APPV+" · "+techLine())}${TLOG.map(l=>"<br>"+esc(l)).join("")}</p>`:"")+
   sec("stK8",x.acc,row({id:"stOut",t:x.out})+row({id:"stDel",t:x.del,s:x.delS,cl:"stRed"}));
- el.innerHTML=`<h2 class="stH">${esc(x.set)}</h2><section class="stP" aria-label="${I()?"Profil":"Profile"}"><span class="stAv" aria-hidden="true">${esc((nm||"?").trim().charAt(0).toUpperCase())}</span><span class="t"><b>${esc(nm)}</b>${em?`<small>${esc(em)}</small>`:""}</span><button class="stEd" id="stEdit">${esc(x.edit)}</button></section><div class="stCols"><div class="stCol">${left}</div><div class="stCol">${right}</div></div>`;
+ el.innerHTML=`<h2 class="stH">${esc(x.set)}</h2><section class="stP" aria-label="${I()?"Profil":"Profile"}"><span class="stAv" aria-hidden="true">${esc((nm||"?").trim().charAt(0).toUpperCase())}</span><span class="t"><b class="rlF"><span class="rlN">${esc(nm)}</span>${roleT(me)}</b>${em?`<small>${esc(em)}</small>`:""}</span><button class="stEd" id="stEdit">${esc(x.edit)}</button></section><div class="stCols"><div class="stCol">${left}</div><div class="stCol">${right}</div></div>`;
  if(TECH&&window.caches)caches.keys().then(k=>{const c=k.find(n=>/^alkitab2027-/.test(n)),t=$("stTech");if(c&&t&&!/ sw /.test(t.textContent))t.textContent+=" · sw "+c.replace("alkitab2027-","")}).catch(()=>{});
  offCheck();
  /* wiring */
@@ -5385,7 +5409,7 @@ const _rf=rflHtml;rflHtml=function(m,d){let h=_rf(m,d);if(!me||!h)return h;const
 /* berkat: count + question + "Tulis berkat"; that day's list shows when there is one */
 bkHtml=function(m,d){if(!shared||!me)return"";const x=G(),kk=key(m,d),list=dayNotes(kk).filter(n=>!isHidden(n)||n.u===me||owner),r=reading(m,d),rc=readCount(kk),o=open.has(kk);
  let h=`<div class="bk cbk"><div class="cbkh"><span><b>${esc(x.bk(list.length))}</b><small>${esc(x.bkQ)}</small></span>${canW?`<button class="cbkw" data-bk="${kk}" aria-expanded="${o}">${esc(o?x.bkC:x.bkW)}</button>`:""}</div>`;
- if(list.length||o||!canW){h+=`<div class="bkp">`+list.map(n=>`<div class="note"><b>${esc(who(n.u))}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${n.u===me&&me&&started27()?`<button class="del krB" data-bkshare="${esc(n.nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:""}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${me&&n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`).join("");
+ if(list.length||o||!canW){h+=`<div class="bkp">`+list.map(n=>`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${n.u===me&&me&&started27()?`<button class="del krB" data-bkshare="${esc(n.nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:""}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${me&&n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`).join("");
   if(canW&&o)h+=`<div class="frm">${nick[me]||names[me]?"":`<input id="nm" placeholder="${T.name}" maxlength="40">`}<select id="sel${kk}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="ta${kk}" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn" data-send="${kk}">${T.send}</button></div>`;
   else if(!canW)h+=`<div class="ro">${T.ro}</div>`;
   h+="</div>"}
@@ -5554,7 +5578,7 @@ function treePanel(){const box=D.querySelector("#ov .sh");if(!box||box.querySele
  const sec=[];
  /* birthday of my tree + greetings from friends */
  const mil=MIL.find(k=>t.n>=k&&t.n<k+3&&!t.dead);const utm=[];for(const f in UTP){if(f===me)continue;const e=UTP[f][me];if(e&&TODN()-e.a<=14)utm.push([f,e])}
- if(mil||utm.length)sec.push(`<section class="psec v146"><h4>${esc(mil?x.bday(mil):x.ut)}</h4>${utm.length?utm.map(([f,e])=>`<div class="pern"><span class="pe" aria-hidden="true">🎉</span><div><b>${esc(kbName(f))}</b><small>${esc(e.t||(id?"Selamat untuk pohonmu!":"Congratulations on your tree!"))}</small></div></div>`).join(""):""}</section>`);
+ if(mil||utm.length)sec.push(`<section class="psec v146"><h4>${esc(mil?x.bday(mil):x.ut)}</h4>${utm.length?utm.map(([f,e])=>`<div class="pern"><span class="pe" aria-hidden="true">🎉</span><div><b>${esc(kbName(f))}${roleT(f)}</b><small>${esc(e.t||(id?"Selamat untuk pohonmu!":"Congratulations on your tree!"))}</small></div></div>`).join(""):""}</section>`);
  /* decorations */
  const rows=[],lock=[];const put=(on,a,extra)=>{if(on)rows.push(`<div class="pern"><span class="pe" aria-hidden="true">${a[0]}</span><div><b>${esc(a[1])}</b><small>${esc(a[2]+(extra||""))}</small></div></div>`);else lock.push(`<div><b>🔒 ${esc(a[1])}</b><small>${esc(a[3])}</small></div>`)};
  put(o.dew,x.dew);put(o.bee,x.bee);put(o.bloom,x.bloom);
@@ -5592,7 +5616,7 @@ function gardenPanel(){const box=D.querySelector("#ov .sh");if(!box||box.querySe
  if(bridgeOn(M))parts.push(`<p class="kbn">${esc(x.bridge)}</p>`);
  /* tree birthdays */
  M.forEach(m=>{const u=m.u==="_me"?me:m.u;if(u===me||m.dead)return;const k=MIL.find(q=>m.n>=q&&m.n<q+3);if(!k)return;const done=(UTP[me]||{})[u];const sent=done&&done.k===k&&TODN()-done.a<=7;
-  parts.push(`<div class="pern v146bd"><span class="pe" aria-hidden="true">🎂</span><div><b>${esc(x.bd(mName2(u),k))}</b>${sent?`<small>${esc(x.sent)}</small>`:`<div class="v146uf" hidden><textarea maxlength="140" rows="2" placeholder="${esc(x.ph)}" aria-label="${esc(x.ph)}"></textarea><div class="pact"><button class="pbtn" data-v146c>${esc(x.cancel)}</button><button class="pbtn pri" data-v146s="${esc(u)}" data-k="${k}">${esc(x.send)}</button></div></div><button class="pbtn" data-v146g>🎉 ${esc(x.give)}</button>`}</div></div>`)});
+  parts.push(`<div class="pern v146bd"><span class="pe" aria-hidden="true">🎂</span><div><b>${nmFill(q=>x.bd(q,k),esc(mName2(u))+roleT(u))}</b>${sent?`<small>${esc(x.sent)}</small>`:`<div class="v146uf" hidden><textarea maxlength="140" rows="2" placeholder="${esc(x.ph)}" aria-label="${esc(x.ph)}"></textarea><div class="pact"><button class="pbtn" data-v146c>${esc(x.cancel)}</button><button class="pbtn pri" data-v146s="${esc(u)}" data-k="${k}">${esc(x.send)}</button></div></div><button class="pbtn" data-v146g>🎉 ${esc(x.give)}</button>`}</div></div>`)});
  /* month by month */
  const past=inYear?tM:(now.getFullYear()>2027?12:0);
  parts.push(`<section class="psec v146g"><h4>${esc(x.hist)}</h4><p class="shs" style="margin:0">${esc(past?x.histS:x.histNone)}</p>${past?`<div class="v146hc" role="group">${Array.from({length:past},(_,i)=>`<button class="pbtn" data-v146h="${i}" aria-pressed="false">${esc(ALM()[i])}</button>`).join("")}<button class="pbtn" data-v146h="-1" aria-pressed="true">${esc(x.now)}</button></div><div class="v146hb" hidden></div>`:""}</section>`);
@@ -6152,14 +6176,14 @@ let W=null;
 /* v161: tombol ID/EN di kartu sambutan (kartu menutupi tombol bahasa di header). Klik ditangani listener [data-lang] utama, lalu kartu yang terbuka digambar ulang. */
 const langBtn=()=>`<span class="wlLg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button type="button" data-lang="id" aria-pressed="${I()}" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-pressed="${!I()}" aria-label="English">EN</button></span>`;
 function relang(){if(!W)return;const x=HT(),u=W.u,n=memName(u),q=s=>W.el.querySelector(s);W.err="";W.el.setAttribute("aria-label",x.welcome(n));q(".hbTop b").textContent=x.grd;q(".wlLg").setAttribute("aria-label",I()?"Bahasa":"Language");q("#wlX").setAttribute("aria-label",x.close);
- q(".wlSign").textContent=x.sign;q(".wlTag").textContent=u===me?x.you+" · "+n:n;drawCard()}
+ q(".wlSign").textContent=x.sign;q(".wlTag").innerHTML=`<span class="rlN">${esc(u===me?x.you+" · "+n:n)}</span>`+roleT(u);drawCard()}
 D.addEventListener("click",e=>{if(!e.target.closest("[data-lang]"))return;try{relang();if(window.nyRelang)window.nyRelang()}catch(_){console.error(_)}});
 function showWel(u){if(!me||$("wlc")||$("nyc"))return;/* v152: kartu langsung tampil; adegan dimuat di belakang (gagal = tanpa adegan) */const ok=typeof ADEGAN!=="undefined",x=HT(),self=u===me,rm=RM();if(self)SELFDONE=true;
  const el=D.createElement("div");el.className="wlc";el.id="wlc";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",x.welcome(memName(u)));
  el.innerHTML=`<div class="hbBg${ok?"":" noAdg"}" id="wlBg">${ok?ADEGAN.render(GARDEN,{h:sceneH(),noPeople:true}):""}</div>
  <div class="hbTop"><b>${esc(x.grd)}</b><span>${langBtn()}<button type="button" class="hbX" id="wlX" aria-label="${esc(x.close)}">×</button></span></div>
  <div class="wlGate${rm?" open":""}" id="wlGate" aria-hidden="true"><div class="wlArch"><span class="wlSign">${esc(x.sign)}</span></div><div class="wlDoor l"></div><div class="wlDoor r"></div></div>
- <div class="wlSap${rm?" on":""}" id="wlSap" aria-hidden="true"><svg viewBox="0 0 90 110"><path d="M43 110 Q44 80 42 60 L48 60 Q46 80 47 110Z" fill="#7a5636"/><circle cx="45" cy="44" r="26" fill="#5aa556"/><circle cx="28" cy="56" r="16" fill="#6db667"/><circle cx="62" cy="56" r="16" fill="#6db667"/><circle cx="40" cy="34" r="12" fill="#7cc274"/><circle cx="35" cy="50" r="3" fill="#f48fb1"/><circle cx="56" cy="40" r="3" fill="#f7d34a"/><circle cx="50" cy="60" r="3" fill="#fff"/></svg><span class="wlTag">${esc(self?x.you+" · "+memName(u):memName(u))}</span></div>
+ <div class="wlSap${rm?" on":""}" id="wlSap" aria-hidden="true"><svg viewBox="0 0 90 110"><path d="M43 110 Q44 80 42 60 L48 60 Q46 80 47 110Z" fill="#7a5636"/><circle cx="45" cy="44" r="26" fill="#5aa556"/><circle cx="28" cy="56" r="16" fill="#6db667"/><circle cx="62" cy="56" r="16" fill="#6db667"/><circle cx="40" cy="34" r="12" fill="#7cc274"/><circle cx="35" cy="50" r="3" fill="#f48fb1"/><circle cx="56" cy="40" r="3" fill="#f7d34a"/><circle cx="50" cy="60" r="3" fill="#fff"/></svg><span class="wlTag"><span class="rlN">${esc(self?x.you+" · "+memName(u):memName(u))}</span>${roleT(u)}</span></div>
  <div class="wlCard now on" id="wlCard"></div>`;
  D.body.appendChild(el);D.body.style.overflow="hidden";W={u,el,timers:[]};drawCard();
  if(!ok)loadAdg().then(r=>{const b=el.querySelector("#wlBg");if(r&&b&&el.isConnected){b.innerHTML=ADEGAN.render(GARDEN,{h:sceneH(),noPeople:true});b.classList.remove("noAdg")}}).catch(()=>{});
@@ -6191,19 +6215,24 @@ function sbRaw(){return GRP.sambutan&&typeof GRP.sambutan==="object"?GRP.sambuta
 function welVerse(){const s=sbRaw(),en=!I(),r=SL(s.ayat,40),k=AYS.find(a=>a[0]===r);if(k)return en?[k[2],k[3]]:[k[0],k[1]];
  const c=(a,b)=>{const x=SL(a,40).trim(),y=SL(b,400).trim();return x&&y?[x,y]:null};
  return(en?c(s.ayatEn,s.ayatTEn):c(s.ayat,s.ayatT)||c(GRP.ayat,GRP.ayatT))||ROM157[en?"en":"id"]}
-function leader(){const s=sbRaw(),x=HT();return{nama:SL(s.nama,40).trim()||leadName(),foto:fotoOk(s.foto),sebutan:ownTx(SL(I()?s.sebutan:s.sebutanEn,40),"sbDef")||(s.sebutan?x.sbDef:x.lead),pesan:ownTx(SL(I()?(s.pesan||GRP.pesan):s.pesanEn,300),"msgDef")||x.msgDef}}
+/* v172: uid di balik nama pada pesan sambutan. Nama bisa diketik bebas, jadi tanda hanya dipasang kalau foto akunnya dipakai atau namanya sama dengan nama akun itu. */
+function leadUid(n){const s=sbRaw(),c=[GRP.by,ADMUID,...Object.keys(LEAD)].filter(Boolean);if(!c.length)return"";
+ if(!SL(s.nama,40).trim())return GRP.by&&(nick[GRP.by]||GRP.byNm)?GRP.by:Object.keys(LEAD)[0]||"";
+ if(s.fotoG&&(GRP.by||ADMUID))return GRP.by||ADMUID;
+ const f=v=>String(v||"").trim().toLowerCase();return c.find(u=>[nick[u],names[u],LEAD[u],u===GRP.by?GRP.byNm:""].some(v=>f(v)&&f(v)===f(n)))||""}
+function leader(){const s=sbRaw(),x=HT(),nama=SL(s.nama,40).trim()||leadName();return{u:leadUid(nama),nama,foto:fotoOk(s.foto),sebutan:ownTx(SL(I()?s.sebutan:s.sebutanEn,40),"sbDef")||(s.sebutan?x.sbDef:x.lead),pesan:ownTx(SL(I()?(s.pesan||GRP.pesan):s.pesanEn,300),"msgDef")||x.msgDef}}
 function avHtml(l){return`<span class="wlAv ph" aria-hidden="true">${esc(ini1(l.nama))}${l.foto?`<img src="${esc(l.foto)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:""}</span>`}
 const canEdit=()=>!!(me&&((typeof owner!=="undefined"&&owner)||(typeof isLead==="function"&&isLead())));
 function waveLine(u){const x=HT(),m=MEM[u]||{welcomedBy:[]},l=m.welcomedBy.filter(z=>z!==u);
- if(!l.length)return u===me?x.noWaveMe:x.noWave(memName(u));
- const nm=l.map(z=>z===me?(I()?"Kamu":"You"):(nick[z]||names[z]||(MEM[z]&&MEM[z].nama)||T.someone).slice(0,20));
- return x.wavers(nm.slice(0,8).join(", ")+(nm.length>8?" +"+(nm.length-8):""),u===me?x.wYou:memName(u))}
+ if(!l.length)return u===me?esc(x.noWaveMe):nmFill(x.noWave,esc(memName(u))+roleT(u));
+ const nm=l.map(z=>z===me?(I()?"Kamu":"You"):esc((nick[z]||names[z]||(MEM[z]&&MEM[z].nama)||T.someone).slice(0,20))+roleT(z));
+ return nmFill(x.wavers,nm.slice(0,8).join(", ")+(nm.length>8?" +"+(nm.length-8):""),u===me?x.wYou:esc(memName(u))+roleT(u))}
 function drawCard(){if(!W)return;const x=HT(),u=W.u,self=u===me,m=MEM[u]||{joinedAt:Date.now(),welcomedBy:[]},nm=memName(u),[vr,vt]=welVerse(),waved=m.welcomedBy.includes(me),LD=leader();
- const c=W.el.querySelector("#wlCard"),h=`<div class="g">${esc(x.newM)} · ${esc(fmtD(m.joinedAt||Date.now()))}</div><h3>${esc(x.welcome(nm))}</h3>
- <div class="wlMsg">${avHtml(LD)}<div><b>${esc(LD.nama)}</b> <span class="wlSb">${esc(LD.sebutan)}</span><br>${esc(LD.pesan)}</div></div>
+ const c=W.el.querySelector("#wlCard"),h=`<div class="g">${esc(x.newM)} · ${esc(fmtD(m.joinedAt||Date.now()))}</div><h3>${nmFill(x.welcome,esc(nm)+roleT(u))}</h3>
+ <div class="wlMsg">${avHtml(LD)}<div><b>${esc(LD.nama)}${roleT(LD.u)}</b> <span class="wlSb">${esc(LD.sebutan)}</span><br>${esc(LD.pesan)}</div></div>
  <div class="wlVs"><b>${esc(vr)}</b> ${esc(vt)}</div>
  <div class="wlBt">${self?"":`<button type="button" class="p" data-wl="wave" ${waved?"disabled":""}>${esc(waved?x.waved:x.wave(nm))}</button>`}<button type="button" data-wl="read">${esc(x.read)}</button>${self?`<button type="button" data-wl="share">${esc(x.share)}</button>`:""}</div>
- <div class="wlWv" role="status">${esc(W.err||waveLine(u))}</div>${canEdit()?`<button type="button" class="wlEd" data-wl="edit">${esc(x.edit)}</button>`:""}`;
+ <div class="wlWv" role="status">${W.err?esc(W.err):waveLine(u)}</div>${canEdit()?`<button type="button" class="wlEd" data-wl="edit">${esc(x.edit)}</button>`:""}`;
  if(c.innerHTML!==h)c.innerHTML=h}
 async function wave(u,btn){if(!me||!db||u===me)return;const x=HT(),m=MEM[u];if(!m||m.welcomedBy.includes(me))return;if(btn)btn.disabled=true;
  try{await db.doc(`groups/${GID}/members/${u}`).update({welcomedBy:firebase.firestore.FieldValue.arrayUnion(me)});m.welcomedBy=[...m.welcomedBy,me];if(W)W.err=""}
@@ -6253,11 +6282,12 @@ let SBW=false;function syncLead(){if(SBW||!me||!db||!(typeof owner!=="undefined"
 function newList(){const sh=$("ov").querySelector(".sh");if(!sh||!me)return;const x=HT(),now=Date.now();
  const l=Object.keys(MEM).filter(u=>MEM[u].baru&&now-MEM[u].joinedAt<14*864e5).sort((a,b)=>MEM[b].joinedAt-MEM[a].joinedAt).slice(0,5);
  let box=sh.querySelector(".wlNew");if(!l.length){if(box)box.remove();return}
- const h=`<b>${esc(x.newList)}</b>`+l.map(u=>{const m=MEM[u],self=u===me,waved=m.welcomedBy.includes(me);return`<div class="wlRow"><div>${esc(self?x.you+" ("+memName(u)+")":memName(u))}<small>${esc(x.joined(fmtD(m.joinedAt)))} · ${esc(waveLine(u))}</small></div>${self?"":`<button type="button" data-wlw="${esc(u)}" ${waved?"disabled":""}>${esc(waved?x.waved:"👋 "+(I()?"Sapa":"Wave"))}</button>`}<button type="button" data-wlr="${esc(u)}">${esc(x.replay)}</button></div>`}).join("");
+ const h=`<b>${esc(x.newList)}</b>`+l.map(u=>{const m=MEM[u],self=u===me,waved=m.welcomedBy.includes(me);return`<div class="wlRow"><div>${esc(self?x.you+" ("+memName(u)+")":memName(u))}${roleT(u)}<small>${esc(x.joined(fmtD(m.joinedAt)))} · ${waveLine(u)}</small></div>${self?"":`<button type="button" data-wlw="${esc(u)}" ${waved?"disabled":""}>${esc(waved?x.waved:"👋 "+(I()?"Sapa":"Wave"))}</button>`}<button type="button" data-wlr="${esc(u)}">${esc(x.replay)}</button></div>`}).join("");
  if(!box){box=D.createElement("div");box.className="wlNew";const pic=sh.querySelector(".kbsv,.a7g,.kbg2,svg");const at=pic&&pic.closest(".sh>*");if(at&&at.parentNode===sh)at.after(box);else{const h3=sh.querySelector("h3,h2");(h3&&h3.parentNode===sh?h3:sh.firstElementChild).after(box)}}
  if(box.innerHTML!==h)box.innerHTML=h}
 D.addEventListener("click",e=>{const w=e.target.closest("[data-wlw]");if(w){wave(w.dataset.wlw,w);return}const r=e.target.closest("[data-wlr]");if(r){showWel(r.dataset.wlr)}});
 function refreshOpen(){try{if(window.nyRefresh)window.nyRefresh()}catch(e){}try{if(W)drawCard();const sh=$("ov").querySelector(".sh .wlNew");if(sh)newList()}catch(e){}}
+window.wlRole=refreshOpen;/* v172: pemimpin di kartu sambutan ikut diperbarui */
 /* v151: dipakai sambutan Tahun Baru (hanya baca + markSeen) */
 window.wlApi={langBtn,markSeen,myM,mem:()=>MEM,name:memName,selfDone:()=>{SELFDONE=true},leader,avHtml,canEdit,editMsg:()=>editMsg()};
 }
@@ -6341,7 +6371,7 @@ function finish(){if(!NY)return;NY.done=true;const s=NY.el.querySelector("#nySki
 function drawCount(){if(!NY)return;const c=NY.el.querySelector("#nyCnt");if(!c)return;const[n,t]=counts(),s=t>0?NT().started(n,t):"";if(c.textContent!==s)c.textContent=s;c.hidden=!s}
 function drawCard(){if(!NY)return;const x=NT(),f=NY.fresh,c=NY.el.querySelector("#nyCard");
  c.innerHTML=`<div class="g">${esc(x.kick)}</div><h3>${esc(f?x.newH(NY.nm):x.oldH(NY.nm))}</h3>
- ${(()=>{const w=WL(),l=w&&w.leader?w.leader():null;return l?`<div class="wlMsg">${w.avHtml(l)}<div><b>${esc(l.nama)}</b> <span class="wlSb">${esc(l.sebutan)}</span><br>${esc(f?x.newB(firstCh()):x.oldB)}</div></div>`:`<div class="wlMsg"><div>${esc(f?x.newB(firstCh()):x.oldB)}</div></div>`})()}
+ ${(()=>{const w=WL(),l=w&&w.leader?w.leader():null;return l?`<div class="wlMsg">${w.avHtml(l)}<div><b>${esc(l.nama)}${roleT(l.u)}</b> <span class="wlSb">${esc(l.sebutan)}</span><br>${esc(f?x.newB(firstCh()):x.oldB)}</div></div>`:`<div class="wlMsg"><div>${esc(f?x.newB(firstCh()):x.oldB)}</div></div>`})()}
  <div class="wlVs"><b>${esc(x.vr)}</b> ${esc(x.vt)}</div>
  <div class="wlWv" id="nyCnt" role="status"></div>
  <div class="wlBt"><button type="button" class="p" data-ny="read">${esc(x.read)}</button><button type="button" data-ny="share">${esc(x.share)}</button></div>`;drawCount()}

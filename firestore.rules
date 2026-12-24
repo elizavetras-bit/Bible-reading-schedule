@@ -47,6 +47,11 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if isAdmin();
     }
+    // v172 Tanda peran di samping nama: peran/admin = {uid, nama}, diisi otomatis oleh akun pengelola
+    match /peran/{doc} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
     match /tanya/{id} {
       allow create: if request.auth != null && request.resource.data.u == request.auth.uid;
       allow read: if request.auth != null
