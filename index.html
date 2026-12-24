@@ -86,7 +86,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .sync{font-size:13px;color:var(--mute)}
 .bk{grid-column:2}
 .day>.scn,.day>.items,.day>.rfl{grid-column:2}
-.rfl{display:grid;gap:4px;margin-top:4px;font-size:13.5px;line-height:1.45}.rfl p{margin:0;color:var(--ink)}.rfl p b{color:var(--wine);font-weight:700}.rff{color:var(--mute)!important}.rnb{display:grid;gap:5px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);background:color-mix(in srgb,var(--wine) 7%,var(--card));border:1px solid color-mix(in srgb,var(--wine) 22%,var(--line))}.rnb .rnh{font-weight:700;color:var(--wine)}.rnb a{color:var(--wine);font-weight:600}.rnd i{font-style:italic}.rnl{color:var(--mute)!important;font-size:12.5px}.rnnew{animation:rnIn .6s ease-out both}@keyframes rnIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.rnnew{animation:none}}
+.rfl{display:grid;gap:4px;margin-top:4px;font-size:13.5px;line-height:1.45}.rfl p{margin:0;color:var(--ink)}.rnnew{animation:rnIn .6s ease-out both}@keyframes rnIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.rnnew{animation:none}}
 .rfcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.rfc{border:1px solid var(--line);background:var(--card);color:var(--wine);border-radius:999px;font:600 12.5px Figtree,sans-serif;padding:5px 10px;min-height:32px;cursor:pointer;text-align:left}
 .wside{display:flex;flex-direction:column;gap:14px;min-width:0}.tools{border-top:1px solid var(--line);padding-top:12px}@media(min-width:700px){.wside{flex-direction:column-reverse;justify-content:space-between;align-self:stretch}.wside .tools{border-top:0;padding-top:0}.wside .tlr{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.tools small{display:block;font-size:13px;color:var(--mute);font-weight:600}.tlr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .tlb{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 4px;font:600 12.5px Figtree,sans-serif;cursor:pointer;min-height:64px}.tlb span{font-size:22px}
@@ -1434,16 +1434,10 @@ body.cgon #days .day>*{margin-top:0;margin-bottom:0}
 body.cgon #days .mlock.cdlk{text-align:center;border-style:solid;padding:14px 14px 24px;margin:0}
 body.cgon #days .mlock.cdlk .cdh{margin-bottom:18px;text-align:left}
 body.cgon #days .rfl{display:flex;flex-direction:column;gap:10px;margin:0;font-size:14px}
-.cdl{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:light-dark(#f3f0fa,#272339);color:light-dark(#3a2e5c,#e6e0ff)}
-.cdl .cdlI{flex:none;color:light-dark(#6e57a8,#c3b5f2)}
-.cdl b,.cdf b{display:block;font-size:14px;font-weight:700}
-.cdl small{display:block;font-size:12.5px;color:light-dark(#4b3f7a,#cfc7ef)}
-body.cgon #days .rnb{background:light-dark(#f3f0fa,#272339);border-color:transparent;border-radius:14px;padding:12px 14px}
-body.cgon #days .rff,.cdf{display:block;padding:12px 14px;border-radius:14px;background:light-dark(#fbf5ea,#2c2618);color:light-dark(#4a3a20,#efe3c8)!important;line-height:1.5}
-body.cgon #days .rff b,.cdf b{color:light-dark(#6b4a12,#f2d39a)!important}
-.cdf small{display:block;font-size:12.5px;color:light-dark(#5c4a26,#e0d2b0);margin-top:2px}
+.cdl{padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:var(--mute);font:400 14px/1.55 Figtree,system-ui,sans-serif}
+.cdl small{display:block;font-size:inherit}
 body.cgon #days .rfcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
-body.cgon #days .rfc{min-height:44px;border-radius:12px;text-align:center;color:var(--ink);font-size:13.5px;padding:6px 10px}
+body.cgon #days .rfc{min-height:44px;border-radius:999px;text-align:center;color:var(--ink);font-size:13.5px;padding:6px 10px}
 body.cgon #days .dlk{margin:0}
 .cbk{margin:0!important;padding:0!important;border:0!important}
 .cbkh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:light-dark(#fceef3,#2f1f28)}
@@ -1514,7 +1508,6 @@ html[data-color] :is(.cgx.p i,.cglg .p){background:var(--rose)}
 html[data-color] .dsh .dtd .dkick{color:var(--accent)}
 html[data-color] .dsh .dtd .dst:not(.f){color:var(--accent-dark)}
 html[data-color] :is(.dsh .dwd i:not(.f):not(.t),.cu .cuRec){color:var(--accent-dark)}
-html[data-color] .cdl{background:var(--sky);color:var(--accent-dark)}html[data-color] .cdl .cdlI{color:var(--accent)}html[data-color] .cdl small{color:var(--text-muted)}
 html[data-color] .cbkh{background:var(--tint)}html[data-color] .cbkh b{color:var(--accent-dark)}html[data-color] .cbkh small{color:var(--text-muted)}
 html[data-color] .cbkw{background:var(--accent);color:var(--on-accent)}
 html[data-color] .vHc .ic{color:var(--accent)}
@@ -1895,7 +1888,7 @@ html .rl.p{background:light-dark(color-mix(in srgb,var(--wine) 14%,#fff),color-m
 @media (prefers-reduced-motion:reduce){.pmw .route.now{animation:none;stroke-dashoffset:0}.pmw .walker{transition:none}.pmChips{scroll-behavior:auto}}
 </style>
 <style id="v168css">/* v168: Memahami Alkitab (kotak 💡, kata penting, ayat silang, halaman Pelajari) */
-.mhp,.mhA,.mhK,.mhS{--mP:light-dark(#fbeaf0,#38222d);--mPt:light-dark(#9c2f5c,#f2a7c3);--mU:light-dark(#e6eef8,#1f2c40);--mUt:light-dark(#345d92,#9cc0ec);--mY:light-dark(#fff4dc,#2f2817);--mYt:light-dark(#5f4310,#f2d39a);--mG:light-dark(#dcefd9,#21382a);--mGt:light-dark(#2c5a2a,#a5dcae)}
+.mhp,.mhS{--mP:light-dark(#fbeaf0,#38222d);--mPt:light-dark(#9c2f5c,#f2a7c3);--mU:light-dark(#e6eef8,#1f2c40);--mUt:light-dark(#345d92,#9cc0ec);--mY:light-dark(#fff4dc,#2f2817);--mYt:light-dark(#5f4310,#f2d39a);--mG:light-dark(#dcefd9,#21382a);--mGt:light-dark(#2c5a2a,#a5dcae)}
 /* v170: pengantar per pasal. Tanpa kotak dan latar; hanya --ink, --mute, --line dan aksen --wine; menjorok sejajar teks bacaan */
 .mhB{color:var(--ink);font:400 13.5px/1.5 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
 #days .items>.mhB{margin:0 14px 6px 48px}
@@ -1915,20 +1908,26 @@ html .rl.p{background:light-dark(color-mix(in srgb,var(--wine) 14%,#fff),color-m
 .mhEv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px}.mhEv>div{display:contents}
 .mhEv i{font-style:normal;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px;min-width:46px}
 .mhLk{border-left:2px solid var(--wine);padding:1px 0 1px 10px}.mhLk b{font-weight:600}
-.mhK{display:grid;gap:8px}.mhK h4{margin:0;font:700 13.5px Figtree,sans-serif;color:var(--ink)}
+.mhK{display:grid;gap:6px}.mhK .lab{margin:0;font:400 12px/1.5 Figtree,system-ui,sans-serif;color:var(--mute)}
 .mhW{display:flex;flex-wrap:wrap;gap:8px}
 .mhW button{min-height:40px;padding:4px 13px;border-radius:12px;border:1px solid transparent;background:var(--mP);color:var(--mPt);font:600 13.5px Figtree,sans-serif;cursor:pointer;text-align:left}
-.mhW .x{background:var(--mY);color:var(--mYt)}
-body.cgon #days .day>.rfl:not([hidden]){display:contents}
-body.cgon #days .day>.mhA{order:1}body.cgon #days .day>.rfl .rfcs{order:2}body.cgon #days .day>.mhA~*{order:3}
-body.cgon #days .cdl.mhL small{font-size:13.5px}
-.mhA{display:grid;gap:10px;color:var(--ink)}
-.mhX{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);font-size:14px;line-height:1.5}
-.mhX h4{margin:0 0 8px;font:700 16.5px Literata,Georgia,serif}
-.mhJ{display:inline-block;background:var(--ink);color:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:12px}
-.mhQ{position:relative;padding:0 0 14px 38px}.mhQ::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:1px;background:var(--line)}.mhQ:last-child{padding-bottom:0}.mhQ:last-child::before{display:none}
-.mhQ>span{position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--mP);color:var(--mPt);font-weight:700;font-size:13px}.mhQ>span.b{background:var(--mU);color:var(--mUt)}.mhQ>span.y{background:var(--mY)}
-.mhQ small{display:block;color:var(--mute);font-size:12.5px;font-weight:600;padding-top:4px;margin-bottom:5px}.mhQ p{margin:6px 0 0}.mhQ p.y{margin:0;background:var(--mY);color:var(--mYt);border-radius:10px;padding:9px 11px;font-weight:700}
+/* v175: chip netral di kartu harian; ::after = area ketuk lebih tinggi */
+.mhK .mhW{gap:8px 6px}.mhK .mhW button{position:relative;min-height:32px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px/1.5 Figtree,system-ui,sans-serif}
+.mhK .mhW button::after{content:"";position:absolute;inset:-5px 0}
+/* v175: kartu setelah membaca (Renungan, Tahukah kamu, Ayat silang). Hanya --ink, --mute, --line dan aksen --wine; semua Figtree */
+.dp{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:400 14px/1.55 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
+.dp section{padding:12px 14px}.dp section+section{border-top:1px solid var(--line)}
+.dp .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.dp h3{flex:none;margin:0;font:700 15px/1.5 Figtree,system-ui,sans-serif;color:var(--ink)}.dp .hd a,.dp .hd span{font-size:12.5px;text-align:right}.dp .hd span{color:var(--mute)}
+.dp a{position:relative;color:var(--wine);font-weight:600;text-decoration:none}.dp a::after,.dp .more::after{content:"";position:absolute;inset:-12px -8px}
+.dp p{margin:0;font-size:14px;line-height:1.55}.dp h5{margin:10px 0 2px;font:600 12.5px/1.5 Figtree,system-ui,sans-serif;color:var(--mute)}
+.dpR .tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.dpR.on .tx{display:block}.dpR .ex{display:none}.dpR.on .ex{display:block}
+.dp .doa,.dp .mk{border-left:2px solid var(--wine);padding-left:10px}.dp .doa{font-style:italic}.dp .mk{font-weight:600}
+.dp .more{position:relative;display:block;margin-top:6px;padding:0;border:0;background:none;color:var(--wine);font:600 13px/1.5 Figtree,system-ui,sans-serif;text-align:left;cursor:pointer}
+.dp .xr{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;margin:6px 0}.dp .xr p{font-size:13.5px}.dp .xr small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+.dp .mhr{display:block;min-height:0;padding:0;background:none;color:var(--wine)!important;border-radius:0;font-weight:600;font-size:13px}.dp a.mhr::after{content:"";margin:0;inset:-8px -8px -18px}
+.dpL .dlk{margin:0!important}.dpL .dlk button{background:none;color:var(--mute)}html.aload .dpL,html.aload .dp:not(:has(>section:not(.dpL))){display:none}
+.dp a:focus-visible,.dp .more:focus-visible,.mhK button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 .mhr{display:inline-flex;align-items:center;min-height:32px;background:var(--mP);color:var(--mPt)!important;border-radius:8px;padding:3px 10px;font-weight:700;font-size:13px;text-decoration:none}a.mhr::after{content:"›";margin-left:6px}.mhr.b{background:var(--mU);color:var(--mUt)!important}
 .mhAll{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
 .mhAll>span{font-size:22px;line-height:1}.mhAll div{flex:1;min-width:0}.mhAll b{display:block;font-size:14.5px}.mhAll small{display:block;color:var(--mute);font-size:12.5px}.mhAll em{font-style:normal;color:var(--wine);font-weight:700}
@@ -2587,6 +2586,9 @@ function bkHtml(m,d){
 }
 let keep={},focusId=null;
 const SAB={KEJ:"Kej",KEL:"Kel",IM:"Im",BIL:"Bil",UL:"Ul",YOS:"Yos",HAK:"Hak",RUT:"Rut","1SAM":"1Sam","2SAM":"2Sam","1RAJ":"1Raj","2RAJ":"2Raj","1TAW":"1Taw","2TAW":"2Taw",EZR:"Ezr",NEH:"Neh",EST:"Est",AYB:"Ayb",MZM:"Mzm",AMS:"Ams",PKH:"Pkh",KID:"Kid",YES:"Yes",YER:"Yer",RAT:"Rat",YEH:"Yeh",DAN:"Dan",HOS:"Hos",YL:"Yl",AM:"Am",OB:"Ob",YUN:"Yun",MI:"Mi",NAH:"Nah",HAB:"Hab",ZEF:"Zef",HAG:"Hag",ZA:"Za",MAL:"Mal",MAT:"Mat",MRK:"Mrk",LUK:"Luk",YOH:"Yoh",KIS:"Kis",ROM:"Rm","1KOR":"1Kor","2KOR":"2Kor",GAL:"Gal",EF:"Ef",FLP:"Flp",KOL:"Kol","1TES":"1Tes","2TES":"2Tes","1TIM":"1Tim","2TIM":"2Tim",TIT:"Tit",FLM:"Flm",IBR:"Ibr",YAK:"Yak","1PET":"1Ptr","2PET":"2Ptr","1YOH":"1Yoh","2YOH":"2Yoh","3YOH":"3Yoh",YUD:"Yud",WHY:"Why"};
+/* singkatan kitab bahasa Inggris -> kode, dan kode -> singkatan (dengan spasi: "1 Cor") */
+const EB={Gen:"KEJ",Exod:"KEL",Lev:"IM",Num:"BIL",Deut:"UL",Josh:"YOS",Judg:"HAK",Ruth:"RUT","1Sam":"1SAM","2Sam":"2SAM","1Kgs":"1RAJ","2Kgs":"2RAJ","1Chr":"1TAW","2Chr":"2TAW",Ezra:"EZR",Neh:"NEH",Esth:"EST",Job:"AYB",Ps:"MZM",Prov:"AMS",Eccl:"PKH",Song:"KID",Isa:"YES",Jer:"YER",Lam:"RAT",Ezek:"YEH",Dan:"DAN",Hos:"HOS",Joel:"YL",Amos:"AM",Obad:"OB",Jonah:"YUN",Mic:"MI",Nah:"NAH",Hab:"HAB",Zeph:"ZEF",Hag:"HAG",Zech:"ZA",Mal:"MAL",Matt:"MAT",Mark:"MRK",Luke:"LUK",John:"YOH",Acts:"KIS",Rom:"ROM","1Cor":"1KOR","2Cor":"2KOR",Gal:"GAL",Eph:"EF",Phil:"FLP",Col:"KOL","1Thess":"1TES","2Thess":"2TES","1Tim":"1TIM","2Tim":"2TIM",Titus:"TIT",Phlm:"FLM",Heb:"IBR",Jas:"YAK","1Pet":"1PET","2Pet":"2PET","1John":"1YOH","2John":"2YOH","3John":"3YOH",Jude:"YUD",Rev:"WHY"};
+const BKE=Object.fromEntries(Object.entries(EB).map(([e,k])=>[k,e.replace(/^(\d)/,"$1 ")]));
 const VID_ID={"KEJ":[[1,"K_Gd265GYZ4"],[12,"AMvbbGitx3Q"]],"KEL":[[1,"BlEk0x7Q8uY"],[19,"3x-zHo7U_WE"]],"IM":[[1,"bguCNZvhUiQ"]],"BIL":[[1,"GlZpY2VJqPk"]],"UL":[[1,"kLwuBAFBNBg"]],"YOS":[[1,"BraD9UPtWGw"]],"HAK":[[1,"0xoJlaPfOiM"]],"RUT":[[1,"dHiRnlFu6yo"]],"1SAM":[[1,"FkulFlha45c"]],"2SAM":[[1,"yxNy34ZS0xc"]],"1RAJ":[[1,"f9CRYzJH7es"]],"2RAJ":[[1,"f9CRYzJH7es"]],"1TAW":[[1,"_0Xuth1lw44"]],"2TAW":[[1,"_0Xuth1lw44"]],"EZR":[[1,"wWAZHTpSxYg"]],"NEH":[[1,"wWAZHTpSxYg"]],"EST":[[1,"7gbN2TbmCaM"]],"AYB":[[1,"6PhUHYInJO4"]],"MZM":[[1,"Gj2ZJSTXE1E"]],"AMS":[[1,"He75ZssdAN0"]],"PKH":[[1,"bzT7jzh2F58"]],"KID":[[1,"VfhaM-OESHU"]],"YES":[[1,"rMvwI5evHwk"],[40,"JKLwf7UQjCc"]],"YER":[[1,"HJ6Fws_Kwzo"]],"RAT":[[1,"FIE-3rb5dbk"]],"YEH":[[1,"kq29NrX417Q"],[34,"9zIynmJBMbs"]],"DAN":[[1,"KskRV6MWc7c"]],"HOS":[[1,"jz_OxntlZHA"]],"YL":[[1,"O_1iFajwdZQ"]],"AM":[[1,"DDzzwuKtutw"]],"OB":[[1,"kMf4WW1n5Pc"]],"YUN":[[1,"GFRXBZQGoPQ"]],"MI":[[1,"-rfYJczXJcU"]],"NAH":[[1,"ffnM7hqVfrU"]],"HAB":[[1,"HHztlgmXoDU"]],"ZEF":[[1,"6c_zrjO6Vio"]],"HAG":[[1,"kz62QTe4YAs"]],"ZA":[[1,"CclWiAKZsKI"]],"MAL":[[1,"lOzQkLn2joM"]],"MAT":[[1,"!CNVYxInImaZxUu1Izc3b2eW6InrOioQLVLZ37cRRcY4"],[14,"!KgpJPW9XGL4yZYebcBSJh6zXfxmhOtTz009mdFDcUgL8"]],"MRK":[[1,"UucekJFIQ58"]],"LUK":[[1,"XDsaOpGd4E8"],[10,"J_Zoe-lyJ3c"]],"YOH":[[1,"La4OHUqv_D8"],[13,"BdZKgzqOauo"]],"KIS":[[1,"S73ZmLcr_o8"],[13,"tAGdzk8N4H0"]],"ROM":[[1,"MK2CuUevKU0"],[5,"3N-aocQkRt4"]],"1KOR":[[1,"y6NdqCPDC1U"]],"2KOR":[[1,"jqBZFSfYI9E"]],"GAL":[[1,"_BzUIpTUQIA"]],"EF":[[1,"eH__KMNA46U"]],"FLP":[[1,"VH8kBNeiiD0"]],"KOL":[[1,"zxi3nSeFb5U"]],"1TES":[[1,"vLYVfz-9x50"]],"2TES":[[1,"Og_ogcyWFLY"]],"1TIM":[[1,"Gf9UuLyunQY"]],"2TIM":[[1,"MIf5uMPUVXQ"]],"TIT":[[1,"sAcIQp5niYI"]],"FLM":[[1,"Fc4eHxJ1Ba4"]],"IBR":[[1,"mBdg2ienJSM"]],"YAK":[[1,"x3KsWUO0NB8"]],"1PET":[[1,"1Ww263guCqo"]],"2PET":[[1,"2mEabPcQhpc"]],"1YOH":[[1,"UW7gulPRS9s"]],"2YOH":[[1,"UW7gulPRS9s"]],"3YOH":[[1,"UW7gulPRS9s"]],"YUD":[[1,"IgAF9wjpBoE"]],"WHY":[[1,"f7Sv1sxmtDY"],[12,"3WoyaMsdUck"]]};
 const VID_EN={"KEJ":[[1,"genesis-1-11"],[12,"genesis-12-50"]],"KEL":[[1,"exodus-1-18"],[19,"exodus-19-40"]],"IM":[[1,"leviticus"]],"BIL":[[1,"numbers"]],"UL":[[1,"deuteronomy"]],"YOS":[[1,"joshua"]],"HAK":[[1,"judges"]],"RUT":[[1,"ruth"]],"1SAM":[[1,"1-samuel"]],"2SAM":[[1,"2-samuel"]],"1RAJ":[[1,"kings"]],"2RAJ":[[1,"kings"]],"1TAW":[[1,"chronicles"]],"2TAW":[[1,"chronicles"]],"EZR":[[1,"ezra-nehemiah"]],"NEH":[[1,"ezra-nehemiah"]],"EST":[[1,"esther"]],"AYB":[[1,"job"]],"MZM":[[1,"psalms"]],"AMS":[[1,"proverbs"]],"PKH":[[1,"ecclesiastes"]],"KID":[[1,"song-songs"]],"YES":[[1,"isaiah-1-39"],[40,"isaiah-40-66"]],"YER":[[1,"jeremiah"]],"RAT":[[1,"lamentations"]],"YEH":[[1,"ezekiel-1-33"],[34,"ezekiel-34-48"]],"DAN":[[1,"daniel"]],"HOS":[[1,"hosea"]],"YL":[[1,"joel"]],"AM":[[1,"amos"]],"OB":[[1,"obadiah"]],"YUN":[[1,"jonah"]],"MI":[[1,"micah"]],"NAH":[[1,"nahum"]],"HAB":[[1,"habakkuk"]],"ZEF":[[1,"zephaniah"]],"HAG":[[1,"haggai"]],"ZA":[[1,"zechariah"]],"MAL":[[1,"malachi"]],"MAT":[[1,"matthew-1-13"],[14,"matthew-14-28"]],"MRK":[[1,"mark"]],"LUK":[[1,"luke-1-9"],[10,"luke-10-24"]],"YOH":[[1,"john-1-12"],[13,"john-13-21"]],"KIS":[[1,"acts-1-12"],[13,"acts-13-28"]],"ROM":[[1,"romans-1-4"],[5,"romans-5-16"]],"1KOR":[[1,"1-corinthians"]],"2KOR":[[1,"2-corinthians"]],"GAL":[[1,"galatians"]],"EF":[[1,"ephesians"]],"FLP":[[1,"philippians"]],"KOL":[[1,"colossians"]],"1TES":[[1,"1-thessalonians"]],"2TES":[[1,"2-thessalonians"]],"1TIM":[[1,"1-timothy"]],"2TIM":[[1,"2-timothy"]],"TIT":[[1,"titus"]],"FLM":[[1,"philemon"]],"IBR":[[1,"hebrews"]],"YAK":[[1,"james"]],"1PET":[[1,"1-peter"]],"2PET":[[1,"2-peter"]],"1YOH":[[1,"1-3-john"]],"2YOH":[[1,"1-3-john"]],"3YOH":[[1,"1-3-john"]],"YUD":[[1,"jude"]],"WHY":[[1,"revelation-1-11"],[12,"revelation-12-22"]]};
 function vidUrl(raw){const p=raw.split(";")[0],i=p.indexOf(" "),b=p.slice(0,i),c=parseInt(p.slice(i+1),10)||1;
@@ -2972,8 +2974,8 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-scn]");if(
 /* ==== Pelajari: renungan, fakta, kamus, pengantar kitab, silsilah, nubuat, ayat favorit, jurnal doa ==== */
 let PJ=null,pjLoading=null;
 function loadPJ(){if(PJ)return Promise.resolve(PJ);if(!pjLoading)pjLoading=fetch("pelajari-2027.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rf){PJ=j;fillRfl()}return PJ}).catch(()=>null).finally(()=>{if(!PJ)pjLoading=null});return pjLoading}
-const PX={id:{tools:"Pelajari",kamus:"Kamus",kitab:"Pengantar kitab",silsilah:"Silsilah",nubuat:"Nubuat",fav:"Ayat favorit",doa:"Jurnal doa",rf:"Renungan",fact:"Tahukah kamu?",rnT:"Renungan hari ini",rnV:"Ayat kunci",rnQ:"Pertanyaan",rnS:"Langkah hari ini",rnD:"Doa",rnL:"Renungan & Tahukah kamu hari ini terbuka setelah semua bacaan dicentang",rnLog:"Masuk untuk membuka renungan, Tahukah kamu, ayat favorit dan jurnal doa.",intro:b=>"Mulai kitab "+b,ful:"Nubuat digenapi",save:"⭐ Simpan ayat",search:"Cari kata…",none:"Tidak ditemukan.",kamusT:"Kamus kata sulit",kitabT:"Pengantar kitab",ot:"Perjanjian Lama",nt:"Perjanjian Baru",ssT:"Silsilah Adam sampai Yesus",ssNote:"Daftar ini mengikuti Kejadian 5, 11 dan Matius 1 (garis Yusuf). Lukas 3 mencatat silsilah lain lewat Natan, anak Daud. Matius juga melewati beberapa nama raja.",nbT:"Nubuat PL dan penggenapannya di PB",nbSub:"Ketuk referensi untuk membaca ayatnya.",favT:"Ayat favorit",favSub:"Hanya kamu yang bisa melihat daftar ini. Kelompok hanya melihat jumlah penyimpan per ayat, tanpa nama.",favCh:"Pasal",favV:"Ayat (contoh: 16 atau 1-3)",favN:"Catatan (boleh kosong)",favAdd:"Simpan",favNone:"Belum ada ayat favorit. Simpan dari kartu bacaan harian.",favBad:"Isi nomor ayat dulu.",doaT:"Jurnal doa",doaSub:"Pribadi secara bawaan. Pilih 🌍 Publik kalau ingin teman ikut mendoakan.",dPriv:"🔒 Pribadi",dPub:"🌍 Publik",dPrayN:n=>"🙏 "+n+" teman mendoakan",wT:"Pokok doa teman",wAll:n=>"Lihat semua ("+n+") ›",wNone:"Belum ada pokok doa publik. Bagikan doamu dengan pilihan 🌍 Publik di Jurnal doa.",wSub:"Doakan satu per satu. Tekan 🙏 supaya temanmu tahu ia didoakan.",wPray:"Aku doakan",wPrayed:"Sudah kudoakan",wAns:"🙌 Sudah dijawab Tuhan!",wMine:"Jurnal doaku ›",doaPh:"Tulis pokok doamu…",doaAdd:"Tambah",doaOpen:"Masih didoakan",doaDone:"Sudah dijawab 🙌",doaMark:"Tandai sudah dijawab",doaUn:"Belum dijawab",doaNone:"Belum ada pokok doa.",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",since:"sejak",answered:"dijawab",local:"Tersimpan di HP ini. Masuk dengan Google supaya tersimpan di akun.",read:"Baca"},
-en:{tools:"Study",kamus:"Glossary",kitab:"Book intros",silsilah:"Genealogy",nubuat:"Prophecy",fav:"Favorite verses",doa:"Prayer journal",rf:"Reflect",fact:"Did you know?",rnT:"Today's devotion",rnV:"Key verse",rnQ:"Question",rnS:"Today's step",rnD:"Prayer",rnL:"Today's devotion & Did you know open once all readings are checked",rnLog:"Sign in to open the devotion, Did you know, favourite verses and prayer journal.",intro:b=>"Starting "+b,ful:"Prophecy fulfilled",save:"⭐ Save verse",search:"Search a word…",none:"Nothing found.",kamusT:"Glossary of hard words",kitabT:"Book introductions",ot:"Old Testament",nt:"New Testament",ssT:"Genealogy from Adam to Jesus",ssNote:"This follows Genesis 5, 11 and Matthew 1 (Joseph's line). Luke 3 gives another line through Nathan, David's son. Matthew also skips some kings.",nbT:"OT prophecies fulfilled in the NT",nbSub:"Tap a reference to read it.",favT:"Favorite verses",favSub:"Only you can see this list. The group only sees how many people saved a verse, without names.",favCh:"Chapter",favV:"Verse (e.g. 16 or 1-3)",favN:"Note (optional)",favAdd:"Save",favNone:"No favorite verses yet. Save one from a daily reading card.",favBad:"Enter a verse number first.",doaT:"Prayer journal",doaSub:"Private by default. Choose 🌍 Public if you want friends to pray with you.",dPriv:"🔒 Private",dPub:"🌍 Public",dPrayN:n=>"🙏 "+n+(n>1?" friends are":" friend is")+" praying",wT:"Friends' prayer requests",wAll:n=>"See all ("+n+") ›",wNone:"No public prayer requests yet. Share yours with 🌍 Public in the Prayer journal.",wSub:"Pray for each one. Tap 🙏 so your friend knows they are being prayed for.",wPray:"I'll pray",wPrayed:"Praying",wAns:"🙌 Answered by God!",wMine:"My prayer journal ›",doaPh:"Write your prayer request…",doaAdd:"Add",doaOpen:"Still praying",doaDone:"Answered 🙌",doaMark:"Mark as answered",doaUn:"Not answered yet",doaNone:"No prayer requests yet.",del:"Delete",delOk:"Tap again to delete",since:"since",answered:"answered",local:"Saved on this phone. Sign in with Google to save to your account.",read:"Read"}};
+const PX={id:{tools:"Pelajari",kamus:"Kamus",kitab:"Pengantar kitab",silsilah:"Silsilah",nubuat:"Nubuat",fav:"Ayat favorit",doa:"Jurnal doa",rf:"Renungan",fact:"Tahukah kamu?",rnT:"Renungan",rnQ:"Pertanyaan",rnS:"Langkah hari ini",rnD:"Doa",rnLog:"Masuk untuk membuka renungan, Tahukah kamu, ayat favorit dan jurnal doa.",intro:b=>"Mulai kitab "+b,ful:"Nubuat digenapi",save:"⭐ Simpan ayat",search:"Cari kata…",none:"Tidak ditemukan.",kamusT:"Kamus kata sulit",kitabT:"Pengantar kitab",ot:"Perjanjian Lama",nt:"Perjanjian Baru",ssT:"Silsilah Adam sampai Yesus",ssNote:"Daftar ini mengikuti Kejadian 5, 11 dan Matius 1 (garis Yusuf). Lukas 3 mencatat silsilah lain lewat Natan, anak Daud. Matius juga melewati beberapa nama raja.",nbT:"Nubuat PL dan penggenapannya di PB",nbSub:"Ketuk referensi untuk membaca ayatnya.",favT:"Ayat favorit",favSub:"Hanya kamu yang bisa melihat daftar ini. Kelompok hanya melihat jumlah penyimpan per ayat, tanpa nama.",favCh:"Pasal",favV:"Ayat (contoh: 16 atau 1-3)",favN:"Catatan (boleh kosong)",favAdd:"Simpan",favNone:"Belum ada ayat favorit. Simpan dari kartu bacaan harian.",favBad:"Isi nomor ayat dulu.",doaT:"Jurnal doa",doaSub:"Pribadi secara bawaan. Pilih 🌍 Publik kalau ingin teman ikut mendoakan.",dPriv:"🔒 Pribadi",dPub:"🌍 Publik",dPrayN:n=>"🙏 "+n+" teman mendoakan",wT:"Pokok doa teman",wAll:n=>"Lihat semua ("+n+") ›",wNone:"Belum ada pokok doa publik. Bagikan doamu dengan pilihan 🌍 Publik di Jurnal doa.",wSub:"Doakan satu per satu. Tekan 🙏 supaya temanmu tahu ia didoakan.",wPray:"Aku doakan",wPrayed:"Sudah kudoakan",wAns:"🙌 Sudah dijawab Tuhan!",wMine:"Jurnal doaku ›",doaPh:"Tulis pokok doamu…",doaAdd:"Tambah",doaOpen:"Masih didoakan",doaDone:"Sudah dijawab 🙌",doaMark:"Tandai sudah dijawab",doaUn:"Belum dijawab",doaNone:"Belum ada pokok doa.",del:"Hapus",delOk:"Ketuk lagi untuk menghapus",since:"sejak",answered:"dijawab",local:"Tersimpan di HP ini. Masuk dengan Google supaya tersimpan di akun.",read:"Baca"},
+en:{tools:"Study",kamus:"Glossary",kitab:"Book intros",silsilah:"Genealogy",nubuat:"Prophecy",fav:"Favorite verses",doa:"Prayer journal",rf:"Reflect",fact:"Did you know?",rnT:"Devotion",rnQ:"Reflect",rnS:"Today's step",rnD:"Prayer",rnLog:"Sign in to open the devotion, Did you know, favourite verses and prayer journal.",intro:b=>"Starting "+b,ful:"Prophecy fulfilled",save:"⭐ Save verse",search:"Search a word…",none:"Nothing found.",kamusT:"Glossary of hard words",kitabT:"Book introductions",ot:"Old Testament",nt:"New Testament",ssT:"Genealogy from Adam to Jesus",ssNote:"This follows Genesis 5, 11 and Matthew 1 (Joseph's line). Luke 3 gives another line through Nathan, David's son. Matthew also skips some kings.",nbT:"OT prophecies fulfilled in the NT",nbSub:"Tap a reference to read it.",favT:"Favorite verses",favSub:"Only you can see this list. The group only sees how many people saved a verse, without names.",favCh:"Chapter",favV:"Verse (e.g. 16 or 1-3)",favN:"Note (optional)",favAdd:"Save",favNone:"No favorite verses yet. Save one from a daily reading card.",favBad:"Enter a verse number first.",doaT:"Prayer journal",doaSub:"Private by default. Choose 🌍 Public if you want friends to pray with you.",dPriv:"🔒 Private",dPub:"🌍 Public",dPrayN:n=>"🙏 "+n+(n>1?" friends are":" friend is")+" praying",wT:"Friends' prayer requests",wAll:n=>"See all ("+n+") ›",wNone:"No public prayer requests yet. Share yours with 🌍 Public in the Prayer journal.",wSub:"Pray for each one. Tap 🙏 so your friend knows they are being prayed for.",wPray:"I'll pray",wPrayed:"Praying",wAns:"🙌 Answered by God!",wMine:"My prayer journal ›",doaPh:"Write your prayer request…",doaAdd:"Add",doaOpen:"Still praying",doaDone:"Answered 🙌",doaMark:"Mark as answered",doaUn:"Not answered yet",doaNone:"No prayer requests yet.",del:"Delete",delOk:"Tap again to delete",since:"since",answered:"answered",local:"Saved on this phone. Sign in with Google to save to your account.",read:"Read"}};
 const PT=()=>PX[L];
 const fmtD=t=>new Date(+t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",year:"numeric"});
 const NTB=new Set(["MAT","MRK","LUK","YOH","KIS","ROM","1KOR","2KOR","GAL","EF","FLP","KOL","1TES","2TES","1TIM","2TIM","TIT","FLM","IBR","YAK","1PET","2PET","1YOH","2YOH","3YOH","YUD","WHY"]);
@@ -3005,18 +3007,23 @@ function togPray(k){if(!me||!db)return;const d={...(DIDA[me]||{})};if(d[k])delet
 function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Array.isArray(cl)?cl:[]).filter(ok).forEach(e=>m.set(e.id,e));let add=false;loc.forEach(e=>{if(!m.has(e.id)){m.set(e.id,e);add=true}});return[[...m.values()].sort((a,b)=>b.t-a.t),add]};
   const okF=e=>e&&typeof e.id==="string"&&typeof e.b==="string"&&+e.c>0,okD=e=>e&&typeof e.id==="string"&&typeof e.x==="string";
   let a1,a2;[FAV,a1]=mg(FAV,d.fav,okF);[DOA,a2]=mg(DOA,d.doa,okD);lsSet("alkitabFav",FAV);lsSet("alkitabDoa",DOA);if(a1)saveStudy("fav");if(a2)saveStudy("doa");else pubDoa()}
-function rflHtml(m,d){if(!PJ)return"";const x=PT(),id=key(m,d),r=PJ.rf[id];let h="";
-  if(!me)return`<div class="rnlog">🔒 ${x.rnLog}<button data-login>${T.login}</button></div>`;
-  const n=PJ.rn&&PJ.rn[id],I=L==="id";
+/* v175: satu kartu .dp berisi Renungan, Tahukah kamu, dan Ayat silang (bagian Ayat silang dari mhApi.silang), lalu dua tombol */
+let RNOPEN="";/* MMDD renungan yang sedang dibuka penuh; tertutup lagi saat ganti tanggal (drawDays v168) */
+const rnMore=o=>o?(L==="id"?"Tutup ▴":"Show less ▴"):(L==="id"?"Baca selengkapnya ▾":"Read more ▾");
+const refLblS=r=>{const i=r.indexOf(" "),b=r.slice(0,i);return((L==="id"?SAB:BKE)[b]||b)+" "+r.slice(i+1).replace(/-/g,"–")};
+function rflHtml(m,d){const x=PT(),id=key(m,d),I=L==="id",r=PJ&&PJ.rf[id],n=PJ&&PJ.rn&&PJ.rn[id],sl=window.mhApi?mhApi.silang(m,d):"";let h="",nw=false;
   const arr=now.getFullYear()>2027||(inYear&&(m<tM||(m===tM&&d<=tD)));
-  if(n&&arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id)))){const nw=RNNEW.has(id);RNNEW.delete(id);h+=`<div class="rnb${nw?" rnnew":""}"><p class="rnh">✨ ${x.rnT}</p><p><b>📖 ${x.rnV}</b> ${refLink(n[0])}</p><p><b>💭 ${x.rf}</b> ${esc(I?n[1]:n[4])}</p>${(n[7]||r)?`<p><b>❓ ${x.rnQ}</b> ${esc(n[7]?(I?n[7]:n[8]):(I?r[0]:r[1]))}</p>`:""}<p><b>👣 ${x.rnS}</b> ${esc(I?n[2]:n[5])}</p><p class="rnd"><b>🙏 ${x.rnD}</b> <i>${esc(I?n[3]:n[6])}</i></p></div>`}
-  else if(n)h+=`<p class="rnl">🔒 ${arr?x.rnL:(I?"Renungan & Tahukah kamu terbuka pada tanggalnya, setelah bacaan hari itu dicentang semua.":"This devotion & Did you know open on their date, once that day's readings are all checked.")}</p>`;
-  if(r&&arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id))))h+=`<p class="rff"><b>💡 ${x.fact}</b> ${esc(I?r[2]:r[3])}</p>`;
-  const chips=[];
-  chips.push(`<button class="rfc" data-favday="${id}">⭐ ${x.fav}</button>`,`<button class="rfc" data-tool="doa">🙏 ${x.doa}</button>`);
-  return h+`<div class="rfcs">${chips.join("")}</div>`}
+  if(!me){if(window.dayLock)h=`<section class="dpL">${dayLock()}</section>`}
+  else if(arr&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(id)))){
+    if(n){const o=RNOPEN===id,q=n[7]?(I?n[7]:n[8]):r?(I?r[0]:r[1]):"";nw=RNNEW.has(id);RNNEW.delete(id);
+      h+=`<section class="dpR${o?" on":""}"><div class="hd"><h3>${x.rnT}</h3><a href="${passUrl(n[0])}" target="_blank" rel="noopener">${esc(refLblS(n[0]))}</a></div><p class="tx">${esc(I?n[1]:n[4])}</p><div class="ex" id="rnX">${q?`<h5>${x.rnQ}</h5><p>${esc(q)}</p>`:""}<h5>${x.rnS}</h5><p>${esc(I?n[2]:n[5])}</p><h5>${x.rnD}</h5><p class="doa">${esc(I?n[3]:n[6])}</p></div><button type="button" class="more" data-rnx="${id}" aria-expanded="${o}" aria-controls="rnX">${rnMore(o)}</button></section>`}
+    if(r)h+=`<section><div class="hd"><h3>${x.fact}</h3></div><p>${esc(I?r[2]:r[3])}</p></section>`}
+  h+=sl;if(h)h=`<div class="dp${nw?" rnnew":""}">${h}</div>`;
+  return h+(me&&PJ?`<div class="rfcs"><button class="rfc" data-favday="${id}">⭐ ${x.fav}</button><button class="rfc" data-tool="doa">🙏 ${x.doa}</button></div>`:"")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rnx]");if(!b)return;const s=b.closest("section"),o=RNOPEN!==b.dataset.rnx;RNOPEN=o?b.dataset.rnx:"";s.classList.toggle("on",o);b.setAttribute("aria-expanded",o);b.textContent=rnMore(o);
+  if(!o&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:"start"})});
 const RNNEW=new Set();let RNSEEN=null;function rnTrack(){const now=new Set();Object.keys(st).forEach(k=>{const m=+k.slice(0,2)-1,d=+k.slice(2);if(m>=0&&m<12&&d>0&&status(m,d)==="f")now.add(k)});if(RNSEEN)now.forEach(k=>{if(!RNSEEN.has(k))RNNEW.add(k)});RNSEEN=now}
-function fillRfl(){rnTrack();document.querySelectorAll(".rfl").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=PJ?rflHtml(m,d):"";el.innerHTML=h;el.hidden=!h})}
+function fillRfl(){rnTrack();document.querySelectorAll(".rfl").forEach(el=>{const id=el.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2);const h=rflHtml(m,d);el.innerHTML=h;el.hidden=!h})}
 function drawTools(){const el=$("tools");if(!el)return;const x=PT();el.innerHTML=`<small>${x.tools}</small><div class="tlr">${[["fav","⭐"],["doa","🙏"]].map(([k,e])=>`<button class="tlb" data-tool="${k}"><span aria-hidden="true">${e}</span>${x[k]}</button>`).join("")}</div>`}
 async function needPJ(title){if(PJ)return true;sheet(`<h3>${esc(title)}</h3><p class="shs">…</p>`);await loadPJ();if(!PJ){sheet(`<h3>${esc(title)}</h3><p class="shs">${T.fail}</p>`);return false}return true}
 async function openKamus(q){if(!me){askLogin();return}const x=PT();if(!await needPJ(x.kamusT))return;
@@ -3598,7 +3605,7 @@ const ACT={
  more:()=>menu("more",["my27","tree","kuis","achM","set"])};
 const goSec=(v,id,sub)=>{setView(v);setTimeout(()=>{const e=$(id);if(e){const dt=e.querySelector("details");if(dt)dt.open=true;/* v129: glow only the exact box when a section holds several */goEl(sub&&e.querySelector(sub)||e,"start")}},60)};window.goSec=goSec;
 /* v140: renungan lives in the Calendar day detail (under the readings) */
-window.goRn=(m,d)=>{if(m==null){[m,d]=inYear?[tM,tD]:(now.getFullYear()>2027?[11,31]:[0,1])}if(window.cgGo)window.cgGo(m,d,"card");else setView("cal");setTimeout(()=>{const e=document.querySelector("#days .rnb,#days .cdl,#days .rnl");if(e)goEl(e,"center")},450)};
+window.goRn=(m,d)=>{if(m==null){[m,d]=inYear?[tM,tD]:(now.getFullYear()>2027?[11,31]:[0,1])}if(window.cgGo)window.cgGo(m,d,"card");else setView("cal");setTimeout(()=>{const e=document.querySelector("#days .dp section,#days .cdl");if(e)goEl(e,"center")},450)};
 const MI={my27:"🧭",tree:"🌳",pray:"🙏",bk:"💗",sum:"📖",wall:"🙏",bg:window.FLAGSVG||"🏳️",smg:"🤝",tq:"📮",doa:"🙏",fav:"⭐",hafal:"📜",quiz:"❓",setor:"🎥",rn:"💭",badge:"🏅",story:"📸",cert:"📜",album:"🌳",berkat:"💗",kuis:"🧠",achM:"🏅",set:"⚙️"};
 function menu(t,ks2){const x=X2();sheet(`<h2 style="margin:0 0 4px">${MI[t==="ach"?"achM":t]||"☰"} ${esc(x[t]||x.more)}</h2><div class="dmnu">${ks2.map(k=>`<button data-dm="${k}"><span>${MI[k]}</span>${esc(x.m[k]||x[k==="achM"?"ach":k])}${(()=>{const q=D.querySelector(`#ksl [data-ks="${k}"] .ksn`);return q?` <span class="ksn">${esc(q.textContent)}</span>`:""})()}</button>`).join("")}</div>`);
  D.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const k=b.dataset.dm;closeSheet();ACT[k]()})}
@@ -3788,8 +3795,7 @@ const _dd=drawDays;drawDays=function(){_dd();const x=C();
  if($("dChT"))$("dChT").textContent=$("mTitle").textContent};
 const _dw=drawWeek;drawWeek=function(){_dw();drawWt()};
 /* locked labels instead of per-day sign-in boxes */
-const lockRow=()=>{const x=C();return`<div class="dlk"><span class="dlki" aria-hidden="true">🔒</span>${x.lk.map(t=>`<button data-login aria-label="${esc(t+", "+x.lkA)}">${esc(t)}</button>`).join("")}</div>`};
-const _rf=rflHtml;rflHtml=function(m,d){return me?_rf(m,d):lockRow()};
+window.dayLock=()=>{const x=C();return`<div class="dlk"><span class="dlki" aria-hidden="true">🔒</span>${x.lk.map(t=>`<button data-login aria-label="${esc(t+", "+x.lkA)}">${esc(t)}</button>`).join("")}</div>`};
 const _bk=bkHtml;bkHtml=function(m,d){return me?_bk(m,d):""};
 /* banner: arrows instead of the chapter chip row */
 const _sc=scnHtml;scnHtml=function(m,d){let h=_sc(m,d);if(!h)return h;const x=C(),id=key(m,d);
@@ -5174,7 +5180,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v174";
+window.APPV="v175";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5359,16 +5365,13 @@ drawSet();}
 const GX={id:{prevM:"Bulan sebelumnya",nextM:"Bulan berikutnya",today:"Hari ini",year:"Lihat setahun",prevD:"Hari sebelumnya",nextD:"Hari berikutnya",wdS:["S","S","R","K","J","S","M"],wdL:["Sen","Sel","Rab","Kam","Jum","Sab","Min"],
   done:"Selesai",part:"Sebagian",info:(f,n)=>f+" dari "+n+" hari selesai",dayN:(n,k,t)=>"Hari ke-"+n+" · "+k+" dari "+t+" selesai",lbl:(d,m)=>d+" "+TX.id.mon[m],isT:"hari ini",of:(k,t)=>k+" dari "+t+" selesai",lk:"terkunci",
   wk:w=>"Minggu "+w,wkS:"ayat hafalan & kuis",open:"Buka",grid:m=>"Kalender "+TX.id.mon[m]+" 2027",title:(m,d,w)=>w+", "+d+" "+TX.id.mon[m],
-  rnT:"Renungan hari ini",rnL:n=>"Terbuka setelah "+n+" bacaan dicentang",rnD:n=>"Terbuka pada tanggalnya, setelah "+n+" bacaan dicentang",fT:"Tahukah kamu?",
   bk:n=>"Berkat ("+n+")",bkQ:"Apa yang Tuhan tunjukkan hari ini?",bkW:"Tulis berkat",bkC:"Tutup",lockD:"Bacaan hari ini masih terkunci."},
  en:{prevM:"Previous month",nextM:"Next month",today:"Today",year:"Year view",prevD:"Previous day",nextD:"Next day",wdS:["M","T","W","T","F","S","S"],wdL:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
   done:"Done",part:"Partly",info:(f,n)=>f+" of "+n+" days done",dayN:(n,k,t)=>"Day "+n+" · "+k+" of "+t+" done",lbl:(d,m)=>TX.en.mon[m]+" "+d,isT:"today",of:(k,t)=>k+" of "+t+" done",lk:"locked",
   wk:w=>"Week "+w,wkS:"memory verses & quiz",open:"Open",grid:m=>TX.en.mon[m]+" 2027 calendar",title:(m,d,w)=>w+", "+TX.en.mon[m]+" "+d,
-  rnT:"Today's devotion",rnL:n=>"Opens after all "+n+" readings are checked",rnD:n=>"Opens on its date, after all "+n+" readings are checked",fT:"Did you know?",
   bk:n=>"Blessings ("+n+")",bkQ:"What did God show you today?",bkW:"Write a blessing",bkC:"Close",lockD:"This day's readings are still locked."}};
 const G=()=>GX[I()?"id":"en"];
 const YSVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-const LSVG='<svg class="cdlI" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const doy=(m,d)=>Math.round((Date.UTC(2027,m,d)-Date.UTC(2027,0,1))/864e5)+1;
 const wkOf=(m,d)=>Math.min(52,Math.floor((doy(m,d)-1)/7)+1);
 const isPh=()=>innerWidth<900;
@@ -5411,12 +5414,6 @@ const _dd=drawDays;drawDays=function(){const ae=D.activeElement,fg=ae&&ae.closes
  else{const lk=D.querySelector("#days .mlock");if(lk){lk.classList.add("cdlk");lk.insertAdjacentHTML("afterbegin",dayHead())}}
  if(fg==="g"){const b=D.querySelector("#cgG .cgx.on");if(b)b.focus({preventScroll:true})}else if(fg){const b=D.querySelector(`#days [data-cgs="${fg.slice(1)}"]`);if(b&&!b.disabled)b.focus({preventScroll:true})}
  }catch(e){console.error(e)}};
-/* renungan + Tahukah kamu: clear locked boxes */
-const _rf=rflHtml;rflHtml=function(m,d){let h=_rf(m,d);if(!me||!h)return h;const x=G(),id=key(m,d),n=items(m,d).length;
- const arr=now.getFullYear()>2027||(inYear&&(m<tM||(m===tM&&d<=tD)));
- h=h.replace(/<p class="rnl">[\s\S]*?<\/p>/,`<div class="cdl">${LSVG}<span><b>${esc(x.rnT)}</b><small>${esc(arr?x.rnL(n):x.rnD(n))}</small></span></div>`);
- if(h.indexOf('class="rff"')<0&&PJ&&PJ.rf&&PJ.rf[id])h=h.replace('<div class="rfcs">',`<div class="cdf cdfl"><b>💡 ${esc(x.fT)}</b><small>🔒 ${esc(arr?x.rnL(n):x.rnD(n))}</small></div><div class="rfcs">`);
- return h};
 /* berkat: count + question + "Tulis berkat"; that day's list shows when there is one */
 bkHtml=function(m,d){if(!shared||!me)return"";const x=G(),kk=key(m,d),list=dayNotes(kk).filter(n=>!isHidden(n)||n.u===me||owner),r=reading(m,d),rc=readCount(kk),o=open.has(kk);
  let h=`<div class="bk cbk"><div class="cbkh"><span><b>${esc(x.bk(list.length))}</b><small>${esc(x.bkQ)}</small></span>${canW?`<button class="cbkw" data-bk="${kk}" aria-expanded="${o}">${esc(o?x.bkC:x.bkW)}</button>`:""}</div>`;
@@ -7083,7 +7080,7 @@ try{drawB();drawL()}catch(e){console.error(e)}
 /* v168 Memahami Alkitab. Data di data/: sebelum-membaca-2027-MM.json (kartu lama, kata, silang, era, sorot), pasal-2027-MM.json (per pasal, dimuat saat 💡 dibuka),
    pasal-ringkas-2027.json (teks baris 💡 tertutup, dibuat scripts/build-pasal-ringkas.mjs), kamus-2027.json, pelajari-statis-2027.json. Semua teks {id,en}.
    adat-2027-MM.json (v174, adat zaman Alkitab per bulan; bulan baru cukup ditambahkan sebagai file, tanpa mengubah kode).
-   Kartu harian (Kalender; kotak 💡 juga di Beranda): 💡 di bawah bacaan PL/PB, kata penting, chip khusus, lalu setelah semua dicentang Ayat silang.
+   Kartu harian (Kalender; kotak 💡 juga di Beranda): 💡 di bawah bacaan PL/PB, kata penting, chip khusus, lalu setelah semua dicentang Ayat silang (bagian dari kartu .dp, lihat rflHtml).
    Halaman Pelajari (#mhp) dibuka dari Kuis & Pembelajaran; tombol kembali HP memakai history.state.mh = jumlah halaman yang terbuka. */
 {const D=document,I=()=>L==="id",tr=(a,b)=>I()?a:b;
 const V={
@@ -7097,11 +7094,10 @@ const NM={"Daud":"David","Salomo":"Solomon","Natan":"Nathan","Rehabeam":"Rehoboa
 const nmId=n=>typeof n==="string"?n:Array.isArray(n)?n[0]:n.id;
 const nm=(n,isr)=>typeof n!=="string"?tx(n):I()?n:isr&&n==="Hosea"?"Hoshea":isr&&n==="Yoram"?"Joram":NM[n]||n;
 /* ---- rujukan → tautan ayat. SABDA juga menomori ayat seperti Alkitab Inggris (Yes 9:5 TB = 9:6 di sana), jadi tautan selalu memakai rujukan EN; teksnya tetap nomor TB ---- */
-const EB={Gen:"KEJ",Exod:"KEL",Lev:"IM",Num:"BIL",Deut:"UL",Josh:"YOS",Judg:"HAK",Ruth:"RUT","1Sam":"1SAM","2Sam":"2SAM","1Kgs":"1RAJ","2Kgs":"2RAJ","1Chr":"1TAW","2Chr":"2TAW",Ezra:"EZR",Neh:"NEH",Esth:"EST",Job:"AYB",Ps:"MZM",Prov:"AMS",Eccl:"PKH",Song:"KID",Isa:"YES",Jer:"YER",Lam:"RAT",Ezek:"YEH",Dan:"DAN",Hos:"HOS",Joel:"YL",Amos:"AM",Obad:"OB",Jonah:"YUN",Mic:"MI",Nah:"NAH",Hab:"HAB",Zeph:"ZEF",Hag:"HAG",Zech:"ZA",Mal:"MAL",Matt:"MAT",Mark:"MRK",Luke:"LUK",John:"YOH",Acts:"KIS",Rom:"ROM","1Cor":"1KOR","2Cor":"2KOR",Gal:"GAL",Eph:"EF",Phil:"FLP",Col:"KOL","1Thess":"1TES","2Thess":"2TES","1Tim":"1TIM","2Tim":"2TIM",Titus:"TIT",Phlm:"FLM",Heb:"IBR",Jas:"YAK","1Pet":"1PET","2Pet":"2PET","1John":"1YOH","2John":"2YOH","3John":"3YOH",Jude:"YUD",Rev:"WHY"};
-const IB=Object.fromEntries(Object.entries(SAB).map(([k,v])=>[v,k])),BE=Object.fromEntries(Object.entries(EB).map(([e,k])=>[k,e.replace(/^(\d)/,"$1 ")]));
+const IB=Object.fromEntries(Object.entries(SAB).map(([k,v])=>[v,k]));
 function kode(s,mp){let b="";const out=[];for(const p of String(s).split(";")){const m=p.trim().match(/^((?:[1-3] ?)?[A-Za-z]+ )?([\d:,\s–-]+)$/);if(!m)return null;if(m[1])b=mp[m[1].replace(/ /g,"")];if(!b)return null;out.push(b+" "+m[2].trim().replace(/–/g,"-").replace(/\s/g,""))}return out.join(";")}
 /* rujukan yang hanya ditulis dalam singkatan Indonesia */
-const refEn=s=>String(s).replace(/(?:[1-3])?[A-Z][a-z]+/g,b=>IB[b]?BE[IB[b]]:b);
+const refEn=s=>String(s).replace(/(?:[1-3])?[A-Z][a-z]+/g,b=>IB[b]?BKE[IB[b]]:b);
 const refT=r=>typeof r==="string"?(I()?r:refEn(r)):tx(r);
 function refH(r,c){if(!r)return"";const t=refT(r);if(!t||t==="—")return"";const id=typeof r==="string"?r:Array.isArray(r)?r[0]:r.id,en=typeof r==="string"?null:Array.isArray(r)?r[1]:r.en,q=en?kode(en,EB):kode(id,IB);
  return q?`<a class="mhr${c||""}" href="${passUrl(q)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span class="mhr${c||""}">${esc(t)}</span>`}
@@ -7138,8 +7134,8 @@ function pasang(root,sel,m,d){["pb","pl"].forEach(k=>{const c=root.querySelector
 /* ---- kata penting dan chip khusus ---- */
 const hariDenah=(m,d)=>dayChapters(m,d).some(([b,c])=>b==="IM"||b==="KEL"&&c>=25||b==="IBR"&&c>=8&&c<=10);
 function chips(m,d){const h=hariD(m,d),w=h?(h.kata||[]).filter(kata):[],s=h?(h.sorot||[]).slice(0,2):[],dn=hariDenah(m,d);if(!w.length&&!s.length&&!dn)return"";
- return(w.length?`<h4>${tr("Kata penting hari ini","Today's key words")}</h4><div class="mhW">${w.map(k=>`<button type="button" data-mh="kata" data-v="${esc(k)}">${esc(tx(kata(k).kata))}</button>`).join("")}</div>`:"")+
- (s.length||dn?`<div class="mhW">${s.map(n=>`<button type="button" class="x" data-mh="raja" data-v="${esc(nmId(n))}">👑 ${esc(nm(n))} ${tr("disebut hari ini","appears today")}</button>`).join("")}${dn?`<button type="button" class="x" data-mh="denah">⛺ ${tr("Lihat denah Kemah Suci","See the Tabernacle layout")}</button>`:""}</div>`:"")}
+ return(w.length?`<p class="lab">${tr("Kata penting hari ini","Today's key words")}</p><div class="mhW">${w.map(k=>`<button type="button" data-mh="kata" data-v="${esc(k)}">${esc(tx(kata(k).kata))}</button>`).join("")}</div>`:"")+
+ (s.length||dn?`<div class="mhW">${s.map(n=>`<button type="button" data-mh="raja" data-v="${esc(nmId(n))}">${esc(nm(n))} ${tr("disebut hari ini","appears today")}</button>`).join("")}${dn?`<button type="button" data-mh="denah">${tr("Lihat denah Kemah Suci","See the Tabernacle layout")}</button>`:""}</div>`:"")}
 /* ---- v174 adat zaman itu: data/adat-2027-MM.json {adat:[{k,ic,hari:["MMDD"],judul,ref,kebiasaan,bacaan,makna,juga,luar?}]} ---- */
 const fA=m=>"adat-2027-"+p2(m+1),adaA=j=>Array.isArray(j.adat),siapAdat=m=>ambil(fA(m),adaA);
 const adatHari=(m,d)=>{const j=G[fA(m)];return j?j.adat.filter(a=>a.hari.includes(key(m,d))).map(a=>[m,a]):[]};
@@ -7153,19 +7149,20 @@ function adatKitab(){const g={};for(let m=0;m<12;m++)((G[fA(m)]||{}).adat||[]).f
 /* ---- setelah semua dicentang: Ayat silang ---- */
 const sampai=(m,d)=>now.getFullYear()>2027||inYear&&(m<tM||m===tM&&d<=tD);
 const terbuka=(m,d)=>sampai(m,d)&&(status(m,d)==="f"||!!(window.rnKeep&&rnKeep(key(m,d))));
-function silangH(x){return`<section class="mhX"><h4>🔗 ${tr("Ayat silang","Cross reference")}</h4><span class="mhJ">${esc(tx(V.jenis[x.jenis]))}</span><div class="mhQ"><span>1</span><small>${tr("Di bacaan hari ini","In today's reading")}</small>${refH(x.dari)}<p>${esc(tx(x.dariIsi))}</p></div><div class="mhQ"><span class="b">2</span><small>${tr("Dihubungkan dengan","Connected to")}</small>${refH(x.ke," b")}<p>${esc(tx(x.keIsi))}</p></div><div class="mhQ"><span class="y">💡</span><small>${tr("Artinya","What it means")}</small><p class="y">${esc(tx(x.makna))}</p></div></section>`}
+function silangH(x){const b=(r,k,t)=>`<div class="xr"><div>${refH(r)}<small>${k}</small></div><p>${esc(tx(t))}</p></div>`;
+ return`<section class="dpS"><div class="hd"><h3>${tr("Ayat silang","Cross reference")}</h3><span>${esc(tx(V.jenis[x.jenis]))}</span></div>${b(x.dari,tr("bacaan hari ini","today's reading"),x.dariIsi)}${b(x.ke,tr("dihubungkan dengan","connected to"),x.keIsi)}<h5>${tr("Artinya","What it means")}</h5><p class="mk">${esc(tx(x.makna))}</p></section>`}
+const silang=(m,d)=>{const x=terbuka(m,d)&&hariD(m,d);return x&&x.silang&&V.jenis[x.silang.jenis]?silangH(x.silang):""};
 function susun(){const c=D.querySelector("#days .day");if(!c)return;const id=c.id.slice(1),m=+id.slice(0,2)-1,d=+id.slice(2),rf=c.querySelector(".rfl"),it=c.querySelector(".items");
  pasang(c,".it",m,d);
  let k=c.querySelector(".mhK");const h=chips(m,d);if(h){if(!k){k=D.createElement("div");k.className="mhK";it.after(k)}k.innerHTML=h}else if(k)k.remove();
  let ad=c.querySelector(".mhAd");const ah=adatH(m,d);if(ah){if(!ad){ad=D.createElement("div");ad.className="mhAd"}if(ad._h!==ah){ad._h=ah;ad.innerHTML=ah}const s=c.querySelector(".mhK")||it;if(s.nextElementSibling!==ad)s.after(ad)}else if(ad)ad.remove();
  const op=terbuka(m,d);let l=c.querySelector(".mhL");
  if(!op&&!l){l=D.createElement("div");l.className="cdl mhL";l.innerHTML=`<small>🔒 ${sampai(m,d)?tr("Renungan, Tahukah kamu, dan Ayat silang terbuka setelah semua bacaan hari ini dicentang.","Devotion, Did you know and Cross reference open once all of today's readings are checked."):tr("Renungan, Tahukah kamu, dan Ayat silang terbuka pada tanggalnya, setelah semua bacaan hari itu dicentang.","Devotion, Did you know and Cross reference open on their date, once all of that day's readings are checked.")}</small>`;rf.before(l)}
- const x=op&&hariD(m,d),a=(x&&x.silang&&V.jenis[x.silang.jenis]?silangH(x.silang):"");let e=c.querySelector(".mhA");
- if(!a){if(e)e.remove();return}if(!e){e=D.createElement("div");e.className="mhA";rf.after(e)}if(e._h!==a){e._h=a;e.innerHTML=a}}
+ /* data bulan ini baru selesai dimuat: gambar ulang kartu supaya Ayat silang ikut */
+ if(op&&!rf.querySelector(".dpS")&&silang(m,d))fillRfl()}
 function beranda(){const td=$("dTd");if(td)pasang(td,".drw",...(inYear?[tM,tD]:[0,1]))}
 function gambar(){try{susun();beranda()}catch(e){console.error(e)}}
-const _rfM=rflHtml;rflHtml=function(){return _rfM.apply(this,arguments).replace(/<div class="cdl">[\s\S]*?<\/div>/,"").replace(/<div class="cdf cdfl">[\s\S]*?<\/div>/,"").replace(/<p class="rnl">[\s\S]*?<\/p>/,"")};
-const _ddM=drawDays;drawDays=function(){_ddM.apply(this,arguments);gambar();
+const _ddM=drawDays;drawDays=function(){_ddM.apply(this,arguments);if(RNOPEN!==key(cur,selD))RNOPEN="";gambar();
  const m=cur;if(mOpen(m)&&(!G[fR]||!G[fH(m)]||!G[fK]))siapHari(m).then(gambar);if(mOpen(m)&&!G[fA(m)]&&!NA[fA(m)])siapAdat(m).then(j=>j&&gambar())};
 {const td=$("dTd");if(td)new MutationObserver(beranda).observe(td,{childList:true})}
 addEventListener("online",()=>{siapHari(cur).then(gambar);siapAdat(cur).then(gambar)});
@@ -7219,7 +7216,7 @@ openKamus=async()=>buka("kamus");openSilsilah=async()=>buka("sil");
 function pintu(){if(D.body.dataset.view!=="kuis")return;const ll=D.querySelector("#dLearn .ll");if(!ll)return;let b=ll.querySelector(".mhAll");if(!b){b=D.createElement("button");b.type="button";b.className="mhAll";b.onclick=()=>buka("menu");ll.prepend(b)}else if(ll.firstChild!==b)ll.prepend(b);
  const h=`<span aria-hidden="true">📚</span><div><b>${tr("Pelajari","Learn")}</b><small>${tr("Kamus, adat, garis waktu, raja & nabi, silsilah, denah","Word guide, customs, timeline, kings & prophets, family line, layout")}</small></div><em>›</em>`;if(b._h!==h){b._h=h;b.innerHTML=h}}
 const _dpH=window.drawPages;window.drawPages=function(){if(_dpH)_dpH();try{pintu()}catch(e){console.error(e)}};
-window.mhApi={buka,data:G};
+window.mhApi={buka,data:G,silang};
 siapHari(cur).then(gambar);siapAdat(cur).then(gambar);const mh0=(inYear?tM:0);if(mh0!==cur)siapHari(mh0).then(gambar);gambar();pintu();
 }
 }
