@@ -1,4 +1,4 @@
-const C="alkitab2027-v170";
+const C="alkitab2027-v171";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 /* v168: files in data/ that were opened before stay available offline after an update (the network copy still replaces them) */
