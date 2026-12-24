@@ -1979,7 +1979,7 @@ html .rl.p{background:light-dark(color-mix(in srgb,var(--wine) 14%,#fff),color-m
 .mhF{display:grid;justify-items:start}.mhF .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mhF button{min-height:44px;min-width:112px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 14px;font:700 15px Literata,Georgia,serif;text-align:left;cursor:pointer}.mhF .j{background:var(--mPt);border-color:var(--mPt);color:var(--card);font-size:19px;min-height:52px}.mhF .r span{font-size:13px;background:color-mix(in srgb,var(--mute) 13%,transparent);border-radius:8px;padding:3px 9px}.mhF .l{width:2px;height:14px;background:var(--line);margin-left:22px}.mhF .k{margin:4px 0 4px 18px;color:var(--mute);font-size:13px}
 .mhD{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fffdf9}.mhD text{font-family:Figtree,sans-serif}.mhD .hit{cursor:pointer}.mhD .hit:focus-visible{outline:3px solid #3f6fae}
 .mhS h3{margin:0 44px 8px 0;font:700 21px/1.3 Literata,Georgia,serif}.mhS p{margin:0 0 12px;line-height:1.55}.mhS .rq{display:flex;gap:6px;flex-wrap:wrap}.mhS .yx{background:var(--mU);border-radius:12px;padding:12px;margin-top:14px}.mhS .yx b{color:var(--mUt)}.mhS .yx p{margin:5px 0 8px}.mhS .btn{width:100%;margin-top:18px}
-.mhAd .lab{margin:0;font-size:12px;color:var(--mute)}
+.mhAd .lab{margin:0;font-size:12px;color:var(--mute)}.mhAd .lk{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
 .mhAr{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:400 14px/1.45 Figtree,system-ui,sans-serif;text-align:left;cursor:pointer}.lab+.mhAr,.mhAl .mhAr:first-child{border-top:0}
 .mhAr .i{flex:none;width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:15px;line-height:1}.mhAr div{flex:1;min-width:0;overflow-wrap:anywhere}.mhAr b{display:block;font-weight:600}.mhAr small{display:block;font-size:12.5px;color:var(--mute)}.mhAr em{flex:none;font-style:normal;color:var(--mute)}
 .mhAr:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
@@ -5210,7 +5210,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v179";
+window.APPV="v180";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -7185,7 +7185,8 @@ function chips(m,d){const h=hariD(m,d),w=h?(h.kata||[]).filter(kata):[],s=h?(h.s
 const fA=m=>"adat-2027-"+p2(m+1),adaA=j=>Array.isArray(j.adat),siapAdat=m=>ambil(fA(m),adaA);
 const adatHari=(m,d)=>{const j=G[fA(m)];return j?j.adat.filter(a=>a.hari.includes(key(m,d))).map(a=>[m,a]):[]};
 const adatB=([m,a])=>`<button type="button" class="mhAr" data-mh="adat" data-v="${m}:${esc(a.k)}"><span class="i" aria-hidden="true">${esc(a.ic)}</span><div><b>${esc(tx(a.judul))}</b><small>${esc(tx(a.ref))}</small></div><em aria-hidden="true">›</em></button>`;
-const adatH=(m,d)=>{const l=adatHari(m,d);return l.length?`<p class="lab">🏺 ${tr("Adat zaman itu","Customs of the time")}</p>${l.map(adatB).join("")}`:""};
+/* v180: tertutup sebelum tanggalnya; terbuka mulai hari itu, sudah dicentang atau belum */
+const adatH=(m,d)=>{const l=adatHari(m,d);return l.length?`<p class="lab">🏺 ${tr("Adat zaman itu","Customs of the time")}</p>${sampai(m,d)?l.map(adatB).join(""):`<p class="lk">🔒 ${tr("Terbuka pada "+tgl(m,d)+".","Opens on "+tgl(m,d)+".")}</p>`}`:""};
 function adatLembar(v){const i=v.indexOf(":"),j=G[fA(+v.slice(0,i))],a=j&&j.adat.find(q=>q.k===v.slice(i+1));if(!a)return;const b=(t,x,c)=>tx(x)?`<h4>${t}</h4><p${c?` class="${c}"`:""}>${esc(tx(x))}</p>`:"";
  lembar(`<div class="mhAs"><p class="k">${tr("Adat zaman itu","Customs of the time")} · ${esc(tx(a.ref))}</p><h3>${esc(a.ic)} ${esc(tx(a.judul))}</h3>${b(tr("Kebiasaannya","The custom"),a.kebiasaan)}${b(tr("Di bacaan ini","In this reading"),a.bacaan)}${b(tr("Kenapa penting","Why it matters"),a.makna,"mk")}${tx(a.juga)?`<p class="jg">${tr("Juga di","See also")}: ${esc(tx(a.juga))}</p>`:""}${tx(a.luar)?`<p class="lr"><b>${tr("Di luar Alkitab","Outside the Bible")}:</b> ${esc(tx(a.luar))}</p>`:""}</div>`)}
 /* semua adat yang sudah dimuat, per kitab menurut urutan Alkitab, lalu menurut tanggal bacaan */
