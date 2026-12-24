@@ -5134,7 +5134,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v166";
+window.APPV="v167";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6981,7 +6981,7 @@ function mulai(k){if(!me)return 0;const n=now_(),t=T6(2027,k);/* k = indeks bula
 const ada=k=>mulai(k)>0;
 /* ---- data & halaman ---- */
 let RP=null,OP=0,BK_=0;
-const muat=()=>window.RANGKUM?Promise.resolve(true):RP||(RP=new Promise((r,j)=>{const s=D.createElement("script");s.src="rangkuman.js?v=165";s.onload=()=>r(true);s.onerror=j;D.head.appendChild(s)}).catch(()=>{RP=null;return false}));
+const muat=()=>window.RANGKUM?Promise.resolve(true):RP||(RP=new Promise((r,j)=>{const s=D.createElement("script");s.src="rangkuman.js?v=167";s.onload=()=>r(true);s.onerror=j;D.head.appendChild(s)}).catch(()=>{RP=null;return false}));
 /* pasal PL & PB bulan itu menurut jadwal */
 const pasal=k=>{const s=new Set();S[k-1].forEach((_,i)=>dayChapters(k-1,i+1).forEach(([b,c])=>s.add(b+" "+c)));return s};
 async function siapkan(k){const[a,q,p]=await Promise.all([muat(),window.rbData(),pmApi.load()]);if(!a||!q||!p||!q.bulan[k-1])return null;return{q,b:q.bulan[k-1],js:RANGKUM.perjalanan(p,pasal(k),id=>p.tempat[id][0])}}
@@ -6992,7 +6992,7 @@ const nmB=k=>tr("Rangkuman "+MON[k-1],MON[k-1]+" summary");
 async function buka(k){k=+k;if(!me){askLogin();return}if(OP||$("rbm")||!ada(k))return;OP=1;
  try{const[z]=await Promise.all([siapkan(k),BGON&&window.adgLoad?Promise.race([adgLoad(),new Promise(r=>setTimeout(r,4000))]):null]);if(!z){toastMsg(tr("Rangkuman belum bisa dimuat. Periksa koneksi lalu coba lagi.","The summary could not load. Check your connection and try again."),"📶");return}if(!me)return;
   catat(k,"o");const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,ls=n=>{try{return localStorage.getItem(n)||""}catch(e){return""}},w=ls("alkitabAdgWaktu");
-  RANGKUM.play(k,{lang:I()?"id":"en",data:z.q,js:z.js,BK,MON,rm,scene:BGON,still:rm||ls("alkitabAdgAnim")==="still",waktu:["pagi","siang","senja","malam"].includes(w)?w:"auto",refEN:pmApi.refEN,busy:()=>!$("ov").hidden,
+  RANGKUM.play(k,{lang:I()?"id":"en",data:z.q,js:z.js,BK,ORD:(k=>{const i=k.indexOf("KEJ");return k.slice(i).concat(k.slice(0,i))})(Object.keys(BKS.id)),MON,rm,scene:BGON,still:rm||ls("alkitabAdgAnim")==="still",waktu:["pagi","siang","senja","malam"].includes(w)?w:"auto",refEN:pmApi.refEN,busy:()=>!$("ov").hidden,
    fav:v=>favR(v).length>0,setFav:v=>{const l=favR(v),q=kode(v);if(l.length){FAV=FAV.filter(z=>!l.includes(z));saveStudy("fav");return tr("Dihapus dari Ayat favorit","Removed from Favourite verses")}if(!q)return"";const p=q[I()?"id":"en"];FAV.unshift({id:nid2(),t:Date.now(),b:p.b,c:p.c,v:p.v,n:"📖 "+nmB(k)});saveStudy("fav");return tr("⭐ Tersimpan di Ayat favorit","⭐ Saved to Favourite verses")},
    saved:()=>!!(RB[k]&&RB[k].s),onSave:()=>{catat(k,"s");return tr("💾 Tersimpan di Belajar › Rangkuman bulanan","💾 Saved in Learn › Monthly summaries")},
    onShare:()=>openStory({t:"rbul",m:k}),onMap:id=>pmApi.open(id),
