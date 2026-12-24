@@ -1,7 +1,9 @@
-const C="alkitab2027-v167";
+const C="alkitab2027-v168";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="alkitab-rem").map(k=>caches.delete(k)))));self.clients.claim()});
+/* v168: files in data/ that were opened before stay available offline after an update (the network copy still replaces them) */
+const bawa=async k=>{const a=await caches.open(k),b=await caches.open(C);for(const r of await a.keys())if(new URL(r.url).pathname.includes("/data/")&&!(await b.match(r)))await b.put(r,await a.match(r))};
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="alkitab-rem").map(k=>bawa(k).catch(()=>{}).then(()=>caches.delete(k))))));self.clients.claim()});
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET")return;
