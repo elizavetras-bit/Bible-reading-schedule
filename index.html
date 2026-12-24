@@ -2387,7 +2387,9 @@ function kbBf(u){const now=Date.now();let c=0;const n=notes[u]||{};for(const k i
 function kbName(u){return u===me?(L==="id"?"Kamu":"You"):(nick[u]||names[u]||(L==="id"?"Anggota":"Member")).slice(0,14)}
 function kbNoah(){for(let m=0;m<3;m++)for(let d=1;d<=S[m].length;d++)if(dayChapters(m,d).some(c=>c[0]==="KEJ"&&c[1]===9))return[m,d];return null}
 function kbStrip(svg){return svg.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"").replace(/<circle cx="100" cy="100" r="98" fill="url\(#[^)]*sky\)"\/>/,"").replace(/<ellipse cx="100" cy="192"[^>]*\/>/,"").replace(/ clip-path="url\([^)]*\)"/,"").replace(/<path class="tsp"[^>]*\/>/g,"")}
-function kbMembers(){const list=[];const mine=me?(KBA[me]||kbMine()):kbMine();const mm=kbNow({...mine,a:TODN()});mm.u=me||"_me";list.push(mm);
+/* v176: pohon sendiri di kebun selalu dari treeState(), sumber yang sama dengan Pohonku. Bukan dari KBA[me] (salinan di akun, bisa tertinggal, dan tidak diisi saat ?tglUji) */
+function kbSelf(){const k=kbMine();return{n:k.n,g:k.g,p:k.p,dead:!!treeState().dead,b:k.b,td:k.t===1,act:true,o:k.o,ag:0}}
+function kbMembers(){const list=[];const mm=kbSelf();mm.u=me||"_me";list.push(mm);
   if(me)for(const u in KBA){if(u===me)continue;const s=kbNow(KBA[u]);if(!s||!s.act)continue;s.u=u;list.push(s)}
   const rest=list.slice(1).sort((a,b)=>(b.dead?b.p:b.n)-(a.dead?a.p:a.n)).slice(0,99);return[list[0],...rest]}
 function kbOpts(m){const mine=m.u==="_me"||m.u===me;if(mine){const o=myOpts({n:m.n,dead:m.dead});o.nt=1;return o}const o=m.o||{};return{nm:o.nm||"",sh:o.sh||0,fl:o.fl||0,fi:o.fi||0,fg:o.fg||0,lush:!!o.q&&(m.ag||0)<=7,ff:(o.f||0)>Date.now(),nt:1,roh:m.dead?0:Math.min(9,Math.floor(m.n/40))}}
@@ -5180,7 +5182,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v175";
+window.APPV="v176";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
