@@ -2553,7 +2553,7 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-kebun]");i
   const d=e.target.closest("[data-kbdoa]");if(d){kbDoa(d.dataset.kbdoa,d);return}
   const b=e.target.closest("[data-kbbuah]");if(b){kbBuahForm(b.dataset.kbbuah);return}},true);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let notes={},names={},nick={},me=null,LEAD={},ADMUID="",owner=false,canW=false,shared=false;const open=new Set();
+let notes={},names={},nick={},me=null,LEAD={},ADMUID="",NICKOK="",owner=false,canW=false,shared=false;const open=new Set();
 function dayNotes(kk){const out=[];for(const u in notes)for(const nk in notes[u]){if(nk.startsWith(kk+"-")){const n=notes[u][nk];if(n&&typeof n.t==="string")out.push({u,nk,k:nk.split("-")[1],t:n.t,at:+n.at||0})}}return out.sort((a,b)=>a.at-b.at)}
 const who=u=>nick[u]||names[u]||T.someone;
 /* v172 tanda peran di samping nama. Admin = peran/admin {uid,nama} (ditulis otomatis oleh akun pengelola), Pemimpin = pemimpin/{uid}. Admin menang atas pemimpin.
@@ -3278,7 +3278,7 @@ function openName(){if(!me)return;const id=L==="id",cur=nick[me]||names[me]||"";
   const inp=$("nmNew");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")$("nmSave").click()};
   $("nmSave").onclick=async()=>{const v=inp.value.replace(/\s+/g," ").trim().slice(0,40),er=$("nmE");if(v.length<2){er.textContent=id?"Nama minimal 2 huruf.":"Name needs at least 2 letters.";er.hidden=false;return}
     const b=$("nmSave");b.disabled=true;b.textContent=id?"Menyimpan…":"Saving…";
-    try{await db.doc("berkat/"+me).set({nama:v},{merge:true});nick[me]=v;
+    try{await db.doc("berkat/"+me).set({nama:v},{merge:true});nick[me]=v;NICKOK=me;if(window.wlRole)wlRole();
       try{const q=await db.collection("resp").where("u","==",me).get();await Promise.all(q.docs.map(d=>d.ref.set({nama:v},{merge:true}).catch(()=>{})))}catch(_){}
       if($("myNm"))$("myNm").textContent=v;closeSheet();render();toastMsg(id?"Nama disimpan":"Name saved")}
     catch(e){b.disabled=false;b.textContent=id?"Simpan":"Save";er.textContent=T.fail;er.hidden=false}}}
@@ -3329,7 +3329,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
   if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;accHdr();if(ASKQ){ASKQ=0;askLogin()}return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
   if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);ASKQ=0;accHdr();subSocial(u);subReports(u);drawDays();drawAch();
-  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};const hd=b.hide&&typeof b.hide==="object"?b.hide:{};if(d.id===me&&window.shrSync)shrSync(hd);nn[d.id]=d.id!==me&&hd.b?{}:b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string")nick[d.id]=b.nama.slice(0,40);const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=d.id!==me&&hd.t?null:cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else if(d.id!==me||!hd.t)delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);PETA[d.id]=cleanPetik(b.petik);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
+  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};const hd=b.hide&&typeof b.hide==="object"?b.hide:{};if(d.id===me&&window.shrSync)shrSync(hd);nn[d.id]=d.id!==me&&hd.b?{}:b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string"){nick[d.id]=b.nama.slice(0,40);if(d.id===me)NICKOK=me}const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=d.id!==me&&hd.t?null:cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else if(d.id!==me||!hd.t)delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);PETA[d.id]=cleanPetik(b.petik);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(window.wlRole)wlRole();if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
     const snap=await ref2.get(),D0=snap.exists?bersihCloud(snap.data()):null,cloud=D0?D0.checks:null;if(D0&&typeof V68!=="undefined")mergeNew(D0);if(typeof V68!=="undefined")subLead(u);if(D0&&typeof mergeQuizCloud==="function")mergeQuizCloud(D0);else if(typeof saveQuizCloud==="function"&&(Object.keys(QZ).length||Object.keys(HF).length))saveQuizCloud();
@@ -5166,7 +5166,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v172";
+window.APPV="v173";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6218,12 +6218,16 @@ function sbRaw(){return GRP.sambutan&&typeof GRP.sambutan==="object"?GRP.sambuta
 function welVerse(){const s=sbRaw(),en=!I(),r=SL(s.ayat,40),k=AYS.find(a=>a[0]===r);if(k)return en?[k[2],k[3]]:[k[0],k[1]];
  const c=(a,b)=>{const x=SL(a,40).trim(),y=SL(b,400).trim();return x&&y?[x,y]:null};
  return(en?c(s.ayatEn,s.ayatTEn):c(s.ayat,s.ayatT)||c(GRP.ayat,GRP.ayatT))||ROM157[en?"en":"id"]}
+/* v173: nama di pesan sambutan mengikuti nama akun yang sekarang (Ganti nama), kecuali kalau diketik sendiri di Atur pesan sambutan.
+   namaG = pakai nama akun. Data lama tanpa namaG: isian otomatis (belum pernah disimpan, tanpa GRP.by) dianggap memakai nama akun. */
+const namaAuto=()=>{const s=sbRaw();return s.namaG==null?!!GRP.sambutan&&!GRP.by:!!s.namaG},sbUid=()=>GRP.by||ADMUID;
 /* v172: uid di balik nama pada pesan sambutan. Nama bisa diketik bebas, jadi tanda hanya dipasang kalau foto akunnya dipakai atau namanya sama dengan nama akun itu. */
 function leadUid(n){const s=sbRaw(),c=[GRP.by,ADMUID,...Object.keys(LEAD)].filter(Boolean);if(!c.length)return"";
+ if(namaAuto())return sbUid();
  if(!SL(s.nama,40).trim())return GRP.by&&(nick[GRP.by]||GRP.byNm)?GRP.by:Object.keys(LEAD)[0]||"";
  if(s.fotoG&&(GRP.by||ADMUID))return GRP.by||ADMUID;
  const f=v=>String(v||"").trim().toLowerCase();return c.find(u=>[nick[u],names[u],LEAD[u],u===GRP.by?GRP.byNm:""].some(v=>f(v)&&f(v)===f(n)))||""}
-function leader(){const s=sbRaw(),x=HT(),nama=SL(s.nama,40).trim()||leadName();return{u:leadUid(nama),nama,foto:fotoOk(s.foto),sebutan:ownTx(SL(I()?s.sebutan:s.sebutanEn,40),"sbDef")||(s.sebutan?x.sbDef:x.lead),pesan:ownTx(SL(I()?(s.pesan||GRP.pesan):s.pesanEn,300),"msgDef")||x.msgDef}}
+function leader(){const s=sbRaw(),x=HT(),nama=(namaAuto()&&nick[sbUid()]||"").trim()||SL(s.nama,40).trim()||leadName();return{u:leadUid(nama),nama,foto:fotoOk(s.foto),sebutan:ownTx(SL(I()?s.sebutan:s.sebutanEn,40),"sbDef")||(s.sebutan?x.sbDef:x.lead),pesan:ownTx(SL(I()?(s.pesan||GRP.pesan):s.pesanEn,300),"msgDef")||x.msgDef}}
 function avHtml(l){return`<span class="wlAv ph" aria-hidden="true">${esc(ini1(l.nama))}${l.foto?`<img src="${esc(l.foto)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:""}</span>`}
 const canEdit=()=>!!(me&&((typeof owner!=="undefined"&&owner)||(typeof isLead==="function"&&isLead())));
 function waveLine(u){const x=HT(),m=MEM[u]||{welcomedBy:[]},l=m.welcomedBy.filter(z=>z!==u);
@@ -6251,7 +6255,7 @@ function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=lea
  /* v161: isian Indonesia dan Inggris selalu tampil berdampingan, apa pun bahasa aplikasinya */
  const LB=(f,t,en)=>`<label class="shs" for="${f}">${esc(t)} · ${esc(en?x.lgE:x.lgI)}</label>`;
  sheet(`<h3>${esc(x.edT)}</h3><p class="shs">${esc(x.edS)}</p><div class="frm wlSet">
- <label class="shs" for="wlEN">${esc(x.edN)}</label><input id="wlEN" maxlength="40" autocomplete="off" value="${esc(SL(s0.nama,40)||nick[me]||names[me]||"")}">
+ <label class="shs" for="wlEN">${esc(x.edN)}</label><input id="wlEN" maxlength="40" autocomplete="off" value="${esc((SL(s0.nama,40)&&l.nama)||nick[me]||names[me]||"")}">
  <span class="shs">${esc(x.edF)}</span><div class="wlPh"><span id="wlEP"></span><div class="wlPhB" role="group" aria-label="${esc(x.edF)}"><button type="button" data-wlf="g">${esc(x.fG)}</button><button type="button" data-wlf="c">${esc(x.fC)}</button><button type="button" data-wlf="n">${esc(x.fN)}</button></div></div><input type="file" id="wlEF" accept="image/*" hidden>
  <p class="shs">${esc(x.edL)}</p>
  ${LB("wlEB",x.edB)}<input id="wlEB" lang="id" maxlength="40" autocomplete="off" placeholder="${esc(HX.id.sbDef)}" value="${esc(ownTx(s0.sebutan,"sbDef")||HX.id.sbDef)}">
@@ -6272,13 +6276,15 @@ function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=lea
  const put=async(sb,legacy)=>{const b=$("wlES");b.disabled=true;try{const body={sambutan:sb,...legacy,by:me,byNm:(nick[me]||names[me]||"").slice(0,40),at:Date.now()};await db.doc(`groups/${GID}`).set(body,{merge:true});GRP={...GRP,...body};closeSheet();refreshOpen();if(typeof toastMsg==="function")toastMsg(I()?"✅ Pesan sambutan tersimpan":"✅ Welcome message saved")}catch(e){b.disabled=false;er(T.fail||"Gagal")}};
  $("wlES").onclick=()=>{const v=$("wlER").value;let ayat,ayatT="",ayatEn="",ayatTEn="";if(v==="c"){ayatEn=$("wlERf2").value.trim().slice(0,40);ayatTEn=$("wlEV2").value.trim().slice(0,400);ayat=$("wlERf").value.trim().slice(0,40);ayatT=$("wlEV").value.trim().slice(0,400);if(!ayat||!ayatT){ayat=AYS[0][0];ayatT=""}}else ayat=AYS[+v][0];
   const k=AYS.find(a=>a[0]===ayat),p=ownTx($("wlEM").value.slice(0,300),"msgDef");
-  put({nama:$("wlEN").value.trim().slice(0,40),foto:ED.g?fotoOk(MEPH):ED.foto,fotoG:ED.g,sebutan:$("wlEB").value.trim().slice(0,40)||HX.id.sbDef,sebutanEn:ownTx($("wlEB2").value.slice(0,40),"sbDef"),pesan:p,pesanEn:ownTx($("wlEM2").value.slice(0,300),"msgDef"),ayat,ayatT,ayatEn,ayatTEn},{pesan:p,ayat,ayatT:k?k[1]:ayatT})};
+  put({nama:$("wlEN").value.trim().slice(0,40),namaG:$("wlEN").value.trim()===(nick[me]||names[me]||"").trim(),foto:ED.g?fotoOk(MEPH):ED.foto,fotoG:ED.g,sebutan:$("wlEB").value.trim().slice(0,40)||HX.id.sbDef,sebutanEn:ownTx($("wlEB2").value.slice(0,40),"sbDef"),pesan:p,pesanEn:ownTx($("wlEM2").value.slice(0,300),"msgDef"),ayat,ayatT,ayatEn,ayatTEn},{pesan:p,ayat,ayatT:k?k[1]:ayatT})};
  $("wlED").onclick=()=>put(defSb(),{pesan:"",ayat:"",ayatT:""})}
-function defSb(){return{nama:(nick[me]||names[me]||"").slice(0,40),foto:fotoOk(MEPH),fotoG:true,sebutan:HX.id.sbDef,sebutanEn:"",pesan:"",pesanEn:"",ayat:AYS[0][0],ayatT:"",ayatEn:"",ayatTEn:""}}
+function defSb(){return{nama:(nick[me]||names[me]||"").slice(0,40),namaG:true,foto:fotoOk(MEPH),fotoG:true,sebutan:HX.id.sbDef,sebutanEn:"",pesan:"",pesanEn:"",ayat:AYS[0][0],ayatT:"",ayatEn:"",ayatTEn:""}}
 /* admin pertama kali (belum ada data sambutan): isi otomatis dengan nama + foto akun Google admin. Foto Google yang berganti ikut diperbarui. */
-let SBW=false;function syncLead(){if(SBW||!me||!db||!(typeof owner!=="undefined"&&owner)||!uG)return;if(!GRPL)return;const s=sbRaw(),ph=fotoOk(MEPH);
+let SBN="",SBW=false;function syncLead(){if(SBW||!me||!db||!(typeof owner!=="undefined"&&owner)||!uG)return;if(!GRPL)return;const s=sbRaw(),ph=fotoOk(MEPH);
  if(!GRP.sambutan){SBW=true;const sb={...defSb(),pesan:SL(GRP.pesan,300)};const r=SL(GRP.ayat,40),t=SL(GRP.ayatT,400);if(r&&t&&!AYS.some(a=>a[0]===r)){sb.ayat=r;sb.ayatT=t}else if(r&&AYS.some(a=>a[0]===r))sb.ayat=r;
   db.doc(`groups/${GID}`).set({sambutan:sb},{merge:true}).catch(()=>{SBW=false});return}
+ /* v173: salinan nama ikut diperbarui sesudah Ganti nama (hanya setelah nama dari akun benar-benar termuat) */
+ if(namaAuto()&&sbUid()===me&&NICKOK===me&&nick[me]&&s.nama!==nick[me]&&SBN!==nick[me]){SBN=nick[me];db.doc(`groups/${GID}`).set({sambutan:{nama:nick[me],namaG:true}},{merge:true}).catch(()=>{SBN=""})}
  if(s.fotoG&&ph&&s.foto!==ph){SBW=true;db.doc(`groups/${GID}`).set({sambutan:{foto:ph}},{merge:true}).catch(()=>{SBW=false})}}
 {const _da=drawAdmin;drawAdmin=function(){const r=_da.apply(this,arguments);try{syncLead()}catch(e){}return r}}
 /* daftar anggota baru (14 hari) di lembar Kebun: siapa yang sudah menyapa, tombol Sapa, putar ulang sambutan */
@@ -6290,7 +6296,7 @@ function newList(){const sh=$("ov").querySelector(".sh");if(!sh||!me)return;cons
  if(box.innerHTML!==h)box.innerHTML=h}
 D.addEventListener("click",e=>{const w=e.target.closest("[data-wlw]");if(w){wave(w.dataset.wlw,w);return}const r=e.target.closest("[data-wlr]");if(r){showWel(r.dataset.wlr)}});
 function refreshOpen(){try{if(window.nyRefresh)window.nyRefresh()}catch(e){}try{if(W)drawCard();const sh=$("ov").querySelector(".sh .wlNew");if(sh)newList()}catch(e){}}
-window.wlRole=refreshOpen;/* v172: pemimpin di kartu sambutan ikut diperbarui */
+window.wlRole=()=>{refreshOpen();try{syncLead()}catch(e){}};/* v172: pemimpin di kartu sambutan ikut diperbarui */
 /* v151: dipakai sambutan Tahun Baru (hanya baca + markSeen) */
 window.wlApi={langBtn,markSeen,myM,mem:()=>MEM,name:memName,selfDone:()=>{SELFDONE=true},leader,avHtml,canEdit,editMsg:()=>editMsg()};
 }
