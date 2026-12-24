@@ -236,5 +236,5 @@ const CSS=`.adg .sw{animation:adg-sw 5s ease-in-out infinite}.adg .bb{animation:
 @keyframes adg-fy{from{transform:translateX(-60px)}to{transform:translateX(460px)}}@keyframes adg-sm{from{transform:translateY(0) scale(.8);opacity:.55}to{transform:translateY(-40px) scale(1.3);opacity:0}}
 @keyframes adg-sp{from{transform:translateY(0);opacity:1}to{transform:translateY(-30px);opacity:0}}@keyframes adg-fa{from{transform:translateY(-30px)}to{transform:translateY(760px)}}
 @keyframes adg-wk{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}@keyframes adg-ry{0%,100%{opacity:.7}50%{opacity:1}}@keyframes adg-d2{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,-6px)}}
-@media (prefers-reduced-motion:reduce){.adg *{animation:none!important}}`;
+@media (prefers-reduced-motion:reduce){.adg *{animation:none!important}.adg rect.fx{opacity:0}}`;
 return{render,CSS,timeAuto,classify}})();
