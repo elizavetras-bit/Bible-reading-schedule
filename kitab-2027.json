@@ -1,0 +1,4893 @@
+{
+ "catatan": "Rangkuman kitab yang selesai Januari–Desember 2027. Mazmur dan Amsal dibaca berulang tiap bulan (putaran:true): tampilkan rangkuman penuh hanya pada putaran pertama, putaran berikutnya cukup notifikasi kecil \"Putaran ke-n selesai\". Kutipan sudah dicocokkan dengan teks TB di SABDA (23 Des 2026).",
+ "kitab": [
+  {
+   "kode": "KEJ",
+   "nama": "Kejadian",
+   "selesai": "2027-01-21",
+   "pasal": 50,
+   "tokoh": [
+    {
+     "ikon": "🍎",
+     "nama": "Adam dan Hawa",
+     "ref": "Kej 1–5",
+     "ket": "manusia pertama, jatuh ke dalam dosa"
+    },
+    {
+     "ikon": "🚢",
+     "nama": "Nuh",
+     "ref": "Kej 6–9",
+     "ket": "membangun bahtera, diselamatkan dari air bah"
+    },
+    {
+     "ikon": "⛺",
+     "nama": "Abraham",
+     "ref": "Kej 12–25",
+     "ket": "dipanggil Allah, bapa orang beriman"
+    },
+    {
+     "ikon": "🐑",
+     "nama": "Ishak",
+     "ref": "Kej 21–28",
+     "ket": "anak perjanjian"
+    },
+    {
+     "ikon": "🪜",
+     "nama": "Yakub (Israel)",
+     "ref": "Kej 25–50",
+     "ket": "bergulat dengan Allah, bapa 12 suku"
+    },
+    {
+     "ikon": "🌾",
+     "nama": "Yusuf",
+     "ref": "Kej 37–50",
+     "ket": "dijual saudaranya, menyelamatkan banyak orang"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Penciptaan",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Kejatuhan manusia",
+     "ref": "3"
+    },
+    {
+     "teks": "Kain dan Habel",
+     "ref": "4"
+    },
+    {
+     "teks": "Air bah",
+     "ref": "6–9"
+    },
+    {
+     "teks": "Menara Babel",
+     "ref": "11"
+    },
+    {
+     "teks": "Panggilan Abram",
+     "ref": "12"
+    },
+    {
+     "teks": "Ishak di Gunung Moria",
+     "ref": "22"
+    },
+    {
+     "teks": "Tangga Yakub",
+     "ref": "28"
+    },
+    {
+     "teks": "Yusuf dijual ke Mesir",
+     "ref": "37"
+    },
+    {
+     "teks": "Keluarga Yakub pindah ke Mesir",
+     "ref": "46"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Kej 1:1",
+     "teks": "Pada mulanya Allah menciptakan langit dan bumi.",
+     "ket": "awal segalanya"
+    },
+    {
+     "ref": "Kej 12:3",
+     "teks": "…olehmu semua kaum di muka bumi akan mendapat berkat.",
+     "ket": "janji kepada Abram"
+    },
+    {
+     "ref": "Kej 50:20",
+     "teks": "Memang kamu telah mereka-rekakan yang jahat terhadap aku, tetapi Allah telah mereka-rekakannya untuk kebaikan…",
+     "ket": "akhir kisah Yusuf"
+    }
+   ],
+   "kitabBerikutnya": "Keluaran: Israel di Mesir, bayi Musa di Sungai Nil, dan semak duri yang menyala."
+  },
+  {
+   "kode": "MZM",
+   "nama": "Mazmur",
+   "selesai": "2027-01-30",
+   "pasal": 150,
+   "putaran": true,
+   "tokoh": [
+    {
+     "ikon": "🎵",
+     "nama": "Daud",
+     "ref": "73 mazmur",
+     "ket": "raja dan pemazmur"
+    },
+    {
+     "ikon": "🎶",
+     "nama": "Asaf",
+     "ref": "Mzm 50; 73–83",
+     "ket": "pemimpin pujian"
+    },
+    {
+     "ikon": "🎼",
+     "nama": "Bani Korah",
+     "ref": "Mzm 42–49; 84–88",
+     "ket": "penyanyi Bait Allah"
+    },
+    {
+     "ikon": "⏳",
+     "nama": "Musa",
+     "ref": "Mzm 90",
+     "ket": "doa abdi Allah"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Salomo",
+     "ref": "Mzm 72; 127",
+     "ket": "raja yang bijak"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Mazmur pujian, misalnya 100 dan 150",
+     "ref": "pujian"
+    },
+    {
+     "teks": "Mazmur ratapan, misalnya 13 dan 22",
+     "ref": "ratapan"
+    },
+    {
+     "teks": "Mazmur pengakuan dosa, misalnya 32 dan 51",
+     "ref": "pengakuan"
+    },
+    {
+     "teks": "Mazmur kepercayaan, misalnya 23 dan 91",
+     "ref": "kepercayaan"
+    },
+    {
+     "teks": "Nyanyian ziarah, Mazmur 120–134",
+     "ref": "ziarah"
+    },
+    {
+     "teks": "Mazmur hikmat, misalnya 1 dan 119",
+     "ref": "hikmat"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mzm 23:1",
+     "teks": "TUHAN adalah gembalaku, takkan kekurangan aku.",
+     "ket": "kepercayaan"
+    },
+    {
+     "ref": "Mzm 46:11",
+     "teks": "Diamlah dan ketahuilah, bahwa Akulah Allah!",
+     "ket": "di tengah kekacauan"
+    },
+    {
+     "ref": "Mzm 150:6",
+     "teks": "Biarlah segala yang bernafas memuji TUHAN! Haleluya!",
+     "ket": "penutup"
+    }
+   ],
+   "kitabBerikutnya": "Mazmur dibaca sebulan sekali. Besok mulai lagi dari Mazmur 1."
+  },
+  {
+   "kode": "AMS",
+   "nama": "Amsal",
+   "selesai": "2027-01-31",
+   "pasal": 31,
+   "putaran": true,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Salomo",
+     "ref": "Ams 1–29",
+     "ket": "raja yang meminta hikmat"
+    },
+    {
+     "ikon": "📝",
+     "nama": "Agur",
+     "ref": "Ams 30",
+     "ket": "penulis doa yang rendah hati"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Raja Lemuel",
+     "ref": "Ams 31",
+     "ket": "mencatat nasihat ibunya"
+    },
+    {
+     "ikon": "💡",
+     "nama": "Hikmat",
+     "ref": "Ams 8–9",
+     "ket": "digambarkan sebagai pribadi yang berseru"
+    },
+    {
+     "ikon": "👩",
+     "nama": "Isteri yang cakap",
+     "ref": "Ams 31:10–31",
+     "ket": "teladan hidup bijak"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Takut akan Tuhan",
+     "ref": "1:7"
+    },
+    {
+     "teks": "Menjaga hati dan perkataan",
+     "ref": "4:23"
+    },
+    {
+     "teks": "Persahabatan",
+     "ref": "17:17"
+    },
+    {
+     "teks": "Kerja keras",
+     "ref": "6:6"
+    },
+    {
+     "teks": "Uang dan kemurahan hati",
+     "ref": "11:25"
+    },
+    {
+     "teks": "Keluarga",
+     "ref": "22:6"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ams 1:7",
+     "teks": "Takut akan TUHAN adalah permulaan pengetahuan…",
+     "ket": "dasar hikmat"
+    },
+    {
+     "ref": "Ams 3:5–6",
+     "teks": "Percayalah kepada TUHAN dengan segenap hatimu…",
+     "ket": "bimbingan"
+    },
+    {
+     "ref": "Ams 4:23",
+     "teks": "Jagalah hatimu dengan segala kewaspadaan, karena dari situlah terpancar kehidupan.",
+     "ket": "hati"
+    }
+   ],
+   "kitabBerikutnya": "Amsal dibaca sebulan sekali. Besok mulai lagi dari Amsal 1."
+  },
+  {
+   "kode": "KEL",
+   "nama": "Keluaran",
+   "selesai": "2027-02-06",
+   "pasal": 40,
+   "tokoh": [
+    {
+     "ikon": "🔥",
+     "nama": "Musa",
+     "ref": "Kel 2–40",
+     "ket": "dipanggil memimpin Israel keluar dari Mesir"
+    },
+    {
+     "ikon": "🪔",
+     "nama": "Harun",
+     "ref": "Kel 4–40",
+     "ket": "juru bicara Musa, imam besar pertama"
+    },
+    {
+     "ikon": "🥁",
+     "nama": "Miryam",
+     "ref": "Kel 2; 15",
+     "ket": "kakak Musa, memimpin pujian"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Firaun",
+     "ref": "Kel 5–14",
+     "ket": "raja yang mengeraskan hati"
+    },
+    {
+     "ikon": "🧔",
+     "nama": "Yitro",
+     "ref": "Kel 18",
+     "ket": "mertua Musa yang bijak"
+    },
+    {
+     "ikon": "⚔️",
+     "nama": "Yosua",
+     "ref": "Kel 17; 24; 33",
+     "ket": "abdi Musa, pemimpin pasukan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Israel diperbudak",
+     "ref": "1"
+    },
+    {
+     "teks": "Bayi Musa di Sungai Nil",
+     "ref": "2"
+    },
+    {
+     "teks": "Semak duri yang menyala",
+     "ref": "3"
+    },
+    {
+     "teks": "Sepuluh tulah",
+     "ref": "7–11"
+    },
+    {
+     "teks": "Paskah",
+     "ref": "12"
+    },
+    {
+     "teks": "Laut Teberau terbelah",
+     "ref": "14"
+    },
+    {
+     "teks": "Manna dari surga",
+     "ref": "16"
+    },
+    {
+     "teks": "Sepuluh Firman",
+     "ref": "20"
+    },
+    {
+     "teks": "Anak lembu emas",
+     "ref": "32"
+    },
+    {
+     "teks": "Kemah Suci dipenuhi kemuliaan",
+     "ref": "40"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Kel 3:14",
+     "teks": "AKU ADALAH AKU.",
+     "ket": "nama Allah"
+    },
+    {
+     "ref": "Kel 14:14",
+     "teks": "TUHAN akan berperang untuk kamu, dan kamu akan diam saja.",
+     "ket": "di tepi laut"
+    },
+    {
+     "ref": "Kel 20:2",
+     "teks": "Akulah TUHAN, Allahmu, yang membawa engkau keluar dari tanah Mesir, dari tempat perbudakan.",
+     "ket": "pembuka Sepuluh Firman"
+    }
+   ],
+   "kitabBerikutnya": "Imamat: korban persembahan, para imam, dan panggilan untuk hidup kudus."
+  },
+  {
+   "kode": "MAT",
+   "nama": "Matius",
+   "selesai": "2027-02-15",
+   "pasal": 28,
+   "tokoh": [
+    {
+     "ikon": "👶",
+     "nama": "Yusuf dan Maria",
+     "ref": "Mat 1–2",
+     "ket": "orang tua Yesus di bumi"
+    },
+    {
+     "ikon": "🌊",
+     "nama": "Yohanes Pembaptis",
+     "ref": "Mat 3; 11; 14",
+     "ket": "menyiapkan jalan bagi Yesus"
+    },
+    {
+     "ikon": "🔑",
+     "nama": "Petrus",
+     "ref": "Mat 4–26",
+     "ket": "murid yang mengaku Yesus adalah Mesias"
+    },
+    {
+     "ikon": "💰",
+     "nama": "Matius",
+     "ref": "Mat 9:9",
+     "ket": "pemungut cukai yang menjadi murid"
+    },
+    {
+     "ikon": "🪙",
+     "nama": "Yudas Iskariot",
+     "ref": "Mat 26–27",
+     "ket": "murid yang mengkhianati Yesus"
+    },
+    {
+     "ikon": "🌅",
+     "nama": "Maria Magdalena",
+     "ref": "Mat 27–28",
+     "ket": "saksi kebangkitan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kelahiran Yesus dan orang Majus",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Baptisan dan pencobaan",
+     "ref": "3–4"
+    },
+    {
+     "teks": "Khotbah di Bukit",
+     "ref": "5–7"
+    },
+    {
+     "teks": "Mukjizat di Galilea",
+     "ref": "8–9"
+    },
+    {
+     "teks": "Perumpamaan Kerajaan Sorga",
+     "ref": "13"
+    },
+    {
+     "teks": "Lima ribu orang diberi makan",
+     "ref": "14"
+    },
+    {
+     "teks": "Pengakuan Petrus",
+     "ref": "16"
+    },
+    {
+     "teks": "Masuk Yerusalem",
+     "ref": "21"
+    },
+    {
+     "teks": "Penyaliban",
+     "ref": "27"
+    },
+    {
+     "teks": "Kebangkitan dan Amanat Agung",
+     "ref": "28"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mat 1:23",
+     "teks": "…mereka akan menamakan Dia Imanuel\" --yang berarti: Allah menyertai kita.",
+     "ket": "Allah datang"
+    },
+    {
+     "ref": "Mat 6:33",
+     "teks": "Tetapi carilah dahulu Kerajaan Allah dan kebenarannya, maka semuanya itu akan ditambahkan kepadamu.",
+     "ket": "Khotbah di Bukit"
+    },
+    {
+     "ref": "Mat 28:20",
+     "teks": "…Dan ketahuilah, Aku menyertai kamu senantiasa sampai kepada akhir zaman.",
+     "ket": "penutup Injil"
+    }
+   ],
+   "kitabBerikutnya": "Markus: Injil yang paling singkat dan cepat, dibuka dengan Yohanes Pembaptis."
+  },
+  {
+   "kode": "IM",
+   "nama": "Imamat",
+   "selesai": "2027-02-18",
+   "pasal": 27,
+   "tokoh": [
+    {
+     "ikon": "🪔",
+     "nama": "Harun",
+     "ref": "Im 8–10; 16",
+     "ket": "imam besar"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Nadab dan Abihu",
+     "ref": "Im 10",
+     "ket": "membawa api asing"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Musa",
+     "ref": "Im 1–27",
+     "ket": "menerima hukum dari Tuhan"
+    },
+    {
+     "ikon": "🐐",
+     "nama": "Imam besar pada Hari Pendamaian",
+     "ref": "Im 16",
+     "ket": "masuk ke balik tabir sekali setahun"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Lima macam korban",
+     "ref": "1–7"
+    },
+    {
+     "teks": "Para imam ditahbiskan",
+     "ref": "8–9"
+    },
+    {
+     "teks": "Nadab dan Abihu",
+     "ref": "10"
+    },
+    {
+     "teks": "Halal dan haram",
+     "ref": "11"
+    },
+    {
+     "teks": "Penyakit kulit dan pentahiran",
+     "ref": "13–14"
+    },
+    {
+     "teks": "Hari Pendamaian",
+     "ref": "16"
+    },
+    {
+     "teks": "Kasihilah sesamamu",
+     "ref": "19"
+    },
+    {
+     "teks": "Hari-hari raya",
+     "ref": "23"
+    },
+    {
+     "teks": "Tahun Sabat dan Yobel",
+     "ref": "25"
+    },
+    {
+     "teks": "Berkat dan janji penyertaan",
+     "ref": "26"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Im 11:44",
+     "teks": "…haruslah kamu kudus, sebab Aku ini kudus.",
+     "ket": "panggilan hidup kudus"
+    },
+    {
+     "ref": "Im 19:18",
+     "teks": "…kasihilah sesamamu manusia seperti dirimu sendiri; Akulah TUHAN.",
+     "ket": "dikutip Yesus"
+    },
+    {
+     "ref": "Im 26:12",
+     "teks": "Aku akan hadir di tengah-tengahmu dan Aku akan menjadi Allahmu dan kamu akan menjadi umat-Ku.",
+     "ket": "janji Allah"
+    }
+   ],
+   "kitabBerikutnya": "Bilangan: sensus, perjalanan dari Sinai, dan 40 tahun di padang gurun."
+  },
+  {
+   "kode": "BIL",
+   "nama": "Bilangan",
+   "selesai": "2027-03-05",
+   "pasal": 36,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Musa",
+     "ref": "Bil 1–36",
+     "ket": "memimpin dan berdoa bagi bangsa"
+    },
+    {
+     "ikon": "🪔",
+     "nama": "Harun",
+     "ref": "Bil 12–20",
+     "ket": "wafat di Gunung Hor"
+    },
+    {
+     "ikon": "🥁",
+     "nama": "Miryam",
+     "ref": "Bil 12; 20",
+     "ket": "dihukum lalu dipulihkan, wafat di Kadesh"
+    },
+    {
+     "ikon": "🍇",
+     "nama": "Kaleb dan Yosua",
+     "ref": "Bil 13–14",
+     "ket": "pengintai yang percaya"
+    },
+    {
+     "ikon": "⚡",
+     "nama": "Korah",
+     "ref": "Bil 16",
+     "ket": "memberontak"
+    },
+    {
+     "ikon": "🫏",
+     "nama": "Bileam",
+     "ref": "Bil 22–24",
+     "ket": "memberkati Israel"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Sensus",
+     "ref": "1"
+    },
+    {
+     "teks": "Berkat imam",
+     "ref": "6"
+    },
+    {
+     "teks": "Mengikuti tiang awan",
+     "ref": "9"
+    },
+    {
+     "teks": "Burung puyuh",
+     "ref": "11"
+    },
+    {
+     "teks": "Dua belas pengintai",
+     "ref": "13–14"
+    },
+    {
+     "teks": "Pemberontakan Korah",
+     "ref": "16"
+    },
+    {
+     "teks": "Tongkat Harun bertunas",
+     "ref": "17"
+    },
+    {
+     "teks": "Air dari batu",
+     "ref": "20"
+    },
+    {
+     "teks": "Ular tembaga",
+     "ref": "21"
+    },
+    {
+     "teks": "Bileam",
+     "ref": "22–24"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Bil 6:24–26",
+     "teks": "TUHAN memberkati engkau dan melindungi engkau…",
+     "ket": "berkat imam"
+    },
+    {
+     "ref": "Bil 14:9",
+     "teks": "…TUHAN menyertai kita; janganlah takut kepada mereka.",
+     "ket": "Yosua dan Kaleb"
+    },
+    {
+     "ref": "Bil 23:19",
+     "teks": "Allah bukanlah manusia, sehingga Ia berdusta…",
+     "ket": "nubuat Bileam"
+    }
+   ],
+   "kitabBerikutnya": "Ulangan: pesan terakhir Musa di dataran Moab."
+  },
+  {
+   "kode": "MRK",
+   "nama": "Markus",
+   "selesai": "2027-03-17",
+   "pasal": 16,
+   "tokoh": [
+    {
+     "ikon": "🔑",
+     "nama": "Petrus",
+     "ref": "Mrk 1–16",
+     "ket": "murid yang menyangkal lalu dipulihkan"
+    },
+    {
+     "ikon": "🌊",
+     "nama": "Yohanes Pembaptis",
+     "ref": "Mrk 1; 6",
+     "ket": "pembuka Injil"
+    },
+    {
+     "ikon": "🏠",
+     "nama": "Yairus",
+     "ref": "Mrk 5",
+     "ket": "anaknya dibangkitkan"
+    },
+    {
+     "ikon": "🧵",
+     "nama": "Perempuan yang sakit pendarahan",
+     "ref": "Mrk 5",
+     "ket": "sembuh karena iman"
+    },
+    {
+     "ikon": "👁️",
+     "nama": "Bartimeus",
+     "ref": "Mrk 10",
+     "ket": "pengemis buta yang mengikut Yesus"
+    },
+    {
+     "ikon": "✝️",
+     "nama": "Simon dari Kirene",
+     "ref": "Mrk 15",
+     "ket": "memikul salib Yesus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Baptisan dan pencobaan",
+     "ref": "1"
+    },
+    {
+     "teks": "Orang lumpuh diturunkan dari atap",
+     "ref": "2"
+    },
+    {
+     "teks": "Badai diredakan",
+     "ref": "4"
+    },
+    {
+     "teks": "Anak Yairus",
+     "ref": "5"
+    },
+    {
+     "teks": "Lima ribu orang",
+     "ref": "6"
+    },
+    {
+     "teks": "Pengakuan Petrus",
+     "ref": "8"
+    },
+    {
+     "teks": "Yesus dimuliakan",
+     "ref": "9"
+    },
+    {
+     "teks": "Bartimeus",
+     "ref": "10"
+    },
+    {
+     "teks": "Getsemani",
+     "ref": "14"
+    },
+    {
+     "teks": "Penyaliban dan kebangkitan",
+     "ref": "15–16"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mrk 1:15",
+     "teks": "Waktunya telah genap; Kerajaan Allah sudah dekat. Bertobatlah dan percayalah kepada Injil!",
+     "ket": "pesan pertama Yesus"
+    },
+    {
+     "ref": "Mrk 10:45",
+     "teks": "Karena Anak Manusia juga datang bukan untuk dilayani, melainkan untuk melayani…",
+     "ket": "inti Injil Markus"
+    },
+    {
+     "ref": "Mrk 16:6",
+     "teks": "…Ia telah bangkit. Ia tidak ada di sini.",
+     "ket": "kubur kosong"
+    }
+   ],
+   "kitabBerikutnya": "Lukas: kisah yang disusun dengan teliti, dari kelahiran Yohanes sampai kenaikan Yesus."
+  },
+  {
+   "kode": "UL",
+   "nama": "Ulangan",
+   "selesai": "2027-03-19",
+   "pasal": 34,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Musa",
+     "ref": "Ul 1–34",
+     "ket": "mengajar generasi baru"
+    },
+    {
+     "ikon": "⚔️",
+     "nama": "Yosua",
+     "ref": "Ul 31; 34",
+     "ket": "penerus Musa"
+    },
+    {
+     "ikon": "👨‍👩‍👧",
+     "nama": "Generasi baru Israel",
+     "ref": "Ul 1–30",
+     "ket": "yang akan masuk ke tanah perjanjian"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Musa mengingat perjalanan",
+     "ref": "1–3"
+    },
+    {
+     "teks": "Sepuluh Firman diulang",
+     "ref": "5"
+    },
+    {
+     "teks": "\"Dengarlah, hai orang Israel\"",
+     "ref": "6"
+    },
+    {
+     "teks": "Bukan dari roti saja",
+     "ref": "8"
+    },
+    {
+     "teks": "Mengasihi orang asing",
+     "ref": "10"
+    },
+    {
+     "teks": "Tangan yang terbuka bagi orang miskin",
+     "ref": "15"
+    },
+    {
+     "teks": "Nabi seperti Musa",
+     "ref": "18"
+    },
+    {
+     "teks": "Berkat dan kutuk",
+     "ref": "28"
+    },
+    {
+     "teks": "Pilihlah kehidupan",
+     "ref": "30"
+    },
+    {
+     "teks": "Musa wafat di Nebo",
+     "ref": "34"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ul 6:4–5",
+     "teks": "Dengarlah, hai orang Israel: TUHAN itu Allah kita, TUHAN itu esa! Kasihilah TUHAN, Allahmu…",
+     "ket": "Syema"
+    },
+    {
+     "ref": "Ul 8:3",
+     "teks": "…manusia hidup bukan dari roti saja, tetapi manusia hidup dari segala yang diucapkan TUHAN.",
+     "ket": "dikutip Yesus"
+    },
+    {
+     "ref": "Ul 31:8",
+     "teks": "Sebab TUHAN, Dia sendiri akan berjalan di depanmu… Dia tidak akan membiarkan engkau…",
+     "ket": "peneguhan"
+    }
+   ],
+   "kitabBerikutnya": "Yosua: memasuki tanah perjanjian."
+  },
+  {
+   "kode": "YOS",
+   "nama": "Yosua",
+   "selesai": "2027-03-29",
+   "pasal": 24,
+   "tokoh": [
+    {
+     "ikon": "⚔️",
+     "nama": "Yosua",
+     "ref": "Yos 1–24",
+     "ket": "memimpin Israel masuk Kanaan"
+    },
+    {
+     "ikon": "🧶",
+     "nama": "Rahab",
+     "ref": "Yos 2; 6",
+     "ket": "menyembunyikan pengintai"
+    },
+    {
+     "ikon": "⛰️",
+     "nama": "Kaleb",
+     "ref": "Yos 14–15",
+     "ket": "tetap setia sampai tua"
+    },
+    {
+     "ikon": "🪙",
+     "nama": "Akhan",
+     "ref": "Yos 7",
+     "ket": "mengambil barang yang dikhususkan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Yosua dipanggil",
+     "ref": "1"
+    },
+    {
+     "teks": "Rahab dan pengintai",
+     "ref": "2"
+    },
+    {
+     "teks": "Menyeberangi Yordan",
+     "ref": "3–4"
+    },
+    {
+     "teks": "Tembok Yerikho runtuh",
+     "ref": "6"
+    },
+    {
+     "teks": "Dosa Akhan",
+     "ref": "7"
+    },
+    {
+     "teks": "Tipu daya Gibeon",
+     "ref": "9"
+    },
+    {
+     "teks": "Matahari berhenti",
+     "ref": "10"
+    },
+    {
+     "teks": "Kaleb meminta gunung",
+     "ref": "14"
+    },
+    {
+     "teks": "Kemah Suci di Silo",
+     "ref": "18"
+    },
+    {
+     "teks": "\"Aku dan seisi rumahku\"",
+     "ref": "24"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yos 1:9",
+     "teks": "…kuatkan dan teguhkanlah hatimu? Janganlah kecut dan tawar hati, sebab TUHAN, Allahmu, menyertai engkau, ke manapun engkau pergi.",
+     "ket": "peneguhan"
+    },
+    {
+     "ref": "Yos 21:45",
+     "teks": "Dari segala yang baik yang dijanjikan TUHAN kepada kaum Israel, tidak ada yang tidak dipenuhi; semuanya terpenuhi.",
+     "ket": "janji ditepati"
+    },
+    {
+     "ref": "Yos 24:15",
+     "teks": "…Tetapi aku dan seisi rumahku, kami akan beribadah kepada TUHAN!",
+     "ket": "pilihan Yosua"
+    }
+   ],
+   "kitabBerikutnya": "Hakim-hakim (sudah dimulai): Debora, Gideon, Simson."
+  },
+  {
+   "kode": "HAK",
+   "nama": "Hakim-hakim",
+   "selesai": "2027-04-07",
+   "pasal": 21,
+   "tokoh": [
+    {
+     "ikon": "🌴",
+     "nama": "Debora",
+     "ref": "Hak 4–5",
+     "ket": "nabiah dan hakim yang memimpin Israel"
+    },
+    {
+     "ikon": "🏺",
+     "nama": "Gideon",
+     "ref": "Hak 6–8",
+     "ket": "dari penakut menjadi pahlawan"
+    },
+    {
+     "ikon": "🎖️",
+     "nama": "Yefta",
+     "ref": "Hak 11",
+     "ket": "pemimpin yang dulu diusir"
+    },
+    {
+     "ikon": "💪",
+     "nama": "Simson",
+     "ref": "Hak 13–16",
+     "ket": "kuat, tetapi lemah terhadap godaan"
+    },
+    {
+     "ikon": "⛺",
+     "nama": "Yael",
+     "ref": "Hak 4:17–22",
+     "ket": "mengalahkan Sisera"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Siklus dosa dan pertolongan",
+     "ref": "2"
+    },
+    {
+     "teks": "Otniel dan Ehud",
+     "ref": "3"
+    },
+    {
+     "teks": "Debora dan Barak",
+     "ref": "4–5"
+    },
+    {
+     "teks": "Gideon dan 300 orang",
+     "ref": "6–7"
+    },
+    {
+     "teks": "Abimelekh",
+     "ref": "9"
+    },
+    {
+     "teks": "Yefta",
+     "ref": "11"
+    },
+    {
+     "teks": "Simson",
+     "ref": "13–16"
+    },
+    {
+     "teks": "Setiap orang berbuat sesukanya",
+     "ref": "17–21"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Hak 2:18",
+     "teks": "…apabila TUHAN membangkitkan seorang hakim bagi mereka, maka TUHAN menyertai hakim itu…",
+     "ket": "Allah tetap menolong"
+    },
+    {
+     "ref": "Hak 6:12",
+     "teks": "TUHAN menyertai engkau, ya pahlawan yang gagah berani.",
+     "ket": "panggilan Gideon"
+    },
+    {
+     "ref": "Hak 21:25",
+     "teks": "…setiap orang berbuat apa yang benar menurut pandangannya sendiri.",
+     "ket": "penutup kitab"
+    }
+   ],
+   "kitabBerikutnya": "Rut: kisah kesetiaan seorang perempuan Moab pada zaman para hakim."
+  },
+  {
+   "kode": "RUT",
+   "nama": "Rut",
+   "selesai": "2027-04-08",
+   "pasal": 4,
+   "tokoh": [
+    {
+     "ikon": "🌾",
+     "nama": "Rut",
+     "ref": "Rut 1–4",
+     "ket": "perempuan Moab yang setia"
+    },
+    {
+     "ikon": "👵",
+     "nama": "Naomi",
+     "ref": "Rut 1–4",
+     "ket": "dari \"Mara\" (pahit) kembali penuh"
+    },
+    {
+     "ikon": "🤝",
+     "nama": "Boas",
+     "ref": "Rut 2–4",
+     "ket": "penebus yang murah hati"
+    },
+    {
+     "ikon": "👶",
+     "nama": "Obed",
+     "ref": "Rut 4:17",
+     "ket": "kakek Raja Daud"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Naomi kehilangan suami dan anak-anaknya",
+     "ref": "1"
+    },
+    {
+     "teks": "Rut memilih ikut Naomi",
+     "ref": "1"
+    },
+    {
+     "teks": "Memungut jelai di ladang Boas",
+     "ref": "2"
+    },
+    {
+     "teks": "Di tempat pengirikan",
+     "ref": "3"
+    },
+    {
+     "teks": "Boas menebus Rut",
+     "ref": "4"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Rut 1:16",
+     "teks": "…bangsamulah bangsaku dan Allahmulah Allahku.",
+     "ket": "kesetiaan Rut"
+    },
+    {
+     "ref": "Rut 2:12",
+     "teks": "…di bawah sayap-Nya engkau datang berlindung.",
+     "ket": "berkat Boas"
+    },
+    {
+     "ref": "Rut 4:17",
+     "teks": "…Obed. Dialah ayah Isai, ayah Daud.",
+     "ket": "silsilah raja"
+    }
+   ],
+   "kitabBerikutnya": "1 Samuel: doa Hana, panggilan Samuel, dan raja-raja pertama Israel."
+  },
+  {
+   "kode": "1SAM",
+   "nama": "1 Samuel",
+   "selesai": "2027-04-20",
+   "pasal": 31,
+   "tokoh": [
+    {
+     "ikon": "🙏",
+     "nama": "Hana",
+     "ref": "1Sam 1–2",
+     "ket": "berdoa dengan sepenuh hati"
+    },
+    {
+     "ikon": "📯",
+     "nama": "Samuel",
+     "ref": "1Sam 1–25",
+     "ket": "nabi dan hakim terakhir"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Saul",
+     "ref": "1Sam 9–31",
+     "ket": "raja pertama yang tidak taat"
+    },
+    {
+     "ikon": "🎵",
+     "nama": "Daud",
+     "ref": "1Sam 16–31",
+     "ket": "gembala yang diurapi menjadi raja"
+    },
+    {
+     "ikon": "🏹",
+     "nama": "Yonatan",
+     "ref": "1Sam 14–31",
+     "ket": "sahabat setia Daud"
+    },
+    {
+     "ikon": "🍞",
+     "nama": "Abigail",
+     "ref": "1Sam 25",
+     "ket": "perempuan bijak"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Doa Hana",
+     "ref": "1"
+    },
+    {
+     "teks": "Samuel dipanggil",
+     "ref": "3"
+    },
+    {
+     "teks": "Tabut dirampas",
+     "ref": "4–6"
+    },
+    {
+     "teks": "Israel meminta raja",
+     "ref": "8"
+    },
+    {
+     "teks": "Saul diurapi",
+     "ref": "10"
+    },
+    {
+     "teks": "Daud diurapi",
+     "ref": "16"
+    },
+    {
+     "teks": "Daud dan Goliat",
+     "ref": "17"
+    },
+    {
+     "teks": "Daud dikejar Saul",
+     "ref": "19–26"
+    },
+    {
+     "teks": "Saul gugur di Gilboa",
+     "ref": "31"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Sam 3:10",
+     "teks": "Berbicaralah, sebab hamba-Mu ini mendengar.",
+     "ket": "jawaban Samuel"
+    },
+    {
+     "ref": "1Sam 15:22",
+     "teks": "…mendengarkan lebih baik dari pada korban sembelihan…",
+     "ket": "teguran untuk Saul"
+    },
+    {
+     "ref": "1Sam 16:7",
+     "teks": "…manusia melihat apa yang di depan mata, tetapi TUHAN melihat hati.",
+     "ket": "Daud dipilih"
+    }
+   ],
+   "kitabBerikutnya": "2 Samuel: Daud menjadi raja, janji takhta untuk selamanya, dan masalah di keluarganya."
+  },
+  {
+   "kode": "2SAM",
+   "nama": "2 Samuel",
+   "selesai": "2027-04-30",
+   "pasal": 24,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Daud",
+     "ref": "2Sam 1–24",
+     "ket": "raja yang berkenan, tetapi juga jatuh"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Natan",
+     "ref": "2Sam 7; 12",
+     "ket": "nabi yang berani menegur raja"
+    },
+    {
+     "ikon": "🍽️",
+     "nama": "Mefiboset",
+     "ref": "2Sam 9",
+     "ket": "diterima di meja raja"
+    },
+    {
+     "ikon": "🛁",
+     "nama": "Batsyeba",
+     "ref": "2Sam 11–12",
+     "ket": "ibu Salomo"
+    },
+    {
+     "ikon": "⚔️",
+     "nama": "Yoab",
+     "ref": "2Sam 2–20",
+     "ket": "panglima Daud"
+    },
+    {
+     "ikon": "💇",
+     "nama": "Absalom",
+     "ref": "2Sam 13–18",
+     "ket": "anak yang memberontak"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Ratapan untuk Saul dan Yonatan",
+     "ref": "1"
+    },
+    {
+     "teks": "Daud raja atas seluruh Israel",
+     "ref": "5"
+    },
+    {
+     "teks": "Tabut ke Yerusalem",
+     "ref": "6"
+    },
+    {
+     "teks": "Janji kepada Daud",
+     "ref": "7"
+    },
+    {
+     "teks": "Mefiboset",
+     "ref": "9"
+    },
+    {
+     "teks": "Daud dan Batsyeba",
+     "ref": "11"
+    },
+    {
+     "teks": "Natan menegur Daud",
+     "ref": "12"
+    },
+    {
+     "teks": "Absalom memberontak",
+     "ref": "15–18"
+    },
+    {
+     "teks": "Nyanyian syukur Daud",
+     "ref": "22"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Sam 7:16",
+     "teks": "…takhtamu akan kokoh untuk selama-lamanya.",
+     "ket": "janji kepada Daud"
+    },
+    {
+     "ref": "2Sam 12:13",
+     "teks": "…TUHAN telah menjauhkan dosamu itu…",
+     "ket": "pengampunan"
+    },
+    {
+     "ref": "2Sam 22:2",
+     "teks": "Ya, TUHAN, bukit batuku, kubu pertahananku dan penyelamatku.",
+     "ket": "nyanyian Daud"
+    }
+   ],
+   "kitabBerikutnya": "1 Raja-raja: Salomo, Bait Allah, kerajaan terpecah, dan Nabi Elia."
+  },
+  {
+   "kode": "LUK",
+   "nama": "Lukas",
+   "selesai": "2027-05-06",
+   "pasal": 24,
+   "tokoh": [
+    {
+     "ikon": "👼",
+     "nama": "Maria",
+     "ref": "Luk 1–2",
+     "ket": "menjawab \"aku ini adalah hamba Tuhan\""
+    },
+    {
+     "ikon": "👴",
+     "nama": "Simeon dan Hana",
+     "ref": "Luk 2:25–38",
+     "ket": "menantikan Mesias di Bait Allah"
+    },
+    {
+     "ikon": "🏡",
+     "nama": "Marta dan Maria",
+     "ref": "Luk 10:38–42",
+     "ket": "melayani dan mendengarkan"
+    },
+    {
+     "ikon": "🌳",
+     "nama": "Zakheus",
+     "ref": "Luk 19:1–10",
+     "ket": "pemungut cukai yang berubah"
+    },
+    {
+     "ikon": "✝️",
+     "nama": "Penjahat yang bertobat",
+     "ref": "Luk 23:39–43",
+     "ket": "diterima di Firdaus"
+    },
+    {
+     "ikon": "🚶",
+     "nama": "Kleopas",
+     "ref": "Luk 24:13–35",
+     "ket": "bertemu Yesus di jalan ke Emaus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kelahiran Yohanes dan Yesus",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Khotbah di Nazaret",
+     "ref": "4"
+    },
+    {
+     "teks": "Penangkapan ikan",
+     "ref": "5"
+    },
+    {
+     "teks": "Orang Samaria yang murah hati",
+     "ref": "10"
+    },
+    {
+     "teks": "Domba, dirham, dan anak yang hilang",
+     "ref": "15"
+    },
+    {
+     "teks": "Sepuluh orang kusta",
+     "ref": "17"
+    },
+    {
+     "teks": "Zakheus",
+     "ref": "19"
+    },
+    {
+     "teks": "Penyaliban",
+     "ref": "23"
+    },
+    {
+     "teks": "Jalan ke Emaus",
+     "ref": "24"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Luk 2:11",
+     "teks": "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.",
+     "ket": "kabar malaikat"
+    },
+    {
+     "ref": "Luk 19:10",
+     "teks": "Sebab Anak Manusia datang untuk mencari dan menyelamatkan yang hilang.",
+     "ket": "misi Yesus"
+    },
+    {
+     "ref": "Luk 24:32",
+     "teks": "Bukankah hati kita berkobar-kobar…?",
+     "ket": "Emaus"
+    }
+   ],
+   "kitabBerikutnya": "Yohanes: \"Pada mulanya adalah Firman\", tanda-tanda dan perkataan \"Akulah\"."
+  },
+  {
+   "kode": "1RAJ",
+   "nama": "1 Raja-raja",
+   "selesai": "2027-05-10",
+   "pasal": 22,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Salomo",
+     "ref": "1Raj 1–11",
+     "ket": "raja yang bijak, lalu berpaling"
+    },
+    {
+     "ikon": "🐪",
+     "nama": "Ratu Syeba",
+     "ref": "1Raj 10",
+     "ket": "datang menguji hikmat"
+    },
+    {
+     "ikon": "⚔️",
+     "nama": "Yerobeam",
+     "ref": "1Raj 11–14",
+     "ket": "raja pertama kerajaan utara"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Elia",
+     "ref": "1Raj 17–19",
+     "ket": "nabi di Gunung Karmel"
+    },
+    {
+     "ikon": "🫙",
+     "nama": "Janda di Sarfat",
+     "ref": "1Raj 17",
+     "ket": "tepung dan minyak yang tidak habis"
+    },
+    {
+     "ikon": "👸",
+     "nama": "Ahab dan Izebel",
+     "ref": "1Raj 16–22",
+     "ket": "raja dan ratu yang jahat"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Salomo meminta hikmat",
+     "ref": "3"
+    },
+    {
+     "teks": "Bait Allah dibangun",
+     "ref": "6"
+    },
+    {
+     "teks": "Doa pentahbisan",
+     "ref": "8"
+    },
+    {
+     "teks": "Ratu Syeba",
+     "ref": "10"
+    },
+    {
+     "teks": "Kerajaan terpecah",
+     "ref": "12"
+    },
+    {
+     "teks": "Elia dan burung gagak",
+     "ref": "17"
+    },
+    {
+     "teks": "Api di Gunung Karmel",
+     "ref": "18"
+    },
+    {
+     "teks": "Suara yang lembut",
+     "ref": "19"
+    },
+    {
+     "teks": "Kebun anggur Nabot",
+     "ref": "21"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Raj 3:9",
+     "teks": "Berikanlah kepada hamba-Mu ini hati yang faham…",
+     "ket": "doa Salomo"
+    },
+    {
+     "ref": "1Raj 18:39",
+     "teks": "TUHAN, Dialah Allah! TUHAN, Dialah Allah!",
+     "ket": "di Gunung Karmel"
+    },
+    {
+     "ref": "1Raj 19:12",
+     "teks": "…datanglah bunyi angin sepoi-sepoi basa.",
+     "ket": "Tuhan berbicara kepada Elia"
+    }
+   ],
+   "kitabBerikutnya": "2 Raja-raja: Elia terangkat, mukjizat Elisa, dan kedua kerajaan jatuh."
+  },
+  {
+   "kode": "2RAJ",
+   "nama": "2 Raja-raja",
+   "selesai": "2027-05-19",
+   "pasal": 25,
+   "tokoh": [
+    {
+     "ikon": "🧥",
+     "nama": "Elisa",
+     "ref": "2Raj 2–13",
+     "ket": "melanjutkan pelayanan Elia"
+    },
+    {
+     "ikon": "🌊",
+     "nama": "Naaman",
+     "ref": "2Raj 5",
+     "ket": "panglima Aram yang disembuhkan"
+    },
+    {
+     "ikon": "👶",
+     "nama": "Yoas",
+     "ref": "2Raj 11–12",
+     "ket": "raja kecil"
+    },
+    {
+     "ikon": "🛡️",
+     "nama": "Hizkia",
+     "ref": "2Raj 18–20",
+     "ket": "raja yang percaya"
+    },
+    {
+     "ikon": "📖",
+     "nama": "Yosia",
+     "ref": "2Raj 22–23",
+     "ket": "menemukan kitab Taurat"
+    },
+    {
+     "ikon": "🏛️",
+     "nama": "Nebukadnezar",
+     "ref": "2Raj 24–25",
+     "ket": "raja Babel"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Elia terangkat ke surga",
+     "ref": "2"
+    },
+    {
+     "teks": "Minyak janda",
+     "ref": "4"
+    },
+    {
+     "teks": "Naaman sembuh",
+     "ref": "5"
+    },
+    {
+     "teks": "Pasukan berapi",
+     "ref": "6"
+    },
+    {
+     "teks": "Samaria jatuh ke Asyur",
+     "ref": "17"
+    },
+    {
+     "teks": "Yerusalem diselamatkan dari Sanherib",
+     "ref": "19"
+    },
+    {
+     "teks": "Yosia dan kitab Taurat",
+     "ref": "22–23"
+    },
+    {
+     "teks": "Yerusalem jatuh ke Babel",
+     "ref": "25"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Raj 6:16",
+     "teks": "…lebih banyak yang menyertai kita dari pada yang menyertai mereka.",
+     "ket": "Elisa menenangkan bujangnya"
+    },
+    {
+     "ref": "2Raj 18:5",
+     "teks": "Ia percaya kepada TUHAN, Allah Israel…",
+     "ket": "tentang Hizkia"
+    },
+    {
+     "ref": "2Raj 23:25",
+     "teks": "…tidak ada raja seperti dia… yang berbalik kepada TUHAN dengan segenap hatinya…",
+     "ket": "tentang Yosia"
+    }
+   ],
+   "kitabBerikutnya": "1 Tawarikh: silsilah dari Adam dan kisah Daud dari sudut ibadah."
+  },
+  {
+   "kode": "1TAW",
+   "nama": "1 Tawarikh",
+   "selesai": "2027-05-30",
+   "pasal": 29,
+   "tokoh": [
+    {
+     "ikon": "🙏",
+     "nama": "Yabes",
+     "ref": "1Taw 4:9–10",
+     "ket": "doa singkat yang dikabulkan"
+    },
+    {
+     "ikon": "🎵",
+     "nama": "Daud",
+     "ref": "1Taw 11–29",
+     "ket": "raja yang menyiapkan Bait Allah"
+    },
+    {
+     "ikon": "🎶",
+     "nama": "Asaf, Heman, dan Yedutun",
+     "ref": "1Taw 16; 25",
+     "ket": "pemimpin pujian"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Salomo",
+     "ref": "1Taw 22; 28–29",
+     "ket": "dipilih membangun Bait Allah"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Silsilah dari Adam",
+     "ref": "1–9"
+    },
+    {
+     "teks": "Doa Yabes",
+     "ref": "4"
+    },
+    {
+     "teks": "Daud menjadi raja",
+     "ref": "11"
+    },
+    {
+     "teks": "Tabut ke Yerusalem",
+     "ref": "13–16"
+    },
+    {
+     "teks": "Janji kepada Daud",
+     "ref": "17"
+    },
+    {
+     "teks": "Persiapan Bait Allah",
+     "ref": "22"
+    },
+    {
+     "teks": "Pengaturan para imam dan penyanyi",
+     "ref": "23–26"
+    },
+    {
+     "teks": "Persembahan sukarela",
+     "ref": "29"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Taw 4:10",
+     "teks": "…Kiranya Engkau memberkati aku berlimpah-limpah…",
+     "ket": "doa Yabes"
+    },
+    {
+     "ref": "1Taw 16:34",
+     "teks": "Bersyukurlah kepada TUHAN, sebab Ia baik!",
+     "ket": "nyanyian syukur"
+    },
+    {
+     "ref": "1Taw 29:14",
+     "teks": "…dari tangan-Mu sendirilah persembahan yang kami berikan kepada-Mu.",
+     "ket": "doa Daud"
+    }
+   ],
+   "kitabBerikutnya": "2 Tawarikh: Bait Allah Salomo dan raja-raja Yehuda sampai pembuangan."
+  },
+  {
+   "kode": "2TAW",
+   "nama": "2 Tawarikh",
+   "selesai": "2027-06-11",
+   "pasal": 36,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Salomo",
+     "ref": "2Taw 1–9",
+     "ket": "membangun Bait Allah"
+    },
+    {
+     "ikon": "🙌",
+     "nama": "Asa",
+     "ref": "2Taw 14–16",
+     "ket": "berseru kepada Tuhan"
+    },
+    {
+     "ikon": "🎶",
+     "nama": "Yosafat",
+     "ref": "2Taw 17–20",
+     "ket": "menaruh para penyanyi di depan pasukan"
+    },
+    {
+     "ikon": "🛡️",
+     "nama": "Hizkia",
+     "ref": "2Taw 29–32",
+     "ket": "memulihkan ibadah"
+    },
+    {
+     "ikon": "⛓️",
+     "nama": "Manasye",
+     "ref": "2Taw 33",
+     "ket": "raja jahat yang bertobat"
+    },
+    {
+     "ikon": "📖",
+     "nama": "Yosia",
+     "ref": "2Taw 34–35",
+     "ket": "raja muda yang memimpin pembaruan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Salomo meminta hikmat",
+     "ref": "1"
+    },
+    {
+     "teks": "Bait Allah di Gunung Moria",
+     "ref": "3"
+    },
+    {
+     "teks": "Api dan kemuliaan",
+     "ref": "7"
+    },
+    {
+     "teks": "Kerajaan terpecah",
+     "ref": "10"
+    },
+    {
+     "teks": "Yosafat dan para penyanyi",
+     "ref": "20"
+    },
+    {
+     "teks": "Paskah Hizkia",
+     "ref": "30"
+    },
+    {
+     "teks": "Manasye bertobat",
+     "ref": "33"
+    },
+    {
+     "teks": "Yerusalem jatuh dan perintah Koresh",
+     "ref": "36"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Taw 7:14",
+     "teks": "…umat-Ku… merendahkan diri, berdoa… Aku akan mendengar dari sorga…",
+     "ket": "janji Allah"
+    },
+    {
+     "ref": "2Taw 16:9",
+     "teks": "Karena mata TUHAN menjelajah seluruh bumi…",
+     "ket": "teguran untuk Asa"
+    },
+    {
+     "ref": "2Taw 20:12",
+     "teks": "…kami tidak tahu apa yang harus kami lakukan, tetapi mata kami tertuju kepada-Mu.",
+     "ket": "doa Yosafat"
+    }
+   ],
+   "kitabBerikutnya": "Ezra: pulang dari Babel dan membangun kembali Bait Allah."
+  },
+  {
+   "kode": "YOH",
+   "nama": "Yohanes",
+   "selesai": "2027-06-14",
+   "pasal": 21,
+   "tokoh": [
+    {
+     "ikon": "🌙",
+     "nama": "Nikodemus",
+     "ref": "Yoh 3; 19",
+     "ket": "datang pada malam hari"
+    },
+    {
+     "ikon": "💧",
+     "nama": "Perempuan Samaria",
+     "ref": "Yoh 4",
+     "ket": "bertemu Yesus di sumur"
+    },
+    {
+     "ikon": "👁️",
+     "nama": "Orang buta sejak lahir",
+     "ref": "Yoh 9",
+     "ket": "bersaksi dengan berani"
+    },
+    {
+     "ikon": "🌅",
+     "nama": "Lazarus",
+     "ref": "Yoh 11",
+     "ket": "dibangkitkan"
+    },
+    {
+     "ikon": "✋",
+     "nama": "Tomas",
+     "ref": "Yoh 20",
+     "ket": "dari ragu menjadi percaya"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Petrus",
+     "ref": "Yoh 21",
+     "ket": "dipulihkan di tepi danau"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Firman menjadi manusia",
+     "ref": "1"
+    },
+    {
+     "teks": "Air menjadi anggur",
+     "ref": "2"
+    },
+    {
+     "teks": "Nikodemus",
+     "ref": "3"
+    },
+    {
+     "teks": "Perempuan Samaria",
+     "ref": "4"
+    },
+    {
+     "teks": "Roti hidup",
+     "ref": "6"
+    },
+    {
+     "teks": "Gembala yang baik",
+     "ref": "10"
+    },
+    {
+     "teks": "Lazarus dibangkitkan",
+     "ref": "11"
+    },
+    {
+     "teks": "Membasuh kaki",
+     "ref": "13"
+    },
+    {
+     "teks": "Penyaliban dan kebangkitan",
+     "ref": "19–20"
+    },
+    {
+     "teks": "Sarapan di tepi danau",
+     "ref": "21"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yoh 1:14",
+     "teks": "Firman itu telah menjadi manusia, dan diam di antara kita…",
+     "ket": "inkarnasi"
+    },
+    {
+     "ref": "Yoh 3:16",
+     "teks": "Karena begitu besar kasih Allah akan dunia ini…",
+     "ket": "Injil dalam satu ayat"
+    },
+    {
+     "ref": "Yoh 20:31",
+     "teks": "…supaya kamu percaya, bahwa Yesuslah Mesias, Anak Allah…",
+     "ket": "tujuan kitab"
+    }
+   ],
+   "kitabBerikutnya": "Kisah Para Rasul: Roh Kudus turun dan Injil tersebar sampai ke Roma."
+  },
+  {
+   "kode": "EZR",
+   "nama": "Ezra",
+   "selesai": "2027-06-15",
+   "pasal": 10,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Koresh",
+     "ref": "Ezr 1",
+     "ket": "raja Persia yang mengizinkan pulang"
+    },
+    {
+     "ikon": "🏗️",
+     "nama": "Zerubabel",
+     "ref": "Ezr 2–5",
+     "ket": "memimpin rombongan pertama"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Ezra",
+     "ref": "Ezr 7–10",
+     "ket": "ahli Taurat yang mengajar"
+    },
+    {
+     "ikon": "🗣️",
+     "nama": "Hagai dan Zakharia",
+     "ref": "Ezr 5:1",
+     "ket": "nabi yang menguatkan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Perintah Koresh",
+     "ref": "1"
+    },
+    {
+     "teks": "Rombongan pertama pulang",
+     "ref": "2"
+    },
+    {
+     "teks": "Dasar Bait Allah diletakkan",
+     "ref": "3"
+    },
+    {
+     "teks": "Pembangunan dihentikan",
+     "ref": "4"
+    },
+    {
+     "teks": "Bait Allah selesai",
+     "ref": "6"
+    },
+    {
+     "teks": "Ezra datang ke Yerusalem",
+     "ref": "7–8"
+    },
+    {
+     "teks": "Doa pengakuan Ezra",
+     "ref": "9"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ezr 3:11",
+     "teks": "…Sebab Ia baik! Bahwasanya untuk selama-lamanya kasih setia-Nya…",
+     "ket": "saat dasar diletakkan"
+    },
+    {
+     "ref": "Ezr 7:10",
+     "teks": "…Ezra telah bertekad untuk meneliti Taurat TUHAN dan melakukannya serta mengajar…",
+     "ket": "teladan Ezra"
+    },
+    {
+     "ref": "Ezr 8:22",
+     "teks": "Tangan Allah kami melindungi semua orang yang mencari Dia…",
+     "ket": "perjalanan Ezra"
+    }
+   ],
+   "kitabBerikutnya": "Nehemia: tembok Yerusalem dibangun dalam 52 hari."
+  },
+  {
+   "kode": "NEH",
+   "nama": "Nehemia",
+   "selesai": "2027-06-20",
+   "pasal": 13,
+   "tokoh": [
+    {
+     "ikon": "🧱",
+     "nama": "Nehemia",
+     "ref": "Neh 1–13",
+     "ket": "juru minuman raja yang menjadi pembangun"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Ezra",
+     "ref": "Neh 8",
+     "ket": "membacakan Taurat"
+    },
+    {
+     "ikon": "😠",
+     "nama": "Sanbalat dan Tobia",
+     "ref": "Neh 2–6",
+     "ket": "penentang pembangunan"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Artahsasta",
+     "ref": "Neh 2",
+     "ket": "raja yang mengizinkan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Doa Nehemia",
+     "ref": "1"
+    },
+    {
+     "teks": "Meminta izin raja",
+     "ref": "2"
+    },
+    {
+     "teks": "Tembok dibangun",
+     "ref": "3–4"
+    },
+    {
+     "teks": "Membela orang miskin",
+     "ref": "5"
+    },
+    {
+     "teks": "Tembok selesai",
+     "ref": "6"
+    },
+    {
+     "teks": "Taurat dibacakan",
+     "ref": "8"
+    },
+    {
+     "teks": "Pengakuan dosa",
+     "ref": "9"
+    },
+    {
+     "teks": "Penahbisan tembok",
+     "ref": "12"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Neh 2:20",
+     "teks": "Allah semesta langit, Dialah yang membuat kami berhasil!",
+     "ket": "semangat membangun"
+    },
+    {
+     "ref": "Neh 6:15",
+     "teks": "Maka selesailah tembok itu… dalam waktu lima puluh dua hari.",
+     "ket": "hasil kerja"
+    },
+    {
+     "ref": "Neh 8:11",
+     "teks": "…sukacita karena TUHAN itulah perlindunganmu!",
+     "ket": "saat Taurat dibacakan"
+    }
+   ],
+   "kitabBerikutnya": "Ester: seorang gadis Yahudi di istana Persia yang menyelamatkan bangsanya."
+  },
+  {
+   "kode": "EST",
+   "nama": "Ester",
+   "selesai": "2027-06-23",
+   "pasal": 10,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Ester",
+     "ref": "Est 2–9",
+     "ket": "ratu yang berani"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Mordekhai",
+     "ref": "Est 2–10",
+     "ket": "sepupu yang membesarkan Ester"
+    },
+    {
+     "ikon": "🎲",
+     "nama": "Haman",
+     "ref": "Est 3–7",
+     "ket": "musuh orang Yahudi"
+    },
+    {
+     "ikon": "🍷",
+     "nama": "Raja Ahasyweros",
+     "ref": "Est 1–10",
+     "ket": "raja Persia"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Ratu Wasti dipecat",
+     "ref": "1"
+    },
+    {
+     "teks": "Ester menjadi ratu",
+     "ref": "2"
+    },
+    {
+     "teks": "Rencana Haman",
+     "ref": "3"
+    },
+    {
+     "teks": "\"Untuk saat yang seperti ini\"",
+     "ref": "4"
+    },
+    {
+     "teks": "Ester menghadap raja",
+     "ref": "5"
+    },
+    {
+     "teks": "Raja tidak dapat tidur",
+     "ref": "6"
+    },
+    {
+     "teks": "Haman jatuh",
+     "ref": "7"
+    },
+    {
+     "teks": "Hari raya Purim",
+     "ref": "9"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Est 4:14",
+     "teks": "…siapa tahu, mungkin justru untuk saat yang seperti ini engkau beroleh kedudukan sebagai ratu.",
+     "ket": "Mordekhai"
+    },
+    {
+     "ref": "Est 4:16",
+     "teks": "…kalau terpaksa aku mati, biarlah aku mati.",
+     "ket": "keberanian Ester"
+    },
+    {
+     "ref": "Est 9:22",
+     "teks": "…dukacita mereka berubah menjadi sukacita…",
+     "ket": "Purim"
+    }
+   ],
+   "kitabBerikutnya": "Ayub: penderitaan orang benar, dan Allah yang menjawab dari dalam badai."
+  },
+  {
+   "kode": "AYB",
+   "nama": "Ayub",
+   "selesai": "2027-07-09",
+   "pasal": 42,
+   "tokoh": [
+    {
+     "ikon": "🕊️",
+     "nama": "Ayub",
+     "ref": "Ayb 1–42",
+     "ket": "saleh dan tetap berpegang kepada Allah"
+    },
+    {
+     "ikon": "🗣️",
+     "nama": "Elifas, Bildad, dan Zofar",
+     "ref": "Ayb 2–25",
+     "ket": "sahabat yang salah memahami penderitaan"
+    },
+    {
+     "ikon": "🎓",
+     "nama": "Elihu",
+     "ref": "Ayb 32–37",
+     "ket": "sahabat yang lebih muda"
+    },
+    {
+     "ikon": "👩",
+     "nama": "Istri Ayub",
+     "ref": "Ayb 2:9",
+     "ket": "putus asa di tengah duka"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Ayub kehilangan segalanya",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Ayub meratap",
+     "ref": "3"
+    },
+    {
+     "teks": "Perdebatan dengan sahabat",
+     "ref": "4–31"
+    },
+    {
+     "teks": "\"Penebusku hidup\"",
+     "ref": "19"
+    },
+    {
+     "teks": "Elihu berbicara",
+     "ref": "32–37"
+    },
+    {
+     "teks": "Tuhan menjawab dari badai",
+     "ref": "38–41"
+    },
+    {
+     "teks": "Ayub dipulihkan",
+     "ref": "42"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ayb 1:21",
+     "teks": "…TUHAN yang memberi, TUHAN yang mengambil, terpujilah nama TUHAN!",
+     "ket": "saat kehilangan"
+    },
+    {
+     "ref": "Ayb 19:25",
+     "teks": "Tetapi aku tahu: Penebusku hidup…",
+     "ket": "pengharapan Ayub"
+    },
+    {
+     "ref": "Ayb 42:5",
+     "teks": "…sekarang mataku sendiri memandang Engkau.",
+     "ket": "akhir pergumulan"
+    }
+   ],
+   "kitabBerikutnya": "Mazmur dan Amsal terus dibaca; Perjanjian Baru berlanjut di Kisah Para Rasul."
+  },
+  {
+   "kode": "KIS",
+   "nama": "Kisah Para Rasul",
+   "selesai": "2027-07-30",
+   "pasal": 28,
+   "tokoh": [
+    {
+     "ikon": "🔥",
+     "nama": "Petrus",
+     "ref": "Kis 1–12",
+     "ket": "berkhotbah pada hari Pentakosta"
+    },
+    {
+     "ikon": "✨",
+     "nama": "Stefanus",
+     "ref": "Kis 6–7",
+     "ket": "martir pertama"
+    },
+    {
+     "ikon": "🧭",
+     "nama": "Filipus",
+     "ref": "Kis 8",
+     "ket": "memberitakan Injil kepada sida-sida"
+    },
+    {
+     "ikon": "⚡",
+     "nama": "Paulus",
+     "ref": "Kis 9–28",
+     "ket": "dari penganiaya menjadi rasul"
+    },
+    {
+     "ikon": "🤝",
+     "nama": "Barnabas",
+     "ref": "Kis 4–15",
+     "ket": "anak penghiburan"
+    },
+    {
+     "ikon": "🟣",
+     "nama": "Lidia",
+     "ref": "Kis 16",
+     "ket": "orang pertama yang percaya di Eropa"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kenaikan Yesus",
+     "ref": "1"
+    },
+    {
+     "teks": "Pentakosta",
+     "ref": "2"
+    },
+    {
+     "teks": "Stefanus",
+     "ref": "7"
+    },
+    {
+     "teks": "Saulus bertobat",
+     "ref": "9"
+    },
+    {
+     "teks": "Petrus dan Kornelius",
+     "ref": "10"
+    },
+    {
+     "teks": "Perjalanan misi pertama",
+     "ref": "13–14"
+    },
+    {
+     "teks": "Sidang di Yerusalem",
+     "ref": "15"
+    },
+    {
+     "teks": "Penjara Filipi",
+     "ref": "16"
+    },
+    {
+     "teks": "Kapal karam",
+     "ref": "27"
+    },
+    {
+     "teks": "Paulus di Roma",
+     "ref": "28"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Kis 1:8",
+     "teks": "…kamu akan menjadi saksi-Ku… sampai ke ujung bumi.",
+     "ket": "amanat terakhir"
+    },
+    {
+     "ref": "Kis 2:42",
+     "teks": "Mereka bertekun dalam pengajaran rasul-rasul dan dalam persekutuan…",
+     "ket": "jemaat mula-mula"
+    },
+    {
+     "ref": "Kis 16:31",
+     "teks": "Percayalah kepada Tuhan Yesus Kristus dan engkau akan selamat…",
+     "ket": "kepada kepala penjara"
+    }
+   ],
+   "kitabBerikutnya": "Roma: Injil kekuatan Allah dan dibenarkan karena iman."
+  },
+  {
+   "kode": "ROM",
+   "nama": "Roma",
+   "selesai": "2027-08-18",
+   "pasal": 16,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "Rm 1–16",
+     "ket": "rasul bagi bangsa-bangsa"
+    },
+    {
+     "ikon": "⭐",
+     "nama": "Abraham",
+     "ref": "Rm 4",
+     "ket": "teladan iman"
+    },
+    {
+     "ikon": "📨",
+     "nama": "Febe",
+     "ref": "Rm 16:1–2",
+     "ket": "pelayan jemaat yang membawa surat ini"
+    },
+    {
+     "ikon": "⛺",
+     "nama": "Priskila dan Akwila",
+     "ref": "Rm 16:3–5",
+     "ket": "rekan kerja Paulus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Injil kekuatan Allah",
+     "ref": "1"
+    },
+    {
+     "teks": "Semua orang berdosa",
+     "ref": "3"
+    },
+    {
+     "teks": "Abraham dibenarkan karena iman",
+     "ref": "4"
+    },
+    {
+     "teks": "Damai dengan Allah",
+     "ref": "5"
+    },
+    {
+     "teks": "Hidup baru",
+     "ref": "6"
+    },
+    {
+     "teks": "Tidak ada penghukuman",
+     "ref": "8"
+    },
+    {
+     "teks": "Israel dan bangsa-bangsa",
+     "ref": "9–11"
+    },
+    {
+     "teks": "Persembahan yang hidup",
+     "ref": "12"
+    },
+    {
+     "teks": "Salam penutup",
+     "ref": "16"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Rm 3:23",
+     "teks": "Karena semua orang telah berbuat dosa dan telah kehilangan kemuliaan Allah.",
+     "ket": "kebutuhan kita"
+    },
+    {
+     "ref": "Rm 8:28",
+     "teks": "…Allah turut bekerja dalam segala sesuatu untuk mendatangkan kebaikan…",
+     "ket": "penghiburan"
+    },
+    {
+     "ref": "Rm 12:2",
+     "teks": "Janganlah kamu menjadi serupa dengan dunia ini…",
+     "ket": "hidup baru"
+    }
+   ],
+   "kitabBerikutnya": "1 Korintus: surat untuk jemaat yang terpecah, dengan pasal tentang kasih."
+  },
+  {
+   "kode": "1KOR",
+   "nama": "1 Korintus",
+   "selesai": "2027-09-08",
+   "pasal": 16,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "1Kor 1–16",
+     "ket": "menegur dengan kasih"
+    },
+    {
+     "ikon": "🌱",
+     "nama": "Apolos",
+     "ref": "1Kor 3",
+     "ket": "yang menyiram"
+    },
+    {
+     "ikon": "🪨",
+     "nama": "Kefas (Petrus)",
+     "ref": "1Kor 1; 15",
+     "ket": "saksi kebangkitan"
+    },
+    {
+     "ikon": "📨",
+     "nama": "Timotius",
+     "ref": "1Kor 4; 16",
+     "ket": "diutus mengingatkan jemaat"
+    },
+    {
+     "ikon": "🏠",
+     "nama": "Stefanas",
+     "ref": "1Kor 16",
+     "ket": "melayani orang-orang kudus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Perpecahan jemaat",
+     "ref": "1"
+    },
+    {
+     "teks": "Allah memberi pertumbuhan",
+     "ref": "3"
+    },
+    {
+     "teks": "Tubuh sebagai bait Roh Kudus",
+     "ref": "6"
+    },
+    {
+     "teks": "Untuk kemuliaan Allah",
+     "ref": "10"
+    },
+    {
+     "teks": "Perjamuan Kudus",
+     "ref": "11"
+    },
+    {
+     "teks": "Satu tubuh banyak anggota",
+     "ref": "12"
+    },
+    {
+     "teks": "Pasal kasih",
+     "ref": "13"
+    },
+    {
+     "teks": "Kebangkitan",
+     "ref": "15"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Kor 10:13",
+     "teks": "…Allah setia dan karena itu Ia tidak akan membiarkan kamu dicobai melampaui kekuatanmu.",
+     "ket": "dalam pencobaan"
+    },
+    {
+     "ref": "1Kor 13:4",
+     "teks": "Kasih itu sabar; kasih itu murah hati…",
+     "ket": "pasal kasih"
+    },
+    {
+     "ref": "1Kor 15:58",
+     "teks": "…dalam persekutuan dengan Tuhan jerih payahmu tidak sia-sia.",
+     "ket": "penutup pasal kebangkitan"
+    }
+   ],
+   "kitabBerikutnya": "2 Korintus: surat Paulus yang paling pribadi, \"Cukuplah kasih karunia-Ku bagimu\"."
+  },
+  {
+   "kode": "PKH",
+   "nama": "Pengkhotbah",
+   "selesai": "2027-09-20",
+   "pasal": 12,
+   "tokoh": [
+    {
+     "ikon": "🕰️",
+     "nama": "Pengkhotbah",
+     "ref": "Pkh 1–12",
+     "ket": "anak Daud yang mencari makna hidup"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kesia-siaan",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Segala sesuatu ada waktunya",
+     "ref": "3"
+    },
+    {
+     "teks": "Berdua lebih baik",
+     "ref": "4"
+    },
+    {
+     "teks": "Hati-hati dengan janji",
+     "ref": "5"
+    },
+    {
+     "teks": "Nikmatilah hidup",
+     "ref": "9"
+    },
+    {
+     "teks": "Ingatlah Penciptamu",
+     "ref": "12"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Pkh 3:1",
+     "teks": "Untuk segala sesuatu ada masanya, untuk apapun di bawah langit ada waktunya.",
+     "ket": "waktu Tuhan"
+    },
+    {
+     "ref": "Pkh 4:12",
+     "teks": "…tali tiga lembar tak mudah diputuskan.",
+     "ket": "kebersamaan"
+    },
+    {
+     "ref": "Pkh 12:13",
+     "teks": "…takutlah akan Allah dan berpeganglah pada perintah-perintah-Nya…",
+     "ket": "kesimpulan"
+    }
+   ],
+   "kitabBerikutnya": "Kidung Agung: puisi cinta yang dibaca minggu yang sama."
+  },
+  {
+   "kode": "2KOR",
+   "nama": "2 Korintus",
+   "selesai": "2027-09-22",
+   "pasal": 13,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "2Kor 1–13",
+     "ket": "rasul yang kuat dalam kelemahan"
+    },
+    {
+     "ikon": "🧭",
+     "nama": "Titus",
+     "ref": "2Kor 2; 7–8",
+     "ket": "rekan yang menghibur"
+    },
+    {
+     "ikon": "💝",
+     "nama": "Jemaat Makedonia",
+     "ref": "2Kor 8",
+     "ket": "memberi dari kemiskinan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Allah sumber penghiburan",
+     "ref": "1"
+    },
+    {
+     "teks": "Surat Kristus",
+     "ref": "3"
+    },
+    {
+     "teks": "Harta dalam bejana tanah liat",
+     "ref": "4"
+    },
+    {
+     "teks": "Ciptaan baru",
+     "ref": "5"
+    },
+    {
+     "teks": "Memberi dengan sukacita",
+     "ref": "8–9"
+    },
+    {
+     "teks": "Penderitaan Paulus",
+     "ref": "11"
+    },
+    {
+     "teks": "Duri dalam daging",
+     "ref": "12"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Kor 4:7",
+     "teks": "Tetapi harta ini kami punyai dalam bejana tanah liat…",
+     "ket": "kuasa Allah"
+    },
+    {
+     "ref": "2Kor 5:17",
+     "teks": "…siapa yang ada di dalam Kristus, ia adalah ciptaan baru…",
+     "ket": "hidup baru"
+    },
+    {
+     "ref": "2Kor 12:9",
+     "teks": "Cukuplah kasih karunia-Ku bagimu…",
+     "ket": "jawaban Tuhan"
+    }
+   ],
+   "kitabBerikutnya": "Galatia: kemerdekaan dalam Kristus dan buah Roh."
+  },
+  {
+   "kode": "KID",
+   "nama": "Kidung Agung",
+   "selesai": "2027-09-23",
+   "pasal": 8,
+   "tokoh": [
+    {
+     "ikon": "🌹",
+     "nama": "Mempelai perempuan",
+     "ref": "Kid 1–8",
+     "ket": "merindukan kekasihnya"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Mempelai laki-laki",
+     "ref": "Kid 1–8",
+     "ket": "memuji kekasihnya"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kerinduan",
+     "ref": "1"
+    },
+    {
+     "teks": "\"Kekasihku kepunyaanku\"",
+     "ref": "2"
+    },
+    {
+     "teks": "Mencari kekasih",
+     "ref": "3; 5"
+    },
+    {
+     "teks": "Hari pernikahan",
+     "ref": "3–4"
+    },
+    {
+     "teks": "Cinta kuat seperti maut",
+     "ref": "8"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Kid 2:16",
+     "teks": "Kekasihku kepunyaanku, dan aku kepunyaan dia…",
+     "ket": "ikatan cinta"
+    },
+    {
+     "ref": "Kid 8:6",
+     "teks": "…cinta kuat seperti maut…",
+     "ket": "kuasa cinta"
+    },
+    {
+     "ref": "Kid 8:7",
+     "teks": "Air yang banyak tak dapat memadamkan cinta…",
+     "ket": "cinta yang setia"
+    }
+   ],
+   "kitabBerikutnya": "Yesaya: nabi yang melihat Tuhan dan menubuatkan Imanuel."
+  },
+  {
+   "kode": "GAL",
+   "nama": "Galatia",
+   "selesai": "2027-09-28",
+   "pasal": 6,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "Gal 1–6",
+     "ket": "membela Injil kasih karunia"
+    },
+    {
+     "ikon": "🪨",
+     "nama": "Kefas (Petrus)",
+     "ref": "Gal 2",
+     "ket": "ditegur di Antiokhia"
+    },
+    {
+     "ikon": "🤝",
+     "nama": "Barnabas dan Titus",
+     "ref": "Gal 2:1–3",
+     "ket": "menyertai Paulus ke Yerusalem"
+    },
+    {
+     "ikon": "⭐",
+     "nama": "Abraham",
+     "ref": "Gal 3",
+     "ket": "dibenarkan karena iman"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Hanya satu Injil",
+     "ref": "1"
+    },
+    {
+     "teks": "Kristus hidup di dalam aku",
+     "ref": "2"
+    },
+    {
+     "teks": "Dibenarkan karena iman",
+     "ref": "3"
+    },
+    {
+     "teks": "Anak, bukan hamba",
+     "ref": "4"
+    },
+    {
+     "teks": "Merdeka dan buah Roh",
+     "ref": "5"
+    },
+    {
+     "teks": "Saling menanggung beban",
+     "ref": "6"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Gal 2:20",
+     "teks": "…aku hidup, tetapi bukan lagi aku sendiri yang hidup, melainkan Kristus yang hidup di dalam aku.",
+     "ket": "hidup oleh iman"
+    },
+    {
+     "ref": "Gal 5:22–23",
+     "teks": "Tetapi buah Roh ialah: kasih, sukacita, damai sejahtera, kesabaran…",
+     "ket": "buah Roh"
+    },
+    {
+     "ref": "Gal 6:9",
+     "teks": "Janganlah kita jemu-jemu berbuat baik…",
+     "ket": "semangat"
+    }
+   ],
+   "kitabBerikutnya": "Efesus: diselamatkan karena kasih karunia dan perlengkapan senjata Allah."
+  },
+  {
+   "kode": "EF",
+   "nama": "Efesus",
+   "selesai": "2027-10-04",
+   "pasal": 6,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "Ef 1–6",
+     "ket": "menulis dari penjara"
+    },
+    {
+     "ikon": "📨",
+     "nama": "Tikhikus",
+     "ref": "Ef 6:21",
+     "ket": "saudara yang kekasih, pembawa surat"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Berkat rohani di dalam Kristus",
+     "ref": "1"
+    },
+    {
+     "teks": "Diselamatkan karena kasih karunia",
+     "ref": "2"
+    },
+    {
+     "teks": "Doa tentang kasih Kristus",
+     "ref": "3"
+    },
+    {
+     "teks": "Satu tubuh",
+     "ref": "4"
+    },
+    {
+     "teks": "Hidup sebagai anak terang",
+     "ref": "5"
+    },
+    {
+     "teks": "Perlengkapan senjata Allah",
+     "ref": "6"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ef 2:8",
+     "teks": "Sebab karena kasih karunia kamu diselamatkan oleh iman…",
+     "ket": "kasih karunia"
+    },
+    {
+     "ref": "Ef 4:32",
+     "teks": "Tetapi hendaklah kamu ramah seorang terhadap yang lain, penuh kasih mesra…",
+     "ket": "hidup baru"
+    },
+    {
+     "ref": "Ef 6:11",
+     "teks": "Kenakanlah seluruh perlengkapan senjata Allah…",
+     "ket": "berdiri teguh"
+    }
+   ],
+   "kitabBerikutnya": "Filipi: surat sukacita dari penjara."
+  },
+  {
+   "kode": "FLP",
+   "nama": "Filipi",
+   "selesai": "2027-10-08",
+   "pasal": 4,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "Flp 1–4",
+     "ket": "bersukacita di penjara"
+    },
+    {
+     "ikon": "🤝",
+     "nama": "Timotius",
+     "ref": "Flp 2:19–22",
+     "ket": "sungguh memperhatikan jemaat"
+    },
+    {
+     "ikon": "🩹",
+     "nama": "Epafroditus",
+     "ref": "Flp 2:25–30",
+     "ket": "hampir mati demi pekerjaan Kristus"
+    },
+    {
+     "ikon": "🤲",
+     "nama": "Euodia dan Sintikhe",
+     "ref": "Flp 4:2",
+     "ket": "diminta sehati sepikir"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Hidup adalah Kristus",
+     "ref": "1"
+    },
+    {
+     "teks": "Kristus merendahkan diri",
+     "ref": "2"
+    },
+    {
+     "teks": "Melupakan yang di belakang",
+     "ref": "3"
+    },
+    {
+     "teks": "Jangan kuatir dan rasa cukup",
+     "ref": "4"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Flp 1:21",
+     "teks": "Karena bagiku hidup adalah Kristus dan mati adalah keuntungan.",
+     "ket": "tujuan hidup"
+    },
+    {
+     "ref": "Flp 4:6",
+     "teks": "Janganlah hendaknya kamu kuatir tentang apapun juga…",
+     "ket": "doa"
+    },
+    {
+     "ref": "Flp 4:13",
+     "teks": "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
+     "ket": "kekuatan"
+    }
+   ],
+   "kitabBerikutnya": "Kolose: Kristus yang utama dalam segala sesuatu."
+  },
+  {
+   "kode": "KOL",
+   "nama": "Kolose",
+   "selesai": "2027-10-12",
+   "pasal": 4,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "Kol 1–4",
+     "ket": "belum pernah bertemu jemaat ini"
+    },
+    {
+     "ikon": "🌱",
+     "nama": "Epafras",
+     "ref": "Kol 1:7; 4:12",
+     "ket": "pendiri jemaat yang bergumul dalam doa"
+    },
+    {
+     "ikon": "🤝",
+     "nama": "Onesimus",
+     "ref": "Kol 4:9",
+     "ket": "saudara yang setia"
+    },
+    {
+     "ikon": "🩺",
+     "nama": "Lukas",
+     "ref": "Kol 4:14",
+     "ket": "tabib yang kekasih"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kristus yang utama",
+     "ref": "1"
+    },
+    {
+     "teks": "Berakar di dalam Dia",
+     "ref": "2"
+    },
+    {
+     "teks": "Pikirkanlah perkara di atas",
+     "ref": "3"
+    },
+    {
+     "teks": "Salam penutup",
+     "ref": "4"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Kol 1:17",
+     "teks": "Ia ada terlebih dahulu dari segala sesuatu dan segala sesuatu ada di dalam Dia.",
+     "ket": "Kristus yang utama"
+    },
+    {
+     "ref": "Kol 3:2",
+     "teks": "Pikirkanlah perkara yang di atas, bukan yang di bumi.",
+     "ket": "arah hidup"
+    },
+    {
+     "ref": "Kol 3:23",
+     "teks": "Apapun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan…",
+     "ket": "bekerja"
+    }
+   ],
+   "kitabBerikutnya": "1 Tesalonika: jemaat muda yang menantikan kedatangan Tuhan."
+  },
+  {
+   "kode": "1TES",
+   "nama": "1 Tesalonika",
+   "selesai": "2027-10-17",
+   "pasal": 5,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "1Tes 1–5",
+     "ket": "seperti ibu yang mengasuh"
+    },
+    {
+     "ikon": "🤝",
+     "nama": "Silwanus dan Timotius",
+     "ref": "1Tes 1:1; 3:2",
+     "ket": "rekan sepelayanan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Teladan iman",
+     "ref": "1"
+    },
+    {
+     "teks": "Pelayanan Paulus",
+     "ref": "2"
+    },
+    {
+     "teks": "Kabar dari Timotius",
+     "ref": "3"
+    },
+    {
+     "teks": "Kedatangan Tuhan",
+     "ref": "4"
+    },
+    {
+     "teks": "Bersukacita, berdoa, bersyukur",
+     "ref": "5"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Tes 4:16",
+     "teks": "…Tuhan sendiri akan turun dari sorga…",
+     "ket": "pengharapan"
+    },
+    {
+     "ref": "1Tes 5:16–18",
+     "teks": "Bersukacitalah senantiasa. Tetaplah berdoa. Mengucap syukurlah dalam segala hal…",
+     "ket": "sikap hati"
+    }
+   ],
+   "kitabBerikutnya": "2 Tesalonika: tetap teguh dan jangan jemu berbuat baik."
+  },
+  {
+   "kode": "YES",
+   "nama": "Yesaya",
+   "selesai": "2027-10-18",
+   "pasal": 66,
+   "tokoh": [
+    {
+     "ikon": "🔥",
+     "nama": "Yesaya",
+     "ref": "Yes 1–66",
+     "ket": "nabi yang melihat Tuhan"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Hizkia",
+     "ref": "Yes 36–39",
+     "ket": "raja yang berdoa"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Ahas",
+     "ref": "Yes 7",
+     "ket": "raja yang menolak tanda"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Koresh",
+     "ref": "Yes 44–45",
+     "ket": "disebut namanya jauh sebelumnya"
+    },
+    {
+     "ikon": "✝️",
+     "nama": "Hamba Tuhan",
+     "ref": "Yes 42–53",
+     "ket": "menderita bagi umat-Nya"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Seputih salju",
+     "ref": "1"
+    },
+    {
+     "teks": "\"Ini aku, utuslah aku\"",
+     "ref": "6"
+    },
+    {
+     "teks": "Imanuel",
+     "ref": "7"
+    },
+    {
+     "teks": "Seorang Anak lahir",
+     "ref": "9"
+    },
+    {
+     "teks": "Hizkia dan Sanherib",
+     "ref": "36–37"
+    },
+    {
+     "teks": "Hiburkanlah umat-Ku",
+     "ref": "40"
+    },
+    {
+     "teks": "Hamba yang menderita",
+     "ref": "53"
+    },
+    {
+     "teks": "Roh Tuhan ada padaku",
+     "ref": "61"
+    },
+    {
+     "teks": "Langit baru dan bumi baru",
+     "ref": "65"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yes 9:5",
+     "teks": "Sebab seorang anak telah lahir untuk kita…",
+     "ket": "nubuat Natal"
+    },
+    {
+     "ref": "Yes 40:31",
+     "teks": "…orang-orang yang menanti-nantikan TUHAN mendapat kekuatan baru…",
+     "ket": "kekuatan"
+    },
+    {
+     "ref": "Yes 53:5",
+     "teks": "Tetapi dia tertikam oleh karena pemberontakan kita…",
+     "ket": "salib"
+    }
+   ],
+   "kitabBerikutnya": "Yeremia: nabi yang menangis dan rancangan damai sejahtera."
+  },
+  {
+   "kode": "2TES",
+   "nama": "2 Tesalonika",
+   "selesai": "2027-10-20",
+   "pasal": 3,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "2Tes 1–3",
+     "ket": "menguatkan jemaat yang dianiaya"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Bertahan dalam penganiayaan",
+     "ref": "1"
+    },
+    {
+     "teks": "Hari Tuhan belum tiba",
+     "ref": "2"
+    },
+    {
+     "teks": "Jangan jemu berbuat baik",
+     "ref": "3"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Tes 3:3",
+     "teks": "Tetapi Tuhan adalah setia. Ia akan menguatkan hatimu…",
+     "ket": "kesetiaan Tuhan"
+    },
+    {
+     "ref": "2Tes 3:13",
+     "teks": "…janganlah jemu-jemu berbuat apa yang baik.",
+     "ket": "semangat"
+    }
+   ],
+   "kitabBerikutnya": "1 Timotius: surat untuk pemimpin muda."
+  },
+  {
+   "kode": "1TIM",
+   "nama": "1 Timotius",
+   "selesai": "2027-10-26",
+   "pasal": 6,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "1Tim 1–6",
+     "ket": "yang paling berdosa, tetapi dikasihani"
+    },
+    {
+     "ikon": "📖",
+     "nama": "Timotius",
+     "ref": "1Tim 1–6",
+     "ket": "pemimpin muda di Efesus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kristus datang menyelamatkan orang berdosa",
+     "ref": "1"
+    },
+    {
+     "teks": "Doa untuk semua orang",
+     "ref": "2"
+    },
+    {
+     "teks": "Syarat pemimpin jemaat",
+     "ref": "3"
+    },
+    {
+     "teks": "Jadilah teladan",
+     "ref": "4"
+    },
+    {
+     "teks": "Janda dan penatua",
+     "ref": "5"
+    },
+    {
+     "teks": "Ibadah dan rasa cukup",
+     "ref": "6"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Tim 1:15",
+     "teks": "…Kristus Yesus datang ke dunia untuk menyelamatkan orang berdosa…",
+     "ket": "Injil"
+    },
+    {
+     "ref": "1Tim 4:12",
+     "teks": "Jangan seorangpun menganggap engkau rendah karena engkau muda…",
+     "ket": "teladan"
+    },
+    {
+     "ref": "1Tim 6:6",
+     "teks": "Memang ibadah itu kalau disertai rasa cukup, memberi keuntungan besar.",
+     "ket": "rasa cukup"
+    }
+   ],
+   "kitabBerikutnya": "2 Timotius: surat terakhir Paulus."
+  },
+  {
+   "kode": "2TIM",
+   "nama": "2 Timotius",
+   "selesai": "2027-10-30",
+   "pasal": 4,
+   "tokoh": [
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "2Tim 1–4",
+     "ket": "menulis menjelang akhir hidupnya"
+    },
+    {
+     "ikon": "👵",
+     "nama": "Lois dan Eunike",
+     "ref": "2Tim 1:5",
+     "ket": "nenek dan ibu Timotius"
+    },
+    {
+     "ikon": "🔍",
+     "nama": "Onesiforus",
+     "ref": "2Tim 1:16",
+     "ket": "tidak malu akan Paulus yang dipenjara"
+    },
+    {
+     "ikon": "📘",
+     "nama": "Markus",
+     "ref": "2Tim 4:11",
+     "ket": "dulu meninggalkan, kini berguna"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kobarkan karunia Allah",
+     "ref": "1"
+    },
+    {
+     "teks": "Prajurit yang baik",
+     "ref": "2"
+    },
+    {
+     "teks": "Kitab Suci diilhamkan Allah",
+     "ref": "3"
+    },
+    {
+     "teks": "Pertandingan yang baik",
+     "ref": "4"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Tim 1:7",
+     "teks": "Sebab Allah memberikan kepada kita bukan roh ketakutan, melainkan roh yang membangkitkan kekuatan, kasih dan ketertiban.",
+     "ket": "keberanian"
+    },
+    {
+     "ref": "2Tim 3:16",
+     "teks": "Segala tulisan yang diilhamkan Allah memang bermanfaat…",
+     "ket": "firman"
+    },
+    {
+     "ref": "2Tim 4:7",
+     "teks": "Aku telah mengakhiri pertandingan yang baik…",
+     "ket": "garis akhir"
+    }
+   ],
+   "kitabBerikutnya": "Titus: kasih karunia yang mendidik kita."
+  },
+  {
+   "kode": "TIT",
+   "nama": "Titus",
+   "selesai": "2027-11-02",
+   "pasal": 3,
+   "tokoh": [
+    {
+     "ikon": "🏝️",
+     "nama": "Titus",
+     "ref": "Tit 1–3",
+     "ket": "memimpin jemaat di Kreta"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "Tit 1–3",
+     "ket": "menasihati rekan kerjanya"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Menetapkan penatua",
+     "ref": "1"
+    },
+    {
+     "teks": "Kasih karunia yang mendidik",
+     "ref": "2"
+    },
+    {
+     "teks": "Rajin berbuat baik",
+     "ref": "3"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Tit 2:11",
+     "teks": "Karena kasih karunia Allah yang menyelamatkan semua manusia sudah nyata.",
+     "ket": "kasih karunia"
+    },
+    {
+     "ref": "Tit 3:5",
+     "teks": "…Dia telah menyelamatkan kita, bukan karena perbuatan baik yang telah kita lakukan, tetapi karena rahmat-Nya…",
+     "ket": "keselamatan"
+    }
+   ],
+   "kitabBerikutnya": "Filemon: surat pendek tentang pengampunan."
+  },
+  {
+   "kode": "FLM",
+   "nama": "Filemon",
+   "selesai": "2027-11-03",
+   "pasal": 1,
+   "tokoh": [
+    {
+     "ikon": "🏠",
+     "nama": "Filemon",
+     "ref": "Flm 1",
+     "ket": "jemaat berkumpul di rumahnya"
+    },
+    {
+     "ikon": "🔗",
+     "nama": "Onesimus",
+     "ref": "Flm 1:10–16",
+     "ket": "budak yang lari, menjadi saudara"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "Flm 1",
+     "ket": "menjadi penengah"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Ucapan syukur atas kasih Filemon",
+     "ref": "1:4–7"
+    },
+    {
+     "teks": "Permohonan untuk Onesimus",
+     "ref": "1:8–16"
+    },
+    {
+     "teks": "\"tanggungkanlah semuanya itu kepadaku\"",
+     "ref": "1:17–19"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Flm 1:16",
+     "teks": "…bukan lagi sebagai hamba, melainkan lebih dari pada hamba, yaitu sebagai saudara yang kekasih…",
+     "ket": "saudara baru"
+    }
+   ],
+   "kitabBerikutnya": "Ibrani: Yesus lebih tinggi dari segalanya, dan para pahlawan iman."
+  },
+  {
+   "kode": "YER",
+   "nama": "Yeremia",
+   "selesai": "2027-11-09",
+   "pasal": 52,
+   "tokoh": [
+    {
+     "ikon": "😢",
+     "nama": "Yeremia",
+     "ref": "Yer 1–52",
+     "ket": "nabi yang menangis"
+    },
+    {
+     "ikon": "✍️",
+     "nama": "Barukh",
+     "ref": "Yer 36; 45",
+     "ket": "juru tulis yang setia"
+    },
+    {
+     "ikon": "🪢",
+     "nama": "Ebed-Melekh",
+     "ref": "Yer 38",
+     "ket": "menolong Yeremia dari perigi"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Zedekia",
+     "ref": "Yer 37–39",
+     "ket": "raja terakhir Yehuda"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Yoyakim",
+     "ref": "Yer 36",
+     "ket": "membakar gulungan firman"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Yeremia dipanggil",
+     "ref": "1"
+    },
+    {
+     "teks": "Di rumah tukang periuk",
+     "ref": "18"
+    },
+    {
+     "teks": "Tujuh puluh tahun",
+     "ref": "25"
+    },
+    {
+     "teks": "Surat kepada orang buangan",
+     "ref": "29"
+    },
+    {
+     "teks": "Perjanjian baru",
+     "ref": "31"
+    },
+    {
+     "teks": "Membeli ladang",
+     "ref": "32"
+    },
+    {
+     "teks": "Gulungan dibakar",
+     "ref": "36"
+    },
+    {
+     "teks": "Di dalam perigi",
+     "ref": "38"
+    },
+    {
+     "teks": "Yerusalem jatuh",
+     "ref": "39"
+    },
+    {
+     "teks": "Dibawa ke Mesir",
+     "ref": "43"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yer 1:5",
+     "teks": "Sebelum Aku membentuk engkau dalam rahim ibumu, Aku telah mengenal engkau…",
+     "ket": "panggilan"
+    },
+    {
+     "ref": "Yer 29:11",
+     "teks": "…rancangan damai sejahtera dan bukan rancangan kecelakaan…",
+     "ket": "pengharapan"
+    },
+    {
+     "ref": "Yer 31:33",
+     "teks": "…Aku akan menaruh Taurat-Ku dalam batin mereka dan menuliskannya dalam hati mereka…",
+     "ket": "perjanjian baru"
+    }
+   ],
+   "kitabBerikutnya": "Ratapan: syair duka dan kasih setia yang baru setiap pagi."
+  },
+  {
+   "kode": "RAT",
+   "nama": "Ratapan",
+   "selesai": "2027-11-11",
+   "pasal": 5,
+   "tokoh": [
+    {
+     "ikon": "😢",
+     "nama": "Penyair Ratapan",
+     "ref": "Rat 1–5",
+     "ket": "meratapi Yerusalem"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kota yang sunyi",
+     "ref": "1"
+    },
+    {
+     "teks": "Murka Tuhan",
+     "ref": "2"
+    },
+    {
+     "teks": "Kasih setia yang baru",
+     "ref": "3"
+    },
+    {
+     "teks": "Kemuliaan yang hilang",
+     "ref": "4"
+    },
+    {
+     "teks": "Doa pemulihan",
+     "ref": "5"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Rat 3:22–23",
+     "teks": "Tak berkesudahan kasih setia TUHAN… selalu baru tiap pagi…",
+     "ket": "pengharapan di tengah duka"
+    },
+    {
+     "ref": "Rat 3:25",
+     "teks": "TUHAN adalah baik bagi orang yang berharap kepada-Nya…",
+     "ket": "menanti"
+    },
+    {
+     "ref": "Rat 5:21",
+     "teks": "Bawalah kami kembali kepada-Mu, ya TUHAN…",
+     "ket": "doa penutup"
+    }
+   ],
+   "kitabBerikutnya": "Yehezkiel: imam di pembuangan, tulang-tulang kering, dan hati yang baru."
+  },
+  {
+   "kode": "IBR",
+   "nama": "Ibrani",
+   "selesai": "2027-11-18",
+   "pasal": 13,
+   "tokoh": [
+    {
+     "ikon": "👑",
+     "nama": "Yesus",
+     "ref": "Ibr 1–13",
+     "ket": "lebih tinggi dari malaikat dan Musa"
+    },
+    {
+     "ikon": "🍞",
+     "nama": "Melkisedek",
+     "ref": "Ibr 7",
+     "ket": "raja dan imam"
+    },
+    {
+     "ikon": "⭐",
+     "nama": "Abraham",
+     "ref": "Ibr 11",
+     "ket": "berangkat dengan iman"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Musa",
+     "ref": "Ibr 3; 11",
+     "ket": "setia di seluruh rumah Allah"
+    },
+    {
+     "ikon": "🧵",
+     "nama": "Rahab",
+     "ref": "Ibr 11:31",
+     "ket": "diselamatkan karena iman"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Allah berbicara melalui Anak",
+     "ref": "1"
+    },
+    {
+     "teks": "Jangan keraskan hati",
+     "ref": "3"
+    },
+    {
+     "teks": "Imam Besar yang mengerti",
+     "ref": "4"
+    },
+    {
+     "teks": "Melkisedek",
+     "ref": "7"
+    },
+    {
+     "teks": "Perjanjian baru",
+     "ref": "8"
+    },
+    {
+     "teks": "Satu kali untuk selamanya",
+     "ref": "9–10"
+    },
+    {
+     "teks": "Pahlawan iman",
+     "ref": "11"
+    },
+    {
+     "teks": "Berlomba dengan tekun",
+     "ref": "12"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ibr 4:16",
+     "teks": "…marilah kita dengan penuh keberanian menghampiri takhta kasih karunia…",
+     "ket": "doa"
+    },
+    {
+     "ref": "Ibr 11:1",
+     "teks": "Iman adalah dasar dari segala sesuatu yang kita harapkan…",
+     "ket": "iman"
+    },
+    {
+     "ref": "Ibr 13:8",
+     "teks": "Yesus Kristus tetap sama, baik kemarin maupun hari ini dan sampai selama-lamanya.",
+     "ket": "tidak berubah"
+    }
+   ],
+   "kitabBerikutnya": "Yakobus: iman yang hidup tampak dalam perbuatan."
+  },
+  {
+   "kode": "YAK",
+   "nama": "Yakobus",
+   "selesai": "2027-11-23",
+   "pasal": 5,
+   "tokoh": [
+    {
+     "ikon": "⚖️",
+     "nama": "Yakobus",
+     "ref": "Yak 1–5",
+     "ket": "saudara Yesus, pemimpin jemaat Yerusalem"
+    },
+    {
+     "ikon": "🕊️",
+     "nama": "Ayub",
+     "ref": "Yak 5:11",
+     "ket": "teladan ketekunan"
+    },
+    {
+     "ikon": "🌧️",
+     "nama": "Elia",
+     "ref": "Yak 5:17–18",
+     "ket": "teladan doa"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Bersukacita dalam pencobaan",
+     "ref": "1"
+    },
+    {
+     "teks": "Pelaku firman",
+     "ref": "1"
+    },
+    {
+     "teks": "Iman dan perbuatan",
+     "ref": "2"
+    },
+    {
+     "teks": "Menjaga lidah",
+     "ref": "3"
+    },
+    {
+     "teks": "Mendekat kepada Allah",
+     "ref": "4"
+    },
+    {
+     "teks": "Doa orang benar",
+     "ref": "5"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yak 1:5",
+     "teks": "Apabila di antara kamu ada yang kekurangan hikmat, hendaklah ia memintakannya kepada Allah…",
+     "ket": "hikmat"
+    },
+    {
+     "ref": "Yak 1:22",
+     "teks": "…hendaklah kamu menjadi pelaku firman dan bukan hanya pendengar saja…",
+     "ket": "praktik"
+    },
+    {
+     "ref": "Yak 4:8",
+     "teks": "Mendekatlah kepada Allah, dan Ia akan mendekat kepadamu.",
+     "ket": "kedekatan"
+    }
+   ],
+   "kitabBerikutnya": "1 Petrus: pengharapan bagi orang yang menderita."
+  },
+  {
+   "kode": "1PET",
+   "nama": "1 Petrus",
+   "selesai": "2027-11-28",
+   "pasal": 5,
+   "tokoh": [
+    {
+     "ikon": "🪨",
+     "nama": "Petrus",
+     "ref": "1Ptr 1–5",
+     "ket": "penatua dan saksi penderitaan Kristus"
+    },
+    {
+     "ikon": "📨",
+     "nama": "Silwanus",
+     "ref": "1Ptr 5:12",
+     "ket": "membantu menulis surat"
+    },
+    {
+     "ikon": "📘",
+     "nama": "Markus",
+     "ref": "1Ptr 5:13",
+     "ket": "disebut anak oleh Petrus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Dilahirkan kembali kepada pengharapan",
+     "ref": "1"
+    },
+    {
+     "teks": "Batu yang hidup",
+     "ref": "2"
+    },
+    {
+     "teks": "Siap memberi jawaban",
+     "ref": "3"
+    },
+    {
+     "teks": "Menderita sebagai orang Kristen",
+     "ref": "4"
+    },
+    {
+     "teks": "Gembalakanlah kawanan domba",
+     "ref": "5"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Ptr 2:9",
+     "teks": "Tetapi kamulah bangsa yang terpilih, imamat yang rajani…",
+     "ket": "identitas"
+    },
+    {
+     "ref": "1Ptr 3:15",
+     "teks": "…siap sedialah pada segala waktu untuk memberi pertanggungan jawab…",
+     "ket": "bersaksi"
+    },
+    {
+     "ref": "1Ptr 5:7",
+     "teks": "Serahkanlah segala kekuatiranmu kepada-Nya, sebab Ia yang memelihara kamu.",
+     "ket": "kekuatiran"
+    }
+   ],
+   "kitabBerikutnya": "2 Petrus: bertumbuh dalam iman dan menantikan Tuhan."
+  },
+  {
+   "kode": "2PET",
+   "nama": "2 Petrus",
+   "selesai": "2027-12-01",
+   "pasal": 3,
+   "tokoh": [
+    {
+     "ikon": "🪨",
+     "nama": "Petrus",
+     "ref": "2Ptr 1–3",
+     "ket": "menulis menjelang kematiannya"
+    },
+    {
+     "ikon": "🚢",
+     "nama": "Nuh",
+     "ref": "2Ptr 2:5",
+     "ket": "pemberita kebenaran"
+    },
+    {
+     "ikon": "📜",
+     "nama": "Paulus",
+     "ref": "2Ptr 3:15",
+     "ket": "disebut saudara yang kekasih"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Bertumbuh dalam iman",
+     "ref": "1"
+    },
+    {
+     "teks": "Saksi kemuliaan Yesus",
+     "ref": "1"
+    },
+    {
+     "teks": "Guru-guru palsu",
+     "ref": "2"
+    },
+    {
+     "teks": "Tuhan sabar",
+     "ref": "3"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Ptr 1:5",
+     "teks": "…menambahkan kepada imanmu kebajikan, dan kepada kebajikan pengetahuan…",
+     "ket": "bertumbuh"
+    },
+    {
+     "ref": "2Ptr 3:9",
+     "teks": "…Ia sabar terhadap kamu, karena Ia menghendaki supaya jangan ada yang binasa…",
+     "ket": "kesabaran Tuhan"
+    }
+   ],
+   "kitabBerikutnya": "1 Yohanes: Allah adalah terang dan kasih."
+  },
+  {
+   "kode": "YEH",
+   "nama": "Yehezkiel",
+   "selesai": "2027-12-02",
+   "pasal": 48,
+   "tokoh": [
+    {
+     "ikon": "🌀",
+     "nama": "Yehezkiel",
+     "ref": "Yeh 1–48",
+     "ket": "imam dan nabi di pembuangan"
+    },
+    {
+     "ikon": "💔",
+     "nama": "Istri Yehezkiel",
+     "ref": "Yeh 24:16–18",
+     "ket": "kematiannya menjadi tanda"
+    },
+    {
+     "ikon": "🦅",
+     "nama": "Gog",
+     "ref": "Yeh 38–39",
+     "ket": "musuh dari utara"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Penglihatan takhta",
+     "ref": "1"
+    },
+    {
+     "teks": "Makan gulungan",
+     "ref": "3"
+    },
+    {
+     "teks": "Penjaga Israel",
+     "ref": "3"
+    },
+    {
+     "teks": "Kemuliaan meninggalkan Bait Allah",
+     "ref": "10"
+    },
+    {
+     "teks": "Setiap orang bertanggung jawab",
+     "ref": "18"
+    },
+    {
+     "teks": "Gembala yang baik",
+     "ref": "34"
+    },
+    {
+     "teks": "Hati yang baru",
+     "ref": "36"
+    },
+    {
+     "teks": "Tulang-tulang kering",
+     "ref": "37"
+    },
+    {
+     "teks": "Sungai dari Bait Allah",
+     "ref": "47"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yeh 36:26",
+     "teks": "Kamu akan Kuberikan hati yang baru, dan roh yang baru di dalam batinmu…",
+     "ket": "hati baru"
+    },
+    {
+     "ref": "Yeh 37:5",
+     "teks": "…Aku memberi nafas hidup di dalammu, supaya kamu hidup kembali.",
+     "ket": "hidup kembali"
+    },
+    {
+     "ref": "Yeh 48:35",
+     "teks": "…Sejak hari itu nama kota itu ialah: TUHAN HADIR DI SITU.",
+     "ket": "penutup kitab"
+    }
+   ],
+   "kitabBerikutnya": "Daniel: setia di negeri asing."
+  },
+  {
+   "kode": "1YOH",
+   "nama": "1 Yohanes",
+   "selesai": "2027-12-06",
+   "pasal": 5,
+   "tokoh": [
+    {
+     "ikon": "❤️",
+     "nama": "Yohanes",
+     "ref": "1Yoh 1–5",
+     "ket": "rasul yang dikasihi"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Allah itu terang",
+     "ref": "1"
+    },
+    {
+     "teks": "Hidup dalam terang",
+     "ref": "2"
+    },
+    {
+     "teks": "Anak-anak Allah",
+     "ref": "3"
+    },
+    {
+     "teks": "Allah adalah kasih",
+     "ref": "4"
+    },
+    {
+     "teks": "Kepastian hidup kekal",
+     "ref": "5"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "1Yoh 1:9",
+     "teks": "Jika kita mengaku dosa kita, maka Ia adalah setia dan adil…",
+     "ket": "pengampunan"
+    },
+    {
+     "ref": "1Yoh 4:8",
+     "teks": "…sebab Allah adalah kasih.",
+     "ket": "Allah"
+    },
+    {
+     "ref": "1Yoh 4:19",
+     "teks": "Kita mengasihi, karena Allah lebih dahulu mengasihi kita.",
+     "ket": "alasan mengasihi"
+    }
+   ],
+   "kitabBerikutnya": "2 Yohanes: surat singkat tentang kebenaran dan kasih."
+  },
+  {
+   "kode": "2YOH",
+   "nama": "2 Yohanes",
+   "selesai": "2027-12-07",
+   "pasal": 1,
+   "tokoh": [
+    {
+     "ikon": "❤️",
+     "nama": "Penatua",
+     "ref": "2Yoh 1",
+     "ket": "penulis surat"
+    },
+    {
+     "ikon": "👩",
+     "nama": "Ibu yang terpilih",
+     "ref": "2Yoh 1:1",
+     "ket": "jemaat dan anak-anaknya"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Hidup dalam kebenaran",
+     "ref": "1:4"
+    },
+    {
+     "teks": "Saling mengasihi",
+     "ref": "1:5–6"
+    },
+    {
+     "teks": "Waspada terhadap penyesat",
+     "ref": "1:7–11"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "2Yoh 1:6",
+     "teks": "Dan inilah kasih itu, yaitu bahwa kita harus hidup menurut perintah-Nya…",
+     "ket": "kasih"
+    }
+   ],
+   "kitabBerikutnya": "3 Yohanes: surat untuk Gayus yang murah hati."
+  },
+  {
+   "kode": "DAN",
+   "nama": "Daniel",
+   "selesai": "2027-12-08",
+   "pasal": 12,
+   "tokoh": [
+    {
+     "ikon": "🦁",
+     "nama": "Daniel",
+     "ref": "Dan 1–12",
+     "ket": "setia dan rajin berdoa"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Sadrakh, Mesakh, Abednego",
+     "ref": "Dan 3",
+     "ket": "setia di perapian"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Nebukadnezar",
+     "ref": "Dan 1–4",
+     "ket": "raja yang direndahkan"
+    },
+    {
+     "ikon": "✋",
+     "nama": "Belsyazar",
+     "ref": "Dan 5",
+     "ket": "melihat tulisan di dinding"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Darius",
+     "ref": "Dan 6",
+     "ket": "raja yang menyayangi Daniel"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Sayur dan air",
+     "ref": "1"
+    },
+    {
+     "teks": "Patung besar",
+     "ref": "2"
+    },
+    {
+     "teks": "Perapian yang menyala",
+     "ref": "3"
+    },
+    {
+     "teks": "Raja makan rumput",
+     "ref": "4"
+    },
+    {
+     "teks": "Tulisan di dinding",
+     "ref": "5"
+    },
+    {
+     "teks": "Gua singa",
+     "ref": "6"
+    },
+    {
+     "teks": "Anak Manusia",
+     "ref": "7"
+    },
+    {
+     "teks": "Doa Daniel",
+     "ref": "9"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Dan 3:17–18",
+     "teks": "…Allah kami… sanggup melepaskan kami… tetapi seandainya tidak…",
+     "ket": "iman tiga sahabat"
+    },
+    {
+     "ref": "Dan 6:11",
+     "teks": "…tiga kali sehari ia berlutut, berdoa serta memuji Allahnya…",
+     "ket": "kebiasaan doa"
+    },
+    {
+     "ref": "Dan 7:14",
+     "teks": "…Kekuasaannya ialah kekuasaan yang kekal…",
+     "ket": "Anak Manusia"
+    }
+   ],
+   "kitabBerikutnya": "Hosea: kasih setia Allah kepada umat yang tidak setia."
+  },
+  {
+   "kode": "3YOH",
+   "nama": "3 Yohanes",
+   "selesai": "2027-12-08",
+   "pasal": 1,
+   "tokoh": [
+    {
+     "ikon": "🏠",
+     "nama": "Gayus",
+     "ref": "3Yoh 1:1–8",
+     "ket": "murah hati kepada saudara seiman"
+    },
+    {
+     "ikon": "😤",
+     "nama": "Diotrefes",
+     "ref": "3Yoh 1:9–10",
+     "ket": "ingin menjadi yang terkemuka"
+    },
+    {
+     "ikon": "👍",
+     "nama": "Demetrius",
+     "ref": "3Yoh 1:12",
+     "ket": "mendapat kesaksian baik"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Hidup dalam kebenaran",
+     "ref": "1:3–4"
+    },
+    {
+     "teks": "Menyambut para pelayan",
+     "ref": "1:5–8"
+    },
+    {
+     "teks": "Teladan buruk dan baik",
+     "ref": "1:9–12"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "3Yoh 1:4",
+     "teks": "Bagiku tidak ada sukacita yang lebih besar dari pada mendengar, bahwa anak-anakku hidup dalam kebenaran.",
+     "ket": "sukacita"
+    },
+    {
+     "ref": "3Yoh 1:11",
+     "teks": "Saudaraku yang kekasih, janganlah meniru yang jahat, melainkan yang baik.",
+     "ket": "teladan"
+    }
+   ],
+   "kitabBerikutnya": "Yudas: berjuang untuk iman."
+  },
+  {
+   "kode": "YUD",
+   "nama": "Yudas",
+   "selesai": "2027-12-09",
+   "pasal": 1,
+   "tokoh": [
+    {
+     "ikon": "✉️",
+     "nama": "Yudas",
+     "ref": "Yud 1",
+     "ket": "saudara Yakobus"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Berjuang untuk iman",
+     "ref": "1:3"
+    },
+    {
+     "teks": "Peringatan tentang penyesat",
+     "ref": "1:4–16"
+    },
+    {
+     "teks": "Bangunlah dirimu",
+     "ref": "1:20–23"
+    },
+    {
+     "teks": "Pujian penutup",
+     "ref": "1:24–25"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yud 1:21",
+     "teks": "Peliharalah dirimu demikian dalam kasih Allah…",
+     "ket": "bertahan"
+    },
+    {
+     "ref": "Yud 1:24",
+     "teks": "Bagi Dia, yang berkuasa menjaga supaya jangan kamu tersandung…",
+     "ket": "Allah yang menjaga"
+    }
+   ],
+   "kitabBerikutnya": "Wahyu: kitab terakhir, dimulai minggu depan."
+  },
+  {
+   "kode": "HOS",
+   "nama": "Hosea",
+   "selesai": "2027-12-13",
+   "pasal": 14,
+   "tokoh": [
+    {
+     "ikon": "💔",
+     "nama": "Hosea",
+     "ref": "Hos 1–14",
+     "ket": "nabi yang mengasihi istri tidak setia"
+    },
+    {
+     "ikon": "👩",
+     "nama": "Gomer",
+     "ref": "Hos 1–3",
+     "ket": "istri Hosea"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Pernikahan Hosea",
+     "ref": "1"
+    },
+    {
+     "teks": "Membeli kembali Gomer",
+     "ref": "3"
+    },
+    {
+     "teks": "Kurang pengetahuan",
+     "ref": "4"
+    },
+    {
+     "teks": "Marilah kembali",
+     "ref": "6"
+    },
+    {
+     "teks": "Kasih kepada anak",
+     "ref": "11"
+    },
+    {
+     "teks": "Undangan bertobat",
+     "ref": "14"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Hos 6:6",
+     "teks": "Sebab Aku menyukai kasih setia, dan bukan korban sembelihan…",
+     "ket": "yang Tuhan sukai"
+    },
+    {
+     "ref": "Hos 11:1",
+     "teks": "Ketika Israel masih muda, Kukasihi dia…",
+     "ket": "kasih Bapa"
+    },
+    {
+     "ref": "Hos 14:5",
+     "teks": "Aku akan memulihkan mereka… Aku akan mengasihi mereka dengan sukarela…",
+     "ket": "pemulihan"
+    }
+   ],
+   "kitabBerikutnya": "Yoel: belalang dan Roh yang dicurahkan."
+  },
+  {
+   "kode": "YL",
+   "nama": "Yoel",
+   "selesai": "2027-12-14",
+   "pasal": 3,
+   "tokoh": [
+    {
+     "ikon": "🦗",
+     "nama": "Yoel",
+     "ref": "Yl 1–3",
+     "ket": "nabi yang menyerukan pertobatan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Tulah belalang",
+     "ref": "1"
+    },
+    {
+     "teks": "Koyakkanlah hatimu",
+     "ref": "2"
+    },
+    {
+     "teks": "Roh dicurahkan",
+     "ref": "2"
+    },
+    {
+     "teks": "Hari Tuhan",
+     "ref": "3"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yl 2:13",
+     "teks": "Koyakkanlah hatimu dan jangan pakaianmu…",
+     "ket": "pertobatan sejati"
+    },
+    {
+     "ref": "Yl 2:28",
+     "teks": "…Aku akan mencurahkan Roh-Ku ke atas semua manusia…",
+     "ket": "dikutip pada Pentakosta"
+    }
+   ],
+   "kitabBerikutnya": "Amos: keadilan yang bergulung seperti air."
+  },
+  {
+   "kode": "AM",
+   "nama": "Amos",
+   "selesai": "2027-12-17",
+   "pasal": 9,
+   "tokoh": [
+    {
+     "ikon": "🐑",
+     "nama": "Amos",
+     "ref": "Am 1–9",
+     "ket": "peternak dari Tekoa"
+    },
+    {
+     "ikon": "⛪",
+     "nama": "Amazia",
+     "ref": "Am 7:10–13",
+     "ket": "imam yang mengusir Amos"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Nubuat atas bangsa-bangsa",
+     "ref": "1–2"
+    },
+    {
+     "teks": "Lembu-lembu Basan",
+     "ref": "4"
+    },
+    {
+     "teks": "Keadilan seperti air",
+     "ref": "5"
+    },
+    {
+     "teks": "Tali sipat",
+     "ref": "7"
+    },
+    {
+     "teks": "Kelaparan akan firman",
+     "ref": "8"
+    },
+    {
+     "teks": "Pondok Daud dipulihkan",
+     "ref": "9"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Am 5:24",
+     "teks": "Tetapi biarlah keadilan bergulung-gulung seperti air…",
+     "ket": "keadilan"
+    },
+    {
+     "ref": "Am 8:11",
+     "teks": "…bukan kelaparan akan makanan… melainkan akan mendengarkan firman TUHAN.",
+     "ket": "rindu firman"
+    }
+   ],
+   "kitabBerikutnya": "Obaja: kitab terpendek di Perjanjian Lama."
+  },
+  {
+   "kode": "OB",
+   "nama": "Obaja",
+   "selesai": "2027-12-18",
+   "pasal": 1,
+   "tokoh": [
+    {
+     "ikon": "📢",
+     "nama": "Obaja",
+     "ref": "Ob 1",
+     "ket": "nabi untuk Edom"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Kesombongan Edom",
+     "ref": "1:1–9"
+    },
+    {
+     "teks": "Tidak menolong saudara",
+     "ref": "1:10–14"
+    },
+    {
+     "teks": "Kerajaan milik Tuhan",
+     "ref": "1:21"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Ob 1:3",
+     "teks": "Keangkuhan hatimu telah memperdayakan engkau…",
+     "ket": "kesombongan"
+    },
+    {
+     "ref": "Ob 1:21",
+     "teks": "…maka Tuhanlah yang akan empunya kerajaan itu.",
+     "ket": "penutup"
+    }
+   ],
+   "kitabBerikutnya": "Yunus: nabi yang lari dan kasih Allah bagi Niniwe."
+  },
+  {
+   "kode": "YUN",
+   "nama": "Yunus",
+   "selesai": "2027-12-19",
+   "pasal": 4,
+   "tokoh": [
+    {
+     "ikon": "🐋",
+     "nama": "Yunus",
+     "ref": "Yun 1–4",
+     "ket": "nabi yang lari"
+    },
+    {
+     "ikon": "⛵",
+     "nama": "Para pelaut",
+     "ref": "Yun 1",
+     "ket": "takut akan Tuhan"
+    },
+    {
+     "ikon": "👑",
+     "nama": "Raja Niniwe",
+     "ref": "Yun 3",
+     "ket": "memimpin pertobatan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Lari ke Tarsis",
+     "ref": "1"
+    },
+    {
+     "teks": "Doa dari perut ikan",
+     "ref": "2"
+    },
+    {
+     "teks": "Niniwe bertobat",
+     "ref": "3"
+    },
+    {
+     "teks": "Pohon jarak",
+     "ref": "4"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Yun 2:9",
+     "teks": "…Keselamatan adalah dari TUHAN!",
+     "ket": "doa Yunus"
+    },
+    {
+     "ref": "Yun 4:2",
+     "teks": "…Engkaulah Allah yang pengasih dan penyayang, yang panjang sabar dan berlimpah kasih setia…",
+     "ket": "sifat Allah"
+    }
+   ],
+   "kitabBerikutnya": "Mikha: Betlehem dan apa yang Tuhan tuntut."
+  },
+  {
+   "kode": "MI",
+   "nama": "Mikha",
+   "selesai": "2027-12-22",
+   "pasal": 7,
+   "tokoh": [
+    {
+     "ikon": "🏘️",
+     "nama": "Mikha",
+     "ref": "Mi 1–7",
+     "ket": "nabi dari desa Moresyet"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Hukuman atas Samaria dan Yehuda",
+     "ref": "1–3"
+    },
+    {
+     "teks": "Gunung rumah Tuhan",
+     "ref": "4"
+    },
+    {
+     "teks": "Betlehem Efrata",
+     "ref": "5"
+    },
+    {
+     "teks": "Apa yang dituntut Tuhan",
+     "ref": "6"
+    },
+    {
+     "teks": "Allah yang mengampuni",
+     "ref": "7"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mi 5:1",
+     "teks": "Tetapi engkau, hai Betlehem Efrata… dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel…",
+     "ket": "nubuat Natal"
+    },
+    {
+     "ref": "Mi 6:8",
+     "teks": "…berlaku adil, mencintai kesetiaan, dan hidup dengan rendah hati di hadapan Allahmu.",
+     "ket": "inti hidup"
+    },
+    {
+     "ref": "Mi 7:18",
+     "teks": "Siapakah Allah seperti Engkau yang mengampuni dosa…",
+     "ket": "pengampunan"
+    }
+   ],
+   "kitabBerikutnya": "Nahum: kejatuhan Niniwe."
+  },
+  {
+   "kode": "NAH",
+   "nama": "Nahum",
+   "selesai": "2027-12-23",
+   "pasal": 3,
+   "tokoh": [
+    {
+     "ikon": "🛡️",
+     "nama": "Nahum",
+     "ref": "Nah 1–3",
+     "ket": "nabi tentang Niniwe"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Tuhan itu baik",
+     "ref": "1"
+    },
+    {
+     "teks": "Niniwe dikepung",
+     "ref": "2"
+    },
+    {
+     "teks": "Kota penumpah darah jatuh",
+     "ref": "3"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Nah 1:7",
+     "teks": "TUHAN itu baik; Ia adalah tempat pengungsian pada waktu kesusahan…",
+     "ket": "perlindungan"
+    }
+   ],
+   "kitabBerikutnya": "Habakuk: orang benar akan hidup oleh percayanya."
+  },
+  {
+   "kode": "HAB",
+   "nama": "Habakuk",
+   "selesai": "2027-12-24",
+   "pasal": 3,
+   "tokoh": [
+    {
+     "ikon": "🗼",
+     "nama": "Habakuk",
+     "ref": "Hab 1–3",
+     "ket": "nabi yang bertanya kepada Tuhan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "\"Berapa lama lagi?\"",
+     "ref": "1"
+    },
+    {
+     "teks": "Menunggu di tempat pengintaian",
+     "ref": "2"
+    },
+    {
+     "teks": "Doa dan sukacita",
+     "ref": "3"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Hab 2:4",
+     "teks": "…orang yang benar itu akan hidup oleh percayanya.",
+     "ket": "dikutip Paulus"
+    },
+    {
+     "ref": "Hab 3:17–18",
+     "teks": "Sekalipun pohon ara tidak berbunga… namun aku akan bersorak-sorak di dalam TUHAN…",
+     "ket": "sukacita"
+    }
+   ],
+   "kitabBerikutnya": "Zefanya: Tuhan bersukaria karena umat-Nya."
+  },
+  {
+   "kode": "ZEF",
+   "nama": "Zefanya",
+   "selesai": "2027-12-25",
+   "pasal": 3,
+   "tokoh": [
+    {
+     "ikon": "📯",
+     "nama": "Zefanya",
+     "ref": "Zef 1–3",
+     "ket": "nabi pada zaman Raja Yosia"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Hari Tuhan",
+     "ref": "1"
+    },
+    {
+     "teks": "Carilah Tuhan",
+     "ref": "2"
+    },
+    {
+     "teks": "Tuhan bersukaria",
+     "ref": "3"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Zef 3:17",
+     "teks": "TUHAN Allahmu ada di antaramu sebagai pahlawan yang memberi kemenangan. Ia bergirang karena engkau…",
+     "ket": "dibaca tepat hari Natal"
+    }
+   ],
+   "kitabBerikutnya": "Hagai: membangun kembali Bait Allah."
+  },
+  {
+   "kode": "HAG",
+   "nama": "Hagai",
+   "selesai": "2027-12-26",
+   "pasal": 2,
+   "tokoh": [
+    {
+     "ikon": "🗣️",
+     "nama": "Hagai",
+     "ref": "Hag 1–2",
+     "ket": "nabi sesudah pembuangan"
+    },
+    {
+     "ikon": "🏗️",
+     "nama": "Zerubabel",
+     "ref": "Hag 1–2",
+     "ket": "gubernur Yehuda"
+    },
+    {
+     "ikon": "👘",
+     "nama": "Imam besar Yosua",
+     "ref": "Hag 1–2",
+     "ket": "memimpin bersama Zerubabel"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Perhatikanlah keadaanmu",
+     "ref": "1"
+    },
+    {
+     "teks": "Rakyat mulai membangun",
+     "ref": "1"
+    },
+    {
+     "teks": "Kemuliaan rumah yang baru",
+     "ref": "2"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Hag 1:5",
+     "teks": "…Perhatikanlah keadaanmu!",
+     "ket": "refleksi"
+    },
+    {
+     "ref": "Hag 2:5",
+     "teks": "…Kuatkanlah hatimu… bekerjalah, sebab Aku ini menyertai kamu…",
+     "ket": "semangat membangun"
+    }
+   ],
+   "kitabBerikutnya": "Zakharia: raja yang datang menunggang keledai."
+  },
+  {
+   "kode": "ZA",
+   "nama": "Zakharia",
+   "selesai": "2027-12-30",
+   "pasal": 14,
+   "tokoh": [
+    {
+     "ikon": "🌙",
+     "nama": "Zakharia",
+     "ref": "Za 1–14",
+     "ket": "nabi dengan delapan penglihatan malam"
+    },
+    {
+     "ikon": "🏗️",
+     "nama": "Zerubabel",
+     "ref": "Za 4",
+     "ket": "membangun dengan Roh Tuhan"
+    },
+    {
+     "ikon": "👘",
+     "nama": "Imam besar Yosua",
+     "ref": "Za 3",
+     "ket": "pakaian kotornya diganti"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Penunggang kuda di antara pohon murad",
+     "ref": "1"
+    },
+    {
+     "teks": "Pakaian imam diganti",
+     "ref": "3"
+    },
+    {
+     "teks": "Kandil emas",
+     "ref": "4"
+    },
+    {
+     "teks": "Puasa yang sejati",
+     "ref": "7"
+    },
+    {
+     "teks": "Raja menunggang keledai",
+     "ref": "9"
+    },
+    {
+     "teks": "Gembala yang dibeli 30 perak",
+     "ref": "11"
+    },
+    {
+     "teks": "Tuhan menjadi Raja",
+     "ref": "14"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Za 4:6",
+     "teks": "…Bukan dengan keperkasaan dan bukan dengan kekuatan, melainkan dengan roh-Ku…",
+     "ket": "kuasa Roh"
+    },
+    {
+     "ref": "Za 9:9",
+     "teks": "…Lihat, rajamu datang kepadamu… lemah lembut dan mengendarai seekor keledai…",
+     "ket": "Minggu Palma"
+    }
+   ],
+   "kitabBerikutnya": "Maleakhi: kitab terakhir Perjanjian Lama, besok."
+  },
+  {
+   "kode": "MAL",
+   "nama": "Maleakhi",
+   "selesai": "2027-12-31",
+   "pasal": 4,
+   "tokoh": [
+    {
+     "ikon": "✉️",
+     "nama": "Maleakhi",
+     "ref": "Mal 1–4",
+     "ket": "nabi terakhir Perjanjian Lama"
+    },
+    {
+     "ikon": "🔥",
+     "nama": "Elia",
+     "ref": "Mal 4:5",
+     "ket": "akan diutus sebelum hari Tuhan"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "\"Aku mengasihi kamu\"",
+     "ref": "1"
+    },
+    {
+     "teks": "Teguran untuk imam",
+     "ref": "2"
+    },
+    {
+     "teks": "Ujilah Aku",
+     "ref": "3"
+    },
+    {
+     "teks": "Surya kebenaran",
+     "ref": "4"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Mal 3:10",
+     "teks": "…ujilah Aku, firman TUHAN semesta alam, apakah Aku tidak membukakan bagimu tingkap-tingkap langit…",
+     "ket": "persembahan"
+    },
+    {
+     "ref": "Mal 4:2",
+     "teks": "…bagimu akan terbit surya kebenaran dengan kesembuhan…",
+     "ket": "pengharapan"
+    }
+   ],
+   "kitabBerikutnya": "🎉 Perjanjian Lama selesai! Bersama Wahyu 22, seluruh Alkitab selesai hari ini."
+  },
+  {
+   "kode": "WHY",
+   "nama": "Wahyu",
+   "selesai": "2027-12-31",
+   "pasal": 22,
+   "tokoh": [
+    {
+     "ikon": "🏝️",
+     "nama": "Yohanes",
+     "ref": "Why 1–22",
+     "ket": "melihat penglihatan di Patmos"
+    },
+    {
+     "ikon": "🐑",
+     "nama": "Anak Domba",
+     "ref": "Why 5–22",
+     "ket": "yang layak menerima pujian"
+    },
+    {
+     "ikon": "⛪",
+     "nama": "Tujuh jemaat",
+     "ref": "Why 2–3",
+     "ket": "Efesus sampai Laodikia"
+    },
+    {
+     "ikon": "🐉",
+     "nama": "Naga",
+     "ref": "Why 12–20",
+     "ket": "dikalahkan untuk selamanya"
+    }
+   ],
+   "peristiwa": [
+    {
+     "teks": "Yesus yang dimuliakan",
+     "ref": "1"
+    },
+    {
+     "teks": "Tujuh jemaat",
+     "ref": "2–3"
+    },
+    {
+     "teks": "Takhta di surga",
+     "ref": "4–5"
+    },
+    {
+     "teks": "Lautan manusia dari segala bangsa",
+     "ref": "7"
+    },
+    {
+     "teks": "Perempuan dan naga",
+     "ref": "12"
+    },
+    {
+     "teks": "Babel jatuh",
+     "ref": "18"
+    },
+    {
+     "teks": "Perjamuan kawin Anak Domba",
+     "ref": "19"
+    },
+    {
+     "teks": "Langit baru dan bumi baru",
+     "ref": "21"
+    },
+    {
+     "teks": "Aku datang segera",
+     "ref": "22"
+    }
+   ],
+   "ayatKunci": [
+    {
+     "ref": "Why 3:20",
+     "teks": "Lihat, Aku berdiri di muka pintu dan mengetok…",
+     "ket": "undangan"
+    },
+    {
+     "ref": "Why 21:4",
+     "teks": "Dan Ia akan menghapus segala air mata dari mata mereka…",
+     "ket": "pengharapan"
+    },
+    {
+     "ref": "Why 22:20",
+     "teks": "…Ya, Aku datang segera! Amin, datanglah, Tuhan Yesus!",
+     "ket": "penutup Alkitab"
+    }
+   ],
+   "kitabBerikutnya": "🎉 Selamat! Kamu sudah membaca seluruh Alkitab dalam setahun."
+  }
+ ]
+}
