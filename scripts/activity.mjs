@@ -108,6 +108,8 @@ export async function publishBlessings(db, M) {
     const d = M[u], notes = {};
     if (d.notes && typeof d.notes === "object" && !(d.hide && d.hide.b))
       for (const nk of Object.keys(d.notes).sort()) { const v = d.notes[nk]; if (v && typeof v.t === "string" && !(lap[`${u}__${nk}`] >= HIDE_AT)) notes[nk] = { t: v.t, at: +v.at || 0 }; }
+    // no blessings to show: the name stays private too
+    if (!Object.keys(notes).length) { sig[u] = "-"; if ((was.sig || {})[u] !== "-") { await db.doc("berkatUmum/" + u).delete(); n++; } continue; }
     const body = { nama: String(d.nama || "").slice(0, 40), notes };
     sig[u] = createHash("sha1").update(JSON.stringify(body)).digest("hex").slice(0, 12);
     if ((was.sig || {})[u] !== sig[u]) { await db.doc("berkatUmum/" + u).set(body); n++; }
