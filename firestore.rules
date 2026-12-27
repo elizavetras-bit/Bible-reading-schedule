@@ -19,26 +19,14 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if request.auth != null && (request.auth.uid == uid || isAdmin());
     }
-    // v182 Salinan berkat untuk umum: hanya nama tampilan dan isi berkat. berkat/{uid} sendiri tetap untuk anggota
-    // karena juga memuat pokok doa, visi, jawaban, dan data kebun.
-    match /berkatUmum/{uid} {
-      allow read: if true;
-      allow create, update: if request.auth != null && (request.auth.uid == uid || isAdmin())
-        && request.resource.data.keys().hasOnly(['nama', 'notes'])
-        && request.resource.data.nama is string && request.resource.data.nama.size() <= 40
-        && request.resource.data.notes is map;
-      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
-    }
-    // v182 Berkat dibagikan ke story: satu catatan per (berkat, pembagi), dibaca server untuk memberi tahu penulis.
-    // Tamu memakai u = 'tamu': paling banyak satu catatan per berkat, dan berkatnya harus ada.
+    // v184 Berkat dibagikan ke story: satu catatan per (berkat, pembagi), dibaca server untuk memberi tahu penulis. Hanya anggota.
     match /bagi/{id} {
       allow read, delete: if request.auth != null && resource.data.u == request.auth.uid;
-      allow create: if request.resource.data.keys().hasOnly(['o', 'nk', 'u', 'at'])
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['o', 'nk', 'u', 'at'])
         && request.resource.data.at is number
         && id == request.resource.data.o + '__' + request.resource.data.nk + '__' + request.resource.data.u
-        && ((request.auth != null && request.resource.data.u == request.auth.uid && request.resource.data.o != request.auth.uid)
-          || (request.auth == null && request.resource.data.u == 'tamu'))
-        && request.resource.data.nk in get(/databases/$(database)/documents/berkatUmum/$(request.resource.data.o)).data.notes;
+        && request.resource.data.u == request.auth.uid && request.resource.data.o != request.auth.uid
+        && request.resource.data.nk in get(/databases/$(database)/documents/berkat/$(request.resource.data.o)).data.notes;
     }
     match /resp/{id} {
       allow read: if request.auth != null;
@@ -53,25 +41,11 @@ service cloud.firestore {
     }
     // Laporan berkat: satu laporan per (berkat, pelapor)
     match /report/{id} {
-      function lap() { return /databases/$(database)/documents/lapor/$(resource.data.o + '__' + resource.data.nk); }
       allow read: if request.auth != null;
       allow create: if request.auth != null
         && request.resource.data.u == request.auth.uid
         && id == request.resource.data.o + '__' + request.resource.data.nk + '__' + request.auth.uid;
-      // menarik laporan sendiri harus sekaligus mengurangi jumlahnya di lapor/
-      allow delete: if isAdmin() || (request.auth != null && resource.data.u == request.auth.uid
-        && (!exists(lap()) || getAfter(lap()).data.n == get(lap()).data.n - 1));
-    }
-    // v182 Jumlah laporan per berkat (tanpa nama pelapor), supaya berkat yang disembunyikan juga hilang untuk tamu
-    match /lapor/{id} {
-      function rep() { return /databases/$(database)/documents/report/$(id + '__' + request.auth.uid); }
-      allow read: if true;
-      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1
-        && !exists(rep()) && existsAfter(rep());
-      allow update: if request.auth != null && request.resource.data.keys().hasOnly(['n'])
-        && ((request.resource.data.n == resource.data.n + 1 && !exists(rep()) && existsAfter(rep()))
-          || (request.resource.data.n == resource.data.n - 1 && exists(rep()) && !existsAfter(rep())));
-      allow delete: if isAdmin();
+      allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
     }
     // Pemimpin pilihan pengelola (bukan admin): boleh membaca & menjawab pertanyaan anggota
     function isLeader() {
