@@ -168,7 +168,7 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .btn.pri{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .gbx{text-align:center;display:grid;gap:12px;padding:6px 2px 4px}.gbx h2{margin:0;font:700 24px Fraunces,Georgia,serif;color:var(--wine)}.gbx p{margin:0;line-height:1.5;color:var(--ink)}.gbx .gn{font-size:13px;color:var(--mute)}.gbx .gl{display:flex;gap:6px;justify-content:center}.gbx .gl button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:32px;font:600 13px Figtree,sans-serif;cursor:pointer;color:var(--ink)}.gbx .gl button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--wine);color:#fff;font:700 16px Figtree,sans-serif;padding:12px 20px;min-height:48px;cursor:pointer}.gmsg{color:var(--wine);font-size:13px}body.nolog [data-da="my27"]::after,body.nolog [data-dm="my27"]::after,body.nolog .vInv .dbt.pri::after,body.nolog .abtn::after,body.nolog [data-quiz]::after,body.nolog [data-setor]::after,body.nolog [data-hafal]::after{content:" 🔒";font-size:.85em}body.nolog #tree{position:relative}body.nolog #tree::after{content:"🔒";position:absolute;top:8px;right:10px;font-size:15px}.rnlog{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);color:var(--mute);font-size:13px}.rnlog button{border:0;border-radius:999px;background:var(--wine);color:#fff;font:700 13px Figtree,sans-serif;padding:6px 14px;min-height:34px;cursor:pointer}
 .ran{display:flex;align-items:center;gap:8px;margin:8px 0 4px}.ran .btn{min-width:44px;padding:8px 0}.rad{flex:1;text-align:center;min-width:0}.rad b{display:block;font:700 15px Figtree,sans-serif}.rad small{color:var(--wine);font:600 12px Figtree,sans-serif}.ras{text-align:center;font:600 14px Figtree,sans-serif;margin:10px 0}.rag{margin:12px 0}.ragh{font:700 14px Figtree,sans-serif;margin-bottom:6px}.ragh span{opacity:.6;font-weight:600}.rai{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin-top:4px;background:var(--card);overflow-wrap:anywhere}.rai b{font:600 14px Figtree,sans-serif;min-width:0}.rai small{flex-basis:100%;padding-left:26px;opacity:.75;font-size:12px}.raic{width:18px;text-align:center}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--card);border:1px solid var(--gold);box-shadow:0 6px 24px rgba(0,0,0,.15);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 32px));flex-wrap:wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:26;background:var(--card);border:1px solid var(--gold);box-shadow:0 6px 24px rgba(0,0,0,.15);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 32px));flex-wrap:wrap}
 .toast[hidden]{display:none}
 .toast span{flex:1;font-weight:600}
 .toast .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
@@ -971,7 +971,7 @@ body.dsh.dsig .dsib{display:none!important}
  .dsh .dbn button:not(.on) span{filter:grayscale(.55);opacity:.8}
 }
 .pfacc{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.pfacc h4{margin:0 0 8px}.pfab{display:flex;flex-wrap:wrap;gap:8px}.pfab .btn{min-height:44px}
-.smw{display:flex;width:100%;justify-content:center;margin:12px 0 4px;min-height:48px}
+.smw{display:flex;width:100%;justify-content:center;align-items:center;margin:12px 0 4px;min-height:48px}
 .bdg.b2 i{font-size:24px}.bdg.b2.off i{filter:grayscale(1);opacity:.45}.bdg.b2 .b2d{font-size:11px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.bdg.b2.off b{color:var(--mute)}
 .pkf{text-align:center;font-size:56px;line-height:1.1;margin:6px 0}.pkv{font-style:italic;font-size:1.08em;margin:4px 0 8px}
 /* v90: catch-up plan, daily reminder + install, 2027 in review */
@@ -2609,7 +2609,7 @@ function roleDraw(){document.querySelectorAll("role-t,role-i").forEach(e=>{const
 const nmFill=(f,...h)=>esc(f(...h.map((_,i)=>String.fromCharCode(57344+i)))).replace(/[\ue000-\ue003]/g,c=>h[c.charCodeAt(0)-57344]??"");
 /* v184: berkat hanya bisa dibaca dan dibagikan anggota yang sudah masuk. Tombol Bagikan ada di setiap berkat yang tampil. */
 const pubNote=()=>L==="id"?"👥 Berkatmu bisa dibaca dan dibagikan semua anggota yang sudah masuk.":"👥 Your blessing can be read and shared by all signed-in members.";
-const shareB=(u,nk)=>me&&started27()&&!isHidden({u,nk})?`<button class="del krB" data-bkshare="${esc(u)}|${esc(nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:"";
+const shareB=(u,nk)=>me&&!isHidden({u,nk})?`<button class="del krB" data-bkshare="${esc(u)}|${esc(nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:"";
 /* satu berkat di daftar */
 function noteHtml(n,r){return`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${shareB(n.u,n.nk)}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`}
 /* daftar berkat per hari: diisi di blok kalender (v79) */
@@ -3435,7 +3435,7 @@ async function drawKolase(cv,m,l,img){try{await Promise.all([document.fonts.load
   if(used<l.length){g.fillStyle=c.mute;g.font="600 32px Figtree, sans-serif";g.textAlign="center";g.fillText(I?"+ "+(l.length-used)+" berkat lainnya":"+ "+(l.length-used)+" more",W/2,Math.min(bottom+40,Math.max(...cols)+30));g.textAlign="left"}
   {const [mt,mr]=motText();g.fillStyle=c.ink;g.font="italic 600 34px Literata, Georgia, serif";g.textAlign="center";const t="“"+mt+"” — "+mr;const ls=lines(t,W-200).slice(0,2);ls.forEach((s,i)=>g.fillText(s,W/2,H-170+i*44))}
   g.fillStyle=c.mute;g.font="600 30px Figtree, sans-serif";g.textAlign="center";g.fillText(APPURL,W/2,H-60);g.textAlign="left"}
-function openKolase(m,mine){if(!me){askLogin();return}if(!started27()){toastMsg(L==="id"?"Kartu ini bisa dibuat mulai 1 Januari 2027.":"This card can be made from 1 January 2027.","🔒");return}const I=I2(),all=myMonth(m),l=mine?all.filter(n=>n.u===me):all;
+function openKolase(m,mine){if(!me){askLogin();return}const I=I2(),all=myMonth(m),l=mine?all.filter(n=>n.u===me):all;
   sheet(`<h3>🖼 ${I?"Kolase berkat":"Blessings collage"}</h3><div class="chips" id="klPick">${MS.map((n,i)=>`<button class="chip" data-kl="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
   <div class="chips" style="margin-top:8px"><button class="chip" data-klm="1" aria-pressed="${!!mine}">${I?"Berkatku":"Mine"}</button><button class="chip" data-klm="0" aria-pressed="${!mine}">${I?"Semua":"Everyone"}</button><label class="chip">📷 ${I?"Tambah foto":"Add photo"}<input type="file" accept="image/*" id="klF" hidden></label>${KOLIMG?`<button class="chip" id="klX">✕ ${I?"Foto":"Photo"}</button>`:""}</div>
   ${l.length?`<div class="prev"><canvas id="klCv"></canvas></div><div class="shb"><button class="btn pri" id="klS">${X().share}</button><button class="btn" id="klSv">${X().saveImg}</button></div><p class="shs" style="margin-top:8px">${I?"Foto hanya dipakai di gambar ini, tidak diunggah.":"The photo is only used in this picture and is not uploaded."}</p>`:`<p class="empty">${SX[L].none}</p>`}`);
@@ -4251,7 +4251,7 @@ function openBless(){if(!me){askLogin();return}const q=Q(),[m,d]=today(),kk=key(
  sheet(`<div class="pbless"><h3>💗 ${esc(q.bW)}</h3><p class="shs">${esc(dLbl(m,d))} · ${esc(q.bQ)}</p><div class="frm">${nick[me]||names[me]?"":`<input id="pbNm" placeholder="${T.name}" maxlength="40">`}<select id="pbSel" aria-label="${esc(LBL.pb||"")}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="pbTa" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn pri" id="pbGo">${T.send}</button></div><p class="shs">${esc(pubNote())}</p></div>`);
  setTimeout(()=>{const t=$("pbTa");if(t)t.focus()},80);$("pbGo").onclick=async()=>{const ta=$("pbTa"),txt=(ta.value||"").trim();if(!txt){ta.focus();return}const nm=$("pbNm");if(nm){const v=nm.value.trim();if(!v){nm.focus();nm.placeholder=T.nameReq;return}nick[me]=v.slice(0,40)}
   const b=$("pbGo"),k=$("pbSel").value,n=myNotes(me),nk0=kk+"-"+k+"-"+Date.now();n[nk0]={t:txt.slice(0,2000),at:Date.now()};b.disabled=true;b.textContent=T.sending;
-  try{await writeUser(me,n);notes[me]=n;closeSheet();drawDays();drawPages();{const ms=I()?"Berkat tersimpan 💗":"Blessing saved 💗";if(started27())toast(ms,()=>openStory({t:"berkat",nk:nk0}));else toastMsg(ms)}}catch(e){b.disabled=false;b.textContent=T.fail}}}
+  try{await writeUser(me,n);notes[me]=n;closeSheet();drawDays();drawPages();{const ms=I()?"Berkat tersimpan 💗":"Blessing saved 💗";toast(ms,()=>openStory({t:"berkat",nk:nk0}))}}catch(e){b.disabled=false;b.textContent=T.fail}}}
 function openUrut(){const w=weekNow();if(!me){askLogin();return}if(!quizOpen(w))return;sheet(`<p class="shs">${esc(WXT().wkTitle(w))}</p><div class="ur" id="ur"></div>`);drawUrut(w)}
 function openPast(){const q=Q(),wx=WXT(),cw=weekNow(),ws=[];for(let w=1;w<=52;w++)if(w<cw||HF[w]||QZ[w]!=null||QO[w]!=null)if(w!==cw)ws.push(w);ws.reverse();
  const lab=i=>{const dd=WK[i],ref=L==="en"&&dd[1]?dd[1]:dd[0];let l=L==="id"&&VLBL_ID[i]?VLBL_ID[i]:ref.replace(/^(\S+)/,b=>BK[b]).replace(/-/g,"–");return L==="en"?l.replace(/^Psalms /,"Psalm "):l};
@@ -5210,7 +5210,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v185";
+window.APPV="v186";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6726,7 +6726,8 @@ const FONTS=()=>Promise.race([Promise.all(["600 20px Literata","700 20px Literat
 function paint(cv,s,live){return CH=CH.catch(()=>{}).then(async()=>{if(live&&!live())return false;await Promise.all([need(),FONTS()]);if(live&&!live())return false;const o=D.createElement("canvas");o.width=W*3;o.height=H*3;g=o.getContext("2d");g.scale(3,3);c=TH[design]||TH.pink;await CARD[s.c](s);if(live&&!live())return false;cv.width=W*3;cv.height=H*3;cv.getContext("2d").drawImage(o,0,0);return true})}
 window.kartuPaint=paint;
 /* ---- jenis kartu → kartu yang digambar (null = tidak ada datanya) ---- */
-const FREE=new Set(["invite","welcome"]);
+/* boleh dibuat sebelum 1 Januari 2027; v186: kartu berkat juga */
+const FREE=new Set(["invite","welcome","berkat","bulan"]);
 function pick(sel){const t=sel.t;if(t==="mile"&&sel.v==="all")return{c:"cert",t:"cert"};if(t==="cert")return full27()>=365?{...sel,c:"cert"}:null;
  if(t==="day"||t==="hari"){let{m,d}=sel;if(m===undefined){const q=today_();if(q&&status(...q))[m,d]=q;else{const f=lastFull();if(!f)return null;[m,d]=f}}const s=status(m,d);return s==="f"?{...sel,m,d,c:t}:s==="p"?{...sel,m,d,c:"part"}:null}
  if(t==="mile"&&full27()<(sel.v==="half"?183:100))return null;
