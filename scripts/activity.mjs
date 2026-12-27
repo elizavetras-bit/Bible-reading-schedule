@@ -1,8 +1,6 @@
 // Friends' garden activity → in-app inbox (progress/{uid}.akt) + bundled push.
 // Reads berkat/* and resp/*; remembers what it has already seen in sys/notif {keys}.
-// Also keeps the public copy of blessings (berkatUmum/*) and the public report counts (lapor/*) up to date.
 // The first run only records a baseline, so old activity is never sent.
-import { createHash } from "node:crypto";
 const STAGES = [7, 30, 100, 240, 365];
 const dnum = dt => Math.floor(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 864e5);
 function todayJkt() {
@@ -57,7 +55,7 @@ export async function collectActivity(db) {
     if (r.r && typeof r.r === "object") for (const ts in r.r) add(`rr:${doc.id}:${ts}`, "balas", r.u, r.o, "", (r.r[ts] && r.r[ts].at) || ts);
     if (!names[r.u] && r.nama) names[r.u] = String(r.nama).trim().slice(0, 40);
   });
-  // blessing shared to a story (bagi/{o__nk__u}; u is "tamu" for someone not signed in)
+  // blessing shared to a story (bagi/{o__nk__u})
   if (sh) sh.forEach(doc => { const s = doc.data() || {}, n = M[s.o] && M[s.o].notes; if (s.u && n && n[s.nk]) add(`bs:${doc.id}`, "bks", s.u, s.o, "", s.at); });
   // Tanya pemimpin answers (tanya/{id} {u, a, at, by})
   if (ts) ts.forEach(doc => { const t = doc.data() || {}; if (t.u && t.a && +t.at > LIVE2) add(`j:${doc.id}`, "jawab", t.by && t.by !== t.u ? t.by : "_", t.u, "", t.at); });
@@ -91,34 +89,7 @@ export async function collectActivity(db) {
   }
   await stRef.set({ keys, at: now });
   console.log(`activity: ${fresh.length} new events for ${Object.keys(byUser).length} members`);
-  await publishBlessings(db, M).catch(e => console.error("berkatUmum", e && e.message));
   return { members: all, names, byUser };
-}
-
-// Public copy of blessings, readable without signing in: only the display name and the blessings.
-// berkat/{uid} itself also holds prayer requests, vision and garden data, so it stays members-only.
-// The app writes its own copy at once; this fills in older blessings and members on an old app version.
-const HIDE_AT = 3;
-export async function publishBlessings(db, M) {
-  const stRef = db.doc("sys/umum"), [st, reps] = await Promise.all([stRef.get(), db.collection("report").get()]);
-  const was = (st.exists && st.data()) || {}, sig = {}, lap = {};
-  reps.forEach(d => { const r = d.data() || {}; if (r.o && r.nk) { const id = `${r.o}__${r.nk}`; lap[id] = (lap[id] || 0) + 1; } });
-  let n = 0;
-  for (const u in M) {
-    const d = M[u], notes = {};
-    if (d.notes && typeof d.notes === "object" && !(d.hide && d.hide.b))
-      for (const nk of Object.keys(d.notes).sort()) { const v = d.notes[nk]; if (v && typeof v.t === "string" && !(lap[`${u}__${nk}`] >= HIDE_AT)) notes[nk] = { t: v.t, at: +v.at || 0 }; }
-    // no blessings to show: the name stays private too
-    if (!Object.keys(notes).length) { sig[u] = "-"; if ((was.sig || {})[u] !== "-") { await db.doc("berkatUmum/" + u).delete(); n++; } continue; }
-    const body = { nama: String(d.nama || "").slice(0, 40), notes };
-    sig[u] = createHash("sha1").update(JSON.stringify(body)).digest("hex").slice(0, 12);
-    if ((was.sig || {})[u] !== sig[u]) { await db.doc("berkatUmum/" + u).set(body); n++; }
-  }
-  for (const u in was.sig || {}) if (!M[u]) { await db.doc("berkatUmum/" + u).delete(); n++; }
-  for (const id in lap) if ((was.lap || {})[id] !== lap[id]) await db.doc("lapor/" + id).set({ n: lap[id] });
-  for (const id in was.lap || {}) if (!lap[id]) await db.doc("lapor/" + id).delete();
-  await stRef.set({ sig, lap });
-  if (n) console.log(`public blessings: ${n} members updated`);
 }
 
 const T = {
@@ -130,7 +101,7 @@ const T = {
     doa: w => `🤲 ${w} mendoakan pokok doamu`,
     pray: w => `🙏 ${w} mendoakan berkatmu`,
     balas: w => `💬 ${w} membalas berkatmu`,
-    someone: "Seseorang", bks: w => `💗 ${w} membagikan berkatmu ke story`,
+    bks: w => `💗 ${w} membagikan berkatmu ke story`,
     minta: w => `🙏 ${w} membagikan permintaan doa`,
     berkat: w => `💗 ${w} menulis berkat baru`,
     jawab: w => `📮 ${w} menjawab pertanyaanmu di Tanya pemimpin`,
@@ -149,7 +120,7 @@ const T = {
     doa: w => `🤲 ${w} prayed for your prayer request`,
     pray: w => `🙏 ${w} prayed for your blessing`,
     balas: w => `💬 ${w} replied to your blessing`,
-    someone: "Someone", bks: w => `💗 ${w} shared your blessing to a story`,
+    bks: w => `💗 ${w} shared your blessing to a story`,
     minta: w => `🙏 ${w} shared a prayer request`,
     berkat: w => `💗 ${w} wrote a new blessing`,
     jawab: w => `📮 ${w} answered your question in Ask a leader`,
@@ -176,7 +147,7 @@ export function bundle(items, lang, names) {
       continue;
     }
     const who = [...new Set(l.map(e => e.f))];
-    const w = who.length === 1 ? (who[0] === "tamu" ? t.someone : names[who[0]] || t.friend) : t.friends(who.length);
+    const w = who.length === 1 ? (names[who[0]] || t.friend) : t.friends(who.length);
     lines.push(t[ty](w, l.length, l[l.length - 1].x));
   }
   const body = lines.slice(0, 3).join("\n") + (lines.length > 3 ? "\n" + t.more(lines.length - 3) : "");
