@@ -2656,7 +2656,7 @@ async function writeUser(u,n){const body={notes:n};const nm=u===me?(nick[me]||""
 let PUBt={},PUBj={};
 function pubBerkat(u,ns,hide){if(!db||!u)return;clearTimeout(PUBt[u]);PUBt[u]=setTimeout(()=>{if(!me||(u!==me&&!owner))return;const o={};
   if(!hide)for(const nk in ns){const n=ns[nk];if(n&&typeof n.t==="string"&&!isHidden({u,nk}))o[nk]={t:n.t,at:+n.at||0}}
-  const d={nama:(nick[u]||"").slice(0,40),notes:o},j=JSON.stringify(d);if(PUBj[u]===j)return;PUBj[u]=j;db.doc("berkatUmum/"+u).set(d).catch(()=>{delete PUBj[u]})},600)}
+  const d={nama:(nick[u]||"").slice(0,40),notes:o},j=JSON.stringify(d);if(PUBj[u]===j)return;PUBj[u]=j;const r=db.doc("berkatUmum/"+u);/* belum ada berkat: namanya juga tidak dibuka untuk umum */(Object.keys(o).length?r.set(d):r.delete()).catch(()=>{delete PUBj[u]})},600)}
 /* tamu: nama dan berkat saja */
 let unsubG=[];
 function subGuest(on){unsubG.forEach(f=>f());unsubG=[];LAPN={};if(!on||!db)return;
@@ -5223,7 +5223,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v182";
+window.APPV="v183";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
