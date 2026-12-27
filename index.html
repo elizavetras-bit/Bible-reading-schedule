@@ -109,7 +109,7 @@ h2{font:700 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .bkp{border:1px solid var(--line);border-radius:10px;padding:4px 12px 12px;background:var(--card);margin-top:6px}
 .note{padding:10px 0;border-bottom:1px solid var(--line)}
 .note b{font-size:14px}.note small{color:var(--mute);font-size:13px;margin-left:6px}
-.note p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.note p.nAy{color:var(--mute);font-size:14px}
 .del{background:none;border:0;color:var(--mute);font:500 13px Figtree,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
 .empty{color:var(--mute);font-size:14px;padding:10px 0}
 .frm{display:grid;gap:8px;margin-top:10px}
@@ -2197,7 +2197,7 @@ function drawTabs(){
   $("tabs").innerHTML=MON.map((n,m)=>{let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});return`<button class="tab" role="tab" aria-selected="${m===cur}" data-m="${m}">${MS[m]}<small>${mOpen(m)?f+"/"+S[m].length:"🔒"}</small></button>`}).join("");
 }
 function drawDays(){
-  keep={};document.querySelectorAll(".frm textarea,.frm select,#nm,.rfrm input").forEach(el=>{if(el.value)keep[el.id]=el.value});focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".frm,.rfrm")?document.activeElement.id:null;
+  keep={};document.querySelectorAll(".frm textarea,.frm select,#nm,.frm input[id^=ay],.rfrm input").forEach(el=>{if(el.value)keep[el.id]=el.value});focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".frm,.rfrm")?document.activeElement.id:null;
   const m=cur;$("mTitle").textContent=MON[m]+" 2027";
   let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});
   $("mInfo").textContent=T.minfo(f,S[m].length);
@@ -2595,7 +2595,7 @@ document.addEventListener("click",e=>{const k=e.target.closest("[data-kebun]");i
   const b=e.target.closest("[data-kbbuah]");if(b){kbBuahForm(b.dataset.kbbuah);return}},true);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notes={},names={},nick={},me=null,LEAD={},ADMUID="",NICKOK="",owner=false,canW=false,shared=false;const open=new Set();
-function dayNotes(kk){const out=[];for(const u in notes)for(const nk in notes[u]){if(nk.startsWith(kk+"-")){const n=notes[u][nk];if(n&&typeof n.t==="string")out.push({u,nk,k:nk.split("-")[1],t:n.t,at:+n.at||0})}}return out.sort((a,b)=>a.at-b.at)}
+function dayNotes(kk){const out=[];for(const u in notes)for(const nk in notes[u]){if(nk.startsWith(kk+"-")){const n=notes[u][nk];if(n&&typeof n.t==="string")out.push({u,nk,k:nk.split("-")[1],t:n.t,v:ayClean(n.v),at:+n.at||0})}}return out.sort((a,b)=>a.at-b.at)}
 const who=u=>nick[u]||names[u]||T.someone;
 /* v172 tanda peran di samping nama. Admin = peran/admin {uid,nama} (ditulis otomatis oleh akun pengelola), Pemimpin = pemimpin/{uid}. Admin menang atas pemimpin.
    Hanya untuk tampilan HTML: jangan dipakai di <option>, aria-label, teks notifikasi HP, dan gambar canvas.
@@ -2610,8 +2610,14 @@ const nmFill=(f,...h)=>esc(f(...h.map((_,i)=>String.fromCharCode(57344+i)))).rep
 /* v184: berkat hanya bisa dibaca dan dibagikan anggota yang sudah masuk. Tombol Bagikan ada di setiap berkat yang tampil. */
 const pubNote=()=>L==="id"?"👥 Berkatmu bisa dibaca dan dibagikan semua anggota yang sudah masuk.":"👥 Your blessing can be read and shared by all signed-in members.";
 const shareB=(u,nk)=>me&&!isHidden({u,nk})?`<button class="del krB" data-bkshare="${esc(u)}|${esc(nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:"";
+/* v188: ayat di berkat ditulis sendiri (boleh kosong), disimpan di catatan berkat sebagai v */
+const ayL=()=>L==="id"?"Ayat (boleh kosong), mis. Matius 7:24":"Verse (optional), e.g. Matthew 7:24";
+const ayClean=v=>typeof v==="string"?v.replace(/\s+/g," ").trim().slice(0,200):"";
+const ayInp=(id,v)=>`<input id="${id}" maxlength="200" autocomplete="off" placeholder="${esc(ayL())}" aria-label="${esc(ayL())}" value="${esc(v||"")}">`;
+const ayHtml=v=>v?`<p class="nAy">📖 ${esc(v)}</p>`:"";
+const noteOf=(t,v)=>{const o={t:t.slice(0,2000),at:Date.now()};v=ayClean(v);if(v)o.v=v;return o};
 /* satu berkat di daftar */
-function noteHtml(n,r){return`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${shareB(n.u,n.nk)}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`}
+function noteHtml(n,r){return`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b><small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${ayHtml(n.v)}${isHidden(n)?`<p class="hid">${T.hidden}</p>`:""}${shareB(n.u,n.nk)}${n.u===me||owner?`<button class="del" data-del="${esc(n.u)}|${esc(n.nk)}">${T.del}</button>`:""}${n.u!==me?(myReport(n)?`<span class="rpd">${T.reported}</span>`:`<button class="del rpb" data-report="${esc(n.u)}|${esc(n.nk)}">${T.report}</button>`):""}${respHtml(n)}</div>`}
 /* daftar berkat per hari: diisi di blok kalender (v79) */
 let bkHtml=()=>"";
 let keep={},focusId=null;
@@ -2654,9 +2660,9 @@ async function writeUser(u,n){const body={notes:n};const nm=u===me?(nick[me]||""
 async function send(kk,btn){
   const ta=$("ta"+kk),txt=(ta.value||"").trim();if(!txt){ta.focus();return}
   const nm=$("nm");if(nm){const v=nm.value.trim();if(!v){nm.focus();nm.placeholder=T.nameReq;return}nick[me]=v.slice(0,40)}
-  const k=$("sel"+kk).value,n=myNotes(me);n[kk+"-"+k+"-"+Date.now()]={t:txt.slice(0,2000),at:Date.now()};
+  const k=$("sel"+kk).value,n=myNotes(me),ay=$("ay"+kk);n[kk+"-"+k+"-"+Date.now()]=noteOf(txt,ay&&ay.value);
   btn.disabled=true;btn.textContent=T.sending;
-  try{await writeUser(me,n);notes[me]=n;ta.value="";delete keep["ta"+kk];drawDays()}catch(e){btn.disabled=false;btn.textContent=T.fail}
+  try{await writeUser(me,n);notes[me]=n;ta.value="";if(ay)ay.value="";delete keep["ta"+kk];delete keep["ay"+kk];drawDays()}catch(e){btn.disabled=false;btn.textContent=T.fail}
 }
 async function delNote(u,nk){const n=myNotes(u);delete n[nk];try{await writeUser(u,n);notes[u]=n;drawDays()}catch(e){}}
 /* ==== Lencana, perayaan, sertifikat, kartu story ==== */
@@ -3276,7 +3282,7 @@ function toastMsg(msg,ic){const t=$("toast");t.innerHTML=`<span>${ic||"✅"} ${e
 function noteText(id){const i=id.indexOf("__"),u=id.slice(0,i),nk=id.slice(i+2);return{u,nk,n:(notes[u]||{})[nk]}}
 function openAdmin(){const ids=Object.keys(REP).sort((a,b)=>repList(b).length-repList(a).length);
   sheet(`<h3>${T.admT}</h3>`+(ids.length?ids.map(id=>{const{u,nk,n}=noteText(id),l=repList(id),kk=nk.split("-")[0];const why=[...new Set(l.map(r=>T.rWhys[r.why]||""))].join(", ");
-    return`<div class="note"><b>${esc(who(u))}${roleT(u)}</b><small>${kk.slice(2)}/${kk.slice(0,2)} · ${T.admBy(l.length)} · ${esc(why)}</small><p>${n?esc(n.t):"<i>(sudah dihapus)</i>"}</p>${n?`<button class="btn" data-admdel="${esc(id)}">${T.admDel}</button> `:""}<button class="btn alt" data-admkeep="${esc(id)}">${T.admKeep}</button></div>`}).join(""):`<p class="empty">${T.admNone}</p>`));
+    return`<div class="note"><b>${esc(who(u))}${roleT(u)}</b><small>${kk.slice(2)}/${kk.slice(0,2)} · ${T.admBy(l.length)} · ${esc(why)}</small><p>${n?esc(n.t):"<i>(sudah dihapus)</i>"}</p>${n?ayHtml(ayClean(n.v)):""}${n?`<button class="btn" data-admdel="${esc(id)}">${T.admDel}</button> `:""}<button class="btn alt" data-admkeep="${esc(id)}">${T.admKeep}</button></div>`}).join(""):`<p class="empty">${T.admNone}</p>`));
   $("ov").onclick=async e=>{if(e.target===$("ov")){closeSheet();return}
     const dl=e.target.closest("[data-admdel]"),kp=e.target.closest("[data-admkeep]");const id=(dl||kp)&&(dl||kp).dataset[dl?"admdel":"admkeep"];if(!id)return;
     (dl||kp).disabled=true;try{if(dl){const{u,nk}=noteText(id);const n=myNotes(u);delete n[nk];await writeUser(u,n);notes[u]=n;}
@@ -4248,9 +4254,9 @@ function openEv(i){const w=newsWeek();if(!w)return;const q=Q(),wl=dbwL(w),e=wl.e
  $("evSh").onclick=()=>openStory({t:"bangsa",w})}
 function openBless(){if(!me){askLogin();return}const q=Q(),[m,d]=today(),kk=key(m,d),r=reading(m,d);
  if(!canW){sheet(`<h3>💗 ${esc(q.bW)}</h3><p class="shs">${T.ro}</p>`);return}
- sheet(`<div class="pbless"><h3>💗 ${esc(q.bW)}</h3><p class="shs">${esc(dLbl(m,d))} · ${esc(q.bQ)}</p><div class="frm">${nick[me]||names[me]?"":`<input id="pbNm" placeholder="${T.name}" maxlength="40">`}<select id="pbSel" aria-label="${esc(LBL.pb||"")}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="pbTa" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn pri" id="pbGo">${T.send}</button></div><p class="shs">${esc(pubNote())}</p></div>`);
+ sheet(`<div class="pbless"><h3>💗 ${esc(q.bW)}</h3><p class="shs">${esc(dLbl(m,d))} · ${esc(q.bQ)}</p><div class="frm">${nick[me]||names[me]?"":`<input id="pbNm" placeholder="${T.name}" maxlength="40">`}<select id="pbSel" aria-label="${esc(LBL.pb||"")}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="pbTa" placeholder="${T.ph}" maxlength="2000"></textarea>${ayInp("pbAy")}<button class="btn pri" id="pbGo">${T.send}</button></div><p class="shs">${esc(pubNote())}</p></div>`);
  setTimeout(()=>{const t=$("pbTa");if(t)t.focus()},80);$("pbGo").onclick=async()=>{const ta=$("pbTa"),txt=(ta.value||"").trim();if(!txt){ta.focus();return}const nm=$("pbNm");if(nm){const v=nm.value.trim();if(!v){nm.focus();nm.placeholder=T.nameReq;return}nick[me]=v.slice(0,40)}
-  const b=$("pbGo"),k=$("pbSel").value,n=myNotes(me),nk0=kk+"-"+k+"-"+Date.now();n[nk0]={t:txt.slice(0,2000),at:Date.now()};b.disabled=true;b.textContent=T.sending;
+  const b=$("pbGo"),k=$("pbSel").value,n=myNotes(me),nk0=kk+"-"+k+"-"+Date.now();n[nk0]=noteOf(txt,$("pbAy").value);b.disabled=true;b.textContent=T.sending;
   try{await writeUser(me,n);notes[me]=n;closeSheet();drawDays();drawPages();{const ms=I()?"Berkat tersimpan 💗":"Blessing saved 💗";toast(ms,()=>openStory({t:"berkat",nk:nk0}))}}catch(e){b.disabled=false;b.textContent=T.fail}}}
 function openUrut(){const w=weekNow();if(!me){askLogin();return}if(!quizOpen(w))return;sheet(`<p class="shs">${esc(WXT().wkTitle(w))}</p><div class="ur" id="ur"></div>`);drawUrut(w)}
 function openPast(){const q=Q(),wx=WXT(),cw=weekNow(),ws=[];for(let w=1;w<=52;w++)if(w<cw||HF[w]||QZ[w]!=null||QO[w]!=null)if(w!==cw)ws.push(w);ws.reverse();
@@ -5210,7 +5216,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v187";
+window.APPV="v188";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5448,14 +5454,14 @@ const _dd=drawDays;drawDays=function(){const ae=D.activeElement,fg=ae&&ae.closes
 bkHtml=function(m,d){if(!shared||!me)return"";const x=G(),kk=key(m,d),list=dayNotes(kk).filter(n=>!isHidden(n)||n.u===me||owner),r=reading(m,d),rc=readCount(kk),o=open.has(kk);
  let h=`<div class="bk cbk"><div class="cbkh"><span><b>${esc(x.bk(list.length))}</b><small>${esc(x.bkQ)}</small></span>${canW?`<button class="cbkw" data-bk="${kk}" aria-expanded="${o}">${esc(o?x.bkC:x.bkW)}</button>`:""}</div>`;
  if(list.length||o){h+=`<div class="bkp">`+list.map(n=>noteHtml(n,r)).join("");
-  if(canW&&o)h+=`<div class="frm">${nick[me]||names[me]?"":`<input id="nm" placeholder="${T.name}" maxlength="40">`}<select id="sel${kk}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="ta${kk}" placeholder="${T.ph}" maxlength="2000"></textarea><button class="btn" data-send="${kk}">${T.send}</button><p class="shs">${esc(pubNote())}</p></div>`;
+  if(canW&&o)h+=`<div class="frm">${nick[me]||names[me]?"":`<input id="nm" placeholder="${T.name}" maxlength="40">`}<select id="sel${kk}">${K.filter(k=>r[k]).map(k=>`<option value="${k}">${LBL[k]}: ${r[k]}</option>`).join("")}</select><textarea id="ta${kk}" placeholder="${T.ph}" maxlength="2000"></textarea>${ayInp("ay"+kk)}<button class="btn" data-send="${kk}">${T.send}</button><p class="shs">${esc(pubNote())}</p></div>`;
   h+="</div>"}
  if(rc)h+=`<span class="cnt">${T.readers(rc)}</span>`;
  return h+"</div>"};
 /* v182: "Berkat hari ini" di Beranda untuk yang sudah masuk; membalas dan Diberkati ada di Kalender */
 function drawBkH(){let el=$("bkHome");if(!el){const row=D.querySelector("#dMn>.dhome.drow");if(!row)return;el=D.createElement("section");el.className="bkH dhome dcd";el.id="bkHome";row.after(el)}
  const l=inYear&&me?dayNotes(key(tM,tD)).filter(n=>!isHidden(n)):[],r=l.length?reading(tM,tD):{};el.classList.toggle("show",!!l.length);
- const h=l.length?`<div class="dch"><h3>💗 ${esc((I()?"Berkat hari ini (":"Today's blessings (")+l.length+")")}</h3></div>${l.slice(-3).reverse().map(n=>`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b> <small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${shareB(n.u,n.nk)}</div>`).join("")}<button class="btn" data-bkall>${I()?"Lihat semua di Kalender":"See all in Calendar"} ›</button>`:"";
+ const h=l.length?`<div class="dch"><h3>💗 ${esc((I()?"Berkat hari ini (":"Today's blessings (")+l.length+")")}</h3></div>${l.slice(-3).reverse().map(n=>`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b> <small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${ayHtml(n.v)}${shareB(n.u,n.nk)}</div>`).join("")}<button class="btn" data-bkall>${I()?"Lihat semua di Kalender":"See all in Calendar"} ›</button>`:"";
  if(el._h!==h){el._h=h;el.innerHTML=h}}
 const _ddH=drawDays;drawDays=function(){_ddH();try{drawBkH()}catch(e){console.error(e)}};
 D.addEventListener("click",e=>{if(!e.target.closest("[data-bkall]"))return;window.setView("cal");sel(tM,tD);drawDays();setTimeout(()=>{const b=D.querySelector("#days .bk");if(b)b.scrollIntoView({block:"start"})},80)});
@@ -6637,14 +6643,15 @@ function content(S,o){const cx=W/2,mw=o.mw;let y=o.top;
  lsp(2.4);one(S.own?tr("BERKAT HARI INI","TODAY'S BLESSING"):S.anon?tr("BERKAT DARI KOMSELKU","A BLESSING FROM MY GROUP"):tr("BERKAT DARI TEMAN","A FRIEND'S BLESSING"),cx,y+6,F(700,9.5),c.a,"center");lsp(0);y+=12;
  let bs=15;while(bs>11&&(g.font=F(600,bs,1),g.measureText(S.bac).width>mw-40))bs-=.5;g.font=F(600,bs,1);const rw=Math.min(mw,g.measureText(S.bac).width),gl=Math.min(40,(mw-rw)/2-14);one(S.bac,cx,y+12,F(600,bs,1),c.ink,"center",mw);
  if(gl>4){gline(hex(GOLD,.85),.8,[cx-rw/2-10-gl,y+12,cx-rw/2-10,y+12],[cx+rw/2+10,y+12,cx+rw/2+10+gl,y+12]);diamond(cx-rw/2-14-gl,y+12,2.6,.9);diamond(cx+rw/2+14+gl,y+12,2.6,.9)}y+=30;
- /* teks panjang: ayat dipendekkan dulu, baru isi berkat dipotong */
- let n=150,vl,vh,tb,room;for(;;n-=20){vl=[];vh=0;if(S.v){g.font=FI(12.5);vl=wrap(S.v.ev?S.v.t:clip(S.v.t,n),mw-10);vh=vl.length*12.5*1.5+22}room=o.bot-y-(116+(S.st?22:0)+vh);tb=fitText(S.t,mw,room,o.s0||27,13.5,1.42);if(!tb.cut||!S.v||S.v.ev||n<=70)break}
+ /* v188: ayat hanya yang ditulis penulis. Rujukan saja (Matius 7:24) tampil sebagai baris rujukan. Teks panjang: ayat dipendekkan dulu, baru isi berkat dipotong. */
+ const R="(?:[1-3]\\s?)?\\p{L}[\\p{L}. -]{0,24}\\s?\\d+(?:\\s?[:.,;–-]\\s?\\d+[ab]?)*(?:\\s?\\(\\p{L}{2,5}\\))?",M=(q,z)=>S.v.match(new RegExp(q,"u"))||z,sp=M(`^(.+["”’.!?])\\s*[(–—-]?\\s*(${R})\\)?$`),vr=sp?sp[2]:M(`^${R}$`,[""])[0],vt=sp?sp[1]:vr?"":S.v;
+ let n=5,vl,vh,tb,room;for(;;n--){vl=[];vh=0;if(vt){g.font=FI(12.5);vl=wrap(vt,mw-10,n)}if(S.v)vh=vl.length*12.5*1.5+(vr?22:8);room=o.bot-y-(116+(S.st?22:0)+vh);tb=fitText(S.t,mw,room,o.s0||27,13.5,1.42);if(!tb.cut||!vt||n<=2)break}
  y+=Math.max(0,(room-tb.h)/2);one("“",cx,y+26,F(700,56,1),c.a,"center");y+=40;
  g.font=FI(tb.s);g.fillStyle=c.ink;linesC(tb.ls,cx,y,tb.s,1.42);y+=tb.h+10;sprig(cx,y+6);y+=22;
  g.font=F(700,14);const nw=g.measureText(S.nm).width;g.font=F(500,11);const bw=Math.min(mw,46+Math.max(nw,g.measureText(S.dt).width)),bx=cx-bw/2;
  circ(bx+17,y+17,17,S.anon?c.soft:avc(S.u));circ(bx+17,y+17,19.5,null,hex(GOLD,.7),.8);one(S.anon?"💗":ini2(S.nm),bx+17,y+17.5,F(700,S.anon?15:14),S.anon?c.ink:"#fff","center");one(S.nm,bx+46,y+10,F(700,14),c.ink,"left",mw-46);one(S.dt,bx+46,y+26,F(500,11),c.mut);y+=46;
  if(S.st){one(S.st,cx,y+4,F(600,11.5),c.mut,"center");y+=22}
- if(S.v){y+=4;g.fillStyle=hex(GOLD,.5);g.fillRect(cx-60,y,120,.7);diamond(cx,y+.3,3,.9);g.font=FI(12.5);g.fillStyle=c.mut;linesC(vl,cx,y+5,12.5,1.5);lsp(1.6);one(S.v.r.toUpperCase(),cx,y+vh-5,F(700,9.5),c.a,"center",mw);lsp(0)}}
+ if(S.v){y+=4;g.fillStyle=hex(GOLD,.5);g.fillRect(cx-60,y,120,.7);diamond(cx,y+.3,3,.9);g.font=FI(12.5);g.fillStyle=c.mut;linesC(vl,cx,y+5,12.5,1.5);if(vr){lsp(1.6);one(vr.toUpperCase(),cx,y+vh-5,F(700,9.5),c.a,"center",mw);lsp(0)}}}
 const SKY={pink:["#3a2747","#b65d86","#f3b3a8"],blue:["#1d3157","#4f7db5","#f2c7b5"],night:["#0b0f1d","#232a4f","#5b3e68"],paper:["#4a3226","#b9785a","#f1c99a"]};
 const GAYA={
  /* ilustrasi pasal jadi latar penuh, isi di atas kaca buram */
@@ -6759,10 +6766,10 @@ const CARD={
   g.fillStyle="#0e1430";g.beginPath();g.moveTo(0,520);g.bezierCurveTo(90,470,130,500,180,500);g.bezierCurveTo(250,500,300,470,360,480);g.lineTo(360,H);g.lineTo(0,H);g.fill();
   const lb=f.emoji+" "+tr("Saat aku "+f.nama.toLowerCase(),"When I feel "+(f.namaEn||f.nama).toLowerCase());g.font=F(700,13);const pw=g.measureText(lb).width+28,bl=[cust(32,(x,y,w)=>{rrect(x+(w-pw)/2,y,pw,32,16,"rgba(255,255,255,.14)","rgba(255,255,255,.35)");one(lb,x+w/2,y+16.5,F(700,13),"#fff","center")},{mt:0,mb:18}),tx(clip(niv?a.niv:a.tb||a.inti,420),{s:25,w:600,l:1,it:1,lh:1.38,al:"center",c:"#fff",max:10,min:15}),tx(niv?(a.refEn||a.ref)+" (NIV)":(I()?a.ref:(a.refEn||a.ref)+" (TB)").replace(/-/g,"–"),{s:13,w:700,c:"#f2a7c3",al:"center",mt:14}),tx(tr(`Ayat ${s.i+1} dari ${f.ayat.length} untuk perasaan ini`,`Verse ${s.i+1} of ${f.ayat.length} for this feeling`),{s:11.5,c:"rgba(255,255,255,.75)",al:"center",mt:6})],h=hOf(bl,MW);put(bl,PAD,Math.max(130,130+(H-FH-20-130-h)/2),MW);foot()},
  /* 16. Berkat hari ini */
- async berkat(s){const u=s.u||me,own=u===me,anon=!own&&!!s.anon,x=(notes[u]||{})[s.nk]||{t:""},[kk,k]=s.nk.split("-"),m=+kk.slice(0,2)-1,d=+kk.slice(2),l=dayCh(m,d,k),ch=l[0]||mainCh(m,d),rs=own?respList(me+"__"+s.nk).filter(r=>r.u!==me):[],pr=rs.filter(r=>r.pray).length,rp=rs.reduce((a,r)=>a+Object.keys(r.r||{}).length,0),e=ev(...ch);
+ async berkat(s){const u=s.u||me,own=u===me,anon=!own&&!!s.anon,x=(notes[u]||{})[s.nk]||{t:""},[kk,k]=s.nk.split("-"),m=+kk.slice(0,2)-1,d=+kk.slice(2),l=dayCh(m,d,k),ch=l[0]||mainCh(m,d),rs=own?respList(me+"__"+s.nk).filter(r=>r.u!==me):[],pr=rs.filter(r=>r.pray).length,rp=rs.reduce((a,r)=>a+Object.keys(r.r||{}).length,0);
   await bkFont();
   await GAYA[bkGaya]({own,anon,ch,u,t:String(x.t).replace(/\s+/g," ").trim(),bac:reading(m,d)[k]||bkN(...ch),nm:anon?tr("Seorang teman komsel","A friend from my group"):who(u),dt:I()?d+" "+MON[m]+" 2027":MON[m]+" "+d+", 2027",
-   v:l.map(q=>chV(...q)).find(Boolean)||(e?{t:e.t,r:bkN(...ch),ev:1}:null),
+   v:ayClean(own&&s.v!==undefined?s.v:x.v),
    st:[pr?tr(`💗 ${pr} teman diberkati`,`💗 ${pr} ${pr===1?"friend":"friends"} blessed`):"",rp?tr(`💬 ${rp} balasan`,`💬 ${rp} ${rp===1?"reply":"replies"}`):""].filter(Boolean).join(" · ")});foot()},
  /* 17. Berkatku sebulan */
  async bulan(s){const m=s.m,l=myMonth(m).filter(n=>n.u===me),dd=new Set(l.map(n=>n.d)),hr=l.reduce((a,n)=>a+respList(me+"__"+n.nk).filter(r=>r.pray&&r.u!==me).length,0),wd=topWord(l.map(n=>n.t)),pk=l.slice().sort((a,b)=>respList(me+"__"+b.nk).length-respList(me+"__"+a.nk).length||Math.min(b.t.length,90)-Math.min(a.t.length,90)).slice(0,2).sort((a,b)=>a.d-b.d),z=l[l.length-1],ch=z&&dayCh(m,z.d,z.k)[0]||mainCh(m,1),f0=(new Date(2027,m,1).getDay()+6)%7,rows=Math.ceil((f0+S[m].length)/7);
@@ -6836,12 +6843,13 @@ openStory=async function(sel,head){if(!me){askLogin();return}sel=sel||{t:"day"};
  <div class="pick"><span>${esc(x.design)}</span><div class="chips" id="dPick">${Object.keys(TH).map(v=>`<button class="chip" data-d="${v}" aria-pressed="${v===design}"><i style="background:linear-gradient(${TH[v].bg},${TH[v].a})"></i>${esc(x.dsg[v])}</button>`).join("")}</div></div>
  ${fr?`<label class="opt"><input type="checkbox" id="cWho" checked><span>${esc(tr("Tampilkan nama "+fn1,"Show "+fn1+"'s name"))}</span></label>`:""}
  <label class="frm" id="cNmL" hidden><span class="shs">${esc(x.certName)}</span><input id="certNm" maxlength="40" value="${esc(certName()||myNm())}"></label>
+ ${s.t==="berkat"&&!fr?`<div class="frm" id="cAyL"><label class="shs" for="cAy">${esc(tr("Ayat di kartu","Verse on the card"))}</label>${ayInp("cAy",ayClean(((notes[me]||{})[s.nk]||{}).v))}</div>`:""}
  <div class="prev"><canvas id="card" width="1080" height="1920" role="img" aria-label="${esc(x.preview)}"></canvas></div>
  <div class="krS" id="cScn" hidden><button class="btn" id="cSwap">⇄ <span></span></button></div>
  <p class="shs" id="cMsg" role="status" style="text-align:center"></p>
  <div class="shb"><button class="btn pri" id="cShare">📤 ${esc(x.shareStory)}</button><button class="btn" id="cSave">${esc(x.saveImg)}</button><button class="btn" id="cPdf" hidden>⬇ ${esc(tr("Simpan PDF","Save PDF"))}</button></div>${fr?`<p class="shs">${esc(tr("Setelah dibagikan, "+fn1+" mendapat pemberitahuan. Balasan dan nama teman yang mendoakan tidak ikut di gambar.","After sharing, "+fn1+" gets a notification. Replies and names of friends who prayed are not in the image."))}</p>`:""}`);
  const cv=$("card"),live=()=>cv.isConnected;let cur=l[0],n=0,ix=0,done=Promise.resolve();const chl=()=>cur.c==="day"||cur.c==="hari"||cur.c==="part"?allCh(cur.m,cur.d):[];
- const redraw=()=>{const k=++n,ch=chl(),sw=$("cScn");$("gRow").hidden=cur.c!=="berkat";$("cNmL").hidden=$("cPdf").hidden=cur.c!=="cert";sw.hidden=ch.length<2;if(ch.length){if(!cur.ch){const q=cur.c==="part"?null:mainCh(cur.m,cur.d);ix=q?Math.max(0,ch.findIndex(z=>z.join()===q.join())):Math.max(0,ch.findIndex(z=>["pl","pb","mz","am"].some(j=>has(cur.m,cur.d,j)&&dayCh(cur.m,cur.d,j).some(y=>y.join()===z.join()))));cur.ch=ch[ix]}else ix=Math.max(0,ch.findIndex(z=>z.join()===cur.ch.join()));sw.querySelector("span").textContent=tr("Ganti adegan: ","Change scene: ")+bkN(...cur.ch)+" ("+(ix+1)+"/"+ch.length+")"}
+ const redraw=()=>{const k=++n,ch=chl(),sw=$("cScn");$("gRow").hidden=cur.c!=="berkat";if($("cAyL"))$("cAyL").hidden=cur.c!=="berkat";$("cNmL").hidden=$("cPdf").hidden=cur.c!=="cert";sw.hidden=ch.length<2;if(ch.length){if(!cur.ch){const q=cur.c==="part"?null:mainCh(cur.m,cur.d);ix=q?Math.max(0,ch.findIndex(z=>z.join()===q.join())):Math.max(0,ch.findIndex(z=>["pl","pb","mz","am"].some(j=>has(cur.m,cur.d,j)&&dayCh(cur.m,cur.d,j).some(y=>y.join()===z.join()))));cur.ch=ch[ix]}else ix=Math.max(0,ch.findIndex(z=>z.join()===cur.ch.join()));sw.querySelector("span").textContent=tr("Ganti adegan: ","Change scene: ")+bkN(...cur.ch)+" ("+(ix+1)+"/"+ch.length+")"}
   if(cur.c==="cert")cur.nm=$("certNm").value.trim();$("cMsg").textContent=tr("Menyiapkan gambar…","Preparing the image…");["cShare","cSave","cPdf"].forEach(b=>$(b).disabled=true);
   done=paint(cv,cur,()=>k===n&&live()).then(ok=>{if(ok&&k===n&&live()){$("cMsg").textContent="";["cShare","cSave","cPdf"].forEach(b=>$(b).disabled=false)}}).catch(e=>{console.error(e);if(k===n&&live())$("cMsg").textContent=tr("Gambar belum bisa dibuat. Coba lagi.","The image could not be made. Try again.")})};
  if(sel.ch)cur.ch=sel.ch;redraw();
@@ -6852,6 +6860,9 @@ openStory=async function(sel,head){if(!me){askLogin();return}sel=sel||{t:"day"};
  $("cSwap").onclick=()=>{const ch=chl();cur.ch=ch[(ix+1)%ch.length];redraw()};
  let nt=0;$("certNm").oninput=()=>{try{localStorage.setItem("alkitabCertName",$("certNm").value.trim())}catch(e){}clearTimeout(nt);nt=setTimeout(redraw,300)};
  const fn=()=>cur.c==="cert"?"sertifikat-alkitab-2027":"alkitab2027-"+cur.c;
+ /* ayat berkat sendiri bisa ditambah atau diubah di sini, disimpan ke berkatnya */
+ if($("cAy")){let at=0;const nk=s.nk;$("cAy").oninput=()=>{cur.v=$("cAy").value;clearTimeout(at);at=setTimeout(redraw,400)};
+  $("cAy").onchange=async()=>{const v=ayClean($("cAy").value),n=myNotes(me),o=n[nk];if(!o||ayClean(o.v)===v)return;n[nk]={...o};if(v)n[nk].v=v;else delete n[nk].v;try{await writeUser(me,n);notes[me]=n;drawDays()}catch(e){toastMsg(tr("Ayat belum tersimpan. Coba lagi.","The verse was not saved. Try again."),"⚠️")}}}
  if(fr)$("cWho").onchange=e=>{cur.anon=!e.currentTarget.checked;redraw()};
  const sent=ok=>{if(ok&&cur.t==="berkat")bagiNt(cur)};
  $("cShare").onclick=e=>shareCanvas(cv,fn()+".png",e.currentTarget).then(sent);$("cSave").onclick=e=>saveCanvas(cv,fn()+".png",e.currentTarget).then(sent);$("cPdf").onclick=()=>savePdf(cv,fn()+".pdf")};
