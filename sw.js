@@ -1,8 +1,10 @@
-const C="alkitab2027-v184";
+const C="alkitab2027-v185";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 /* v168: files in data/ that were opened before stay available offline after an update (the network copy still replaces them) */
-const bawa=async k=>{const a=await caches.open(k),b=await caches.open(C);for(const r of await a.keys())if(new URL(r.url).pathname.includes("/data/")&&!(await b.match(r)))await b.put(r,await a.match(r))};
+/* v185: these data/ files were corrected, so their old copies are not carried over; a fresh copy is fetched instead */
+const KOREKSI=/\/data\/sebelum-membaca-2027-(01|03|05|09)\.json$/;
+const bawa=async k=>{const a=await caches.open(k),b=await caches.open(C);for(const r of await a.keys())if(KOREKSI.test(new URL(r.url).pathname)){const f=await fetch(r.url,{cache:"no-cache"}).catch(()=>null);if(f&&f.ok)await b.put(r,f)}else if(new URL(r.url).pathname.includes("/data/")&&!(await b.match(r)))await b.put(r,await a.match(r))};
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="alkitab-rem").map(k=>bawa(k).catch(()=>{}).then(()=>caches.delete(k))))));self.clients.claim()});
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
