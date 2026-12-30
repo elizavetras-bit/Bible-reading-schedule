@@ -1555,6 +1555,9 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 .jkr{position:relative;width:30px;height:30px;flex:none}.jkr svg{display:block}.jkr em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;line-height:1;color:var(--accent)}
 .jkm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:0 12px;border:1px dashed var(--accent);border-radius:12px;font-size:12.5px;line-height:1.4;background:var(--card-c)}.jkm span{padding:7px 0;overflow-wrap:anywhere;min-width:0}.jr .jkm button{font-weight:700;color:var(--accent);flex:none;min-height:40px;padding-left:8px}
 .jst{display:flex;align-items:center;gap:8px;border:1px dashed var(--accent);border-radius:12px;padding:6px 10px;margin-top:8px;background:var(--card-c)}.jst .jk{flex:none}
+/* label "dari jurnal" di Jurnal doa, tautan dan tanda dijawab di halaman jurnal */
+.jdl{display:block;width:fit-content;max-width:100%;margin:4px 0 0;padding:0;border:0;background:none;font:600 12px/1.5 Figtree,system-ui,sans-serif;color:var(--accent,var(--wine));text-align:left;cursor:pointer;position:relative}button.jdl::after{content:"";position:absolute;inset:-9px -6px}.pdr .jdl{margin-top:2px}
+.jr .jlj{display:inline-block;min-height:32px;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--accent);text-align:left}.jr .jok{font:600 11.5px Figtree,sans-serif;color:var(--accent);margin-left:8px;white-space:nowrap}
 /* titik kecil di sel kalender (hari yang punya jurnal) */
 .cgx.jrd::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--accent,var(--wine));pointer-events:none}.cgx.t.jrd::after{background:light-dark(#fff,#131722)}
 /* halaman */
@@ -3089,7 +3092,7 @@ function saveStudy(f){lsSet("alkitabFav",FAV);lsSet("alkitabDoa",DOA);if(ref2){c
 let DPA={},DIDA={},DOAPUB=false;
 function cleanDoaP(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.id==="string"&&e.id.length<40&&typeof e.x==="string").slice(0,40).map(e=>({id:e.id,t:+e.t||0,x:e.x.slice(0,500),a:+e.a||0})):[]}
 function cleanDid(x){const o={};if(x&&typeof x==="object")for(const k in x)if(k.length<120&&Number.isFinite(+x[k]))o[k]=+x[k];return o}
-function pubDoa(){if(!me||!db)return;const pub=DOA.filter(e=>e.p).slice(0,40).map(e=>({id:e.id,t:e.t,x:e.x,a:e.a||0}));if(JSON.stringify(pub)===JSON.stringify(DPA[me]||[]))return;DPA[me]=pub;const body={doaP:pub};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{mergeFields:Object.keys(body)}).catch(()=>{})}
+function pubDoa(){if(!me||!db)return;const pub=DOA.filter(e=>e.p).slice(0,40).map(e=>({id:e.id,t:e.t,x:e.x.slice(0,500),a:e.a||0}));if(JSON.stringify(pub)===JSON.stringify(DPA[me]||[]))return;DPA[me]=pub;const body={doaP:pub};if(nick[me])body.nama=nick[me];db.doc("berkat/"+me).set(body,{mergeFields:Object.keys(body)}).catch(()=>{})}
 function prayWho(o,id){const k=o+"~"+id,r=[];for(const u in DIDA)if(u!==o&&DIDA[u][k])r.push(u===me?(L==="id"?"kamu":"you"):esc((nick[u]||names[u]||T.someone).slice(0,40))+roleT(u));return r}
 function prayNames(o,id){const w=prayWho(o,id);return w.length?`<span class="wpc">🙏 ${L==="id"?"Didoakan oleh":"Prayed for by"} ${w.map(n=>"<b>"+n+"</b>").join(", ")}</span>`:""}
 function prayN(o,id){const k=o+"~"+id;let n=0;for(const u in DIDA)if(u!==o&&DIDA[u][k])n++;return n}
@@ -3104,7 +3107,7 @@ function openWall(){if(!me){askLogin();return}const x=PT(),l=wallList();WALLOPEN
   sheet(`<h3>🙏 ${x.wT}</h3><p class="shs">${x.wSub}</p><div class="wps">${l.length?l.map(e=>wallItem(e,x)).join(""):`<p class="wpe">${x.wNone}</p>`}</div><button class="wpall" data-tool="doa">${x.wMine}</button>`)}
 let WALLOPEN=false;
 function togPray(k){if(!me||!db)return;const d={...(DIDA[me]||{})};if(d[k])delete d[k];else d[k]=Date.now();const ks=Object.keys(d).sort((a,b)=>d[b]-d[a]);if(ks.length>200)ks.slice(200).forEach(z=>delete d[z]);DIDA[me]=d;db.doc("berkat/"+me).set({didoakan:d},{mergeFields:["didoakan"]}).catch(()=>{});drawWeek();if(WALLOPEN&&!$("ov").hidden)openWall()}
-function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Array.isArray(cl)?cl:[]).filter(ok).forEach(e=>m.set(e.id,e));let add=false;loc.forEach(e=>{if(!m.has(e.id)){m.set(e.id,e);add=true}});return[[...m.values()].sort((a,b)=>b.t-a.t),add]};
+function mergeStudy(d){if(!d)return;const mg=(loc,cl,ok)=>{const m=new Map();(Array.isArray(cl)?cl:[]).filter(ok).forEach(e=>m.set(e.id,e));let add=false;/* v193: doa dari Jurnal Alkitab punya u (waktu ubah terakhir), yang terbaru menang; x yang berisi id = ditulis versi lama app, abaikan */loc.forEach(e=>{const c=m.get(e.id);if(!c||(+e.u||0)>(+c.u||0)||c.x===c.id&&e.x!==e.id){m.set(e.id,e);add=true}});return[[...m.values()].sort((a,b)=>b.t-a.t),add]};
   const okF=e=>e&&typeof e.id==="string"&&typeof e.b==="string"&&+e.c>0,okD=e=>e&&typeof e.id==="string"&&typeof e.x==="string";
   let a1,a2;[FAV,a1]=mg(FAV,d.fav,okF);[DOA,a2]=mg(DOA,d.doa,okD);lsSet("alkitabFav",FAV);lsSet("alkitabDoa",DOA);if(a1)saveStudy("fav");if(a2)saveStudy("doa");else pubDoa()}
 /* v175: satu kartu .dp berisi Renungan, Tahukah kamu, dan Ayat silang (bagian Ayat silang dari mhApi.silang), lalu dua tombol */
@@ -3152,8 +3155,10 @@ function openFav(dayId){if(!me){askLogin();return}const x=PT();let form="";
 function doaDup(id){const o=[];for(const u in DPA)if(u!==me&&(DPA[u]||[]).some(f=>f.id===id))o.push((nick[u]||names[u]||T.someone).slice(0,40));return o}
 function dupHtml(e,x){const o=doaDup(e.id);if(!o.length)return"";const I=L==="id",nm=o.map(n=>"<b>"+esc(n)+"</b>").join(", ");
   return`<div class="dpdup"><p>⚠️ ${I?"Doa ini juga ada di akun "+nm+". Sepertinya tertukar karena pernah masuk di HP yang sama.":"This prayer is also in "+nm+"'s account. It was probably mixed up after signing in on the same phone."}</p><button class="btn alt" data-doanot="${esc(e.id)}">${I?"Bukan doaku, hapus dari jurnalku":"Not mine, remove from my journal"}</button><small>${I?"Doa di akun "+o.map(esc).join(", ")+" tidak ikut terhapus.":"It stays in "+o.map(esc).join(", ")+"'s account."}</small></div>`}
+/* v193: doa yang ditulis di Jurnal Alkitab: label kecil yang membuka halaman jurnal hari itu; ubU = tandai waktu ubah */
+const jdLab=(e,s)=>e.dari==="jurnal"&&window.jrApi?jrApi.label(e,s):"",ubU=e=>{if(e.dari)e.u=Date.now()};
 function openDoa(){if(!me){askLogin();return}WALLOPEN=false;const x=PT(),open=DOA.filter(e=>!e.a),done=DOA.filter(e=>e.a);
-  const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p>${dupHtml(e,x)}<div class="dpc"><button class="rfc" data-doapub="${esc(e.id)}" aria-label="${e.p?x.dPub:x.dPriv}">${e.p?x.dPub:x.dPriv}</button>${e.p?prayNames(me,e.id):""}</div><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
+  const it=e=>`<div class="sti doa${e.a?" ok":""}"><div class="sth"><span class="shs">${x.since} ${fmtD(e.t)}${e.a?" · "+x.answered+" "+fmtD(e.a):""}</span><button class="tx2" data-doadel="${esc(e.id)}">${x.del}</button></div><p class="fvn">${esc(e.x)}</p>${jdLab(e)}${dupHtml(e,x)}<div class="dpc"><button class="rfc" data-doapub="${esc(e.id)}" aria-label="${e.p?x.dPub:x.dPriv}">${e.p?x.dPub:x.dPriv}</button>${e.p?prayNames(me,e.id):""}</div><button class="btn alt doab" data-doaok="${esc(e.id)}">${e.a?x.doaUn:"🙌 "+x.doaMark}</button></div>`;
   sheet(`<h3>${x.doaT}</h3><p class="shs">🔒 ${x.doaSub}${me?"":" "+x.local}</p><div class="frm"><textarea id="dyX" maxlength="500" placeholder="${x.doaPh}"></textarea><div class="dpt" role="group"><button type="button" data-dpt="0" aria-pressed="${!DOAPUB}">${x.dPriv}</button><button type="button" data-dpt="1" aria-pressed="${DOAPUB}">${x.dPub}</button></div><button class="btn" id="dyA">${x.doaAdd}</button></div>`+
     (DOA.length?`<h4 class="sta">${x.doaOpen} (${open.length})</h4>${open.map(it).join("")}<h4 class="sta">${x.doaDone} (${done.length})</h4>${done.map(it).join("")}`:`<p class="shs">${x.doaNone}</p>`));
   $("dyA").onclick=()=>{const v=$("dyX").value.trim();if(!v)return;const e={id:nid2(),t:Date.now(),x:v.slice(0,500),a:0};if(DOAPUB)e.p=1;DOAPUB=false;DOA.unshift(e);saveStudy("doa");openDoa()}}
@@ -3167,10 +3172,10 @@ document.addEventListener("click",e=>{
   const dn=e.target.closest("[data-doanot]");if(dn){DOA=DOA.filter(f=>f.id!==dn.dataset.doanot);saveStudy("doa");openDoa();return}
   const dx=e.target.closest("[data-doadel]");if(dx){two(dx,()=>{DOA=DOA.filter(f=>f.id!==dx.dataset.doadel);saveStudy("doa");openDoa()});return}
   const dt=e.target.closest("[data-dpt]");if(dt){DOAPUB=dt.dataset.dpt==="1";dt.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===dt));return}
-  const dp=e.target.closest("[data-doapub]");if(dp){const en=DOA.find(f=>f.id===dp.dataset.doapub);if(en){if(en.p)delete en.p;else en.p=1;saveStudy("doa");openDoa()}return}
+  const dp=e.target.closest("[data-doapub]");if(dp){const en=DOA.find(f=>f.id===dp.dataset.doapub);if(en){if(en.p)delete en.p;else en.p=1;ubU(en);saveStudy("doa");openDoa()}return}
   const pw=e.target.closest("[data-pray]");if(pw){togPray(pw.dataset.pray);return}
   const wl=e.target.closest("[data-wall]");if(wl){openWall();return}
-  const dk=e.target.closest("[data-doaok]");if(dk){const en=DOA.find(f=>f.id===dk.dataset.doaok);if(en){en.a=en.a?0:Date.now();saveStudy("doa");if(en.a)confetti();openDoa()}return}
+  const dk=e.target.closest("[data-doaok]");if(dk){const en=DOA.find(f=>f.id===dk.dataset.doaok);if(en){en.a=en.a?0:Date.now();ubU(en);saveStudy("doa");if(en.a)confetti();openDoa()}return}
 });
 
 /* ==== Ayat hafalan & kuis mingguan ====
@@ -4152,7 +4157,7 @@ function openNews(){const w=newsWeek();if(!w)return;const q=P2(),wl=dbwL(w);lsSe
 function themeChips(q,b,desk){const s=THSEL==null?b.wd:THSEL,t=BGS[s];
  const ch=`<div class="pthc" role="group" aria-label="${esc(desk?q.thTD:q.thT)}">${[1,2,3,4,5,6,0].map(i=>`<button data-pth="${i}" class="${i===b.wd?"td ":""}${i===s?"on":""}" aria-pressed="${i===s}"${i===b.wd?' aria-current="date"':""}>${esc(WD[i].slice(0,3))}</button>`).join("")}</div><p class="pths"><b>${esc(WD[s])}:</b> ${esc(I()?t[1][0]:t[1][1])}</p>`;
  return desk?`<section class="pc" id="pThemes"><h3>${esc(q.thTD)}</h3>${ch}</section>`:`<section class="pthw" id="pThemes"><h4>${esc(q.thT)}</h4>${ch}</section>`}
-function doaRow(e,q){return`<button class="pdr" data-pa="doa1" data-id="${esc(e.id)}"><i class="dot${e.a?" ok":""}" aria-hidden="true"></i><span><b>${esc(e.x)}</b><small class="${e.a?"ok":""}">${esc(e.a?q.stAns+" · "+shortD(e.a):q.stOpen+" · "+shortD(e.t))}</small></span><span class="ch" aria-hidden="true">›</span></button>`}
+function doaRow(e,q){return`<button class="pdr" data-pa="doa1" data-id="${esc(e.id)}"><i class="dot${e.a?" ok":""}" aria-hidden="true"></i><span><b>${esc(e.x)}</b><small class="${e.a?"ok":""}">${esc(e.a?q.stAns+" · "+shortD(e.a):q.stOpen+" · "+shortD(e.t))}</small>${jdLab(e,1)}</span><span class="ch" aria-hidden="true">›</span></button>`}
 function encBlock(q){let nw=0;if(me){const seen=+lsGet("alkitabSmgSeen",0);for(const u in SMGT)if(u!==me)for(const e of SMGT[u])if(e.at>seen&&(e.to==="*"||e.to===me))nw++}
  return`<div class="pen2" id="pEnc"><button class="pc pmb" data-ks="smg"><b>${esc(q.smg)}${nw?` <span class="pgn">${nw}</span>`:""}</b><small>${esc(q.smgS)}</small></button><button class="pc pmb" data-ks="tq"><b>${esc(q.tq)}</b><small>${esc(q.tqS)}</small></button></div>`}
 function prayHtml(){const q=P2(),[m,d]=today(),k=key(m,d),b=bgFor(m,d),on=!!(me&&BGMY[k]),n=bgCount(k),desk=DESK.matches,tab2=TAB2.matches;
@@ -4188,12 +4193,12 @@ window.setPrayTab=setPTab;
 {const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){try{const p=this.closest&&this.closest("#dPray [data-ptp]");if(p&&p.hidden){const want=p.dataset.ptp.split(" ")[0];setPTab(want,true)}}catch(_){}return _siv.apply(this,arguments)}}
 function doaSheet(e,pub){const q=P2(),x=PT(),isNew=!e;let P=isNew?!!pub:!!e.p;
  sheet(`<div class="pdsh"><h3>${esc(isNew?q.mW:q.dT)}</h3>${isNew?`<p class="shs">🔒 ${x.doaSub}</p>`:`<p class="shs">${esc(q.dSince)} ${fmtD(e.t)}${e.a?" · "+esc(q.stAns)+" "+fmtD(e.a):""}</p>`}
- <div class="frm"><textarea id="pdX" maxlength="500" placeholder="${x.doaPh}">${isNew?"":esc(e.x)}</textarea><div class="dpt" role="group"><button type="button" data-pdp="0" aria-pressed="${!P}">${x.dPriv}</button><button type="button" data-pdp="1" aria-pressed="${P}">${x.dPub}</button></div>${!isNew&&e.p?prayNames(me,e.id):""}${isNew?"":dupHtml(e,x)}<button class="btn pri" id="pdS">${esc(q.dSave)}</button></div>
+ <div class="frm"><textarea id="pdX" maxlength="500" placeholder="${x.doaPh}">${isNew?"":esc(e.x)}</textarea><div class="dpt" role="group"><button type="button" data-pdp="0" aria-pressed="${!P}">${x.dPriv}</button><button type="button" data-pdp="1" aria-pressed="${P}">${x.dPub}</button></div>${!isNew&&e.p?prayNames(me,e.id):""}${isNew?"":jdLab(e)+dupHtml(e,x)}<button class="btn pri" id="pdS">${esc(q.dSave)}</button></div>
  ${isNew?"":`<div class="shb pdb"><button class="btn alt" data-doaok="${esc(e.id)}">${esc(e.a?q.dUn:q.dAns)}</button><button class="btn alt" id="pdD">${esc(q.dDel)}</button></div>`}</div>`);
  const o=$("ov");o.querySelectorAll("[data-pdp]").forEach(bt=>bt.onclick=()=>{P=bt.dataset.pdp==="1";o.querySelectorAll("[data-pdp]").forEach(z=>z.setAttribute("aria-pressed",z===bt))});
  if(isNew)setTimeout(()=>{const t=$("pdX");if(t)t.focus()},80);
- $("pdS").onclick=()=>{const v=($("pdX").value||"").trim().slice(0,500);if(!v){$("pdX").focus();return}
-  if(isNew){const n={id:nid2(),t:Date.now(),x:v,a:0};if(P)n.p=1;DOA.unshift(n);DFIL="all"}else{const en=DOA.find(f=>f.id===e.id);if(en){en.x=v;if(P)en.p=1;else delete en.p}}
+ $("pdS").onclick=()=>{const v=($("pdX").value||"").trim().slice(0,Math.max(500,isNew?0:e.x.length));if(!v){$("pdX").focus();return}
+  if(isNew){const n={id:nid2(),t:Date.now(),x:v,a:0};if(P)n.p=1;DOA.unshift(n);DFIL="all"}else{const en=DOA.find(f=>f.id===e.id);if(en){en.x=v;if(P)en.p=1;else delete en.p;ubU(en)}}
   saveStudy("doa");closeSheet();drawPages()};
  const dl=$("pdD");if(dl)dl.onclick=()=>{if(dl.dataset.ok!=="1"){dl.dataset.ok="1";dl.textContent=q.dDelOk;return}DOA=DOA.filter(f=>f.id!==e.id);saveStudy("doa");closeSheet();drawPages()}}
 D.addEventListener("click",e=>{const t=e.target.closest("#dPray [data-ptab]");if(t){setPTab(t.dataset.ptab);drawPages();return}
@@ -5283,7 +5288,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v192";
+window.APPV="v193";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -7527,7 +7532,7 @@ const ICO={
 const CAPN={domba:["Anak domba","Lamb"],merpati:["Merpati","Dove"],pelita:["Pelita","Lamp"],pohon:["Pohon","Tree"],mahkota:["Mahkota","Crown"],salib:["Salib","Cross"],hati:["Kasih","Love"],gunung:["Gunung","Mountain"],roti:["Roti","Bread"],batu:["Batu karang","Rock"],bintang:["Bintang","Star"],air:["Air hidup","Living water"]};
 const ATT=[["Setia","Faithful"],["Menyediakan","Provider"],["Mendengar","Hears"],["Kudus","Holy"],["Pengasih","Loving"],["Berdaulat","Sovereign"],["Pengampun","Forgiving"],["Adil","Just"],["Sabar","Patient"],["Penolong","Helper"],["Menepati janji","Keeps promises"],["Dekat","Near"]];
 const MOOD=[["😌",["Tenang","Calm"]],["🙏",["Bersyukur","Grateful"]],["💪",["Semangat","Eager"]],["😟",["Gelisah","Anxious"]],["😢",["Sedih","Sad"]]];
-const JDL=[["Ayat untukku","My verse"],["Yang kulihat","What I see"],["Allah yang kulihat","The God I see"],["Untuk hidupku","For my life"],["Doaku","My prayer"],["Syukur","Gratitude"],["Satu kata & cap","One word & stamp"]];
+const JDL=[["Ayat untukku","My verse"],["Yang kulihat","What I see"],["Allah yang kulihat","The God I see"],["Untuk hidupku","For my life"],["Respons doaku","My prayer response"],["Syukur","Gratitude"],["Satu kata & cap","One word & stamp"]];
 const svg=(k,s=22,w=1.5)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||ICO.domba}</svg>`;
 /* sifat disimpan dengan nama Indonesianya; yang ditulis sendiri disimpan apa adanya */
 const attN=a=>{const x=ATT.find(q=>q[0]===a);return x?W2(x):a};
@@ -7537,17 +7542,22 @@ const pra=k=>k==="0101"&&!started27(),bukaH=k=>dayOpen(...md(k))||pra(k);
 const ini=()=>inYear?key(tM,tD):null,lewat=()=>+todayD()>=new Date(2028,0,1).getTime();
 
 /* ---------- data ---------- */
-const KEY=UJI?"alkitabJurnalUji":"alkitabJurnal",KEYK=UJI?"alkitabJurnalUjiK":"alkitabJurnalKirim",FLD=["mood","ayat","lihat","amati","allah","hidup","langkah","ingat","langkahDone","doa","doaId","keDoa","syukur","kata","cap","mode","bk"];
-const kosong=()=>({mood:null,ayat:null,lihat:[],amati:"",allah:[],hidup:"",langkah:"",ingat:true,langkahDone:null,doa:"",doaId:"",keDoa:true,syukur:["","",""],kata:"",cap:"domba",mode:"lengkap",bk:{on:false,txt:"",sent:""},upd:0});
-const S1=(v,n)=>typeof v==="string"?v.slice(0,n):"",SL=(v,n,z)=>Array.isArray(v)?v.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,z)).slice(0,n):[];
+const KEY=UJI?"alkitabJurnalUji":"alkitabJurnal",KEYK=UJI?"alkitabJurnalUjiK":"alkitabJurnalKirim",FLD=["mood","ayat","lihat","amati","allah","hidup","langkah","ingat","langkahDone","doa","syukur","kata","cap","mode","bk"];
+const kosong=()=>({mood:null,ayat:null,lihat:[],amati:"",allah:[],hidup:"",langkah:"",ingat:true,langkahDone:null,doa:"",syukur:["","",""],kata:"",cap:"domba",mode:"lengkap",bk:{on:false,txt:"",sent:""},upd:0});
+const T_=s=>String(s||"").trim(),S1=(v,n)=>typeof v==="string"?v.slice(0,n):"",SL=(v,n,z)=>Array.isArray(v)?v.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,z)).slice(0,n):[];
 function bersih(e){const o=kosong();if(!e||typeof e!=="object")return o;if(Number.isInteger(e.mood)&&MOOD[e.mood])o.mood=e.mood;
  if(e.ayat&&typeof e.ayat==="object"&&/^\w+ \d+:\d+/.test(e.ayat.ref||""))o.ayat={ref:e.ayat.ref.slice(0,40),teks:S1(e.ayat.teks,2000)};
- o.lihat=SL(e.lihat,20,40);o.amati=S1(e.amati,20000);o.allah=SL(e.allah,3,30);o.hidup=S1(e.hidup,8000);o.langkah=S1(e.langkah,300);o.ingat=e.ingat!==false;o.langkahDone=typeof e.langkahDone==="boolean"?e.langkahDone:null;o.doa=S1(e.doa,8000);o.doaId=S1(e.doaId,20);o.keDoa=e.keDoa!==false;
+ o.lihat=SL(e.lihat,20,40);o.amati=S1(e.amati,20000);o.allah=SL(e.allah,3,30);o.hidup=S1(e.hidup,8000);o.langkah=S1(e.langkah,300);o.ingat=e.ingat!==false;o.langkahDone=typeof e.langkahDone==="boolean"?e.langkahDone:null;
+ /* v193: doa = id entri di Jurnal doa. Format lama (teks) disimpan di lama sampai dipindahkan */
+{const d=S1(e.doa,8000);if(/^jr\d{4}$/.test(d))o.doa=d;const l=o.doa?"":T_(d||S1(e.lama,8000));if(l){o.lama=l;if(e.keDoa===false||e.lamaP)o.lamaP=1}}
  o.syukur=[0,1,2].map(i=>S1((e.syukur||[])[i],300));o.kata=S1(e.kata,40);if(Object.hasOwn(ICO,e.cap))o.cap=e.cap;if(["lengkap","singkat","bebas"].includes(e.mode))o.mode=e.mode;if(e.bk&&typeof e.bk==="object")o.bk={on:!!e.bk.on,txt:S1(e.bk.txt,2000),sent:S1(e.bk.sent,40)};o.upd=+e.upd||0;return o}
 let JN={},JK={};{const a=lsGet(KEY,{});for(const k in a)if(/^\d{4}$/.test(k))JN[k]=bersih(a[k]);const b=lsGet(KEYK,{});for(const k in b)if(JN[k]&&Array.isArray(b[k]))JK[k]=b[k].filter(f=>FLD.includes(f))}
-const T_=s=>String(s||"").trim(),E=k=>JN[k]||kosong();
+/* teks doa selalu dibaca dari Jurnal doa (satu sumber); DR = yang sedang diketik. Mode uji memakai daftar sendiri di perangkat ini. */
+let DU=UJI?lsArr("alkitabJurnalUjiD"):null,DR=null;
+const doaE=k=>(UJI?DU:DOA).find(q=>q.id==="jr"+k),doaX=k=>DR&&DR.k===k?DR.v:(doaE(k)||{}).x||(JN[k]||{}).lama||"";
+const E=k=>({...(JN[k]||kosong()),doa:doaX(k)});
 const jadi=e=>[!!e.ayat,!!T_(e.amati),e.allah.length>0,!!(T_(e.hidup)||T_(e.langkah)),!!T_(e.doa),e.syukur.some(T_),!!T_(e.kata)];
-const isi=k=>{const e=JN[k];return!!e&&(e.mood!==null||jadi(e).some(Boolean))};
+const isi=k=>{if(!JN[k])return false;const e=E(k);return e.mood!==null||jadi(e).some(Boolean)};
 const hari=()=>Object.keys(JN).filter(isi).sort();
 let tm=0,VER={};
 /* tidak menulis lagi setelah keluar, ganti akun, atau hapus akun (saat itu salinan di HP sudah dihapus) */
@@ -7555,29 +7565,50 @@ const simpanL=()=>{if(window.__ownSw||!me)return;lsSet(KEY,JN);lsSet(KEYK,JK)};
 /* ubah satu kolom; ditulis ke HP dan ke akun 800 ms setelah ketikan terakhir */
 function put(k,f,v){const e=JN[k]||(JN[k]=kosong()),ada=isi(k);e[f]=v;(JK[k]=JK[k]||[]).includes(f)||JK[k].push(f);VER[k+f]=(VER[k+f]||0)+1;
  /* tulisan pertama hari itu ikut menyimpan ayat yang sedang tampil */
- if(!e.ayat&&f!=="ayat"&&f!=="mood"&&jadi(e).slice(1).some(Boolean)){const a=ayatD(k);if(a)put(k,"ayat",{ref:a.ref,teks:a.teks})}
- if(ada!==isi(k))tanda(k);clearTimeout(tm);tm=setTimeout(kirim,800)}
+ if(!e.ayat&&f!=="ayat"&&f!=="mood"&&jadi(E(k)).slice(1).some(Boolean)){const a=ayatD(k);if(a)put(k,"ayat",{ref:a.ref,teks:a.teks})}
+ if(f==="ayat")doaRef(k);if(ada!==isi(k))tanda(k);clearTimeout(tm);tm=setTimeout(kirim,800)}
 let SEND=null;
 function kirim(){clearTimeout(tm);simpanL();if(UJI||!me||!db||window.__ownSw)return Promise.resolve();const u=me,l=[];
- for(const k in JK){const f=JK[k].slice();if(!f.length||!JN[k]){delete JK[k];continue}if(!isi(k)&&!JN[k].upd)continue;
+ for(const k in JK){if(!JN[k]){delete JK[k];continue}const f=JK[k].filter(q=>q!=="doa"||!JN[k].lama);if(!f.length){if(!JK[k].length)delete JK[k];continue}if(!isi(k)&&!JN[k].upd)continue;
   const e=JN[k],now=Date.now(),o={upd:now},v={};f.forEach(q=>{o[q]=e[q];v[q]=VER[k+q]||0});
   l.push(db.doc("users/"+u+"/jurnal/"+k).set(JSON.parse(JSON.stringify(o)),{mergeFields:[...f,"upd"]}).then(()=>{if(me!==u)return;e.upd=now;JK[k]=(JK[k]||[]).filter(q=>!f.includes(q)||(VER[k+q]||0)!==v[q]);if(!JK[k].length)delete JK[k];simpanL()}).catch(()=>{}))}
  return SEND=Promise.all(l)}
 /* ambil dari akun: hanya halaman yang berubah sejak tarikan terakhir (mundur 2 hari, untuk jam HP yang tidak sama). Kolom yang belum terkirim dari HP ini tidak ditimpa. */
-let TRK=0,TRKa=0;
+let TRK=0,TRKa=0,TRKo=0,STU=0;
 function tarik(){if(UJI||!me||!db||TRK)return TRK||Promise.resolve();const u=me,last=+lsGet("alkitabJurnalTarik",0)||0,c=db.collection("users/"+u+"/jurnal"),t0=Date.now();
- return TRK=(last?c.where("upd",">",last-2*864e5):c).get().then(s=>{if(me!==u)return;let n=0;s.docs.forEach(d=>{if(!/^\d{4}$/.test(d.id))return;const b=bersih(d.data()),e=JN[d.id]||(JN[d.id]=kosong()),j=JK[d.id]||[];if(JSON.stringify(b)===JSON.stringify(e))return;n++;FLD.forEach(f=>{if(!j.includes(f))e[f]=b[f]});e.upd=Math.max(e.upd,b.upd)});
-  if(!(s.metadata&&s.metadata.fromCache)){lsSet("alkitabJurnalTarik",t0);TRKa=t0}simpanL();if(n){drawDays();if(buka_()&&!(D.activeElement&&D.activeElement.closest("#jrp")&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName)))gambar()}}).catch(()=>{}).then(()=>{TRK=0;if(Object.keys(JK).length)kirim();remSt()})}
+ return TRK=(last?c.where("upd",">",last-2*864e5):c).get().then(s=>{if(me!==u)return;let n=0;s.docs.forEach(d=>{if(!/^\d{4}$/.test(d.id))return;const b=bersih(d.data()),e=JN[d.id]||(JN[d.id]=kosong()),j=JK[d.id]||[];if(JSON.stringify(b)===JSON.stringify(e))return;n++;FLD.forEach(f=>{if(!j.includes(f))e[f]=b[f]});if(!j.includes("doa")){if(b.lama)e.lama=b.lama;else delete e.lama;if(b.lamaP)e.lamaP=1;else delete e.lamaP}e.upd=Math.max(e.upd,b.upd)});
+  if(!(s.metadata&&s.metadata.fromCache)){lsSet("alkitabJurnalTarik",t0);TRKa=t0}simpanL();TRKo=1;if(n&&STU&&ref2)ref2.get().then(s=>{if(me===u&&s.exists)mergeStudy(s.data())}).catch(()=>{});pindah();if(n){drawDays();if(buka_()&&!(D.activeElement&&D.activeElement.closest("#jrp")&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName)))gambar()}}).catch(()=>{}).then(()=>{TRK=0;if(Object.keys(JK).length)kirim();remSt()})}
 if(auth)auth.onAuthStateChanged(u=>{if(!u||window.__ownSw)return;const go=n=>me===u.uid?tarik():n&&setTimeout(()=>go(n-1),300);setTimeout(()=>go(20),0)});
 addEventListener("online",()=>{if(me)tarik()});
 D.addEventListener("visibilitychange",()=>{if(D.hidden)tutupTulis();else if(me&&Date.now()-TRKa>10*6e4)tarik()});addEventListener("pagehide",()=>tutupTulis());
-function tutupTulis(){if(P)doaKe(P.k);if(Object.keys(JK).length)kirim();else simpanL()}
+function tutupTulis(){doaTutup();if(Object.keys(JK).length)kirim();else simpanL()}
 /* keluar akun menghapus salinan di HP, jadi kirim dulu; kalau belum bisa, beri tahu sekali sebelum benar-benar keluar */
 if(auth){const so=auth.signOut.bind(auth);let w=0;auth.signOut=async function(){if(me&&!UJI){tutupTulis();const n=()=>Object.keys(JK).filter(k=>isi(k)||JN[k]&&JN[k].upd).length;if(n()){await Promise.race([SEND,new Promise(r=>setTimeout(r,4000))]);if(n()&&Date.now()-w>6e4){w=Date.now();toastMsg(tr("Ada halaman jurnal yang belum sampai ke akunmu. Sambungkan internet dulu, atau ketuk Keluar sekali lagi untuk tetap keluar (halaman itu akan hilang).","Some journal pages haven't reached your account yet. Go online first, or tap Sign out again to leave anyway (those pages will be lost)."),"📔");return new Promise(()=>{})}}}return so()}}
-/* Jurnal doa: satu entri per halaman. Entri yang dihapus sendiri di Jurnal doa tidak dibuat lagi; yang sudah dijawab atau dibagikan tidak dihapus dari sini. */
-function doaKe(k){if(UJI||!me||!JN[k])return;const e=JN[k],x=T_(e.doa).slice(0,500),i=DOA.findIndex(q=>q.id==="jr"+k),q=DOA[i];
- if(e.keDoa&&x){if(q){if(q.x!==x&&!q.a){q.x=x;saveStudy("doa")}if(!e.doaId)put(k,"doaId","jr"+k)}else if(!e.doaId){DOA.unshift({id:"jr"+k,t:Date.now(),x,a:0});put(k,"doaId","jr"+k);saveStudy("doa")}}
- else{if(q&&!q.a&&!q.p){DOA.splice(i,1);saveStudy("doa")}if(e.doaId)put(k,"doaId","")}}
+/* Respons doaku = SATU entri di Jurnal doa: {id:"jrMMDD",t,x,a,dari:"jurnal",ref,u}. Halaman jurnal hanya menyimpan id-nya, jadi mengubah di satu tempat berlaku di keduanya. */
+let td=0;
+let DIAM=0;/* simpanan dari halaman jurnal sendiri tidak menggambar ulang: ketukan tombol yang sedang berjalan bisa hilang */
+const simpanD=()=>{if(UJI)lsSet("alkitabJurnalUjiD",DU);else{DIAM=1;try{saveStudy("doa")}finally{DIAM=0}}},refD=k=>{const a=JN[k]&&JN[k].ayat||ayatD(k);return a?a.ref:""};
+function doaTulis(k,v,akhir){if(!me||window.__ownSw)return;const x=T_(v),q=doaE(k),l=UJI?DU:DOA,id="jr"+k;
+ if(x){if(q){if(q.x!==x){q.x=x;q.dari="jurnal";q.ref=refD(k);q.u=Date.now();simpanD()}}else{l.unshift({id,t:Date.now(),x,a:0,dari:"jurnal",ref:refD(k),u:Date.now()});simpanD()}if(JN[k])delete JN[k].lama;if(!JN[k]||JN[k].doa!==id)put(k,"doa",id)}
+ /* dikosongkan: entri dihapus setelah kotaknya ditinggalkan, supaya menulis ulang tidak menghilangkan tanda dijawab */
+ else if(akhir){if(q){l.splice(l.indexOf(q),1);simpanD()}if(JN[k]&&(JN[k].doa||JN[k].lama)){delete JN[k].lama;put(k,"doa","")}}}
+function ketikDoa(k,v){DR={k,v};clearTimeout(td);td=setTimeout(()=>{if(DR)doaTulis(DR.k,DR.v)},800)}
+function doaTutup(){clearTimeout(td);if(!DR)return;const{k,v}=DR;DR=null;doaTulis(k,v,1)}
+function doaRef(k){const q=doaE(k),f=refD(k);if(q&&q.dari&&f&&q.ref!==f){q.ref=f;q.u=Date.now();simpanD()}}
+/* sekali saja: doa dari v190-v192 (teks di halaman jurnal, kadang juga entri di Jurnal doa) menjadi satu entri. Menunggu data akun terbaca, supaya tidak dobel. */
+function pindah(){if(UJI||!me||!STU||!TRKo||window.__ownSw)return;let n=0;const u=me;
+ for(const k in JN){const e=JN[k];let q=doaE(k);if(e.lama){const t=e.lama;
+   if(!q){q={id:"jr"+k,t:e.upd||Date.now(),x:t,a:0};DOA.unshift(q)}else if(t.slice(0,500)===q.x)q.x=t;/* isinya berbeda dan belum pernah ikut ke Jurnal doa: simpan sebagai doa pribadi tersendiri (entri lama mungkin publik) */else if(q.x!==t&&(q.a||e.lamaP))DOA.unshift({id:nid2(),t:e.upd||Date.now(),x:t,a:0});
+   q.dari="";delete e.lama;delete e.lamaP;put(k,"doa","jr"+k);if(db){const x=firebase.firestore.FieldValue.delete();db.doc("users/"+u+"/jurnal/"+k).set({doaId:x,keDoa:x},{mergeFields:["doaId","keDoa"]}).catch(()=>{})}}
+  if(q&&q.dari!=="jurnal"){q.dari="jurnal";q.ref=refD(k);q.u=Date.now();n++}}
+ if(n){DOA.sort((a,b)=>b.t-a.t);simpanD()}}
+const segar=()=>{kal();if(buka_()&&!(D.activeElement&&D.activeElement.closest("#jrp")&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName)))gambar()};
+const _ms=mergeStudy;mergeStudy=function(d){_ms(d);if(!d||UJI)return;STU=1;pindah();segar()};
+const _sd=saveStudy;saveStudy=function(f){_sd(f);if(f==="doa"&&!DIAM)segar()};
+/* label di Jurnal doa; di baris yang sudah berupa tombol (halaman Doa) dipakai span, ketukannya tetap membuka jurnal */
+const labT=e=>"📖 "+tr("dari jurnal","from journal")+(e.ref?" · "+lbl(e.ref,1):"");
+function label(e,s){const k=e.id.slice(2);if(!/^\d{4}$/.test(k))return"";if(!I()&&!NO)siapA().then(()=>D.querySelectorAll(`[data-jdoa="${k}"]`).forEach(b=>b.textContent=labT(e)));return s?`<span class="jdl" data-jdoa="${k}">${esc(labT(e))}</span>`:`<button type="button" class="jdl" data-jdoa="${k}">${esc(labT(e))}</button>`}
+D.addEventListener("click",e=>{const b=e.target.closest("[data-jdoa]");if(!b)return;e.stopPropagation();e.preventDefault();const k=b.dataset.jdoa,o=$("ov"),w=o&&!o.hidden,go=()=>{if(!(buka_()&&P&&P.t==="hal"&&P.k===k&&!P.ro))mulai(k);if(buka_()&&P.k===k)bukaB(4)};if(w){closeSheet();setTimeout(go,300)}else go()},true);
 
 const remSt=()=>{const r=window.remGet&&remGet();if(!r||!r.jr)return null;window.remState();return r};
 
@@ -7628,7 +7659,7 @@ function masuk(p){if(!EL){EL=D.createElement("div");EL.id="jrp";EL.className="jr
  font();if(!buka_()){FK=D.activeElement;D.body.appendChild(EL);ST=[]}else P.y=EL.scrollTop;ST.push(p);P=p;try{history.pushState({...(history.state||{}),jr:ST.length},"")}catch(_){}EL.hidden=false;D.body.style.overflow="hidden";gambar();EL.scrollTop=0;const h=EL.querySelector("h2");if(h)h.focus({preventScroll:true})}
 function mundur(n){tutupTulis();ST.length=n;P=ST[n-1]||null;if(!P){EL.hidden=true;EL.firstChild.innerHTML="";D.body.style.overflow="";drawDays();if(FK&&FK.isConnected)FK.focus({preventScroll:true});FK=null}else{gambar();EL.scrollTop=P.y||0}}
 addEventListener("popstate",e=>{const s=e.state||{};if(!buka_()){if(s.jr&&!me&&!s.sh)tamu();return}if(s.sh)return;const n=s.jr||0;if(n<ST.length)mundur(n)});
-const _cs=closeSheet;closeSheet=function(){const r=_cs.apply(this,arguments);if(buka_())D.body.style.overflow="hidden";return r};
+const _cs=closeSheet;closeSheet=function(){const r=_cs.apply(this,arguments);if(buka_()){D.body.style.overflow="hidden";if(P&&P.t==="hal")gambar()}return r};
 D.addEventListener("keydown",e=>{if(e.key==="Escape"&&buka_()&&$("ov").hidden){e.stopImmediatePropagation();history.back()}},true);
 function hal(k,o={}){const p={t:"hal",k,op:0,...o};if(!p.ro)p.op=awal(k);siapkan(p);return p}
 function siapkan(p){const[m]=md(p.k),u=()=>{if(P===p&&!(D.activeElement&&EL.contains(D.activeElement)&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName)))gambar()};
@@ -7656,11 +7687,12 @@ const isiB=(k,n)=>{const e=E(k),H=t=>`<p class="jhi">${esc(t)}</p>`;
   return H(tr("Hari ini aku melihat Allah sebagai…","Today I see God as…"))+`<div class="jch">${ATT.slice(0,x?12:6).map(a=>c(a[0])).join("")}${sd.map(c).join("")}${x?"":`<button type="button" class="jc" data-j="a6">+6</button>`}<button type="button" class="jc" data-j="as" aria-expanded="${!!P.si}" aria-label="${tr("Tulis sifat sendiri","Add your own")}">＋</button></div>${P.si?`<div class="jst"><input id="jsi" maxlength="30" placeholder="${tr("Tulis sifat sendiri…","Write your own…")}" aria-label="${tr("Tulis sifat sendiri","Write your own")}"><button type="button" class="jnx" style="margin:0" data-j="at">${tr("Tambah","Add")}</button></div>`:""}<p class="jsm jmu" style="margin:6px 0 0">${tr('Pilih sampai 3. Terkumpul di Rak jurnal sebagai "Allah yang kukenal".','Pick up to 3. Collected in your shelf as "The God I know".')}</p>`}
  if(n===3){const r=PJ&&PJ.rn&&PJ.rn[k],q=r&&(I()?r[7]:r[8]);return H(tr("Apa artinya untuk hidupku sekarang?","What does it mean for my life now?"))+(q?`<div class="jsm jmu" style="margin-bottom:4px">💭 ${tr("Pertanyaan renungan:","Reflection question:")} ${esc(q)}</div>`:"")+ta("hidup",e.hidup,3,tr("Tulis penerapanmu…","Write your application…"))+
   `<div class="jst"><label class="jk" for="jla">${tr("Langkah kecil","Small step")}</label><input id="jla" data-f="langkah" maxlength="300" value="${esc(e.langkah)}" placeholder="${tr("Satu hal yang mau kulakukan…","One thing I will do…")}"></div><div class="jtg">${sw("in",e.ingat,tr("Tanyakan besok","Ask me tomorrow"))}<span>${tr('Tanyakan besok: "Sudah kamu lakukan?"','Ask me tomorrow: "Did you do it?"')}</span></div>`}
- if(n===4)return H(tr("Ubah yang kamu pelajari menjadi doa","Turn what you learned into a prayer"))+ta("doa",e.doa,3,tr("Tuhan, …","Lord, …"))+`<div class="jtg">${sw("kd",e.keDoa,tr("Simpan juga ke Jurnal doa","Also save to Prayer journal"))}<span>${tr("Simpan juga ke Jurnal doa (bisa ditandai dijawab nanti)","Also save to Prayer journal (mark answered later)")}</span></div>`;
+ if(n===4)return H(tr("Jawab Tuhan lewat doa singkat dari bacaan ini","Answer God with a short prayer from this reading"))+ta("doa",e.doa,3,tr("Tuhan, …","Lord, …"),"jru",500)+`<button type="button" class="jlj" data-j="ld">${tr("Lihat di Jurnal doa","See in Prayer journal")} ›</button>`;
  if(n===5)return H(tr("Tiga hal yang kusyukuri hari ini","Three things I'm thankful for today"))+`<div class="jth">${[0,1,2].map(i=>`<div><input data-f="syukur" data-i="${i}" maxlength="300" value="${esc(e.syukur[i])}" placeholder="…" aria-label="${tr("Syukur","Thanks")} ${i+1}"></div>`).join("")}</div>`;
  return H(tr("Satu kata untuk hari ini","One word for today"))+`<input class="jwo" data-f="kata" maxlength="40" value="${esc(e.kata)}" placeholder="${tr("menyediakan","provide")}" aria-label="${tr("Satu kata untuk hari ini","One word for today")}"><p class="jhi" style="margin-top:12px">${tr("Cap halaman","Page stamp")}</p><div class="jcs">${Object.keys(ICO).map(c=>`<button type="button" data-j="cp" data-v="${c}" aria-pressed="${e.cap===c}" aria-label="${esc(W2(CAPN[c]))}" title="${esc(W2(CAPN[c]))}">${svg(c,20)}</button>`).join("")}</div>`};
+const dijawab=k=>(doaE(k)||{}).a?`<span class="jok">✓ ${tr("Dijawab","Answered")}</span>`:"";
 function bagian(k,n){const e=E(k),d=jadi(e)[n],o=P.op===n,p=rapi(cuplik(k,n)),l=susun(e).filter(x=>x!=="bk"),t=n===1&&e.mode==="bebas"?["Halaman bebas","Free page"]:JDL[n];
- return`<section class="jse" data-s="${n}"><button type="button" class="jah" data-j="op" data-v="${n}" aria-expanded="${o}"><span class="jnu${d?" ok":""}">${d?"✓":n+1}</span><span class="at"><b>${W2(t)}</b>${o?"":`<small>${p?esc(p.slice(0,120)):tr("Ketuk untuk menulis","Tap to write")}</small>`}</span><span class="jcv" aria-hidden="true">${o?"−":"+"}</span></button>${o?`<div class="jab">${isiB(k,n)}${n!==l[l.length-1]?`<button type="button" class="jnx" data-j="nx" data-v="${l[l.indexOf(n)+1]}">${tr("Lanjut","Next")} ›</button>`:""}</div>`:""}</section>`}
+ return`<section class="jse" data-s="${n}"><button type="button" class="jah" data-j="op" data-v="${n}" aria-expanded="${o}"><span class="jnu${d?" ok":""}">${d?"✓":n+1}</span><span class="at"><b>${W2(t)}${n===4?dijawab(k):""}</b>${o?"":`<small>${p?esc(p.slice(0,120)):tr("Ketuk untuk menulis","Tap to write")}</small>`}</span><span class="jcv" aria-hidden="true">${o?"−":"+"}</span></button>${o?`<div class="jab">${isiB(k,n)}${n!==l[l.length-1]?`<button type="button" class="jnx" data-j="nx" data-v="${l[l.indexOf(n)+1]}">${tr("Lanjut","Next")} ›</button>`:""}</div>`:""}</section>`}
 const bkT=e=>T_(e.bk.txt)||T_(e.hidup);
 /* berkat yang sudah dikirim dari halaman ini, kalau masih ada */
 const bkAda=e=>!!(e.bk.sent&&notes[me]&&notes[me][e.bk.sent]);
@@ -7671,7 +7703,7 @@ function kepala(k,ro){const e=E(k),[m,d]=md(k),w=WD[new Date(2027,m,d).getDay()]
  return`<div class="jcap" role="img" aria-label="${esc(tr("Cap: ","Stamp: ")+W2(CAPN[e.cap]))}">${svg(e.cap,22,1.4)}<span>${MDs(m,d).toUpperCase()}</span></div><div class="jdd">${w}, ${MD(m,d)}</div><div class="jdy">${tr(`Hari ${doy(m,d)} dari 365`,`Day ${doy(m,d)} of 365`)}</div><div class="jdy o">📖 ${esc(b)}</div>
  ${ro&&e.mood===null?"":`<div class="jmd"><span class="jsm jmu">${tr("Hatiku:","I feel:")} <b>${e.mood===null?"…":W2(MOOD[e.mood][1])}</b></span><span>${ro?MOOD[e.mood][0]:MOOD.map((x,i)=>`<button type="button" data-j="mo" data-v="${i}" aria-pressed="${e.mood===i}" aria-label="${W2(x[1])}" title="${W2(x[1])}">${x[0]}</button>`).join("")}</span></div>`}`}
 const langkahB=k=>{const e=E(k);return`<div class="jac"><button type="button" class="jgh" data-jl="0|${k}">${tr("Belum","Not yet")}</button><button type="button" class="jgh" data-jl="1|${k}">${tr("Sudah ✓","Done ✓")}</button></div>`};
-function baca(k){const e=E(k),d=jadi(e),t=(n,h)=>d[n]?`<section class="jrr"><h3><span class="jnu ok">${n+1}</span>${W2(n===1&&e.mode==="bebas"?["Halaman bebas","Free page"]:JDL[n])}</h3>${h}</section>`:"",p=s=>T_(s)?`<p>${esc(T_(s))}</p>`:"";
+function baca(k){const e=E(k),d=jadi(e),t=(n,h)=>d[n]?`<section class="jrr"><h3><span class="jnu ok">${n+1}</span>${W2(n===1&&e.mode==="bebas"?["Halaman bebas","Free page"]:JDL[n])}${n===4?dijawab(k):""}</h3>${h}</section>`:"",p=s=>T_(s)?`<p>${esc(T_(s))}</p>`:"";
  return`<div class="jpg">${kepala(k,1)}${t(0,ayatH(e.ayat,k))}${t(1,p(e.amati))}${t(2,`<div class="jch">${e.allah.map(a=>`<span class="jc on">${esc(attN(a))}</span>`).join("")}</div>`)}${t(3,p(e.hidup)+(T_(e.langkah)?`<div class="jst"><span class="jk">${tr("Langkah kecil","Small step")}</span><span>${esc(e.langkah)}${e.langkahDone===true?" ✓":""}</span></div>${e.langkahDone!==true&&k!==ini()?langkahB(k):""}`:""))}${t(4,p(e.doa))}${t(5,`<p>${e.syukur.filter(T_).map((x,i)=>i+1+". "+esc(x)).join("\n")}</p>`)}${t(6,`<div class="jwo">${esc(e.kata)}</div>`)}<div class="jft">🔒 ${tr("Hanya kamu yang bisa membaca jurnal ini.","Only you can read this journal.")}</div></div><div class="jac"><button type="button" class="jgh" data-j="sh">📤 ${tr("Bagikan halaman","Share page")}</button><button type="button" class="jpr" data-j="ub">${tr("Ubah","Edit")}</button></div>`}
 function halH(p){const k=p.k,e=E(k),[m,d]=md(k);if(p.ro)return baca(k);const g=maju(e);
  return`<div class="jpo"><span>${k===ini()?tr("Halaman hari ini","Today's page"):tr("Halaman ","Page ")+MDs(m,d)}</span><div class="jbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.pct}" aria-label="${tr("Kemajuan","Progress")}"><i style="width:${g.pct}%"></i></div><span class="jpc">${g.txt}</span><button type="button" class="jc" data-j="rk">📚 ${tr("Rak","Shelf")}</button></div>
@@ -7694,8 +7726,8 @@ const AK={
  rk:()=>{tutupTulis();const q=ST[ST.length-2];if(q&&q.t==="rak")history.back();else masuk({t:"rak"})},
  md:v=>{put(P.k,"mode",v);bukaB(awal(P.k))},
  mo:v=>{put(P.k,"mood",E(P.k).mood===+v?null:+v);gambar()},
- op:v=>{v=+v;if(P.op===4)doaKe(P.k);if(P.op===v){P.op=-1;gambar()}else bukaB(v)},
- nx:v=>{if(P.op===0)cAyat(P.k);if(P.op===4)doaKe(P.k);bukaB(+v)},
+ op:v=>{v=+v;if(P.op===4)doaTutup();if(P.op===v){P.op=-1;gambar()}else bukaB(v)},
+ nx:v=>{if(P.op===0)cAyat(P.k);if(P.op===4)doaTutup();bukaB(+v)},
  ag:()=>{P.pk=!P.pk;P.pc=P.pv=0;gambar();if(P.pk&&!I()){const p=P;Promise.all([...new Set(rentang(...md(P.k)).map(x=>x[0]))].map(web)).then(()=>{if(P===p&&p.pk)gambar()})}},
  ap:()=>{const l=rentang(...md(P.k)),p=uR((ayat(P.k)||{}).ref),i=l.findIndex(x=>p&&x[0]===p.b&&x[1]===p.c);P.pc=1;P.pi=Math.max(0,i);gambar();const g=EL.querySelector(".jvp");if(g)g.scrollIntoView({block:"nearest"})},
  ac:v=>{P.pi=+v;P.pv=0;const s=EL.querySelector(".jvl").scrollTop;gambar();EL.querySelector(".jvl").scrollTop=s},
@@ -7708,7 +7740,7 @@ const AK={
  al:v=>{const l=E(P.k).allah.slice(),i=l.indexOf(v);if(i>=0)l.splice(i,1);else{if(l.length>=3){toastMsg(tr("Maksimal 3","Up to 3"),"✋");return}l.push(v)}put(P.k,"allah",l);gambar()},
  at:()=>{let v=rapi($("jsi").value).slice(0,30);if(!v)return;const x=ATT.find(q=>q.some(w=>w.toLowerCase()===v.toLowerCase()));if(x)v=x[0];if(!E(P.k).allah.includes(v))AK.al(v);if(E(P.k).allah.includes(v)){P.si=0;gambar()}},
  in:()=>{put(P.k,"ingat",!E(P.k).ingat);gambar()},
- kd:()=>{put(P.k,"keDoa",!E(P.k).keDoa);doaKe(P.k);gambar()},
+ ld:()=>{const k=P.k;doaTutup();openDoa();const b=D.querySelector(`#ov [data-jdoa="${k}"]`);if(b)setTimeout(()=>b.closest(".sti").scrollIntoView({block:"center"}),60)},
  cp:v=>{put(P.k,"cap",v);gambar()},
  bo:()=>{const e=E(P.k);put(P.k,"bk",{...e.bk,on:!e.bk.on});gambar()},
  bg:(v,b)=>kirimBk(P.k,b),bs:()=>bagi(P.k,"berkat"),sh:()=>bagi(P.k,"jurnal"),
@@ -7721,8 +7753,8 @@ const AK={
 function pasangE(){EL.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(!b||b.disabled)return;const f=b.dataset.j,v=b.dataset.v;AK[f](v,b);
   /* fokus tetap di tombol yang sama setelah digambar ulang */
   if(P&&!b.isConnected&&(!D.activeElement||D.activeElement===D.body)){const n=[...EL.querySelectorAll(`[data-j="${f}"]`)].find(x=>x.dataset.v===v);if(n)n.focus({preventScroll:true})}});
- EL.addEventListener("input",e=>{const t=e.target,f=t.dataset.f;if(t.tagName==="TEXTAREA")tinggi(t);if(t.id==="jaw"){P.pt=t.value;return}if(!f)return;const k=P.k;if(f==="syukur"){const l=E(k).syukur.slice();l[+t.dataset.i]=t.value;put(k,f,l)}else if(f==="bk")put(k,"bk",{...E(k).bk,txt:t.value});else put(k,f,t.value);kemajuan()});
- EL.addEventListener("change",e=>{if(e.target.dataset.f==="doa"&&P)doaKe(P.k)});
+ EL.addEventListener("input",e=>{const t=e.target,f=t.dataset.f;if(t.tagName==="TEXTAREA")tinggi(t);if(t.id==="jaw"){P.pt=t.value;return}if(!f)return;const k=P.k;if(f==="syukur"){const l=E(k).syukur.slice();l[+t.dataset.i]=t.value;put(k,f,l)}else if(f==="bk")put(k,"bk",{...E(k).bk,txt:t.value});else if(f==="doa")ketikDoa(k,t.value);else put(k,f,t.value);kemajuan()});
+ EL.addEventListener("change",e=>{if(e.target.dataset.f==="doa")doaTutup()});
  EL.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="jsi"){e.preventDefault();AK.at()}})}
 
 /* ---------- Jadikan berkat: memakai catatan berkat yang sudah ada (noteOf + writeUser) ---------- */
@@ -7741,7 +7773,7 @@ const akhirB=m=>+todayD()>=new Date(2027,m,S[m].length).getTime();
 function terbanyak(l,f){const n=new Map();l.forEach(k=>[].concat(f(E(k))).forEach(w=>{w=T_(w);if(!w)return;const q=w.toLowerCase(),x=n.get(q)||[w,0];x[1]++;n.set(q,x)}));return[...n.values()].sort((a,b)=>b[1]-a[1])}
 /* halaman favorit = bagian terisi paling banyak, lalu tulisan paling panjang */
 const pjg=e=>[e.amati,e.hidup,e.langkah,e.doa,...e.syukur,e.kata].join("").length,favorit=l=>l.slice().sort((a,b)=>jadi(E(b)).filter(Boolean).length-jadi(E(a)).filter(Boolean).length||pjg(E(b))-pjg(E(a)))[0];
-const doaJ=(a,z)=>DOA.filter(q=>q.a>=a&&q.a<z).sort((p,q)=>p.a-q.a);
+const doaJ=(a,z)=>DOA.filter(q=>q.dari==="jurnal"&&q.a>=a&&q.a<z).sort((p,q)=>p.a-q.a);
 function kilas(l,a,z,h){if(!l.length)return"";const f=favorit(l),w=terbanyak(l,e=>e.kata)[0],d=doaJ(a,z);
  return`<div class="jcd"><div class="jk">${esc(h)}</div><div class="jli" style="margin-top:4px"><button type="button" data-j="rd" data-v="${f}"><b>⭐ ${tr("Halaman favorit","Favourite page")}</b> <span class="jsm jmu">· ${MD(...md(f))}</span><p>${esc(rapi(E(f).hidup||E(f).amati||E(f).doa||cuplik(f,0)||E(f).kata))}</p></button></div>${w?`<div class="jli" style="border-top:1px solid var(--jl);padding:10px 0"><b>${tr("Kata terbanyak","Most frequent word")}</b> <span class="jsm jmu">· ${w[1]}×</span><div class="jcl" style="justify-content:flex-start;padding:0"><span style="font-size:26px">${esc(w[0])}</span></div></div>`:""}<div class="jli" style="border-top:1px solid var(--jl);padding:10px 0 0"><b>🙌 ${tr("Doa yang dijawab","Answered prayers")}</b> <span class="jsm jmu">· ${d.length}</span>${d.length?d.slice(0,10).map(q=>`<p style="white-space:normal">${esc(q.x.length>160?q.x.slice(0,160)+"…":q.x)}</p>`).join(""):`<p style="white-space:normal">${tr("Tandai doa yang dijawab di Jurnal doa, nanti muncul di sini.","Mark answered prayers in the Prayer journal and they show up here.")}</p>`}</div></div>`}
 function rakH(){const l=hari(),m=RM,lb=l.filter(k=>md(k)[0]===m),t=ini();
@@ -7845,7 +7877,7 @@ function tanda(k){if(k!==ini()||!isi(k)||UJI)return;setTimeout(()=>{const R=remS
  else if((history.state||{}).jr){const go=()=>{if(AUST==="load"){if(++n<60)setTimeout(go,250)}else if(!me)tamu()};setTimeout(go,300)}}
 window.jrApi={buka:mulai,ada:(m,d)=>isi(key(m,d)),kartu,palet,data:()=>JN,
  /* pulihkan cadangan: hanya mengisi hari yang belum punya jurnal */
- pulih:b=>{if(!b||typeof b!=="object")return;for(const k in b)if(/^\d{4}$/.test(k)&&S[+k.slice(0,2)-1]&&!isi(k)){const e=bersih(b[k]);JN[k]={...e,upd:0};if(isi(k)){JK[k]=FLD.slice();FLD.forEach(f=>VER[k+f]=(VER[k+f]||0)+1)}else delete JN[k]}kirim();drawDays()},uji:{ayatD,teks,lbl,enR,rentang,refHari,siapA,web,hari}};
+ pulih:b=>{if(!b||typeof b!=="object")return;for(const k in b)if(/^\d{4}$/.test(k)&&S[+k.slice(0,2)-1]&&!isi(k)){const e=bersih(b[k]);JN[k]={...e,upd:0};if(isi(k)||e.doa){JK[k]=FLD.slice();FLD.forEach(f=>VER[k+f]=(VER[k+f]||0)+1)}else delete JN[k]}setTimeout(pindah,0);kirim();drawDays()},label,uji:{ayatD,teks,lbl,enR,rentang,refHari,siapA,web,hari}};
 kal();
 /* salinan untuk offline */
 setTimeout(()=>{if(me&&navigator.onLine)siapA()},9000);
