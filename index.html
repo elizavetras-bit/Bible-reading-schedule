@@ -5876,7 +5876,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v198";
+window.APPV="v199";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -7490,8 +7490,8 @@ const CARD={
   seal(W-62,y+ch-2,34,"","✓",tr("HAFAL","BY HEART"),12)};
   await panel([kick(hd&&hd.at?tr("💎 Lencana Harta di Hati","💎 Treasure in the Heart badge"):tr("Harta di hati","Treasure in the heart")),big(tr(`${n} ayat tersimpan di hati`,`${n} verses kept in my heart`),{s:27}),cust(26,(x,y,ww)=>{const R=is("latte","ballet")?4:0;rrect(x,y,ww,8,R,c.e);rrect(x,y,Math.max(8,ww*n/104),8,R,c.a);one(tr(`${n} dari target 104 ayat`,`${n} of 104 verses`),x,y+19,F(500,11.5),c.mut)}),stats([sv?[sv,tr("setor video","videos sent")]:null,hd&&hd.at?["💎 "+dT(hd.at).replace(/ \d{4}$/,""),tr("lencana Harta di Hati","badge earned")]:null,[Math.round(n/104*100)+"%",tr("dari target setahun","of the year's goal")]])],{bebas:[ch+46,kr]})},
  /* 19. Selamat datang & Tahun Baru */
- async welcome(){const mm=wlApi.mem()||{},j=Object.keys(mm).filter(u=>+mm[u].joinedAt).sort((a,b)=>mm[a].joinedAt-mm[b].joinedAt),k=j.indexOf(me)+1,t=inYear?[tM,tD]:[0,1],n=doy(...t);
-  await panel([kick(tr(`${t[1]} ${MON[t[0]]} 2027 · hari ${n} dari 365`,`${t[1]} ${MON[t[0]]} 2027 · day ${n} of 365`)),big("2027",{s:52,lh:is("scrap")?1.25:1.04,mb:0}),sub(tr("Aku mulai perjalanan membaca Alkitab 2027!\u00a0🎉","I'm starting my 2027 Bible reading journey!\u00a0🎉"),{s:is("gingham")?16:18,k:"ink",l:1,lh:1.2,mb:2}),verse(V("KEJ 1:1")),chips([k?tr("👋 Anggota ke-"+k,"👋 Member no. "+k):null,tr("📖 1.189 pasal menanti","📖 1,189 chapters ahead")])],{sc:["KEJ",1],np:1,st:hariKe(...t)})},
+ async welcome(){const t=inYear?[tM,tD]:[0,1],n=doy(...t);
+  await panel([kick(tr(`${t[1]} ${MON[t[0]]} 2027 · hari ${n} dari 365`,`${t[1]} ${MON[t[0]]} 2027 · day ${n} of 365`)),big("2027",{s:52,lh:is("scrap")?1.25:1.04,mb:0}),sub(tr("Aku mulai perjalanan membaca Alkitab 2027!\u00a0🎉","I'm starting my 2027 Bible reading journey!\u00a0🎉"),{s:is("gingham")?16:18,k:"ink",l:1,lh:1.2,mb:2}),verse(V("KEJ 1:1")),chips([tr("📖 1.189 pasal menanti","📖 1,189 chapters ahead")])],{sc:["KEJ",1],np:1,st:hariKe(...t)})},
  /* 20. Sertifikat tamat */
  async cert(s){fillBg();const B0={scrap:[20,22,W-40,540],latte:[20,24,W-40,540],ballet:[20,24,W-40,540],gingham:[24.75,84.75,W-49.5,495],swiss:[20,22,W-40,540]}[design];
   if(is("scrap")){g.save();g.shadowColor="rgba(0,0,0,.14)";g.shadowBlur=48;g.shadowOffsetY=18;rrect(...B0,0,c.bx);g.restore();g.save();g.setLineDash([5,4]);rrect(28,30,W-56,524,0,null,c.a,1.5);g.restore();g.save();g.translate(W/2,22);g.rotate(-3*Math.PI/180);g.globalAlpha=.85;g.fillStyle=mix(c.a,"#ffffff",.55);g.fillRect(-42,-12,84,24);g.restore()}
