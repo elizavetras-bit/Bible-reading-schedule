@@ -310,6 +310,7 @@ body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--s
 .dsh .dht{font:700 28px Literata,Georgia,serif;margin:0 auto 0 0}
 .dsh .dgrp{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .dsh .dgrp>button{width:42px;height:42px;min-height:42px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;margin:0}
+@media(min-width:768px) and (max-width:1120px){.dsh .dgrp{gap:0}.dsh .dgrp>button{width:34px}}/* v197: lima tombol selebar empat */
 .dsh .dgrp>button span{display:none}
 .dsh .dgrp>button svg{width:19px;height:19px}
 .dsh .dgrp>button[aria-pressed=true]{background:var(--band);color:var(--gold)}
@@ -4289,6 +4290,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
  setH($("dSb"),logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER);
  const mp=$("mus").getAttribute("aria-pressed")==="true";
+ if(!$("dGy")){const b=D.createElement("button");b.id="dGy";b.type="button";b.dataset.disp="";b.setAttribute("aria-haspopup","true");b.innerHTML=SLID;grp.appendChild(b)}$("dGy").setAttribute("aria-label",x.disp);$("dGy").title=x.disp;/* v197: panel Tampilan juga di komputer */
  setH($("dTb"),logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`);
  setH(bn,BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join(""));
  $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.pray:view==="kuis"?x.kuis:x.home;
@@ -5798,7 +5800,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v196";
+window.APPV="v197";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
