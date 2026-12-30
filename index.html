@@ -5283,7 +5283,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v191";
+window.APPV="v192";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -7532,6 +7532,8 @@ const svg=(k,s=22,w=1.5)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" f
 /* sifat disimpan dengan nama Indonesianya; yang ditulis sendiri disimpan apa adanya */
 const attN=a=>{const x=ATT.find(q=>q[0]===a);return x?W2(x):a};
 const md=k=>[+k.slice(0,2)-1,+k.slice(2)],MD=(m,d)=>I()?d+" "+MON[m]:MON[m]+" "+d,MDs=(m,d)=>I()?d+" "+MS[m]:MS[m]+" "+d;
+/* v192: sebelum 1 Januari 2027 halaman pertama (1 Januari) sudah boleh ditulis, tanpa centang */
+const pra=k=>k==="0101"&&!started27(),bukaH=k=>dayOpen(...md(k))||pra(k);
 const ini=()=>inYear?key(tM,tD):null,lewat=()=>+todayD()>=new Date(2028,0,1).getTime();
 
 /* ---------- data ---------- */
@@ -7633,7 +7635,7 @@ function siapkan(p){const[m]=md(p.k),u=()=>{if(P===p&&!(D.activeElement&&EL.cont
  siapA().then(()=>{const a=ayat(p.k);return a&&!I()?web(uR(a.ref).b):0}).then(()=>{p.ok=1;u()});muatP(m).then(u)}
 /* dibuka dari kartu di kalender atau dari pengingat. Belum login: ajak masuk, lalu tetap di kalender */
 const tamu=()=>{try{window.setView("cal")}catch(_){}askLogin()};
-function mulai(k,o){if(!me){tamu();return}if(Date.now()-TRKa>5*6e4)tarik();const t=ini();k=k||t;if(!k||!dayOpen(...md(k))){window.setView("cal");return}masuk(hal(k,o))}
+function mulai(k,o){if(!me){tamu();return}if(Date.now()-TRKa>5*6e4)tarik();const t=ini();k=k||t||(started27()?"":"0101");if(!k||!bukaH(k)){window.setView("cal");return}masuk(hal(k,o))}
 
 const sw=(a,on,l)=>`<button type="button" class="jw" role="switch" data-j="${a}" aria-checked="${!!on}" aria-label="${esc(l)}"></button>`;
 const ta=(f,v,r,ph,c="jru",n)=>`<textarea class="${c}" rows="${r}" data-f="${f}"${n?` maxlength="${n}"`:""} placeholder="${esc(ph)}" aria-label="${esc(ph)}">${esc(v)}</textarea>`;
@@ -7746,10 +7748,10 @@ function rakH(){const l=hari(),m=RM,lb=l.filter(k=>md(k)[0]===m),t=ini();
  let run=0,q=t?doy(tM,tD):lewat()?365:0;const sd=new Set(l.map(k=>doy(...md(k))));if(q&&!sd.has(q))q--;while(sd.has(q)){run++;q--}
  const ls=l.filter(k=>T_(E(k).langkah)),lx=ls.filter(k=>E(k).langkahDone===true).length;
  let c=tr("Sen Sel Rab Kam Jum Sab Min","Mon Tue Wed Thu Fri Sat Sun").split(" ").map(h=>`<div class="h">${h}</div>`).join("")+"<div></div>".repeat((new Date(2027,m,1).getDay()+6)%7);
- for(let d=1;d<=S[m].length;d++){const k=key(m,d),f=isi(k),e=E(k),op=dayOpen(m,d);c+=`<button type="button" class="d${f?" f":""}${k===t?" t":""}" data-j="rd" data-v="${k}"${op?"":" disabled"} aria-label="${esc(MD(m,d)+(f?", "+tr("ada jurnal","has a journal"):""))}">${f?`<small>${d}</small>${svg(e.cap,15)}${e.mood===null?"":`<span class="m">${MOOD[e.mood][0]}</span>`}`:d}</button>`}
+ for(let d=1;d<=S[m].length;d++){const k=key(m,d),f=isi(k),e=E(k),op=bukaH(k);c+=`<button type="button" class="d${f?" f":""}${k===t?" t":""}" data-j="rd" data-v="${k}"${op?"":" disabled"} aria-label="${esc(MD(m,d)+(f?", "+tr("ada jurnal","has a journal"):""))}">${f?`<small>${d}</small>${svg(e.cap,15)}${e.mood===null?"":`<span class="m">${MOOD[e.mood][0]}</span>`}`:d}</button>`}
  const w=terbanyak(lb,e=>e.kata).slice(0,24),mx=w[0]?w[0][1]:1,at=terbanyak(l,e=>e.allah).slice(0,12),am=at[0]?at[0][1]:1,ay=l.filter(k=>E(k).ayat).reverse(),n0=P.va?ay.length:5,note=x=>`<p class="jsm jmu" style="margin:6px 0 0">${x}</p>`;
  const thn=lewat()||inYear&&tM===11&&tD>=25,des=lewat()||inYear&&tM===11;
- return(t||lewat()?"":`<div class="jcd jsm">${tr("Halaman pertama terbuka pada 1 Januari 2027.","The first page opens on 1 January 2027.")}</div>`)+`<div class="jsa"><div><b>${l.length}</b><span>${tr("halaman",l.length===1?"page":"pages")}</span></div><div><b>${run}</b><span>${tr("hari berturut-turut","day streak")}</span></div><div><b>${lx}/${ls.length}</b><span>${tr("langkah kecil dilakukan","small steps done")}</span></div></div>
+ return`<div class="jsa"><div><b>${l.length}</b><span>${tr("halaman",l.length===1?"page":"pages")}</span></div><div><b>${run}</b><span>${tr("hari berturut-turut","day streak")}</span></div><div><b>${lx}/${ls.length}</b><span>${tr("langkah kecil dilakukan","small steps done")}</span></div></div>
  <div class="jcd"><div class="jmn"><b>${MON[m]} 2027</b><span><button type="button" data-j="rm" data-v="-1" aria-label="${tr("Bulan sebelumnya","Previous month")}"${m?"":" disabled"}>‹</button><button type="button" data-j="rm" data-v="1" aria-label="${tr("Bulan berikutnya","Next month")}"${m<11?"":" disabled"}>›</button></span></div><div class="jca" id="jca">${c}</div>${note(tr("Ikon = cap halaman, emoji = suasana hati.","Icon = page stamp, emoji = mood."))}</div>
  <div class="jcd"><div class="jk">${m===(inYear?tM:-1)?tr("Kata-kata bulan ini","Words this month"):tr("Kata-kata bulan ","Words in ")+MON[m]}</div>${w.length?`<div class="jcl">${w.map(([x,n])=>`<span style="font-size:${mx===1?20:Math.round(15+15*(n-1)/(mx-1))}px" title="${n}×">${esc(x)}</span>`).join("")}</div>`:note(tr('Kata dari "Satu kata" akan terkumpul di sini.','Words from "One word" gather here.'))}</div>
  <div class="jcd"><div class="jk">${tr("Allah yang kukenal","The God I know")}</div>${at.length?`<div class="jbs" style="margin-top:6px">${at.map(([x,n])=>`<div><span>${esc(attN(x))}</span><em><i style="width:${Math.round(n/am*100)}%"></i></em><b class="jsm">${n}×</b></div>`).join("")}</div>`:note(tr('Sifat Allah yang kamu pilih akan terkumpul di sini.','The attributes of God you pick gather here.'))}</div>
@@ -7825,8 +7827,8 @@ function bagi(k,g0){tutupTulis();const x=X(),B=window.kartuGaya;let g=g0==="berk
 /* ---------- Kalender: kartu paling bawah dan titik kecil ---------- */
 const kmr=k=>{let[m,d]=md(k);if(--d<1){if(--m<0)return null;d=S[m].length}return key(m,d)};
 function kartuH(k){const e=E(k),d=jadi(e),n=d.filter(Boolean).length,f=n===7,h=k===ini(),y=h&&kmr(k),q=y&&JN[y],tn=q&&T_(q.langkah)&&q.ingat&&q.langkahDone===null;
- return`<button type="button" class="jkt" data-jb="${k}"><span class="ic">${svg(e.cap,19)}</span><span class="tx"><b>${tr("Jurnal Alkitab","Bible journal")}</b><small>${f?h?tr("Halaman hari ini selesai ✓","Today's page done ✓"):tr("Halaman hari itu selesai ✓","That day's page done ✓"):n?n+"/7 · "+tr("lanjutkan menulis","keep writing"):h?tr("Tulis yang Tuhan ajarkan hari ini","Write what God taught you today"):tr("Tulis yang Tuhan ajarkan hari itu","Write what God taught you that day")}</small></span><span class="jkr" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 36 36" fill="none" stroke-width="3"><circle cx="18" cy="18" r="15" style="stroke:var(--jl)"/>${n?`<circle cx="18" cy="18" r="15" style="stroke:var(--accent)" stroke-linecap="round" stroke-dasharray="${(n/7*94.25).toFixed(1)} 94.25" transform="rotate(-90 18 18)"/>`:""}</svg><em>${f?"✓":"›"}</em></span></button>${tn?`<div class="jkm"><span>↺ ${tr("Kemarin:","Yesterday:")} <b>${esc(q.langkah)}</b></span><button type="button" data-jl="1|${y}">${tr("Sudah ✓","Done ✓")}</button></div>`:""}`}
-function kartuK(){const c=D.querySelector("#days .day"),k=key(cur,selK());let el=c&&c.querySelector(".jrk");if(!c||!me||status(...md(k))!=="f"){if(el)el.remove();return}if(!el){el=D.createElement("div");el.className="jr jrk"}const h=kartuH(k);if(el._h!==h){el._h=h;el.innerHTML=h}if(c.lastElementChild!==el)c.appendChild(el)}
+ return`<button type="button" class="jkt" data-jb="${k}"><span class="ic">${svg(e.cap,19)}</span><span class="tx"><b>${tr("Jurnal Alkitab","Bible journal")}</b><small>${f?h?tr("Halaman hari ini selesai ✓","Today's page done ✓"):tr("Halaman hari itu selesai ✓","That day's page done ✓"):n?n+"/7 · "+tr("lanjutkan menulis","keep writing"):h||pra(k)?tr("Tulis yang Tuhan ajarkan hari ini","Write what God taught you today"):tr("Tulis yang Tuhan ajarkan hari itu","Write what God taught you that day")}</small></span><span class="jkr" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 36 36" fill="none" stroke-width="3"><circle cx="18" cy="18" r="15" style="stroke:var(--jl)"/>${n?`<circle cx="18" cy="18" r="15" style="stroke:var(--accent)" stroke-linecap="round" stroke-dasharray="${(n/7*94.25).toFixed(1)} 94.25" transform="rotate(-90 18 18)"/>`:""}</svg><em>${f?"✓":"›"}</em></span></button>${tn?`<div class="jkm"><span>↺ ${tr("Kemarin:","Yesterday:")} <b>${esc(q.langkah)}</b></span><button type="button" data-jl="1|${y}">${tr("Sudah ✓","Done ✓")}</button></div>`:""}`}
+function kartuK(){const c=D.querySelector("#days .day"),k=key(cur,selK());let el=c&&c.querySelector(".jrk");if(!c||!me||status(...md(k))!=="f"&&!pra(k)){if(el)el.remove();return}if(!el){el=D.createElement("div");el.className="jr jrk"}const h=kartuH(k);if(el._h!==h){el._h=h;el.innerHTML=h}if(c.lastElementChild!==el)c.appendChild(el)}
 /* hari yang sedang tampil di Kalender */
 const selK=()=>{const b=D.querySelector("#cgG .cgx.on");return b?+b.dataset.cgd:1};
 function titik(){D.querySelectorAll("#cgG .cgx").forEach(b=>{const on=!!me&&isi(key(cur,+b.dataset.cgd));if(on===b.classList.contains("jrd"))return;b.classList.toggle("jrd",on);const t=tr(", ada jurnal",", has a journal"),a=b.getAttribute("aria-label")||"";b.setAttribute("aria-label",on?a+t:a.replace(t,""))})}
