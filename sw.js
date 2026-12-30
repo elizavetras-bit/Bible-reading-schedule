@@ -1,4 +1,4 @@
-const C="alkitab2027-v189";
+const C="alkitab2027-v190";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 /* v168: files in data/ that were opened before stay available offline after an update (the network copy still replaces them) */
@@ -27,9 +27,9 @@ async function remCheck(){try{const c=await caches.open("alkitab-rem"),r=await c
  /* server push is slow (GitHub Actions), so the local copy stays as a backup; same tag = no second notification */
  const n=new Date(),p=v=>String(v).padStart(2,"0"),ds=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate()),day=s.days&&s.days[ds];if(!day)return;
  const mins=t=>{const q=String(t).split(":");return(+q[0]||0)*60+(+q[1]||0)},nm=n.getHours()*60+n.getMinutes();
- const slots=[["a",s.t,!s.only||!day.r]];if(s.eve&&mins(s.t)<mins("20:00"))slots.push(["e","20:00",!day.r]);
+ const slots=[["a",s.t,!s.only||!day.r]];if(s.eve&&mins(s.t)<mins("20:00"))slots.push(["e","20:00",!day.r]);if(s.jr)slots.push(["j","20:00",day.r&&!day.j]);
  const sent=(await (await c.match("./rem-sent.json"))?.json().catch(()=>({})))||{};
- for(const [k,t,want] of slots){const a=mins(t);if(nm>=a&&nm<a+180&&sent[k]!==ds){sent[k]=ds;if(want)await self.registration.showNotification(s.title||"Bible Reading 2027",{body:day.b,tag:"alkitab-"+ds+"-"+k,icon:"icon-192.png",badge:"icon-192.png"})}}
+ for(const [k,t,want] of slots){const a=mins(t);if(nm>=a&&nm<a+180&&sent[k]!==ds){sent[k]=ds;if(want)await self.registration.showNotification(s.title||"Bible Reading 2027",{body:k==="j"?s.jb||"":day.b,tag:"alkitab-"+ds+"-"+k,icon:"icon-192.png",badge:"icon-192.png",data:{url:k==="j"?"./?v=jurnal":"./"}})}}
  await c.put("./rem-sent.json",new Response(JSON.stringify(sent)))}catch(e){}}
 self.addEventListener("periodicsync",e=>{if(e.tag==="alkitab-rem")e.waitUntil(remCheck())});
 self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():""}}if(d&&d.data&&typeof d.data==="object")d=Object.assign({},d.notification||{},d.data);e.waitUntil(self.registration.showNotification(d.title||"Bible Reading 2027",{body:d.body||"",tag:d.tag||"alkitab-push",icon:"icon-192.png",badge:"icon-192.png",data:{url:/^\.\/(\?v=[a-z0-9]+(&t=[a-z]+)?)?$/.test(d.url||"")?d.url:"./"}}))});
