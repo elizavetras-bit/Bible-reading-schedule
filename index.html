@@ -182,6 +182,12 @@ button.bdg{font:inherit;color:inherit;width:100%}
 .rfrm{display:flex;gap:6px;margin-top:6px}
 .rfrm input{flex:1;font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
 .rfrm .btn{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+/* v198: balas-membalas di Berkat dan Papan semangat */
+.rfrm input{min-width:0}.rep{display:flex;gap:8px;border-radius:8px}.rep .kav{width:24px;height:24px;font-size:12px;margin-top:1px}.repB{flex:1;min-width:0}.rep small{font-size:12px;color:var(--mute)}
+.rto{display:block;max-width:100%;margin:1px 0;padding:3px 0;border:0;background:none;color:var(--mute);font:500 12px/1.4 Figtree,sans-serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}button.rto{cursor:pointer}.rto b,.rep .rto b{font-size:12px;color:var(--wine)}
+.repA{display:flex;gap:16px}.repA .del{min-height:32px}.rmore{display:block;border:0;background:none;padding:6px 0;min-height:32px;color:var(--wine);font:600 13px Figtree,sans-serif;text-align:left;cursor:pointer}
+.rctx{display:flex;align-items:center;gap:8px;margin-top:8px;padding-left:10px;border-left:3px solid var(--wine);color:var(--mute);font-size:13px}.rctx span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rctx b{color:var(--ink)}.rctx button{flex:none;width:36px;height:32px;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.rep.rhl{background:color-mix(in srgb,#ffd23f 30%,transparent)}.rep.rhl :is(b,small,.rto,.del){color:var(--ink)!important}.sgi>div{flex:1;min-width:0}.sgi p{overflow-wrap:anywhere}
 .cnt{font-size:13px;color:var(--mute);margin-left:10px}
 #stR[hidden]{display:none}
 .wk{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin:18px 0 0}
@@ -2780,7 +2786,7 @@ function drawTabs(){
   $("tabs").innerHTML=MON.map((n,m)=>{let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});return`<button class="tab" role="tab" aria-selected="${m===cur}" data-m="${m}">${MS[m]}<small>${mOpen(m)?f+"/"+S[m].length:"🔒"}</small></button>`}).join("");
 }
 function drawDays(){
-  keep={};document.querySelectorAll(".frm textarea,.frm select,#nm,.frm input[id^=ay],.rfrm input").forEach(el=>{if(el.value)keep[el.id]=el.value});focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".frm,.rfrm")?document.activeElement.id:null;
+  keep={};document.querySelectorAll(".frm textarea,.frm select,#nm,.frm input[id^=ay],#days .rfrm input").forEach(el=>{if(el.value)keep[el.id]=el.value});focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".frm,.rfrm")?document.activeElement.id:null;const fSel=focusId&&/^ri/.test(focusId)?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
   const m=cur;$("mTitle").textContent=MON[m]+" 2027";
   let f=0;S[m].forEach((_,i)=>{if(status(m,i+1)==="f")f++});
   $("mInfo").textContent=T.minfo(f,S[m].length);
@@ -2790,8 +2796,8 @@ function drawDays(){
   $("days").innerHTML=S[m].map((_,i)=>{const d=i+1;if(d!==sD)return"";const r=reading(m,d),v=st[key(m,d)]||"",w=WD[new Date(2027,m,d).getDay()];
     return`<div class="day ${status(m,d)==="f"?"done":""} ${m===tM&&d===tD?"today":""}" id="d${key(m,d)}"><div class="dn"><b>${d}</b><span>${w}</span></div><div class="scn" id="s${key(m,d)}" hidden></div><div class="items">`+
     (K.map(k=>r[k]?`<div class="it ${v.includes(k)?"on":""}">${chkBtn(k,m,d,v.includes(k),LBL[k])}<div class="rd"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener"><small>${LBL[k]}</small><span>${r[k]}</span></a><div class="lk"><a href="${passUrl(r.raw[k])}" target="_blank" rel="noopener">${T.read}</a><a href="${vidUrl(r.raw[k])}" target="_blank" rel="noopener">Video ›</a></div></div></div>`:`<div class="it na"><i class="bx" style="visibility:hidden"></i><div><small>${LBL[k]}</small><span>${T.none}</span></div></div>`).join("")+`</div><div class="rfl" id="r${key(m,d)}" hidden></div>`+bkHtml(m,d)+`</div>`)}).join("");
-  for(const id in keep){const el=$(id);if(el)el.value=keep[id]}
-  if(focusId&&$(focusId))$(focusId).focus();
+  for(const id in keep){const el=$(id);if(el&&el.value!==keep[id])el.value=keep[id]}
+  if(focusId&&$(focusId)&&document.activeElement!==$(focusId)){$(focusId).focus(fSel?{preventScroll:true}:undefined);if(fSel)try{$(focusId).setSelectionRange(...fSel)}catch(_){}}
   if(typeof fillScn==="function"){drawBgBtn();fillScn();loadCerita()}
   if(typeof fillRfl==="function"){drawTools();fillRfl();loadPJ()}
 }
@@ -3452,30 +3458,81 @@ function certName(){try{return localStorage.getItem("alkitabCertName")||""}catch
 /* ==== Reaksi 🙏, balasan berkat, jumlah pembaca ==== */
 let RESP={},SEEN={},respOn=true,seenOn=true;const ropen=new Set();
 function respList(id){return RESP[id]||[]}
+/* v198: utas balasan bersama untuk Berkat (akar "b~{o}__{nk}") dan Papan semangat (akar "s~{pemilik}|{idPesan}").
+   Satu balasan = {u,id,t,at,to}; to = "uid|id" balasan yang dibalas (kosong = membalas berkat/pesannya langsung). */
+const THX={id:{to:"↪ membalas ",gone:"↪ membalas pesan yang sudah dihapus",more:n=>"Lihat "+n+" balasan sebelumnya",re:"Membalas ",reGone:"Membalas pesan yang sudah dihapus",x:"Batal membalas",max:"Kamu sudah menulis 100 balasan di berkat ini. Hapus salah satu untuk menulis lagi.",fail:"Balasan belum terkirim. Coba kirim lagi.",now:"baru saja",m:" mnt",h:" jam",d:" hr"},
+ en:{to:"↪ replying to ",gone:"↪ replying to a deleted message",more:n=>"View "+n+" earlier "+(n===1?"reply":"replies"),re:"Replying to ",reGone:"Replying to a deleted message",x:"Cancel reply",max:"You've written 100 replies on this blessing. Delete one to write another.",fail:"Your reply wasn't sent. Please try again.",now:"just now",m:" min",h:" h",d:" d"}};
+const thx=()=>THX[L==="id"?"id":"en"];
+let SMGR={},RHL=null,RHT=0;const rfull=new Set(),RTO={},RDR={};
+const thKey=r=>r.u+"|"+r.id;
+const thCut=t=>{const a=Array.from(String(t).replace(/\s+/g," ").trim());return a.length>40?a.slice(0,40).join("")+"…":a.join("")};
+const thAgo=t=>{if(!t)return"";const x=thx(),m=Math.floor((Date.now()-t)/6e4);return m<1?x.now:m<60?m+x.m:m<1440?Math.floor(m/60)+x.h:m<10080?Math.floor(m/1440)+x.d:new Date(t).toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"})};
+const thSort=l=>l.sort((a,b)=>a.at-b.at||(thKey(a)<thKey(b)?-1:1));
+/* jam HP bisa berbeda: balasan baru tetap di paling bawah (geser paling banyak 10 menit) */
+const thAt=l=>{const n=Date.now(),z=l.length?l[l.length-1].at+1:0;return Math.max(n,Math.min(z,n+6e5))};
+function respReps(id){const out=[];respList(id).forEach(x=>{const r=x.r&&typeof x.r==="object"?x.r:{};for(const ts in r){const v=r[ts];if(v&&typeof v.t==="string")out.push({u:x.u,id:ts,t:v.t,at:+v.at||+ts||0,to:typeof v.to==="string"?v.to:""})}});return thSort(out)}
+const thList=root=>root[0]==="b"?respReps(root.slice(2)):smgMap()[root.slice(2)]||[];
+function thHtml(root,list){
+  if(!list.length)return"";const x=thx(),show=rfull.has(root)?list:list.slice(-3),hid=list.length-show.length,by=new Map(list.map(r=>[thKey(r),r])),q=esc(root);
+  return`<div class="reps">${hid?`<button type="button" class="rmore" data-rm="${q}">${x.more(hid)}</button>`:""}${show.map(r=>{const k=thKey(r),p=by.get(r.to),i="rp~"+root+"~"+k;
+    return`<div class="rep${RHL===i?" rhl":""}" id="${esc(i)}">${avHtml(r.u)}<div class="repB"><b>${esc(who(r.u))}${roleT(r.u)}${r.u===me?T.you:""}</b> <small>${esc(thAgo(r.at))}</small>${!r.to?"":p?`<button type="button" class="rto" data-rj="${q}" data-k="${esc(r.to)}">${x.to}<b>${esc(who(p.u))}</b>: ${esc(thCut(p.t))}</button>`:`<span class="rto">${x.gone}</span>`}<p>${esc(r.t)}</p><div class="repA"><button type="button" class="del" data-rr="${q}" data-k="${esc(k)}">${T.reply}</button>${r.u===me?`<button type="button" class="del" data-rdel="${q}" data-k="${esc(r.id)}">${T.del}</button>`:""}</div></div></div>`}).join("")}</div>`}
+function thForm(root,o,list){if(!ropen.has(root))return"";const x=thx(),q=esc(root),to=RTO[root]||"",p=to?list.find(r=>thKey(r)===to):null;
+  return`<div class="rctx"><span>${to&&!p?x.reGone:x.re+`<b>${esc(who(p?p.u:o))}</b>`+(p?": "+esc(thCut(p.t)):"")}</span><button type="button" data-rc="${q}" aria-label="${x.x}">×</button></div><div class="rfrm"><input id="ri${q}" maxlength="${root[0]==="b"?1000:300}" enterkeyhint="send" autocomplete="off" placeholder="${T.rph}" aria-label="${T.rph}" value="${esc(RDR[root]||"")}"><button type="button" class="btn" data-rsend="${q}">${T.rsend}</button></div>`}
+const thDraw=root=>root[0]==="b"?drawDays():smgDraw();
+/* input terlihat di atas keyboard: gulir ke tengah, lalu periksa lagi setelah keyboard selesai terbuka */
+function thFocus(root){const g=()=>$("ri"+root),i=g(),vv=window.visualViewport;if(!i)return;i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(_){}i.scrollIntoView({block:"center"});
+  const fit=()=>{const e=g();if(!e||document.activeElement!==e)return;const r=e.getBoundingClientRect(),t=vv?vv.offsetTop:0,h=vv?vv.height:innerHeight;if(r.top>=t+40&&r.bottom<=t+h-16)return;const sc=e.closest(".sh")||window,by=()=>{const q=e.getBoundingClientRect();return q.top+q.height/2-t-h/2};sc.scrollBy({top:by(),behavior:"instant"});
+    /* input di ujung bawah halaman: beri ruang sementara supaya bisa digulir ke atas keyboard */
+    const k=by();if(sc===window&&k>20&&e.getBoundingClientRect().bottom>t+h-16){const d=document.createElement("div");d.style.height=Math.ceil(k)+"px";document.body.appendChild(d);scrollBy({top:k,behavior:"instant"});const off=()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest("#days .rfrm"))return;d.remove();document.removeEventListener("focusout",off)},300);document.addEventListener("focusout",off)}};
+  let z=0;const on=()=>{clearTimeout(z);z=setTimeout(fit,230)};if(vv){vv.addEventListener("resize",on);setTimeout(()=>vv.removeEventListener("resize",on),2000)}setTimeout(fit,450)}
+function thOpen(root,to){RTO[root]=to;ropen.add(root);thDraw(root);thFocus(root)}
+function thClose(root){ropen.delete(root);delete RTO[root];thDraw(root)}
+function thJump(root,k){const i="rp~"+root+"~"+k;rfull.add(root);RHL=i;thDraw(root);const e=$(i);if(!e){RHL=null;return false}e.classList.add("rhl");
+  e.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  clearTimeout(RHT);RHT=setTimeout(()=>{RHL=null;document.querySelectorAll(".rep.rhl").forEach(z=>z.classList.remove("rhl"))},1200);return true}
+async function thSend(root){
+  const inp=$("ri"+root),t=(inp&&inp.value||"").trim();if(!inp)return;if(!t){inp.focus();return}
+  const b=root[0]==="b",id=root.slice(2),l=thList(root),to=RTO[root]||"",at=thAt(l);
+  if(b&&l.filter(r=>r.u===me).length>=100){toastMsg(thx().max,"⚠️");return}
+  inp.value="";delete keep["ri"+root];delete RDR[root];ropen.delete(root);delete RTO[root];
+  const nid=b?String(at):nid2(),w=b?writeResp(id,x=>{x.r[nid]={t:t.slice(0,1000),at,...(to?{to}:{})}}):smgrSave([...(SMGR[me]||[]),{id:nid,m:id,...(to?{to}:{}),x:t.slice(0,300),at}]);
+  const e=$("rp~"+root+"~"+me+"|"+nid);if(e)e.scrollIntoView({block:"nearest"});
+  if(!await w){RDR[root]=t;RTO[root]=to;ropen.add(root);thDraw(root);toastMsg(thx().fail,"⚠️")}
+}
+/* kabar -> berkat atau pesan semangatnya. Kunci: rr:{o}__{nk}__{u}:{ts} dan sr:{uid}:{id} */
+function thPart(k){k=String(k||"");const i=k.lastIndexOf(":"),s=k.slice(3,i),id=k.slice(i+1);if(i<4)return null;
+  if(k.startsWith("rr:")){const j=s.lastIndexOf("__"),b=s.slice(0,j),q=b.lastIndexOf("__");return j<1||q<1?null:{b,o:b.slice(0,q),nk:b.slice(q+2),k:s.slice(j+2)+"|"+id,ok:()=>!!((notes[b.slice(0,q)]||{})[b.slice(q+2)]&&respReps(b).length)}}
+  if(k.startsWith("sr:"))return{u:s,k:s+"|"+id,e:()=>(SMGR[s]||[]).find(e=>e.id===id),ok(){return!!this.e()}};return null}
+window.thReady=k=>{const p=thPart(k);return!p||p.ok()};
+window.thGo=k=>{const p=thPart(k);if(!p||!me)return false;
+  if(p.b){const m=+p.nk.slice(0,2)-1,d=+p.nk.slice(2,4);if(!p.ok()||!(m>=0&&m<12&&d>0)||!mOpen(m)||!window.cgGo)return false;cgGo(m,d,"");const r="b~"+p.b;rfull.add(r);setTimeout(()=>{if(!thJump(r,p.k)){const e=document.querySelector(`[data-rep="${CSS.escape(r)}"]`);if(e)e.scrollIntoView({block:"center"})}},150);return true}
+  const e=p.e();openSemangat();drawKomsel();if(e)setTimeout(()=>thJump("s~"+e.m,p.k),150);return true};
 function respHtml(n){
   if(!me||!respOn)return"";
-  const id=n.u+"__"+n.nk,l=respList(id),pr=l.filter(x=>x.pray),mine=l.find(x=>x.u===me);
-  const reps=[];l.forEach(x=>{const r=x.r&&typeof x.r==="object"?x.r:{};for(const ts in r){const v=r[ts];if(v&&typeof v.t==="string")reps.push({u:x.u,ts,t:v.t,at:+v.at||0})}});reps.sort((a,b)=>a.at-b.at);
+  const id=n.u+"__"+n.nk,root="b~"+id,l=respList(id),pr=l.filter(x=>x.pray),mine=l.find(x=>x.u===me),reps=respReps(id);
   const pn=pr.map(x=>x.u===me?(L==="id"?"kamu":"you"):who(x.u));
-  let h=`<div class="rx"><button class="pray" data-pray="${esc(id)}" aria-pressed="${!!(mine&&mine.pray)}" aria-label="${T.prayL}" title="${pn.length?esc(T.prayBy+pn.join(", ")):T.prayL}">🙏${pr.length?" "+pr.length:""}</button><button class="rbtn" data-rep="${esc(id)}">${T.reply}${reps.length?" ("+reps.length+")":""}</button>${pn.length?`<span class="pnames">${pr.slice(0,3).map((x,i)=>esc(pn[i])+(x.u===me?"":roleT(x.u))).join(", ")+(pn.length>3?" +"+(pn.length-3):"")}</span>`:""}</div>`;
-  if(reps.length)h+=`<div class="reps">`+reps.map(r=>`<div class="rep"><b>${esc(who(r.u))}${roleT(r.u)}${r.u===me?T.you:""}</b><p>${esc(r.t)}</p>${r.u===me?`<button class="del" data-rdel="${esc(id)}|${esc(r.ts)}">${T.del}</button>`:""}</div>`).join("")+`</div>`;
-  if(ropen.has(id))h+=`<div class="rfrm"><input id="ri${esc(id)}" maxlength="1000" placeholder="${T.rph}"><button class="btn" data-rsend="${esc(id)}">${T.rsend}</button></div>`;
-  return h;
+  return`<div class="rx"><button class="pray" data-pray="${esc(id)}" aria-pressed="${!!(mine&&mine.pray)}" aria-label="${T.prayL}" title="${pn.length?esc(T.prayBy+pn.join(", ")):T.prayL}">🙏${pr.length?" "+pr.length:""}</button><button class="rbtn" data-rep="${esc(root)}">${T.reply}${reps.length?" ("+reps.length+")":""}</button>${pn.length?`<span class="pnames">${pr.slice(0,3).map((x,i)=>esc(pn[i])+(x.u===me?"":roleT(x.u))).join(", ")+(pn.length>3?" +"+(pn.length-3):"")}</span>`:""}</div>`+thHtml(root,reps)+thForm(root,n.u,reps);
 }
 async function writeResp(id,fn){
   const i=id.lastIndexOf("__"),o=id.slice(0,i),nk=id.slice(i+2);
   const cur=respList(id).find(x=>x.u===me)||{o,nk,u:me,pray:false,r:{}};
   const nx={o,nk,u:me,nama:nick[me]||names[me]||"",pray:!!cur.pray,r:{...(cur.r||{})}};fn(nx);
   const l=respList(id).filter(x=>x.u!==me);l.push(nx);RESP[id]=l;drawDays();
-  try{if(!nx.pray&&!Object.keys(nx.r).length)await db.doc("resp/"+id+"__"+me).delete();else await db.doc("resp/"+id+"__"+me).set(nx)}catch(e){RESP[id]=l.filter(x=>x!==nx).concat(cur.u?[cur]:[]);drawDays()}
+  try{if(!nx.pray&&!Object.keys(nx.r).length)await db.doc("resp/"+id+"__"+me).delete();else await db.doc("resp/"+id+"__"+me).set(nx);return true}catch(e){RESP[id]=l.filter(x=>x!==nx).concat(cur.u?[cur]:[]);drawDays();return false}
 }
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-pray]");if(pb&&me){writeResp(pb.dataset.pray,x=>{x.pray=!x.pray});return}
-  const rb=e.target.closest("[data-rep]");if(rb){const id=rb.dataset.rep;ropen.has(id)?ropen.delete(id):ropen.add(id);drawDays();const inp=document.getElementById("ri"+id);if(inp)inp.focus();return}
-  const rs=e.target.closest("[data-rsend]");if(rs&&me){const id=rs.dataset.rsend,inp=document.getElementById("ri"+id),t=(inp.value||"").trim();if(!t){inp.focus();return}inp.value="";delete keep["ri"+id];ropen.delete(id);writeResp(id,x=>{x.r[Date.now()]={t:t.slice(0,1000),at:Date.now()}});return}
-  const rd=e.target.closest("[data-rdel]");if(rd&&me){if(!rd.dataset.ok){rd.dataset.ok=1;rd.textContent=T.delOk;return}const[id,ts]=rd.dataset.rdel.split("|");writeResp(id,x=>{delete x.r[ts]});return}
+  const g=a=>{const b=e.target.closest("["+a+"]");return b&&me?b:null};let b;
+  if(b=g("data-rep")){const r=b.dataset.rep;if(ropen.has(r)&&!RTO[r])thClose(r);else thOpen(r,"");return}
+  if(b=g("data-rr")){thOpen(b.dataset.rr,b.dataset.k);return}
+  if(b=g("data-rc")){const r=b.dataset.rc,i=$("ri"+r);delete RDR[r];if(i)i.value="";thClose(r);return}
+  if(b=g("data-rm")){rfull.add(b.dataset.rm);thDraw(b.dataset.rm);return}
+  if(b=g("data-rj")){thJump(b.dataset.rj,b.dataset.k);return}
+  if(b=g("data-rsend")){thSend(b.dataset.rsend);return}
+  if(b=g("data-rdel")){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=T.delOk;return}const r=b.dataset.rdel,k=b.dataset.k;if(r[0]==="b")writeResp(r.slice(2),x=>{delete x.r[k]});else smgrSave((SMGR[me]||[]).filter(e=>e.id!==k)).then(ok=>{if(!ok)toastMsg(T.fail,"⚠️")});return}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest&&e.target.closest(".rfrm input")){const b=e.target.parentNode.querySelector("[data-rsend]");if(b)b.click()}});
+document.addEventListener("input",e=>{const i=e.target;if(i.id&&i.id.startsWith("ri")&&i.closest(".rfrm"))RDR[i.id.slice(2)]=i.value});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.target.closest&&e.target.closest(".rfrm input")){e.preventDefault();const b=e.target.parentNode.querySelector("[data-rsend]");if(b)b.click()}});
 function readCount(kk){if(!me||!seenOn)return 0;let c=0;for(const u in SEEN)if(SEEN[u]&&SEEN[u][kk])c++;return c}
 function drawReaders(){const el=$("stR");if(!el)return;if(!me||!seenOn||!inYear){el.hidden=true;return}el.hidden=false;$("sRead").textContent=readCount(key(tM,tD))}
 let seenT=null;
@@ -3962,7 +4019,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
   if(!u){if(typeof V68!=="undefined"){TANYA=[];lsSet("alkitabTanya",[]);subLead(null);drawKomsel();drawTanyaAdm()}me=null;ref2=null;canW=false;notes={};SV={};SALL={};DPA={};DIDA={};subSocial(null);subReports(null);drawAch();drawDays();$("sync").textContent=T.local;accHdr();if(ASKQ){ASKQ=0;askLogin()}return}
   me=u.uid;canW=true;names[me]=u.displayName||"";
   if(!nick[me]&&u.displayName)nick[me]=u.displayName.slice(0,40);ASKQ=0;accHdr();subSocial(u);subReports(u);drawDays();drawAch();
-  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};const hd=b.hide&&typeof b.hide==="object"?b.hide:{};if(d.id===me&&window.shrSync)shrSync(hd);nn[d.id]=d.id!==me&&hd.b?{}:b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string"){nick[d.id]=b.nama.slice(0,40);if(d.id===me)NICKOK=me}const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=d.id!==me&&hd.t?null:cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else if(d.id!==me||!hd.t)delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);PETA[d.id]=cleanPetik(b.petik);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(window.wlRole)wlRole();if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
+  unsub=db.collection("berkat").onSnapshot(snap=>{const nn={},SA={};snap.docs.forEach(d=>{const b=d.data()||{};const hd=b.hide&&typeof b.hide==="object"?b.hide:{};if(d.id===me&&window.shrSync)shrSync(hd);nn[d.id]=d.id!==me&&hd.b?{}:b.notes&&typeof b.notes==="object"?b.notes:{};if(typeof b.nama==="string"){nick[d.id]=b.nama.slice(0,40);if(d.id===me)NICKOK=me}const sv=cleanSetor(b.setor);if(Object.keys(sv).length)SA[d.id]=sv;const kq=d.id!==me&&hd.t?null:cleanKb(b.kebun);if(kq)KBA[d.id]=kq;else if(d.id!==me||!hd.t)delete KBA[d.id];DOAA[d.id]=cleanDoa(b.doaK);BUAHA[d.id]=cleanBuah(b.buah);PETA[d.id]=cleanPetik(b.petik);DPA[d.id]=cleanDoaP(b.doaP);DIDA[d.id]=cleanDid(b.didoakan);if(typeof V68!=="undefined")newSnap(d.id,b);if(d.id===me&&typeof b.pohonNm==="string"&&b.pohonNm.slice(0,16)!==TNAME){TNAME=b.pohonNm.slice(0,16);try{localStorage.setItem("alkitabTreeName",JSON.stringify(TNAME))}catch(_){}setTimeout(drawTree,0)}});notes=nn;SALL=SA;if(window.wlRole)wlRole();if(me&&nick[me]&&$("myNm"))$("myNm").textContent=nick[me];if(KBA[me])KBpub=KBpub||"";SV=SALL[me]||{};if(typeof drawWeek==="function")drawWeek();if(typeof V68!=="undefined"){smgDraw();drawKomsel();smgPublish()}drawDays();drawTabs()},e=>{$("sync").textContent=T.dbErr+((e&&e.code)||"error")});
   try{
     ref2=db.collection("progress").doc(u.uid);
     const snap=await ref2.get(),D0=snap.exists?bersihCloud(snap.data()):null,cloud=D0?D0.checks:null;if(D0&&typeof V68!=="undefined")mergeNew(D0);if(typeof V68!=="undefined")subLead(u);if(D0&&typeof mergeQuizCloud==="function")mergeQuizCloud(D0);else if(typeof saveQuizCloud==="function"&&(Object.keys(QZ).length||Object.keys(HF).length))saveQuizCloud();
@@ -4067,17 +4124,36 @@ let SMG={},SMGT={};
 function myWeekN(w){const a=(w-1)*7+1,b=w===52?365:w*7;let n=0;for(let y=a;y<=b;y++){let m=0,d=y;while(d>S[m].length){d-=S[m].length;m++}if(status(m,d)==="f")n++}return n}
 let SMGpub="";function smgPublish(){if(!me||!db||UJI)return;const w=weekNow(),v={w,n:myWeekN(w)},j=JSON.stringify(v);if(j===SMGpub)return;SMGpub=j;SMG[me]=v;db.doc("berkat/"+me).set({smg:v},{merge:true}).catch(()=>{SMGpub=""})}
 function cleanSmgt(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.id==="string"&&typeof e.x==="string").slice(0,20).map(e=>({id:e.id.slice(0,20),to:typeof e.to==="string"?e.to.slice(0,64):"*",x:e.x.slice(0,300),at:+e.at||0})):[]}
+/* v198: balasan papan semangat ada di dokumen penulisnya: berkat/{uid}.smgr [{id,m:"pemilik|idPesan",to?:"uid|idBalasan",x,at}] */
+const SMG14=14*864e5;
+function cleanSmgr(x){return Array.isArray(x)?x.filter(e=>e&&typeof e.id==="string"&&typeof e.x==="string"&&typeof e.m==="string").slice(-60).map(e=>({id:e.id.slice(0,20),m:e.m.slice(0,100),...(typeof e.to==="string"&&e.to?{to:e.to.slice(0,100)}:{}),x:e.x.slice(0,300),at:+e.at||0})):[]}
+function smgMap(){const o={};for(const u in SMGR)for(const e of SMGR[u])(o[e.m]=o[e.m]||[]).push({u,id:e.id,t:e.x,at:e.at,to:e.to||""});for(const k in o)thSort(o[k]);return o}
+const smgLast=(R,o,e)=>{const l=R[o+"|"+e.id];return Math.max(e.at,l?l[l.length-1].at:0)};
+/* pesan untuk satu orang (dan balasannya): hanya pengirim, penerima dan pengelola. Tampil sampai 14 hari setelah pesan atau balasan terakhir */
+function smgList(R){const l=[],old=Date.now()-SMG14;for(const u in SMGT)for(const e of SMGT[u])if((e.to==="*"||e.to===me||u===me||owner)&&smgLast(R,u,e)>old)l.push({...e,o:u,z:smgLast(R,u,e)});return l.sort((a,b)=>b.z-a.z).slice(0,30).sort((a,b)=>b.at-a.at)}
+/* paling banyak 20 pesan per orang: yang masih ramai dibalas tidak ikut terbuang */
+function smgKeep(l){const R=smgMap();return l.length<=20?l:[...l].sort((a,b)=>smgLast(R,me,b)-smgLast(R,me,a)).slice(0,20).sort((a,b)=>b.at-a.at)}
+async function smgrSave(l){const old=SMGR[me]||[],n=l.filter(e=>e.at>Date.now()-30*864e5).slice(-60);SMGR[me]=n;smgDraw();try{await db.doc("berkat/"+me).set({smgr:n},{merge:true});return true}catch(_){SMGR[me]=old;smgDraw();return false}}
+/* yang baru untuk saya: pesan semangat, balasan atas pesan saya, balasan atas balasan saya */
+function smgNew(){if(!me)return 0;let n=0;const seen=+lsGet("alkitabSmgSeen",0),old=Date.now()-SMG14,R=smgMap();
+  for(const u in SMGT)for(const e of SMGT[u]){if(u!==me&&e.at>seen&&(e.to==="*"||e.to===me))n++;
+    if(!(e.to==="*"||e.to===me||u===me||owner)||smgLast(R,u,e)<=old)continue;const l=R[u+"|"+e.id]||[];for(const r of l)if(r.u!==me&&r.at>seen&&(u===me||r.to.startsWith(me+"|")&&l.some(q=>thKey(q)===r.to)))n++}return n}
+function smgHtml(){const I=I2(),R=smgMap(),l=smgList(R);return l.length?l.map(e=>{const m=e.o+"|"+e.id,root="s~"+m,r=R[m]||[];
+  return`<div class="sgi">${avHtml(e.o)}<div><b>${esc(who(e.o))}${roleT(e.o)}</b> <small>${e.to==="*"?(I?"untuk semua":"to everyone"):(I?"untuk ":"to ")+(e.to===me?(I?"kamu":"you"):esc(who(e.to))+roleT(e.to))} · ${fmtD(e.at)}</small><p>${esc(e.x)}</p><div class="rx"><button class="rbtn" data-rep="${esc(root)}">${T.reply}${r.length?" ("+r.length+")":""}</button>${e.o===me?`<button class="tx2" data-sgdel="${esc(e.id)}">${T.del}</button>`:""}</div>${thHtml(root,r)}${thForm(root,e.o,r)}</div></div>`}).join(""):`<p class="empty">${I?"Belum ada pesan. Jadilah yang pertama menyemangati!":"No messages yet. Be the first to encourage someone!"}</p>`}
+/* gambar ulang daftar pesan saja: lembar tetap terbuka, posisi gulir dan ketikan tetap */
+function smgDraw(){const b=$("sgL");if(!b||$("ov").hidden)return;if(!document.hidden){let z=Date.now();const c=z+6e5;for(const s of [SMGT,SMGR])for(const u in s)for(const e of s[u])if(e.at>z&&e.at<c)z=e.at;lsSet("alkitabSmgSeen",z)}
+  const h=smgHtml();if(h===b._h)return;const a=document.activeElement,id=a&&b.contains(a)?a.id:"",s=id&&a.setSelectionRange?[a.selectionStart,a.selectionEnd]:null,y=id?a.getBoundingClientRect().top:0,sc=b.closest(".sh"),t=sc?sc.scrollTop:0;
+  b._h=h;b.innerHTML=h;const n=id&&$(id);if(sc)sc.scrollTop=t;if(n){n.focus({preventScroll:true});if(s)try{n.setSelectionRange(...s)}catch(_){}if(sc)sc.scrollTop+=n.getBoundingClientRect().top-y}
+  b.querySelectorAll("[data-sgdel]").forEach(k=>k.onclick=async()=>{const l=(SMGT[me]||[]).filter(e=>e.id!==k.dataset.sgdel);try{await db.doc("berkat/"+me).set({smgt:l},{merge:true});SMGT[me]=l;smgDraw()}catch(_){}})}
 function members(){const s=new Set([...Object.keys(SMG),...Object.keys(KBA)]);if(me)s.add(me);return[...s].sort((a,b)=>who(a).localeCompare(who(b)))}
 function openSemangat(){if(!me){askLogin();return}smgPublish();const I=I2(),w=weekNow(),mem=members();let tot=0;for(const u in SMG)if(SMG[u].w===w)tot+=Math.min(7,+SMG[u].n||0);const tgt=Math.max(7,mem.length*7),pc=Math.min(100,Math.round(tot/tgt*100));
-  const msgs=[];const old=Date.now()-14*864e5;for(const u in SMGT)for(const e of SMGT[u])if(e.at>old&&(e.to==="*"||e.to===me||u===me))msgs.push({...e,o:u});msgs.sort((a,b)=>b.at-a.at);
   sheet(`<h3>🤝 ${I?"Papan semangat grup":"Group encouragement"}</h3><p class="shs">${I?"Saling menyemangati lewat pesan singkat.":"Cheer each other on with short messages."}</p>${smgHead()}
   
   <div class="sgm">${mem.map(u=>`<button class="sgp" data-prof="${esc(u)}">${avHtml(u)}<span>${esc(who(u).split(" ")[0].slice(0,12))}</span>${roleT(u)}</button>`).join("")}</div>
   <div class="frm"><div class="row2"><select id="sgTo"><option value="*">${I?"Untuk semua":"To everyone"}</option>${mem.filter(u=>u!==me).map(u=>`<option value="${esc(u)}">${I?"Untuk ":"To "}${esc(who(u))}</option>`).join("")}</select></div><textarea id="sgX" maxlength="300" style="min-height:56px" placeholder="${I?"Tulis kata penyemangat…":"Write an encouraging word…"}"></textarea><button class="btn pri" id="sgS">💌 ${I?"Kirim semangat":"Send"}</button></div>
-  <h4>${I?"Pesan semangat":"Encouragement"}</h4>${msgs.length?msgs.slice(0,30).map(e=>`<div class="sgi">${avHtml(e.o)}<div><b>${esc(who(e.o))}${roleT(e.o)}</b> <small>${e.to==="*"?(I?"untuk semua":"to everyone"):(I?"untuk ":"to ")+(e.to===me?(I?"kamu":"you"):esc(who(e.to))+roleT(e.to))} · ${fmtD(e.at)}</small><p>${esc(e.x)}</p>${e.o===me?`<button class="tx2" data-sgdel="${esc(e.id)}">${T.del}</button>`:""}</div></div>`).join(""):`<p class="empty">${I?"Belum ada pesan. Jadilah yang pertama menyemangati!":"No messages yet. Be the first to encourage someone!"}</p>`}`);
-  $("sgS").onclick=async e=>{const x=$("sgX").value.trim();if(!x){$("sgX").focus();return}const b=e.currentTarget;b.disabled=true;const l=[{id:nid2(),to:$("sgTo").value,x:x.slice(0,300),at:Date.now()},...(SMGT[me]||[])].slice(0,20);
-    try{await db.doc("berkat/"+me).set({smgt:l},{merge:true});SMGT[me]=l;openSemangat()}catch(_){b.disabled=false;b.textContent=T.fail}};
-  $("ov").querySelectorAll("[data-sgdel]").forEach(b=>b.onclick=async()=>{const l=(SMGT[me]||[]).filter(e=>e.id!==b.dataset.sgdel);try{await db.doc("berkat/"+me).set({smgt:l},{merge:true});SMGT[me]=l;openSemangat()}catch(_){}})}
+  <h4>${I?"Pesan semangat":"Encouragement"}</h4><div id="sgL"></div>`);smgDraw();
+  $("sgS").onclick=async e=>{const x=$("sgX").value.trim();if(!x){$("sgX").focus();return}const b=e.currentTarget;b.disabled=true;const l=[{id:nid2(),to:$("sgTo").value,x:x.slice(0,300),at:Date.now()},...(SMGT[me]||[])];
+    try{const k=smgKeep(l);await db.doc("berkat/"+me).set({smgt:k},{merge:true});SMGT[me]=k;openSemangat()}catch(_){b.disabled=false;b.textContent=T.fail}}}
 let DSK=lsGet("alkitabDiskusi",{});
 /* --- 11. Tanya pemimpin: tanya/{id} {u,q,r,an,nm,t,a,at,by,byNm,pub}; pemimpin/{uid} {nama} ditunjuk pengelola. Cadangan lama: progress/{uid}.tanya --- */
 let TANYA=lsGet("alkitabTanya",[]),JWB={},TQ={},leadUnsub=null;
@@ -4148,16 +4224,16 @@ function dbwBind(w,md){$("dbwOk").onclick=()=>{if(DBWMY[w.id])delete DBWMY[w.id]
   $("dbwSh").onclick=()=>openStory({t:"bangsa",w});if(0)$("dbwSh").onclick=async()=>{const t="🙏 Doa akhir pekan untuk Indonesia · "+(w.label||"")+"\n\n"+(w.ev||[]).map(e=>(e.e||"")+" "+e.t+"\n"+(e.p||[]).map(x=>"• "+x).join("\n")).join("\n\n")+(w.ref?"\n\n"+refLbl(w.ref)+(w.vt?": "+w.vt:""):"")+"\n\n"+APPURL;if(navigator.share){try{await navigator.share({text:t})}catch(_){}}else{try{await navigator.clipboard.writeText(t);toastMsg(SX[L].copied)}catch(_){}}}}
 function cleanBgW(x){const o={};if(x&&typeof x==="object")for(const k in x)if(/^\d{4}-\d\d-\d\d$/.test(k))o[k]=1;return o}
 /* --- Baris komsel di bawah kartu mingguan --- */
-function drawKomsel(){const el=$("ksl");if(!el)return;const I=I2(),[m,d]=bgDay(),b=bgFor(m,d);let nw=0;if(me){const seen=+lsGet("alkitabSmgSeen",0);for(const u in SMGT)if(u!==me)for(const e of SMGT[u])if(e.at>seen&&(e.to==="*"||e.to===me))nw++}
+function drawKomsel(){const el=$("ksl");if(!el)return;const I=I2(),[m,d]=bgDay(),b=bgFor(m,d);const nw=smgNew();
   el.innerHTML=`<button class="ksb" data-ks="smg">🤝 ${I?"Semangat grup":"Encouragement"}${nw?` <span class="ksn">${nw}</span>`:""}</button><button class="ksb" data-ks="tq">📮 ${I?"Tanya pemimpin":"Ask a leader"}</button><button class="ksb" data-ks="wall">🙏 ${I?"Pokok doa teman":"Friends' prayers"}${(()=>{if(!me)return"";const n=wallList().filter(e=>!e.a).length;return n?` <span class="ksn">${n}</span>`:""})()}</button><button class="ksb" data-ks="bg">${window.FLAGSVG||""} ${I?"Doa bangsa Indonesia":"Pray for Indonesia"}${(()=>{const w=dbwNow();return w&&!DBWMY[w.id]?` <span class="ksn">${I?"baru":"new"}</span>`:""})()}${me&&BGMY[key(m,d)]?" ✓":""}</button>`}
-document.addEventListener("click",e=>{const k=e.target.closest("[data-ks]");if(k){const v=k.dataset.ks;if(v==="smg"){lsSet("alkitabSmgSeen",Date.now());openSemangat();drawKomsel()}else if(v==="tq")openTanya();else if(v==="bg")openBangsa();else if(v==="wall")openWall();return}
+document.addEventListener("click",e=>{const k=e.target.closest("[data-ks]");if(k){const v=k.dataset.ks;if(v==="smg"){openSemangat();drawKomsel()}else if(v==="tq")openTanya();else if(v==="bg")openBangsa();else if(v==="wall")openWall();return}
   const p=e.target.closest("[data-prof]");if(p){openProfile(p.dataset.prof);return}
   const nx=e.target.closest("[data-nxt]");if(nx){const[m,d]=nx.dataset.nxt.split("|").map(Number);show(m,d);return}
   if(e.target.closest("#setBtn"))openSettings()});
 /* --- Pengaturan: tampilan, profil, kalender, backup, offline --- */
 function openSettings(){if(window.goSettings)goSettings()}
 function drawTanyaAdm(){let b=$("tqAdm");if(!owner&&!isLead()){if(b)b.remove();return}if(!b){b=document.createElement("button");b.id="tqAdm";b.className="btn alt";$("acct").appendChild(b);b.onclick=openTanyaAdmin}b.textContent="📮 "+(I2()?"Pertanyaan anggota":"Members' questions")}
-function newSnap(d,b){if(b.profil)PRA[d]=cleanProf(b.profil);else delete PRA[d];SMG[d]=b.smg&&typeof b.smg==="object"?{w:+b.smg.w||0,n:+b.smg.n||0}:SMG[d];if(!b.smg)delete SMG[d];SMGT[d]=cleanSmgt(b.smgt);BGA[d]=cleanBg(b.bangsa);BGWA[d]=cleanBgW(b.bangsaW);const j=cleanJwb(b.jawab);if(Object.keys(j).length)JWB[d]=j;else delete JWB[d]}
+function newSnap(d,b){if(b.profil)PRA[d]=cleanProf(b.profil);else delete PRA[d];SMG[d]=b.smg&&typeof b.smg==="object"?{w:+b.smg.w||0,n:+b.smg.n||0}:SMG[d];if(!b.smg)delete SMG[d];SMGT[d]=cleanSmgt(b.smgt);SMGR[d]=cleanSmgr(b.smgr);BGA[d]=cleanBg(b.bangsa);BGWA[d]=cleanBgW(b.bangsaW);const j=cleanJwb(b.jawab);if(Object.keys(j).length)JWB[d]=j;else delete JWB[d]}
 function mergeNew(p){if(!p)return;if(Array.isArray(p.tanya)){const m=new Map();p.tanya.forEach(q=>{if(q&&q.id)m.set(q.id,q)});TANYA.forEach(q=>{if(!m.has(q.id))m.set(q.id,q)});TANYA=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,30);lsSet("alkitabTanya",TANYA)}
   if(p.tamat&&typeof p.tamat==="object"){TAMAT={...p.tamat,...TAMAT};lsSet("alkitabTamat",TAMAT)}if(p.diskusi&&typeof p.diskusi==="object"){DSK={...p.diskusi,...DSK};lsSet("alkitabDiskusi",DSK)}}
 var V68=true;
@@ -4670,7 +4746,7 @@ function themeChips(q,b,desk){const s=THSEL==null?b.wd:THSEL,t=BGS[s];
  const ch=`<div class="pthc" role="group" aria-label="${esc(desk?q.thTD:q.thT)}">${[1,2,3,4,5,6,0].map(i=>`<button data-pth="${i}" class="${i===b.wd?"td ":""}${i===s?"on":""}" aria-pressed="${i===s}"${i===b.wd?' aria-current="date"':""}>${esc(WD[i].slice(0,3))}</button>`).join("")}</div><p class="pths"><b>${esc(WD[s])}:</b> ${esc(I()?t[1][0]:t[1][1])}</p>`;
  return desk?`<section class="pc" id="pThemes"><h3>${esc(q.thTD)}</h3>${ch}</section>`:`<section class="pthw" id="pThemes"><h4>${esc(q.thT)}</h4>${ch}</section>`}
 function doaRow(e,q){return`<button class="pdr" data-pa="doa1" data-id="${esc(e.id)}"><i class="dot${e.a?" ok":""}" aria-hidden="true"></i><span><b>${esc(e.x)}</b><small class="${e.a?"ok":""}">${esc(e.a?q.stAns+" · "+shortD(e.a):q.stOpen+" · "+shortD(e.t))}</small>${jdLab(e,1)}</span><span class="ch" aria-hidden="true">›</span></button>`}
-function encBlock(q){let nw=0;if(me){const seen=+lsGet("alkitabSmgSeen",0);for(const u in SMGT)if(u!==me)for(const e of SMGT[u])if(e.at>seen&&(e.to==="*"||e.to===me))nw++}
+function encBlock(q){const nw=smgNew();
  return`<div class="pen2" id="pEnc"><button class="pc pmb" data-ks="smg"><b>${esc(q.smg)}${nw?` <span class="pgn">${nw}</span>`:""}</b><small>${esc(q.smgS)}</small></button><button class="pc pmb" data-ks="tq"><b>${esc(q.tq)}</b><small>${esc(q.tqS)}</small></button></div>`}
 function prayHtml(){const q=P2(),[m,d]=today(),k=key(m,d),b=bgFor(m,d),on=!!(me&&BGMY[k]),n=bgCount(k),desk=DESK.matches,tab2=TAB2.matches;
  const fl=me?wallList():[],fo=frOpen(),tb=PTAB,hid=t=>t.split(" ").includes(tb)?"":" hidden";
@@ -5238,7 +5314,7 @@ const _sh=sheet;sheet=function(h){_sh(h);const mn=D.querySelector("#ov .dmnu");i
 const _mq2=mergeQuizCloud;mergeQuizCloud=function(d){_mq2(d);if(!d)return;if(Array.isArray(d.akt))AKT=d.akt;const c=cleanCU(d.catchup);if(UJI){}else if(c&&(!CU||c.at>CU.at)){CU=c;lsSet("alkitabCatchup",CU)}else if(CU&&(!c||CU.at>c.at))saveCU();
  const r=d.rem&&typeof d.rem==="object"?cleanRem(d.rem):null;if(r&&(r.at||0)>(REM.at||0)){REM=r;lsSet("alkitabRem",REM);remState()}setTimeout(redraw,0)};
 let PSO=0;setInterval(()=>{if(!PSO&&me&&ref2&&VAPID&&"Notification" in window&&Notification.permission==="granted"){PSO=1;pushSync()}},5000);
-const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem"||QV==="kebun"||QV==="nt"){const QT=new URLSearchParams(location.search).get("t");let n=0;const go=()=>{if(window.goMy27&&(QV==="my27"||me)&&(QV!=="nt"||typeof ntGo==="function")){history.replaceState(null,"",location.pathname);QV==="rem"?window.openRem():QV==="kebun"?openKebun():QV==="nt"?(NTY[QT]?ntGo({ty:QT}):openAkt()):window.goMy27()}else if(++n<40)setTimeout(go,250)};setTimeout(go,300)}
+const QV=new URLSearchParams(location.search).get("v");if(QV==="my27"||QV==="rem"||QV==="kebun"||QV==="nt"){const QT=new URLSearchParams(location.search).get("t"),QK=new URLSearchParams(location.search).get("k");let n=0;const go=()=>{if(window.goMy27&&(QV==="my27"||me)&&(QV!=="nt"||typeof ntGo==="function")&&(!QK||n>32||thReady(QK))){history.replaceState(null,"",location.pathname);QV==="rem"?window.openRem():QV==="kebun"?openKebun():QV==="nt"?(NTY[QT]?ntGo({ty:QT,k:QK}):openAkt()):window.goMy27()}else if(++n<40)setTimeout(go,250)};setTimeout(go,300)}
 /* friends' activity inbox: progress/{uid}.akt written by the server (scripts/activity.mjs) */
 let AKT=[];
 const aktLine=e=>{const a=C().akl,w=e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend,f=a[e.ty];return f?f(w,e.x||""):""};
@@ -5246,15 +5322,15 @@ const aktLine=e=>{const a=C().akl,w=e.f&&e.f!=="_"?(who(e.f)||a.friend):a.friend
 const NTI={drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',fruit:'<circle cx="12" cy="14" r="7"/><path d="M12 7c0-2 1-4 3-4"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',msg:'<path d="M4 5h16v11H8l-4 4z"/>',thumb:'<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 6a2 2 0 0 1-2 1H7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',medal:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>'};
 const nsvg=(k,s)=>`<svg aria-hidden="true" width="${s||20}" height="${s||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==="bell"&&s>30?1.8:2}" stroke-linecap="round" stroke-linejoin="round">${NTI[k]}</svg>`;
 const NTX={id:{t:"Notifikasi",close:"Tutup",today:"Hari ini",yest:"Kemarin",before:"Sebelumnya",none:"Belum ada notifikasi",noneS:"Kabar dari teman akan muncul di sini.",unread:n=>n+" belum dibaca",now:"Baru saja",min:n=>n+" menit lalu",hr:n=>n+" jam lalu",yAt:t=>"Kemarin "+t,
- siram:w=>`<b>${w}</b> menyiram pohonmu`,petik:w=>`<b>${w}</b> memetik buah dari pohonmu`,buah:w=>`<b>${w}</b> mengirim buah untukmu`,pray:(w,td)=>`<b>${w}</b> mendoakanmu${td?" hari ini":""}`,doa:w=>`<b>${w}</b> mendoakan pokok doamu`,balas:w=>`<b>${w}</b> membalas berkatmu`,bks:w=>`<b>${w}</b> membagikan berkatmu ke story 💗`,minta:w=>`<b>${w}</b> membagikan permintaan doa`,smg:w=>`Kamu mendapat semangat dari <b>${w}</b>`,berkat:w=>`<b>${w}</b> menulis berkat baru`,jawab:w=>`<b>${w}</b> menjawab pertanyaanmu`,visi:()=>"Cek bulanan Visiku sudah tersedia",rekap:n=>`${n} sudah siap`,rangkum:n=>`📖 Rangkuman bacaan ${n} sudah siap`,badge:n=>`Kamu mendapat badge <b>${n}</b>`},
+ siram:w=>`<b>${w}</b> menyiram pohonmu`,petik:w=>`<b>${w}</b> memetik buah dari pohonmu`,buah:w=>`<b>${w}</b> mengirim buah untukmu`,pray:(w,td)=>`<b>${w}</b> mendoakanmu${td?" hari ini":""}`,doa:w=>`<b>${w}</b> mendoakan pokok doamu`,balas:w=>`<b>${w}</b> membalas berkatmu`,balas_b:w=>`<b>${w}</b> membalas balasanmu di berkat`,smg_m:w=>`<b>${w}</b> membalas pesan semangatmu`,smg_b:w=>`<b>${w}</b> membalas balasanmu di papan semangat`,bks:w=>`<b>${w}</b> membagikan berkatmu ke story 💗`,minta:w=>`<b>${w}</b> membagikan permintaan doa`,smg:w=>`Kamu mendapat semangat dari <b>${w}</b>`,berkat:w=>`<b>${w}</b> menulis berkat baru`,jawab:w=>`<b>${w}</b> menjawab pertanyaanmu`,visi:()=>"Cek bulanan Visiku sudah tersedia",rekap:n=>`${n} sudah siap`,rangkum:n=>`📖 Rangkuman bacaan ${n} sudah siap`,badge:n=>`Kamu mendapat badge <b>${n}</b>`},
  en:{t:"Notifications",close:"Close",today:"Today",yest:"Yesterday",before:"Earlier",none:"No notifications yet",noneS:"News from friends will show up here.",unread:n=>n+" unread",now:"Just now",min:n=>n+" min ago",hr:n=>n+" h ago",yAt:t=>"Yesterday "+t,
- siram:w=>`<b>${w}</b> watered your tree`,petik:w=>`<b>${w}</b> picked fruit from your tree`,buah:w=>`<b>${w}</b> sent you fruit`,pray:(w,td)=>`<b>${w}</b> prayed for you${td?" today":""}`,doa:w=>`<b>${w}</b> prayed for your prayer request`,balas:w=>`<b>${w}</b> replied to your blessing`,bks:w=>`<b>${w}</b> shared your blessing to a story 💗`,minta:w=>`<b>${w}</b> shared a prayer request`,smg:w=>`You got encouragement from <b>${w}</b>`,berkat:w=>`<b>${w}</b> wrote a new blessing`,jawab:w=>`<b>${w}</b> answered your question`,visi:()=>"Your My 2027 monthly check-in is ready",rekap:n=>`${n} is ready`,rangkum:n=>`📖 Your ${n} reading summary is ready`,badge:n=>`You earned the badge <b>${n}</b>`}};
+ siram:w=>`<b>${w}</b> watered your tree`,petik:w=>`<b>${w}</b> picked fruit from your tree`,buah:w=>`<b>${w}</b> sent you fruit`,pray:(w,td)=>`<b>${w}</b> prayed for you${td?" today":""}`,doa:w=>`<b>${w}</b> prayed for your prayer request`,balas:w=>`<b>${w}</b> replied to your blessing`,balas_b:w=>`<b>${w}</b> replied to your reply on a blessing`,smg_m:w=>`<b>${w}</b> replied to your encouragement`,smg_b:w=>`<b>${w}</b> replied to your reply on the encouragement board`,bks:w=>`<b>${w}</b> shared your blessing to a story 💗`,minta:w=>`<b>${w}</b> shared a prayer request`,smg:w=>`You got encouragement from <b>${w}</b>`,berkat:w=>`<b>${w}</b> wrote a new blessing`,jawab:w=>`<b>${w}</b> answered your question`,visi:()=>"Your My 2027 monthly check-in is ready",rekap:n=>`${n} is ready`,rangkum:n=>`📖 Your ${n} reading summary is ready`,badge:n=>`You earned the badge <b>${n}</b>`}};
 /* type: icon, colour class, where a tap goes */
 const NTY={siram:["drop","b","kb"],petik:["fruit","o","kb"],buah:["fruit","o","kb"],pray:["heart","p","pBless"],doa:["heart","p","pMine"],balas:["msg","k","pBless"],bks:["heart","p","pBless"],minta:["msg","k","pFr"],smg:["thumb","g","pEnc"],berkat:["heart","p","pBless"],jawab:["msg","k","tq"],visi:["cal","p","my27"],badge:["medal","y","badge"],rekap:["cal","p","rekap"],rangkum:["cal","b","rangkum"]};
 const NX=()=>NTX[L==="id"?"id":"en"],DAY=864e5;
 const ntRd=()=>{const r=lsGet("alkitabNtRead",null);if(r&&typeof r==="object")return{s:+r.s||0,k:Array.isArray(r.k)?r.k.slice(-100):[]};return{s:+lsGet("alkitabAktSeen",0)||0,k:[]}};
 function ntItems(){const now=Date.now(),old=now-30*DAY,out=[];
- for(const e of AKT)if(e&&NTY[e.ty]&&+e.at>old)out.push({k:e.k||e.ty+":"+e.at,ty:e.ty,f:e.f,at:+e.at});
+ for(const e of AKT)if(e&&NTY[e.ty]&&+e.at>old)out.push({k:e.k||e.ty+":"+e.at,ty:e.ty,f:e.f,at:+e.at,v:e.v});
  try{if(window.b2List)for(const b of window.b2List())if(b.at>old)out.push({k:"b:"+b.id,ty:"badge",n:b.n,at:b.at})}catch(_){}
  try{if(window.rkpNt)for(const r of window.rkpNt())if(r.at>old)out.push({k:"r:"+r.k,ty:"rekap",n:r.n,at:r.at,rk:r.k,rd:r.rd})}catch(_){}
  try{if(window.rbNt)for(const r of window.rbNt())if(r.at>old)out.push({k:"rb:"+r.k,ty:"rangkum",n:MON[r.k-1],at:r.at,rk:r.k,rd:r.rd})}catch(_){}
@@ -5274,15 +5350,15 @@ function ntWhen(t){const x=NX(),now=Date.now(),d=new Date(t),s=(now-t)/1e3,t0=ne
  if(t>=t0.getTime()-DAY)return x.yAt(p2(d.getHours())+":"+p2(d.getMinutes()));
  try{return d.toLocaleDateString(L==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"})}catch(_){return""}}
 function ntText(e){const x=NX(),a=C().akl,w=e.f&&e.f!=="_"?esc(who(e.f)||a.friend)+roleT(e.f):esc(a.friend),t0=new Date();t0.setHours(0,0,0,0);
- if(e.ty==="badge")return x.badge(esc(e.n||""));if(e.ty==="visi")return x.visi();if(e.ty==="rekap"||e.ty==="rangkum")return x[e.ty](esc(e.n||""));return x[e.ty](w,e.at>=t0.getTime())}
+ if(e.ty==="badge")return x.badge(esc(e.n||""));if(e.ty==="visi")return x.visi();if(e.ty==="rekap"||e.ty==="rangkum")return x[e.ty](esc(e.n||""));return(e.v&&x[e.ty+"_"+e.v]||x[e.ty])(w,e.at>=t0.getTime())}
 let NTBELL=null,NTT=0;
-function ntGo(e){const tg=NTY[e.ty][2];if(tg==="tq")openTanya();else if(tg==="kb")openKebun();else if(tg==="my27")window.goMy27();else if(tg==="badge")openBadges();else if(tg==="rekap"){if(window.rkpOpen)rkpOpen(e.rk)}else if(tg==="rangkum"){if(window.rbOpen)rbOpen(e.rk)}else if(tg==="pEnc")window.goSec("pray",tg,'[data-ks="smg"]');else window.goSec("pray",tg)}
+function ntGo(e){if(/^(rr|sr):/.test(e.k||"")&&thGo(e.k))return;const tg=NTY[e.ty][2];if(tg==="tq")openTanya();else if(tg==="kb")openKebun();else if(tg==="my27")window.goMy27();else if(tg==="badge")openBadges();else if(tg==="rekap"){if(window.rkpOpen)rkpOpen(e.rk)}else if(tg==="rangkum"){if(window.rbOpen)rbOpen(e.rk)}else if(tg==="pEnc")window.goSec("pray",tg,'[data-ks="smg"]');else window.goSec("pray",tg)}
 async function openAkt(fresh,bell){if(!me){askLogin();return}
  if(!fresh&&ref2){Promise.race([ref2.get(),new Promise((_,j)=>setTimeout(j,8000))]).then(s=>{if(s&&s.exists&&Array.isArray(s.data().akt)&&JSON.stringify(s.data().akt)!==JSON.stringify(AKT)){AKT=s.data().akt;drawBell();if(!$("ov").hidden&&$("ntL"))openAkt(1)}}).catch(()=>{})}
  const x=NX(),r=ntRd(),l=ntItems(),t0=new Date();t0.setHours(0,0,0,0);const T0=t0.getTime();
  if(bell)NTBELL=bell;else if(!NTBELL)NTBELL=D.querySelector(".ntb");
  const grp=e=>e.at>=T0?0:e.at>=T0-DAY?1:2,gn=[x.today,x.yest,x.before];let h="",g=-1;
- l.forEach((e,i)=>{const gi=grp(e);if(gi!==g){if(g>=0)h+="</ul>";g=gi;h+=`<h3 class="ntg" id="ntg${gi}">${esc(gn[gi])}</h3><ul class="ntu" aria-labelledby="ntg${gi}">`}const u=ntUnread(e,r),y=NTY[e.ty];
+ l.forEach((e,i)=>{const gi=grp(e);if(gi!==g){if(g>=0)h+="</ul>";g=gi;h+=`<h3 class="ntg" id="ntg${gi}">${esc(gn[gi])}</h3><ul class="ntu" aria-labelledby="ntg${gi}">`}const u=ntUnread(e,r),y=e.ty==="smg"&&e.v?["msg","k"]:NTY[e.ty];
   h+=`<li><button type="button" class="nti${u?" un":""}" data-ni="${i}"><span class="ntdot" aria-hidden="true"></span><span class="ntic c-${y[1]}">${nsvg(y[0])}</span><span class="ntx"><span class="ntm">${ntText(e)}</span><span class="ntw">${esc(ntWhen(e.at))}</span></span>${u?`<span class="ntsr">${L==="id"?"belum dibaca":"unread"}</span>`:""}</button></li>`});
  if(g>=0)h+="</ul>";
  const body=l.length?h:`<div class="nte"><span class="ntec">${nsvg("bell",32)}</span><b>${esc(x.none)}</b><p>${esc(x.noneS)}</p></div>`;
@@ -5800,7 +5876,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v197";
+window.APPV="v198";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6048,6 +6124,8 @@ function drawBkH(){let el=$("bkHome");if(!el){const row=D.querySelector("#dMn>.d
  const h=l.length?`<div class="dch"><h3>💗 ${esc((I()?"Berkat hari ini (":"Today's blessings (")+l.length+")")}</h3></div>${l.slice(-3).reverse().map(n=>`<div class="note"><b>${esc(who(n.u))}${roleT(n.u)}${n.u===me?T.you:""}</b> <small>${esc(r[n.k]||LBL[n.k]||"")}</small><p>${esc(n.t)}</p>${ayHtml(n.v)}${shareB(n.u,n.nk)}</div>`).join("")}<button class="btn" data-bkall>${I()?"Lihat semua di Kalender":"See all in Calendar"} ›</button>`:"";
  if(el._h!==h){el._h=h;el.innerHTML=h}}
 const _ddH=drawDays;drawDays=function(){_ddH();try{drawBkH()}catch(e){console.error(e)}};
+/* v198: balasan teman yang masuk saat mengetik tidak menggeser kolom tulis */
+const _ddR=drawDays;drawDays=function(){const a=D.activeElement,id=a&&a.closest&&a.closest("#days .rfrm")?a.id:"",y=id?a.getBoundingClientRect().top:0;_ddR.apply(this,arguments);const n=id&&$(id);if(n){const dy=n.getBoundingClientRect().top-y;if(Math.abs(dy)>1)scrollBy({top:dy,behavior:"instant"})}};
 D.addEventListener("click",e=>{if(!e.target.closest("[data-bkall]"))return;window.setView("cal");sel(tM,tD);drawDays();setTimeout(()=>{const b=D.querySelector("#days .bk");if(b)b.scrollIntoView({block:"start"})},80)});
 /* clicks */
 $("cgP").onclick=()=>{if(cur>0){sel(cur-1,cur-1===tM?tD:1);drawDays()}};

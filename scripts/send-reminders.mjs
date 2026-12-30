@@ -53,13 +53,15 @@ function tokensOf(p) {
   return [...out].map(([t, h]) => ({ t, h }));
 }
 const DEAD = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
+// v198 news about a reply opens that reply: the newest one, when everything in the notification is of one kind
+const repKey = l => { const e = l[l.length - 1]; return l.every(x => x.ty === e.ty) && /^(rr|sr):/.test(e.k) ? e.k : ""; };
 // Sends to every device of the member; devices FCM refuses are removed from the doc (upd).
-async function sendAll(p, upd, lang, body, tag, title, url) {
+async function sendAll(p, upd, lang, body, tag, title, url, k) {
   const list = tokensOf(p);
   if (!list.length) return 0;
   const res = await admin.messaging().sendEachForMulticast({
     tokens: list.map(x => x.t),
-    data: { title: title || TXT[lang].title, body, tag, url: url || "./" },
+    data: { title: title || TXT[lang].title, body, tag, url: url || "./", ...(k ? { k } : {}) },
     webpush: { headers: { Urgency: "high", TTL: "5400" } },
   });
   let ok = 0, dead = 0;
@@ -110,7 +112,7 @@ for (const doc of snap.docs) {
       if (cand.length) upd["push.kLastI"] = Math.max(...cand.map(e => e.at));
       if (items.length) {
         const b = bundle(items, lang, ACT.names), first = items[items.length - 1].ty;
-        await sendAll(p, upd, lang, b.body, `alkitab-kabar-${Math.max(...items.map(e => e.at))}`, TXT[lang].title, items.every(e => e.ty === first) ? `./?v=nt&t=${first}` : "./?v=nt"); sent++; imm++;
+        await sendAll(p, upd, lang, b.body, `alkitab-kabar-${Math.max(...items.map(e => e.at))}`, TXT[lang].title, items.every(e => e.ty === first) ? `./?v=nt&t=${first}` : "./?v=nt", repKey(items)); sent++; imm++;
       }
     }
     // friends' garden activity: bundled, at most 2 a day (first one soon, second from 18:00), never 21:00–06:00
@@ -121,7 +123,7 @@ for (const doc of snap.docs) {
       const n = p.kDay === now.date ? +p.kN || 0 : 0;
       if (items.length && now.min >= 6 * 60 && now.min < 21 * 60 && (n === 0 || (n === 1 && now.min >= 18 * 60))) {
         const b = bundle(items, lang, ACT.names);
-        await sendAll(p, upd, lang, b.body, `alkitab-kebun-${now.date}-${n}`, b.title, "./?v=kebun"); sent++;
+        await sendAll(p, upd, lang, b.body, `alkitab-kebun-${now.date}-${n}`, b.title, repKey(items) ? "./?v=nt&t=balas" : "./?v=kebun", repKey(items)); sent++;
         upd["push.kDay"] = now.date; upd["push.kN"] = n + 1; upd["push.kLast"] = Math.max(...all.map(e => e.at));
       }
     }
