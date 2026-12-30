@@ -310,6 +310,7 @@ body.dsh{--bg:light-dark(#fbf8f2,#131722);--side:light-dark(#fffdf9,#171b27);--s
 .dsh .dht{font:700 28px Literata,Georgia,serif;margin:0 auto 0 0}
 .dsh .dgrp{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .dsh .dgrp>button{width:42px;height:42px;min-height:42px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;margin:0}
+@media(min-width:768px) and (max-width:1120px){.dsh .dgrp{gap:0}.dsh .dgrp>button{width:34px}}/* v197: lima tombol selebar empat */
 .dsh .dgrp>button span{display:none}
 .dsh .dgrp>button svg{width:19px;height:19px}
 .dsh .dgrp>button[aria-pressed=true]{background:var(--band);color:var(--gold)}
@@ -1365,8 +1366,6 @@ html.aload .ntb{visibility:hidden}
 #dSet .stBtn{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}
 #dSet .stBl{padding:12px 0;border-top:1px solid var(--line)}
 #dSet .stBl:first-child{border-top:0}
-/* v197: pilihan gaya untuk layar lebar (di HP ada di panel Tampilan) */
-#dSet .stGy .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:767px){#dSet .stGy{display:none}}
 #dSet .stL{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
 #dSet .seg{display:grid;gap:4px;padding:4px;border-radius:12px;background:var(--soft,var(--empty))}
 #dSet .seg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 14px Figtree,sans-serif;cursor:pointer;padding:0 6px}
@@ -4272,9 +4271,8 @@ $("dAll").onclick=()=>{$("dMo").classList.toggle("all");drawDash()};
 dk.onclick=()=>{THM.m=isDark()?"light":"dark";lsSet("alkitabTheme",THM);applyTheme();drawDash()};
 /* v195: satu gaya aktif; memilih gaya yang sedang aktif kembali ke gaya standar */
 function setGaya(g){const on=g!==gayaKini(),R=D.documentElement;if(on){window.gayaFont(g);R.dataset.gaya=g}else delete R.dataset.gaya;try{localStorage.setItem("alkitabGaya",on?g:"")}catch(e){}
- D.querySelectorAll("[data-sgy]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sgy===(on?g:"")));
  if(window.gayaIkon)gayaIkon();if(window.colorMeta)colorMeta();drawDash();const n=GAYA[g][0];toastMsg(on?(I()?"Gaya "+(g==="scrap"?"scrapbook":n)+" nyala":n+" style on"):(I()?"Gaya standar":"Standard style"),g==="scrap"?"📒":"🎨");clearTimeout(toast.h);toast.h=setTimeout(()=>{$("toast").hidden=true},2200)}
-dsc.onclick=()=>setGaya("scrap");window.setGaya=setGaya;
+dsc.onclick=()=>setGaya("scrap");
 /* v195: info kecil di bawah judul gaya Swiss (teks hiasan lewat CSS, tidak menambah elemen) */
 function gayaInfo(o){const rs=D.documentElement.style;for(const k in o){const v=JSON.stringify(o[k]).replace(/\\n/g,"\\a ");if(rs.getPropertyValue(k)!==v)rs.setProperty(k,v)}}
 window.gayaInfo=gayaInfo;
@@ -4292,6 +4290,7 @@ function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
  setH($("dSb"),logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER);
  const mp=$("mus").getAttribute("aria-pressed")==="true";
+ if(!$("dGy")){const b=D.createElement("button");b.id="dGy";b.type="button";b.dataset.disp="";b.setAttribute("aria-haspopup","true");b.innerHTML=SLID;grp.appendChild(b)}$("dGy").setAttribute("aria-label",x.disp);$("dGy").title=x.disp;/* v197: panel Tampilan juga di komputer */
  setH($("dTb"),logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`);
  setH(bn,BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join(""));
  $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.pray:view==="kuis"?x.kuis:x.home;
@@ -5885,7 +5884,6 @@ function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.cla
   sec("stK3",x.look,`<div class="stBl"><span class="stL" id="stThL">${esc(x.theme)}</span><div class="seg seg4" role="group" aria-labelledby="stThL">${["light","dark","auto","time"].map(m=>`<button data-sth="${m}" aria-pressed="${THM.m===m}">${esc(x.th[m])}</button>`).join("")}</div>
    <p class="stHint">${THM.m==="time"?`<label for="stTa">${esc(x.autoH)}</label><input type="time" id="stTa" value="${esc(THM.a)}"><label for="stTb">${esc(x.to)}</label><input type="time" id="stTb" value="${esc(THM.b)}">`:`${esc(x.autoH)} ${esc(THM.a)} ${esc(x.to)} ${esc(THM.b)}`}</p></div>
    ${colorPick()}
-   <div class="stBl stGy"><span class="stL" id="stGyL">${I()?"Gaya tampilan":"Display style"}</span><div class="seg" role="group" aria-labelledby="stGyL">${["","scrap","latte","ballet","gingham","swiss"].map(g=>`<button data-sgy="${g}" aria-pressed="${(document.documentElement.dataset.gaya||"")===g}">${g==="scrap"?"Scrapbook":g?esc(window.GAYA[g][0]):I()?"Standar":"Standard"}</button>`).join("")}</div></div>
    <div class="stBl"><span class="stL" id="stLgL">${esc(x.lang)}</span><div class="seg seg2" role="group" aria-labelledby="stLgL"><button data-lang="id" aria-pressed="${L==="id"}">Bahasa Indonesia</button><button data-lang="en" aria-pressed="${L==="en"}">English</button></div></div>`)+
   sec("stK4",x.read,`<div class="stR"><span class="t"><b id="stTrL">${esc(x.tr)}</b><small>${esc(x.trS)}</small></span><div class="seg seg2 segS" role="group" aria-labelledby="stTrL"><button data-str="tb" aria-pressed="${trNow()==="tb"}">TB</button><button data-str="niv" aria-pressed="${trNow()==="niv"}">NIV</button></div></div>`+
    row({div:1,t:x.vid,s:x.vidS,r:sw("stVid",!VOFF,x.vid)})+row({div:1,t:x.mus,s:x.musS,r:sw("stMus",mp,x.mus)}));
@@ -5908,7 +5906,6 @@ function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.cla
  {const g=el.querySelector(".clg");if(g)g.onkeydown=e=>{const k=e.key,bs=[...g.querySelectorAll("button")],i=bs.indexOf(D.activeElement);if(i<0)return;const n=k==="ArrowRight"||k==="ArrowDown"?1:k==="ArrowLeft"||k==="ArrowUp"?-1:0;if(!n)return;e.preventDefault();const t=bs[(i+n+bs.length)%bs.length];t.focus();t.click()}}
  el.querySelectorAll("[data-sth]").forEach(b=>b.onclick=()=>{THM.m=b.dataset.sth;lsSet("alkitabTheme",THM);applyTheme();if(window.drawDash)drawDash();drawSet();const n=el.querySelector(`[data-sth="${THM.m}"]`);if(n)n.focus()});
  const tc=()=>{THM.a=($("stTa")&&$("stTa").value)||"19:00";THM.b=($("stTb")&&$("stTb").value)||"05:00";lsSet("alkitabTheme",THM);applyTheme()};if($("stTa")){$("stTa").onchange=tc;$("stTb").onchange=tc}
- el.querySelectorAll("[data-sgy]").forEach(b=>b.onclick=()=>{const k=D.documentElement.dataset.gaya||"",g=b.dataset.sgy;if(g||k)window.setGaya(g||k)});
  el.querySelectorAll("[data-str]").forEach(b=>b.onclick=()=>{TRP=b.dataset.str;try{localStorage.setItem("alkitabTr",TRP)}catch(e){}render();if(window.drawDash)drawDash();drawSet();const n=el.querySelector(`[data-str="${TRP}"]`);if(n)n.focus()});
  $("stVid").onclick=()=>{VOFF=!VOFF;lsSet("alkitabVidOff",VOFF?1:0);D.body.classList.toggle("novid",VOFF);drawSet();$("stVid").focus()};
  $("stMus").onclick=()=>{$("mus").click();setTimeout(()=>{drawSet();if(window.drawDash)drawDash();const b=$("stMus");if(b)b.focus()},30)};
