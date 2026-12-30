@@ -15,6 +15,10 @@ service cloud.firestore {
     match /users/{uid}/catatan/{hari} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // v190 Jurnal Alkitab: hanya pemiliknya
+    match /users/{uid}/jurnal/{hari} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
     match /berkat/{uid} {
       allow read: if request.auth != null;
       allow write: if request.auth != null && (request.auth.uid == uid || isAdmin());

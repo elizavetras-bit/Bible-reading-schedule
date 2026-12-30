@@ -1532,6 +1532,64 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 .clg button:focus-visible{outline:none}.clg button:focus-visible .cs{outline:3px solid var(--ink);outline-offset:5px}
 .clg small{font-size:12px;text-align:center}@media(max-width:700px){.clg{gap:10px 2px}.clg small{font-size:11.5px;letter-spacing:-.01em}}
 </style>
+<style id="jrc">/* v190 Jurnal Alkitab. Semua warna dari tema warna app (html[data-color]); tidak ada warna tetap selain hitam/putih di atas aksen. */
+.jr{--jl:light-dark(color-mix(in srgb,var(--accent) 16%,#fff),color-mix(in srgb,var(--accent) 20%,#16181d));--jr:color-mix(in srgb,var(--accent) 11%,transparent);--jm:color-mix(in srgb,var(--accent) 35%,transparent);--jh:color-mix(in srgb,var(--tint) 85%,var(--accent) 15%);--jp:light-dark(var(--bg-bottom),var(--card-c));--jo:light-dark(#fff,#131722);--jt:Caveat,"Literata",Georgia,serif;color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+.jr *{box-sizing:border-box}.jr button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.jr :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jr input,.jr textarea{font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;outline:none;caret-color:var(--accent);width:100%;resize:none;padding:0;border-radius:0;margin:0;min-height:0;box-shadow:none}
+.jr ::placeholder{color:var(--mute);opacity:.8}
+#jrp{position:fixed;inset:0;z-index:24;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;background:linear-gradient(var(--bg-top),var(--bg-bottom) 320px) var(--bg-bottom)}#jrp[hidden]{display:none}
+#jrp>div{max-width:520px;min-height:100%;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 14px calc(40px + env(safe-area-inset-bottom,0px))}
+.jr .jbk{min-height:44px;padding:0 10px 0 0;font-weight:600;font-size:14px;color:var(--accent)}
+.jr h2{font:700 21px/1.3 Literata,Georgia,serif;margin:0 0 2px;outline:none}.jr .jsu{color:var(--mute);font-size:13.5px;margin:0 0 12px}
+.jr .jmu{color:var(--mute)}.jr .jsm{font-size:12.5px}
+.jseg{display:inline-flex;background:var(--jl);border-radius:999px;padding:3px;max-width:100%}.jr .jseg button{padding:5px 11px;min-height:32px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--mute)}.jr .jseg [aria-pressed=true]{background:var(--card-c);color:var(--ink);box-shadow:0 1px 2px #0001}
+.jtb{display:flex;gap:6px;margin:4px 0 12px}.jr .jtb button{padding:7px 12px;min-height:38px;border:1px solid var(--jl);border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);background:var(--card-c)}.jr .jtb [aria-selected=true]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.jcd{background:var(--card-c);border:1px solid var(--jl);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.jk{font:700 10.5px Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.jr .jpr{background:var(--accent);color:var(--jo);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:700;font-size:13.5px;text-align:center}.jr .jgh{border:1px solid var(--jl);border-radius:999px;padding:9px 14px;min-height:42px;font-weight:600;font-size:13.5px;text-align:center}.jr button:disabled{opacity:.55;cursor:default}
+.jac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+/* kartu di kalender */
+.day>.jrk{grid-column:1/-1;margin:0;width:100%}
+.jen{display:flex;gap:12px;align-items:center}.jen .ic{width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;flex:none}.jen b{display:block;font-size:15px;line-height:1.35}
+.jdt{display:flex;gap:4px;margin-top:5px}.jdt i{width:18px;height:4px;border-radius:2px;background:var(--jl)}.jdt i.on{background:var(--accent)}
+.jst{display:flex;align-items:center;gap:8px;border:1px dashed var(--accent);border-radius:12px;padding:6px 10px;margin-top:8px;background:var(--card-c)}.jst .jk{flex:none}
+/* titik kecil di sel kalender (hari yang punya jurnal) */
+.cgx.jrd::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--accent,var(--wine));pointer-events:none}.cgx.t.jrd::after{background:light-dark(#fff,#131722)}
+/* halaman */
+.jpg{position:relative;background:var(--jp);border:1px solid var(--jl);border-radius:18px;padding:16px 14px 12px 24px;overflow:hidden;box-shadow:0 8px 24px #1a20300f}.jpg::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:var(--jm)}
+.jr textarea.jru{display:block;background-image:repeating-linear-gradient(transparent 0 27px,var(--jr) 27px 28px);background-attachment:local;line-height:28px;overflow:hidden}
+.jdd{font:700 26px/1 var(--jt);padding-right:62px;outline:none}.jdy{font-size:12px;color:var(--mute);margin-top:2px;padding-right:62px}.jdy.o{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jch{display:flex;flex-wrap:wrap;gap:6px}.jr .jc{border:1px solid var(--jl);border-radius:999px;padding:4px 10px;min-height:32px;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--card-c);text-align:left;line-height:1.35}.jr .jc:is([aria-pressed=true],.on){border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.jcap{position:absolute;right:12px;top:12px;width:54px;height:54px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;transform:rotate(-12deg);opacity:.85;color:var(--accent)}.jcap::after{content:"";position:absolute;inset:4px;border:1px dashed var(--accent);border-radius:50%}.jcap svg{width:22px;height:22px;margin-top:-6px}.jcap span{position:absolute;bottom:7px;font:700 7.5px Figtree,sans-serif;letter-spacing:.08em}
+.jmd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 6px;padding:6px 0;border-top:1px solid var(--jr);border-bottom:1px solid var(--jr)}.jmd b{color:var(--accent)}.jmd>span:last-child{display:flex;flex:none;gap:4px}.jr .jmd button{font-size:17px;line-height:1;width:30px;height:30px;border-radius:50%;filter:grayscale(1);opacity:.5;position:relative}.jr .jmd button::after{content:"";position:absolute;inset:-7px -2px}.jr .jmd button[aria-pressed=true]{filter:none;opacity:1;background:var(--tint);box-shadow:0 0 0 1.5px var(--accent)}
+.jse{border-bottom:1px solid var(--jr)}.jr .jah{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;text-align:left}.jah .at{flex:1;min-width:0}.jah b{display:block;font:600 15px/1.45 Literata,serif}.jah small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jcv{color:var(--accent);font-size:18px;width:18px;text-align:center}.jab{padding:0 0 12px}
+.jnu{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:700 11.5px/19px Figtree,sans-serif;text-align:center;flex:none}.jnu.ok{background:var(--accent);color:var(--jo)}
+.jhi{font:500 18px/1.2 var(--jt);color:var(--accent);margin:0 0 6px}
+.jve{font:italic 500 16px/1.6 Literata,serif;padding:2px 0}.jve mark{background:linear-gradient(transparent 45%,var(--jh) 45% 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.jve .rf{display:block;font:700 11px Figtree,sans-serif;letter-spacing:.1em;color:var(--accent);margin-top:4px;text-transform:uppercase}
+.jvl{border:1px solid var(--jl);border-radius:12px;margin-top:8px;background:var(--card-c);max-height:300px;overflow:auto}.jr .jvl>button{display:block;width:100%;text-align:left;padding:10px;border-top:1px solid var(--jl);font-size:13px}.jr .jvl>button:first-child{border-top:0}.jvl b{color:var(--accent);font-size:11.5px;margin-right:6px}
+.jvp{padding:10px;border-top:1px solid var(--jl)}.jng{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin-top:8px}.jr .jng button{min-height:38px;border:1px solid var(--jl);border-radius:10px;font-size:13px;font-weight:600;color:var(--mute)}.jr .jng .h{color:var(--accent);background:var(--tint)}.jr .jng [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.jr .jow{margin-top:10px}.jow textarea{border:1px solid var(--jl);border-radius:10px;padding:8px 10px;margin:6px 0}.jow a{color:var(--accent);font-weight:600;font-size:13px}
+.jtg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:4px;width:100%;text-align:left}
+.jr .jw{width:34px;height:40px;position:relative;flex:none;display:inline-block}.jw::before{content:"";position:absolute;left:0;right:0;top:10px;height:20px;border-radius:999px;background:var(--jl);transition:.2s}.jw::after{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:.2s}.jw[aria-checked=true]::before{background:var(--accent)}.jw[aria-checked=true]::after{left:16px;background:var(--jo)}
+.jth{counter-reset:t}.jth div{display:flex;gap:8px;border-bottom:1px solid var(--jr);min-height:40px;align-items:center}.jth div::before{counter-increment:t;content:counter(t);font:700 18px/28px var(--jt);color:var(--accent);width:12px}
+.jr input.jwo{font:700 30px/1.2 var(--jt);text-align:center;color:var(--accent);border-bottom:1px solid var(--jr)}
+.jcs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}.jr .jcs button{aspect-ratio:1;border:1px solid var(--jl);border-radius:10px;display:grid;place-items:center;color:var(--mute);background:var(--card-c)}.jr .jcs [aria-pressed=true]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.jr .jnx{display:block;margin:4px 0 -6px auto;padding:0 2px;min-height:36px;font-size:12.5px;font-weight:700;color:var(--accent)}
+.jbb{margin:10px 0;border:1px solid var(--jl);border-radius:14px;background:var(--card-c);padding:4px 12px 8px}.jbb h3{margin:0;font:600 15px Literata,serif}.jbb textarea{min-height:72px}.jr .jbb .jac button{padding:9px 6px}.jr span.jc{display:inline-flex;align-items:center}
+.jft{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin-top:12px;border-top:1px solid var(--jl);padding-top:10px}
+.jpo{position:sticky;top:0;z-index:3;background:var(--bg-top);padding:6px 14px 8px;margin:0 -14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}.jbr{flex:1;height:5px;border-radius:3px;background:var(--jl);overflow:hidden}.jbr i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.jrr{padding:10px 0;border-bottom:1px solid var(--jr)}.jrr h3{margin:0 0 4px;display:flex;gap:10px;align-items:center;font:600 15px Literata,serif}.jrr p{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.6}.jrr .jwo{font:700 30px/1.2 var(--jt);text-align:center;color:var(--accent)}
+/* rak */
+.jca{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.jca .h{font-size:10.5px;color:var(--mute);text-align:center;font-weight:700}.jr .jca .d{aspect-ratio:1;border-radius:10px;border:1px solid var(--jl);position:relative;display:grid;place-items:center;font-size:11px;color:var(--mute);background:var(--card-c)}.jr .jca .d.f{border-color:var(--accent);color:var(--accent)}.jca .d.f small{position:absolute;top:2px;left:4px;font-size:9px;line-height:1.2}.jca .m{position:absolute;bottom:1px;right:2px;font-size:9px;line-height:1.3}.jr .jca .d.t{box-shadow:inset 0 0 0 1.5px var(--accent)}.jr .jca .d:disabled{opacity:.6}
+.jmn{display:flex;justify-content:space-between;align-items:center}.jr .jmn button{width:40px;height:40px;font-size:20px;color:var(--accent)}
+.jsa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.jsa div{background:var(--card-c);border:1px solid var(--jl);border-radius:14px;padding:10px 6px;text-align:center}.jsa b{display:block;font:700 22px/1.3 Literata,serif;color:var(--accent)}.jsa span{font-size:11.5px;color:var(--mute);display:block;line-height:1.35}
+.jcl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:center;padding:6px 0}.jcl span{font-family:var(--jt);font-weight:700;color:var(--accent);line-height:1.25}
+.jbs>div{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}.jbs span{width:120px}.jbs em{flex:1;height:8px;border-radius:4px;background:var(--jl);overflow:hidden}.jbs em i{display:block;height:100%;background:var(--accent)}
+.jr .jli>button{display:block;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--jl)}.jr .jli>button:first-child{border-top:0}.jli b{font-size:13.5px}.jli p{margin:2px 0 0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jrS .jseg{flex-wrap:wrap;border-radius:18px}.jrS .prev canvas{border-radius:18px}
+@media (prefers-reduced-motion:reduce){.jr *{transition:none!important}}
+</style>
 <script>try{window.__CP={"neutral":["#4A4F57","#ECEDEF","#BCC1C9","#18191C","Netral","Neutral"],"pink":["#A23D66","#FBE4EC","#D996B1","#231821","Pink","Pink"],"lavender":["#6A53A2","#EAE3F7","#AEA1CE","#1C1B26","Lavender","Lavender"],"peach":["#A24B32","#FCE3D3","#DEA491","#241B1B","Peach","Peach"],"sky":["#2C67A7","#DDEBF8","#8EB5E1","#161D28","Biru langit","Sky blue"],"sage":["#466E54","#E6EFE6","#A8C7B2","#191E1F","Sage","Sage"],"teal":["#1C6E74","#DDF0EF","#8CDEE3","#141E22","Toska","Teal"],"butter":["#845E11","#FBF0D6","#E6C789","#221E18","Mentega","Butter"],"coral":["#AB372E","#FDE3DE","#E1948E","#261B1E","Koral","Coral"],"plum":["#8A3B7A","#F3E1EF","#D49BC9","#1F1822","Plum","Plum"],"stone":["#4F5D73","#E6E9EE","#AAB5C5","#191B21","Abu batu","Stone"]};(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem("alkitabColor")}catch(e){}if(!window.__CP[c])c="neutral";var wi=null;try{wi=localStorage.getItem("alkitabWasIn")}catch(e){}r.dataset.color=wi==="1"?c:"neutral";var dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;window.colorMeta=function(){var r=document.documentElement,c=r.dataset.color,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.mode=dk?"dark":"light";var m=document.querySelector("meta[name=theme-color]");if(m)m.content=window.__CP[window.__CP[c]?c:"neutral"][dk?3:1]};window.colorMeta()})()}catch(e){}</script>
 <style id="v142css">
 /* v142: 12 Des revision (Home, Calendar, Berkat). Layout only. */
@@ -3456,9 +3514,9 @@ function openKolase(m,mine){if(!me){askLogin();return}const I=I2(),all=myMonth(m
   if(!l.length)return;const cv=$("klCv");drawKolase(cv,m,l,KOLIMG);
   $("klS").onclick=e=>shareCanvas(cv,"kolase-berkat-"+(m+1)+"-2027.png",e.currentTarget);$("klSv").onclick=e=>saveCanvas(cv,"kolase-berkat-"+(m+1)+"-2027.png",e.currentTarget)}
 /* --- 6. Backup pribadi tiap 7 hari (di HP) + unduh/pulihkan --- */
-function myBackup(){return{app:"Baca Alkitab 2027",v:1,at:Date.now(),checks:{...st},fav:FAV,doa:DOA,tamat:TAMAT,diskusi:DSK}}
-function autoMyBackup(){const h=lsGet("alkitabMyBk",[]),last=h[0]?h[0].at:0;if(Date.now()-last<7*864e5||!Object.keys(st).length)return;h.unshift(myBackup());lsSet("alkitabMyBk",h.slice(0,4))}
-function restoreBk(b){if(!b||typeof b!=="object"||!b.checks)return false;const ok=sahCk(b.checks,+b.at||0);for(const k in ok){if(!/^\d{4}$/.test(k)||!dayOpen(+k.slice(0,2)-1,+k.slice(2)))continue;const a=new Set([...(st[k]||""),...String(b.checks[k])].join("").match(/pb|pl|mz|am/g)||[]);if(a.size)st[k]=[...a].join("")}
+function myBackup(){return{app:"Baca Alkitab 2027",v:1,at:Date.now(),checks:{...st},fav:FAV,doa:DOA,tamat:TAMAT,diskusi:DSK,...(window.jrApi?{jurnal:jrApi.data()}:{})}}
+function autoMyBackup(){const h=lsGet("alkitabMyBk",[]),last=h[0]?h[0].at:0;if(Date.now()-last<7*864e5||!Object.keys(st).length)return;{const b=myBackup();delete b.jurnal;h.unshift(b)}lsSet("alkitabMyBk",h.slice(0,4))}
+function restoreBk(b){if(!b||typeof b!=="object"||!b.checks)return false;if(b.jurnal&&window.jrApi)jrApi.pulih(b.jurnal);const ok=sahCk(b.checks,+b.at||0);for(const k in ok){if(!/^\d{4}$/.test(k)||!dayOpen(+k.slice(0,2)-1,+k.slice(2)))continue;const a=new Set([...(st[k]||""),...String(b.checks[k])].join("").match(/pb|pl|mz|am/g)||[]);if(a.size)st[k]=[...a].join("")}
   const mg=(loc,cl)=>{const m=new Map();(Array.isArray(cl)?cl:[]).forEach(e=>{if(e&&e.id)m.set(e.id,e)});loc.forEach(e=>m.set(e.id,e));return[...m.values()].sort((a,b)=>b.t-a.t)};
   FAV=mg(FAV,b.fav);DOA=mg(DOA,b.doa);saveStudy("fav");saveStudy("doa");if(b.tamat)TAMAT={...b.tamat,...TAMAT};lsSet("alkitabTamat",TAMAT);if(b.diskusi)DSK={...b.diskusi,...DSK};lsSet("alkitabDiskusi",DSK);save();render();return true}
 function dlFile(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
@@ -4528,9 +4586,9 @@ function drawCuRows(){const td=$("dTd");if(!td)return;const old=td.querySelector
  box.lastChild.innerHTML=h}
 const X2read=()=>{const a=$("dTd")&&$("dTd").querySelector(".drw a");return a?a.textContent:(I()?"Baca ›":"Read ›")};
 /* ---------- 2. Daily reminder + install ---------- */
-const REMDEF={on:false,t:"06:00",only:true,eve:false,ka:true,kx:[],kb:false};const KTY=["siram","petik","buah","doa","smg","berkat","tumbuh","setor","sungai","layu"],KGRP={doa:["doa","pray","balas"],tumbuh:["tumbuh","sarang"]};
+const REMDEF={on:false,t:"06:00",only:true,eve:false,jr:false,ka:true,kx:[],kb:false};const KTY=["siram","petik","buah","doa","smg","berkat","tumbuh","setor","sungai","layu"],KGRP={doa:["doa","pray","balas"],tumbuh:["tumbuh","sarang"]};
 let REM={...REMDEF,...lsGet("alkitabRem",{})};
-const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.ka=o.ka!==false;r.kx=Array.isArray(o.kx)?o.kx.filter(k=>typeof k==="string").slice(0,20):[];r.kb=!!o.kb;r.at=+o.at||0}return r};
+const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.jr=!!o.jr;r.ka=o.ka!==false;r.kx=Array.isArray(o.kx)?o.kx.filter(k=>typeof k==="string").slice(0,20):[];r.kb=!!o.kb;r.at=+o.at||0}return r};
 REM=cleanRem(REM);
 const saveRem=()=>{REM.at=Date.now();lsSet("alkitabRem",REM);if(me&&ref2)ref2.set({rem:REM},{mergeFields:["rem"]}).catch(()=>{});remState();if(typeof pushSync==="function")pushSync()};
 let remMsg="";const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -4547,9 +4605,9 @@ const VAPID="BJfzcsHWbZQKXaiOjSrsndwOoEoVbD_oEEWteiu7tMfuMa2DqJtmyU6toBSoLPK0X9K
 let PUSHH=lsGet("alkitabPushH",""),PUSHOK=!!PUSHH&&"Notification" in window&&Notification.permission==="granted",PUSHERR="",PUSHBUSY=false;
 function fbMsg(){return new Promise((res,rej)=>{if(window.firebase&&firebase.messaging)return res();const s=D.createElement("script");s.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js";s.onload=()=>res();s.onerror=rej;D.head.appendChild(s)})}
 async function pushHash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return"x"+h.toString(16)}}
-const remRm=()=>{if(!REM.on)return[];const o=new Date().getTimezoneOffset(),m=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},f=t=>((m(t)+o)%1440+1440)%1440,r=[f(REM.t)];if(REM.eve&&m(REM.t)<m("20:00"))r.push(f("20:00"));return r};
-async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.ka","push.kx","push.kb","push.rm","push.t","push.tz","push.only","push.eve","push.lang","push.at"];
- const base={on:false,rd:!!REM.on,ka:REM.ka!==false,kx:REM.kx||[],kb:!!REM.kb,rm:remRm(),t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,lang:L,at:Date.now()};
+const remRm=()=>{if(!REM.on)return[];const o=new Date().getTimezoneOffset(),m=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},f=t=>((m(t)+o)%1440+1440)%1440,r=[f(REM.t)];if(REM.jr||REM.eve&&m(REM.t)<m("20:00"))r.push(f("20:00"));return[...new Set(r)]};
+async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.ka","push.kx","push.kb","push.rm","push.t","push.tz","push.only","push.eve","push.jr","push.jd","push.lang","push.at"];
+ const base={on:false,rd:!!REM.on,ka:REM.ka!==false,kx:REM.kx||[],kb:!!REM.kb,rm:remRm(),t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,jr:REM.jr,jd:jrHari(),lang:L,at:Date.now()};
  const del=()=>firebase.firestore.FieldValue.delete(),oldH=PUSHH;PUSHBUSY=true;drawPs();
  try{if("Notification" in window&&Notification.permission==="granted"){PUSHERR="";await fbMsg();if(firebase.messaging.isSupported&&!(await firebase.messaging.isSupported())){PUSHERR="sup";throw 0}
    const reg=await navigator.serviceWorker.ready,token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!token)throw 0;
@@ -4562,16 +4620,18 @@ async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.
    const sn=await ref2.get().catch(()=>null),p=(sn&&sn.exists&&sn.data().push)||{};base.on=Object.keys(p.tokens||{}).some(k=>k!==oldH)}
   await ref2.set({push:base},{mergeFields:f});PUSHOK=!!PUSHH&&base.on;PUSHBUSY=false;remState();drawPs();return PUSHOK}catch(e){PUSHOK=false;PUSHBUSY=false;if(!PUSHERR)PUSHERR="tok";drawPs();return false}}
 const realToday=()=>{const n=new Date();return n.getFullYear()===2027?[n.getMonth(),n.getDate()]:null};
-async function remState(){try{if(!("caches" in window))return;const n=new Date(),days={};for(let i=0;i<8;i++){const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);if(t.getFullYear()!==2027)continue;const m=t.getMonth(),d=t.getDate();days[t.getFullYear()+"-"+pad(m+1)+"-"+pad(d)]={b:nBody(m,d),r:status(m,d)==="f"}}
- const c=await caches.open("alkitab-rem");await c.put("./rem-state.json",new Response(JSON.stringify({...REM,srv:PUSHOK,title:T.title,days}),{headers:{"Content-Type":"application/json"}}))}catch(e){}}
-async function notify(body,tag){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(T.title,{body,tag,icon:"icon-192.png",badge:"icon-192.png",data:{url:"./"}})}catch(e){try{new Notification(T.title,{body,tag,icon:"icon-192.png"})}catch(_){}}}
+/* v190: pengingat Jurnal Alkitab pukul 20.00, kalau bacaan hari itu sudah dicentang tapi jurnalnya belum ditulis. push.jd = tanggal jurnal terakhir (hanya tanggal) */
+const jrAda=(m,d)=>!!(window.jrApi&&jrApi.ada(m,d)),jrHari=()=>{const t=realToday();return t&&jrAda(...t)?"2027-"+pad(t[0]+1)+"-"+pad(t[1]):""},jrBody=()=>I()?"Bacaan hari ini sudah selesai 🌿 Tulis satu hal yang Tuhan ajarkan di Jurnal Alkitab.":"Today's reading is done 🌿 Write one thing God taught you in your Bible journal.";
+async function remState(){try{if(!("caches" in window))return;const n=new Date(),days={};for(let i=0;i<8;i++){const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);if(t.getFullYear()!==2027)continue;const m=t.getMonth(),d=t.getDate();days[t.getFullYear()+"-"+pad(m+1)+"-"+pad(d)]={b:nBody(m,d),r:status(m,d)==="f",j:jrAda(m,d)}}
+ const c=await caches.open("alkitab-rem");await c.put("./rem-state.json",new Response(JSON.stringify({...REM,srv:PUSHOK,title:T.title,jb:jrBody(),days}),{headers:{"Content-Type":"application/json"}}))}catch(e){}}
+async function notify(body,tag,url){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(T.title,{body,tag,icon:"icon-192.png",badge:"icon-192.png",data:{url:url||"./"}})}catch(e){try{new Notification(T.title,{body,tag,icon:"icon-192.png"})}catch(_){}}}
 const mins=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)};
 function remTick(){if(!REM.on||!("Notification" in window)||Notification.permission!=="granted")return;const td=realToday();if(!td)return;const[m,d]=td,n=new Date(),nm=n.getHours()*60+n.getMinutes(),ds="2027-"+pad(m+1)+"-"+pad(d),read=status(m,d)==="f";
- const sent=lsGet("alkitabRemSent",{});const slots=[["a",REM.t,!REM.only||!read]];if(REM.eve&&mins(REM.t)<mins("20:00"))slots.push(["e","20:00",!read]);
- slots.forEach(([s,t,want])=>{const a=mins(t);if(nm>=a&&nm<a+180&&sent[s]!==ds){
+ const sent=lsGet("alkitabRemSent",{});const slots=[["a",REM.t,!REM.only||!read]];if(REM.eve&&mins(REM.t)<mins("20:00"))slots.push(["e","20:00",!read]);if(REM.jr)slots.push(["j","20:00",read&&!jrAda(m,d)]);
+ slots.forEach(([s,t,want])=>{const nt=()=>notify(s==="j"?jrBody():nBody(m,d),"alkitab-"+ds+"-"+s,s==="j"?"./?v=jurnal":"");const a=mins(t);if(nm>=a&&nm<a+180&&sent[s]!==ds){
   /* server push is on for this device: the server sends within a minute. Locally only a backup after 5 minutes, and only if the server has not marked this slot as sent (same tag anyway) */
-  if(PUSHOK){if(nm<a+5)return;sent[s]=ds;lsSet("alkitabRemSent",sent);if(want&&ref2)ref2.get().then(sn=>{const p=(sn.exists&&sn.data().push)||{};if((p.sent||{})[s]!==ds)notify(nBody(m,d),"alkitab-"+ds+"-"+s)}).catch(()=>{});return}
-  sent[s]=ds;lsSet("alkitabRemSent",sent);if(want)notify(nBody(m,d),"alkitab-"+ds+"-"+s)}})}
+  if(PUSHOK){if(nm<a+5)return;sent[s]=ds;lsSet("alkitabRemSent",sent);if(want&&ref2)ref2.get().then(sn=>{const p=(sn.exists&&sn.data().push)||{};if((p.sent||{})[s]!==ds)nt()}).catch(()=>{});return}
+  sent[s]=ds;lsSet("alkitabRemSent",sent);if(want)nt()}})}
 setInterval(remTick,30000);D.addEventListener("visibilitychange",()=>{if(D.visibilityState==="visible")remTick();else remState()});setTimeout(()=>{remTick();remState()},4000);
 async function regSync(){try{const reg=await navigator.serviceWorker.ready;if(reg.periodicSync){const p=await navigator.permissions.query({name:"periodic-background-sync"}).catch(()=>null);if(!p||p.state==="granted")await reg.periodicSync.register("alkitab-rem",{minInterval:60*60*1000})}}catch(e){}}
 async function setOn(on){const x=C();remMsg="";
@@ -4611,7 +4671,8 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  <div class="pc rmSet"><div class="rmRow rmBig"><div><b id="rmOnL">${esc(x.remOn)}</b></div>${sw("rmOn",REM.on,x.remOn)}</div>
   <div class="${REM.on?"":"off"}"><div class="rmLbl" id="rmTL">${esc(x.time)}</div><div class="rmTm" role="group" aria-labelledby="rmTL">${["06:00","12:00","20:00"].map(t=>`<button data-rt="${t}" aria-pressed="${REM.t===t}">${t}</button>`).join("")}<button data-rt="c" aria-pressed="${!pre}">${esc(x.custom)}</button>${pre?"":`<input type="time" id="rmCt" value="${esc(REM.t)}" aria-label="${esc(x.custom)}">`}</div>
   <div class="rmRow"><div><b>${esc(x.only)}</b><small>${esc(x.onlyS)}</small></div>${sw("rmOnly",REM.only,x.only)}</div>
-  <div class="rmRow"><div><b>${esc(x.eve)}</b><small>${esc(x.eveS)}</small></div>${sw("rmEve",REM.eve,x.eve)}</div></div>
+  <div class="rmRow"><div><b>${esc(x.eve)}</b><small>${esc(x.eveS)}</small></div>${sw("rmEve",REM.eve,x.eve)}</div>
+  <div class="rmRow"><div><b>${esc(I()?"Pengingat Jurnal Alkitab jam 20:00":"Bible journal reminder at 20:00")}</b><small>${esc(I()?"Kalau bacaan sudah dicentang tapi jurnal belum ditulis":"If the reading is checked but no journal yet")}</small></div>${sw("rmJr",REM.jr,I()?"Pengingat Jurnal Alkitab":"Bible journal reminder")}</div></div>
   <p class="rmMsg" role="status">${esc(remMsg)}</p>
   <p class="rmNote">${esc(x.howNote)}</p></div>
  <div class="pc rmKa"><div class="rmRow rmBig" style="border-top:0"><div><b>${esc(x.kaT)}</b><small>${esc(x.kaS)}</small></div>${sw("rmKa",REM.ka,x.kaOn)}</div>
@@ -4627,6 +4688,7 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  $("rmKa").onclick=()=>{REM.ka=!REM.ka;saveRem();drawRem();$("rmKa").focus()};
  el.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{const k=b.dataset.kt,g=KGRP[k]||[k],off=REM.kx.includes(k);if(k==="berkat")REM.kb=!REM.kb;else REM.kx=off?REM.kx.filter(z=>!g.includes(z)):[...new Set([...REM.kx,...g])];saveRem();drawRem();const nb=el.querySelector(`[data-kt="${k}"]`);if(nb)nb.focus()});
  $("rmOnly").onclick=()=>{REM.only=!REM.only;saveRem();drawRem();$("rmOnly").focus()};
+ $("rmJr").onclick=()=>{REM.jr=!REM.jr;saveRem();drawRem();$("rmJr").focus()};
  $("rmEve").onclick=()=>{REM.eve=!REM.eve;saveRem();drawRem();$("rmEve").focus()};
  el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{const v=b.dataset.rt;if(v==="c"){REM.t=REM.t==="06:00"?"07:00":REM.t==="12:00"?"13:00":REM.t==="20:00"?"21:00":REM.t;saveRem();drawRem();const i=$("rmCt");if(i)i.focus();return}REM.t=v;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(v);drawRem();const nb=el.querySelector(`[data-rt="${v}"]`);if(nb)nb.focus()});
  const ct=$("rmCt");if(ct)ct.onchange=()=>{if(/^\d\d:\d\d$/.test(ct.value)){REM.t=ct.value;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(REM.t);drawRem()}};
@@ -4647,7 +4709,7 @@ function drawInv(){let el=$("cuInv");const row=D.querySelector("#dMn>.dhome.drow
  const on=!!me&&any&&!REM.on&&!lsGet("alkitabRemInv",0)&&!drawNt();el.classList.toggle("show",on);if(!on){el.innerHTML="";return}
  const x=C();el.innerHTML=`<span class="ic" aria-hidden="true">🔔</span><div><b>${esc(x.invT)}</b><small>${esc(x.invS)}</small></div><div class="r"><button class="dbt pri" id="invGo" style="width:auto;margin:0;min-height:44px">${esc(x.invB)}</button><button class="dbt" id="invNo">${esc(x.notNow)}</button></div>`;
  $("invGo").onclick=window.openRem;$("invNo").onclick=()=>{lsSet("alkitabRemInv",1);drawInv()}}
-window.remSetOn=setOn;window.remGet=()=>REM;window.remTxt=()=>C();
+window.remSetOn=setOn;window.remState=remState;window.remGet=()=>REM;window.remTxt=()=>C();
 /* ---------- 3. 2027 in review (v162: kartu "Rangkuman tahun" di blok Kartu story) ---------- */
 function drawRcHome(){let el=$("rcHome");const row=D.querySelector("#dMn>.dhome.drow");if(!row)return;if(!el){el=D.createElement("section");el.className="rcH dhome dcd";el.id="rcHome";row.after(el)}
  const on=!!me&&inYear&&tM===11&&tD>=25;el.classList.toggle("show",on);if(!on){el.innerHTML="";return}const x=C();
@@ -5220,7 +5282,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v189";
+window.APPV="v190";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5377,7 +5439,7 @@ async function delAll(){const u=auth&&auth.currentUser;if(!u||!db)throw new Erro
  try{const own=async c=>{try{const s=await db.collection(c).where("u","==",uid).get();await Promise.all(s.docs.map(d=>d.ref.delete().catch(()=>{})))}catch(e){}};
   await own("resp");await own("report");await own("tanya");await own("bagi");
   await db.doc("groups/komsel/members/"+uid).delete().catch(()=>{});
-  await db.collection("users/"+uid+"/catatan").get().then(s=>Promise.all(s.docs.map(d=>d.ref.delete()))).catch(()=>{});
+  for(const c of["catatan","jurnal"])await db.collection("users/"+uid+"/"+c).get().then(s=>Promise.all(s.docs.map(d=>d.ref.delete()))).catch(()=>{});
   await Promise.all(["seen/","berkat/","progress/"].map(p=>db.doc(p+uid).delete()))}
  catch(e){e.stopped=true;throw e}
  try{await u.delete()}catch(e){try{await auth.signOut()}catch(_){}}
@@ -6468,7 +6530,7 @@ const TH={pink:{bg:"#fdf3f6",pn:"#fffafb",ink:"#24283a",mut:"#6b7187",a:"#c0567e
  paper:{bg:"#f6efe3",pn:"#fbf7ef",ink:"#3a2f2a",mut:"#7a6a5e",a:"#a24e6e",b:"#5d7fa8",e:"#e6dac7",soft:"#f1e2cf",gold:"#b98a2b"}};
 const OKC="#2f8a4d",AVC=["#c0567e","#4f7db5","#2f8a4d","#d79b2e","#7b5ea7"];
 const avc=u=>{let h=0;for(const q of String(u||""))h=(h*31+q.charCodeAt(0))>>>0;return AVC[h%AVC.length]};/* warna tetap per anggota */
-const onA=()=>design==="night"?"#1d2333":"#fff";/* tulisan di atas warna a/b */
+const onA=()=>c.on||(design==="night"?"#1d2333":"#fff");/* tulisan di atas warna a/b */
 let g=null,c=TH.pink;
 /* ---- teks ---- */
 const F=(w,s,lit,it)=>`${it?"italic ":""}${w} ${s}px ${lit?"Literata, Georgia, serif":"Figtree, system-ui, sans-serif"}`;
@@ -6770,11 +6832,13 @@ const CARD={
   g.fillStyle="#0e1430";g.beginPath();g.moveTo(0,520);g.bezierCurveTo(90,470,130,500,180,500);g.bezierCurveTo(250,500,300,470,360,480);g.lineTo(360,H);g.lineTo(0,H);g.fill();
   const lb=f.emoji+" "+tr("Saat aku "+f.nama.toLowerCase(),"When I feel "+(f.namaEn||f.nama).toLowerCase());g.font=F(700,13);const pw=g.measureText(lb).width+28,bl=[cust(32,(x,y,w)=>{rrect(x+(w-pw)/2,y,pw,32,16,"rgba(255,255,255,.14)","rgba(255,255,255,.35)");one(lb,x+w/2,y+16.5,F(700,13),"#fff","center")},{mt:0,mb:18}),tx(clip(niv?a.niv:a.tb||a.inti,420),{s:25,w:600,l:1,it:1,lh:1.38,al:"center",c:"#fff",max:10,min:15}),tx(niv?(a.refEn||a.ref)+" (NIV)":(I()?a.ref:(a.refEn||a.ref)+" (TB)").replace(/-/g,"–"),{s:13,w:700,c:"#f2a7c3",al:"center",mt:14}),tx(tr(`Ayat ${s.i+1} dari ${f.ayat.length} untuk perasaan ini`,`Verse ${s.i+1} of ${f.ayat.length} for this feeling`),{s:11.5,c:"rgba(255,255,255,.75)",al:"center",mt:6})],h=hOf(bl,MW);put(bl,PAD,Math.max(130,130+(H-FH-20-130-h)/2),MW);foot()},
  /* 16. Berkat hari ini */
- async berkat(s){const u=s.u||me,own=u===me,anon=!own&&!!s.anon,x=(notes[u]||{})[s.nk]||{t:""},[kk,k]=s.nk.split("-"),m=+kk.slice(0,2)-1,d=+kk.slice(2),l=dayCh(m,d,k),ch=l[0]||mainCh(m,d),rs=own?respList(me+"__"+s.nk).filter(r=>r.u!==me):[],pr=rs.filter(r=>r.pray).length,rp=rs.reduce((a,r)=>a+Object.keys(r.r||{}).length,0);
+ async berkat(s){const u=s.u||me,own=u===me,anon=!own&&!!s.anon,x=s.x||(notes[u]||{})[s.nk]||{t:""},[kk,k]=s.nk.split("-"),m=+kk.slice(0,2)-1,d=+kk.slice(2),l=dayCh(m,d,k),ch=s.ch||l[0]||mainCh(m,d),rs=own?respList(me+"__"+s.nk).filter(r=>r.u!==me):[],pr=rs.filter(r=>r.pray).length,rp=rs.reduce((a,r)=>a+Object.keys(r.r||{}).length,0);
   await bkFont();
   await GAYA[bkGaya]({own,anon,ch,u,t:String(x.t).replace(/\s+/g," ").trim(),bac:reading(m,d)[k]||bkN(...ch),nm:anon?tr("Seorang teman komsel","A friend from my group"):who(u),dt:I()?d+" "+MON[m]+" 2027":MON[m]+" "+d+", 2027",
    v:ayClean(own&&s.v!==undefined?s.v:x.v),
    st:[pr?tr(`💗 ${pr} teman diberkati`,`💗 ${pr} ${pr===1?"friend":"friends"} blessed`):"",rp?tr(`💬 ${rp} balasan`,`💬 ${rp} ${rp===1?"reply":"replies"}`):""].filter(Boolean).join(" · ")});foot()},
+ /* v190: halaman Jurnal Alkitab di atas kertas jurnal, warnanya mengikuti tema app */
+ async jurnal(s){await bkFont();const p=jrApi.palet();c={...c,...p};jrApi.kartu(g,s,p);g.textAlign="left";foot()},
  /* 17. Berkatku sebulan */
  async bulan(s){const m=s.m,l=myMonth(m).filter(n=>n.u===me),dd=new Set(l.map(n=>n.d)),hr=l.reduce((a,n)=>a+respList(me+"__"+n.nk).filter(r=>r.pray&&r.u!==me).length,0),wd=topWord(l.map(n=>n.t)),pk=l.slice().sort((a,b)=>respList(me+"__"+b.nk).length-respList(me+"__"+a.nk).length||Math.min(b.t.length,90)-Math.min(a.t.length,90)).slice(0,2).sort((a,b)=>a.d-b.d),z=l[l.length-1],ch=z&&dayCh(m,z.d,z.k)[0]||mainCh(m,1),f0=(new Date(2027,m,1).getDay()+6)%7,rows=Math.ceil((f0+S[m].length)/7);
   await panel([kick(tr("Berkatku · ","My blessings · ")+MON[m]+" 2027"),big(tr(`${l.length} berkat dalam ${dd.size} hari`,`${l.length} ${l.length===1?"blessing":"blessings"} in ${dd.size} ${dd.size===1?"day":"days"}`),{s:27}),cust(14+rows*25,(x,y,w)=>{const G=4,cw=(w-6*G)/7;[1,2,3,4,5,6,0].forEach((q,i)=>one(WD[q].slice(0,3),x+i*(cw+G)+cw/2,y+5,F(600,9.5),c.mut,"center"));daysOf(m).forEach(d=>{const i=f0+d-1,X=x+(i%7)*(cw+G),Y=y+14+Math.floor(i/7)*25,on=dd.has(d);rrect(X,Y,cw,21,6,on?c.a:c.bg,on?null:c.e);one(String(d),X+cw/2,Y+11,F(on?700:500,10.5),on?onA():c.mut,"center")})}),
@@ -6813,7 +6877,7 @@ let CH=Promise.resolve();
 const FONTS=()=>Promise.race([Promise.all(["600 20px Literata","700 20px Literata","500 12px Figtree","600 12px Figtree","700 12px Figtree"].map(f=>D.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
 /* antrean: satu kartu digambar sampai selesai sebelum kartu berikutnya; hasil dipindah ke kanvas tampilan sekaligus */
 function paint(cv,s,live){return CH=CH.catch(()=>{}).then(async()=>{if(live&&!live())return false;await Promise.all([need(),FONTS()]);if(live&&!live())return false;const o=D.createElement("canvas");o.width=W*3;o.height=H*3;g=o.getContext("2d");g.scale(3,3);c=TH[design]||TH.pink;await CARD[s.c](s);if(live&&!live())return false;cv.width=W*3;cv.height=H*3;cv.getContext("2d").drawImage(o,0,0);return true})}
-window.kartuPaint=paint;
+window.kartuPaint=paint;window.kartuGaya={get:()=>bkGaya,set:v=>{bkGaya=v;try{localStorage.setItem("alkitabBerkatGaya",v)}catch(e){}},nama:GNM,warna:TH};
 /* ---- jenis kartu → kartu yang digambar (null = tidak ada datanya) ---- */
 /* boleh dibuat sebelum 1 Januari 2027; v186: kartu berkat juga */
 const FREE=new Set(["invite","welcome","berkat","bulan"]);
@@ -7243,7 +7307,7 @@ try{drawB();drawL()}catch(e){console.error(e)}
 {const D=document,I=()=>L==="id",tr=(a,b)=>I()?a:b;
 const V={
  jenis:{kutip:["Dikutip di Perjanjian Baru","Quoted in the New Testament"],genap:["Janji yang digenapi","A promise fulfilled"],gambar:["Gambaran tentang Yesus","A picture of Jesus"],gema:["Kata yang muncul lagi","An echo later in Scripture"],teladan:["Disebut lagi sebagai teladan","Named again as an example"]},
- menu:[["kamus","📚",["Kamus kata","Word guide"],["Arti kata-kata penting di Alkitab","What key Bible words mean"]],["adat","🏺",["Adat dan budaya","Customs and culture"],["Kebiasaan zaman Alkitab yang membantu memahami bacaan","Customs of Bible times that help you understand the reading"]],["kitab","📘",["Pengantar kitab","Book introductions"]],["waktu","🕰️",["Garis waktu","Timeline"],["12 era, dengan tanda bacaan hari ini","12 eras, with today's reading marked"]],["raja","👑",["Raja & nabi","Kings & prophets"],["Siapa memerintah, siapa bernubuat","Who reigned, who prophesied"]],["sil","🌳",["Silsilah","Family line"],["Adam sampai Yesus","Adam to Jesus"]],["denah","⛺",["Denah Kemah Suci","Tabernacle layout"],["Ketuk tiap benda","Tap each item"]],["nubuat","📜",["Nubuat","Prophecies"]],["fav","⭐",["Ayat favorit","Favourite verses"]],["doa","🙏",["Jurnal doa","Prayer journal"]]]};
+ menu:[["kamus","📚",["Kamus kata","Word guide"],["Arti kata-kata penting di Alkitab","What key Bible words mean"]],["adat","🏺",["Adat dan budaya","Customs and culture"],["Kebiasaan zaman Alkitab yang membantu memahami bacaan","Customs of Bible times that help you understand the reading"]],["kitab","📘",["Pengantar kitab","Book introductions"]],["waktu","🕰️",["Garis waktu","Timeline"],["12 era, dengan tanda bacaan hari ini","12 eras, with today's reading marked"]],["raja","👑",["Raja & nabi","Kings & prophets"],["Siapa memerintah, siapa bernubuat","Who reigned, who prophesied"]],["sil","🌳",["Silsilah","Family line"],["Adam sampai Yesus","Adam to Jesus"]],["denah","⛺",["Denah Kemah Suci","Tabernacle layout"],["Ketuk tiap benda","Tap each item"]],["nubuat","📜",["Nubuat","Prophecies"]],["fav","⭐",["Ayat favorit","Favourite verses"]],["doa","🙏",["Jurnal doa","Prayer journal"]],["jurnal","📔",["Jurnal Alkitab","Bible journal"],["Halaman hari ini dan Rak jurnal","Today's page and the Journal shelf"]]]};
 /* teks {id,en}, [id,en], atau string */
 const tx=o=>o==null?"":typeof o==="string"?o:Array.isArray(o)?o[I()?0:1]||o[0]||"":o[I()?"id":"en"]||o.id||"";
 /* satu bagian dari baris data: larik menurut urutan, atau objek menurut nama */
@@ -7346,7 +7410,7 @@ function denahSvg(){const a=Object.fromEntries(benda().map(b=>[b.k,b])),lb=(x,y,
  return`<svg class="mhD" viewBox="0 0 400 220" role="group" aria-label="${tr("Denah Kemah Suci dari atas","The tabernacle seen from above")}"><rect x="6" y="20" width="388" height="194" rx="6" fill="#f1e4cc" stroke="#b39064" stroke-dasharray="4 3"/>${lb(14,37,tr("Pelataran 100 × 50 hasta","Courtyard 100 × 50 cubits"),11,"start")}${lb(200,14,tr("UTARA","NORTH"))}<g transform="rotate(90 368 121)">${lb(368,121,tr("TIMUR","EAST"))}</g><rect x="30" y="62" width="160" height="110" fill="#fff8ea" stroke="#7a5a2e" stroke-width="1.5"/><rect x="30" y="62" width="55" height="110" fill="#f3e0bd" stroke="#7a5a2e" stroke-width="1.5"/>${lb(57,187,tr("Maha kudus","Most holy"),10)}${lb(140,187,tr("Tempat kudus","Holy place"),10)}${g("tabut",41,100,30,34,"#d9a93a","📦")}${g("tabir",82,62,6,110,"#8a3b5a","",1,4)}${g("ukupan",100,106,22,22,"#d9a93a","🔥")}${g("roti",130,70,44,22,"#d9a93a","🍞")}${g("kandil",136,144,32,22,"#d9a93a","🕎")}${g("bejana",224,102,30,30,"#c98d5a","💧",15)}${g("mezbah",284,94,46,46,"#b0703f","🔥")}${g("pintu",381,86,12,70,"#3f6fae","",2,4)}${lb(200,208,tr("SELATAN","SOUTH"))}</svg>`}
 const PG={
  adat:()=>[tr("Adat dan budaya","Customs and culture"),"🏺",`<p class="s">${tr("Kebiasaan zaman Alkitab yang membantu memahami bacaan. Urut sesuai jadwal bacaan. Setiap adat terbuka pada hari bacaannya.","Customs of Bible times that help you understand the reading. In reading order. Each custom opens on its reading day.")}</p>${adatKitab().map(([b,l])=>`<h3 class="mhAg">${esc(BK[b]||b)}</h3><div class="mhAl">${l.map(adatP).join("")}</div>`).join("")}`],
- menu:()=>[tr("Pelajari","Learn"),"📚",`<p class="s">${tr("Rujukan yang bisa dibuka kapan saja.","Reference tools you can open any time.")}</p><div class="mhM">${V.menu.map(([k,i,t,s])=>`<button type="button" data-mh="menu" data-v="${k}"><span class="i" aria-hidden="true">${i}</span><div><b>${esc(tx(t))}</b>${s?`<small>${esc(tx(s))}</small>`:""}</div><span aria-hidden="true">${!me&&["kitab","nubuat","fav","doa"].includes(k)?"🔒 ":""}›</span></button>`).join("")}</div>`],
+ menu:()=>[tr("Pelajari","Learn"),"📚",`<p class="s">${tr("Rujukan yang bisa dibuka kapan saja.","Reference tools you can open any time.")}</p><div class="mhM">${V.menu.map(([k,i,t,s])=>`<button type="button" data-mh="menu" data-v="${k}"><span class="i" aria-hidden="true">${i}</span><div><b>${esc(tx(t))}</b>${s?`<small>${esc(tx(s))}</small>`:""}</div><span aria-hidden="true">${!me&&["kitab","nubuat","fav","doa","jurnal"].includes(k)?"🔒 ":""}›</span></button>`).join("")}</div>`],
  kamus:()=>{const l=kamusL();return[tr("Kamus kata","Word guide"),"📚",`<p class="s">${tr(l.length+" kata. Ketuk untuk melihat arti lengkapnya.",l.length+" words. Tap one to see its full meaning.")}</p><input type="search" id="mhQ" autocomplete="off" placeholder="${tr("Cari kata…","Search a word…")}" aria-label="${tr("Cari kata","Search a word")}"><div class="mhG"></div>`,el=>{const q=$("mhQ"),g=el.querySelector(".mhG"),f=()=>{const s=q.value.trim().toLowerCase(),r=l.filter(w=>!s||[w.kata.id,w.kata.en,tx(w.arti)].join(" ").toLowerCase().includes(s));g.innerHTML=r.length?r.map(w=>`<button type="button" data-w="${l.indexOf(w)}"><b>${esc(tx(w.kata))}</b><span>${esc(tx(w.arti))}</span></button>`).join(""):`<p class="s">${tr("Tidak ditemukan.","Nothing found.")}</p>`};f();q.oninput=f;g.onclick=e=>{const b=e.target.closest("[data-w]");if(b)kataLembar(l[+b.dataset.w])}}]},
  waktu:()=>{const h=hariD(...hariIni()),e=h&&h.era||{};return[tr("Garis waktu","Timeline"),"🕰️",`<p class="s">${tr("Seluruh Alkitab dalam 12 bagian. Ketuk sebuah bagian untuk ringkasannya.","The whole Bible in 12 parts. Tap a part for its summary.")}</p><div class="mhE">${G[fS].era.map((x,i)=>`<button type="button" class="${i===e.pl||i===e.pb?"on":""}${i===e.pl?" pl":""}${i===e.pb?" pb":""}" data-mh="era" data-v="${i}"><span class="d">${i+1}</span><span><b>${esc(tx(pk(x,0,"nama")))}</b><small>${esc(tx(pk(x,3,"waktu","kapan")))}</small>${i===e.pl?`<em>📍 ${tr("Bacaan PL hari ini","Today's OT reading")}</em>`:""}${i===e.pb?`<em class="b">📍 ${tr("Bacaan PB hari ini","Today's NT reading")}</em>`:""}</span></button>`).join("")}</div>`]},
  raja:o=>{const[m,d]=o.h||hariIni(),h=hariD(m,d),hi=(h&&h.sorot||[]).map(nmId),bk=(G[fS].rajaBaik||[]).map(nmId),s=[m,d]+""===hariIni()+"";
@@ -7365,7 +7429,7 @@ addEventListener("popstate",e=>{const s=e.state||{};if(!HL.length||s.sh)return;c
 const _csM=closeSheet;closeSheet=function(){const r=_csM.apply(this,arguments);if(HL.length)D.body.style.overflow="hidden";return r};
 const AKSI={
  kata:v=>{const w=kata(v);if(w)kataLembar(w)},raja:(v,el)=>{const id=el.closest(".day").id.slice(1);buka("raja",{n:v,h:[+id.slice(0,2)-1,+id.slice(2)]})},denah:()=>buka("denah"),
- menu:v=>({kitab:()=>openKitab(),nubuat:()=>openNubuat(),fav:()=>openFav(null),doa:()=>openDoa()}[v]||(()=>buka(v)))(),kembali:()=>history.back(),
+ menu:v=>({kitab:()=>openKitab(),nubuat:()=>openNubuat(),fav:()=>openFav(null),doa:()=>openDoa(),jurnal:()=>jrApi.buka()}[v]||(()=>buka(v)))(),kembali:()=>history.back(),
  adat:adatLembar,
  era:v=>{const x=G[fS].era[v];lembar(`<h3>${esc(tx(pk(x,0,"nama")))}</h3><p>${esc(tx(pk(x,1,"ringkasan","ringkas","isi")))}</p><p>🕰️ ${esc(tx(pk(x,3,"waktu","kapan")))}</p><div class="rq">${refH(pk(x,2,"rujukan","ref"))}</div>`)},
  nabi:v=>{const[n,r]=JSON.parse(v);lembar(`<h3>${esc(nm(n))}</h3><div class="rq">${refH(r)}</div>`)},
@@ -7377,7 +7441,7 @@ openKamus=async()=>buka("kamus");openSilsilah=async()=>buka("sil");
 function pintu(){if(D.body.dataset.view!=="kuis")return;const ll=D.querySelector("#dLearn .ll");if(!ll)return;let b=ll.querySelector(".mhAll");if(!b){b=D.createElement("button");b.type="button";b.className="mhAll";b.onclick=()=>buka("menu");ll.prepend(b)}else if(ll.firstChild!==b)ll.prepend(b);
  const h=`<span aria-hidden="true">📚</span><div><b>${tr("Pelajari","Learn")}</b><small>${tr("Kamus, adat, garis waktu, raja & nabi, silsilah, denah","Word guide, customs, timeline, kings & prophets, family line, layout")}</small></div><em>›</em>`;if(b._h!==h){b._h=h;b.innerHTML=h}}
 const _dpH=window.drawPages;window.drawPages=function(){if(_dpH)_dpH();try{pintu()}catch(e){console.error(e)}};
-window.mhApi={buka,data:G,silang};
+window.mhApi={buka,data:G,silang,ambil};
 siapHari(cur).then(gambar);siapAdat(cur).then(gambar);const mh0=(inYear?tM:0);if(mh0!==cur)siapHari(mh0).then(gambar);gambar();pintu();
 }
 /* v189: banner "Pasang aplikasi" */
@@ -7441,6 +7505,344 @@ addEventListener("scroll",gulir,{passive:true});
 addEventListener("appinstalled",sembunyi);
 new MutationObserver(()=>{if(el){isi();ukur()}}).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
+/* ==== v190 Jurnal Alkitab ====
+   Halaman pribadi per hari + Rak jurnal (#jrp), kartu di bawah kartu hari di Kalender, item terakhir di Pelajari, pengingat 20.00 (REM.jr).
+   Data: users/{uid}/jurnal/{MMDD} (hanya pemiliknya) dan salinan lokal alkitabJurnal; alkitabJurnalKirim = kolom yang belum sampai ke akun.
+   Rujukan disimpan sebagai kode app bernomor TB (KEJ 22:14); teks EN dari data/web/*.json, nomor TB → Inggris dari data/ayat-nomor.json. */
+{const D=document,I=()=>L==="id",tr=(a,b)=>I()?a:b,W2=a=>a[I()?0:1];
+const ICO={
+ domba:'<path d="M7 14c-2 0-3-1.6-3-3.2S5.3 8 7 8.3C7.4 6.6 9 5.5 10.8 6c1-1.4 3.4-1.4 4.4 0 1.8-.4 3.4.8 3.6 2.5 1.6.2 2.6 1.6 2.2 3.2-.3 1.5-1.7 2.4-3.2 2.2"/><path d="M8 14v4M16 14v4M7 14h11"/><circle cx="5" cy="10.5" r=".6"/>',
+ merpati:'<path d="M3 13c3 0 5-1 7-3l4-4c1-1 3-1 4 0l3 1-3 1v2c0 4-3 7-8 7H6l2-2c-2 0-4-1-5-2z"/><path d="M10 10c1 2 3 3 5 3"/>',
+ pelita:'<path d="M4 15h12c2 0 3-1 4-3l-5 1H6c-1 0-2 1-2 2z"/><path d="M8 15c0 2 2 3 4 3s4-1 4-3"/><path d="M19 9c0-1.5 1-3 1-3s1 1.5 1 3a1 1 0 0 1-2 0z"/>',
+ pohon:'<path d="M12 21v-8"/><path d="M12 13c-4 0-6-2-6-5a4 4 0 0 1 4-4c.6-1 1.2-1.5 2-1.5s1.4.5 2 1.5a4 4 0 0 1 4 4c0 3-2 5-6 5z"/><path d="M5 21h14M8 21c1-1 2-1.5 4-1.5s3 .5 4 1.5"/>',
+ mahkota:'<path d="M4 17 3 7l5 4 4-6 4 6 5-4-1 10z"/><path d="M4 20h16"/>',
+ salib:'<path d="M12 3v18M7 8h10"/><path d="M8 21h8"/>',
+ hati:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ gunung:'<path d="M3 19 9 9l3 4 2-3 7 9z"/><path d="M8 11l1 1 1-1"/>',
+ roti:'<path d="M5 18V10a3 3 0 0 1-1-2.2C4 5.7 6.5 4 12 4s8 1.7 8 3.8A3 3 0 0 1 19 10v8z"/><path d="M9 9v3M12 8v4M15 9v3"/>',
+ batu:'<path d="M3 19c0-4 2-7 5-8l3-4 4 1 3 4c2 1 3 4 3 7z"/><path d="M9 13l2 2 3-1"/>',
+ bintang:'<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.3 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ air:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>'};
+const CAPN={domba:["Anak domba","Lamb"],merpati:["Merpati","Dove"],pelita:["Pelita","Lamp"],pohon:["Pohon","Tree"],mahkota:["Mahkota","Crown"],salib:["Salib","Cross"],hati:["Kasih","Love"],gunung:["Gunung","Mountain"],roti:["Roti","Bread"],batu:["Batu karang","Rock"],bintang:["Bintang","Star"],air:["Air hidup","Living water"]};
+const ATT=[["Setia","Faithful"],["Menyediakan","Provider"],["Mendengar","Hears"],["Kudus","Holy"],["Pengasih","Loving"],["Berdaulat","Sovereign"],["Pengampun","Forgiving"],["Adil","Just"],["Sabar","Patient"],["Penolong","Helper"],["Menepati janji","Keeps promises"],["Dekat","Near"]];
+const MOOD=[["😌",["Tenang","Calm"]],["🙏",["Bersyukur","Grateful"]],["💪",["Semangat","Eager"]],["😟",["Gelisah","Anxious"]],["😢",["Sedih","Sad"]]];
+const JDL=[["Ayat untukku","My verse"],["Yang kulihat","What I see"],["Allah yang kulihat","The God I see"],["Untuk hidupku","For my life"],["Doaku","My prayer"],["Syukur","Gratitude"],["Satu kata & cap","One word & stamp"]];
+const svg=(k,s=22,w=1.5)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||ICO.domba}</svg>`;
+/* sifat disimpan dengan nama Indonesianya; yang ditulis sendiri disimpan apa adanya */
+const attN=a=>{const x=ATT.find(q=>q[0]===a);return x?W2(x):a};
+const md=k=>[+k.slice(0,2)-1,+k.slice(2)],MD=(m,d)=>I()?d+" "+MON[m]:MON[m]+" "+d,MDs=(m,d)=>I()?d+" "+MS[m]:MS[m]+" "+d;
+const ini=()=>inYear?key(tM,tD):null,lewat=()=>+todayD()>=new Date(2028,0,1).getTime();
+
+/* ---------- data ---------- */
+const KEY=UJI?"alkitabJurnalUji":"alkitabJurnal",KEYK=UJI?"alkitabJurnalUjiK":"alkitabJurnalKirim",FLD=["mood","ayat","lihat","amati","allah","hidup","langkah","ingat","langkahDone","doa","doaId","keDoa","syukur","kata","cap","mode","bk"];
+const kosong=()=>({mood:null,ayat:null,lihat:[],amati:"",allah:[],hidup:"",langkah:"",ingat:true,langkahDone:null,doa:"",doaId:"",keDoa:true,syukur:["","",""],kata:"",cap:"domba",mode:"lengkap",bk:{on:false,txt:"",sent:""},upd:0});
+const S1=(v,n)=>typeof v==="string"?v.slice(0,n):"",SL=(v,n,z)=>Array.isArray(v)?v.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,z)).slice(0,n):[];
+function bersih(e){const o=kosong();if(!e||typeof e!=="object")return o;if(Number.isInteger(e.mood)&&MOOD[e.mood])o.mood=e.mood;
+ if(e.ayat&&typeof e.ayat==="object"&&/^\w+ \d+:\d+/.test(e.ayat.ref||""))o.ayat={ref:e.ayat.ref.slice(0,40),teks:S1(e.ayat.teks,2000)};
+ o.lihat=SL(e.lihat,20,40);o.amati=S1(e.amati,20000);o.allah=SL(e.allah,3,30);o.hidup=S1(e.hidup,8000);o.langkah=S1(e.langkah,300);o.ingat=e.ingat!==false;o.langkahDone=typeof e.langkahDone==="boolean"?e.langkahDone:null;o.doa=S1(e.doa,8000);o.doaId=S1(e.doaId,20);o.keDoa=e.keDoa!==false;
+ o.syukur=[0,1,2].map(i=>S1((e.syukur||[])[i],300));o.kata=S1(e.kata,40);if(Object.hasOwn(ICO,e.cap))o.cap=e.cap;if(["lengkap","singkat","bebas"].includes(e.mode))o.mode=e.mode;if(e.bk&&typeof e.bk==="object")o.bk={on:!!e.bk.on,txt:S1(e.bk.txt,2000),sent:S1(e.bk.sent,40)};o.upd=+e.upd||0;return o}
+let JN={},JK={};{const a=lsGet(KEY,{});for(const k in a)if(/^\d{4}$/.test(k))JN[k]=bersih(a[k]);const b=lsGet(KEYK,{});for(const k in b)if(JN[k]&&Array.isArray(b[k]))JK[k]=b[k].filter(f=>FLD.includes(f))}
+const T_=s=>String(s||"").trim(),E=k=>JN[k]||kosong();
+const jadi=e=>[!!e.ayat,!!T_(e.amati),e.allah.length>0,!!(T_(e.hidup)||T_(e.langkah)),!!T_(e.doa),e.syukur.some(T_),!!T_(e.kata)];
+const isi=k=>{const e=JN[k];return!!e&&(e.mood!==null||jadi(e).some(Boolean))};
+const hari=()=>Object.keys(JN).filter(isi).sort();
+let tm=0,VER={};
+/* tidak menulis lagi setelah keluar, ganti akun, atau hapus akun (saat itu salinan di HP sudah dihapus) */
+const simpanL=()=>{if(window.__ownSw||!me)return;lsSet(KEY,JN);lsSet(KEYK,JK)};
+/* ubah satu kolom; ditulis ke HP dan ke akun 800 ms setelah ketikan terakhir */
+function put(k,f,v){const e=JN[k]||(JN[k]=kosong()),ada=isi(k);e[f]=v;(JK[k]=JK[k]||[]).includes(f)||JK[k].push(f);VER[k+f]=(VER[k+f]||0)+1;
+ /* tulisan pertama hari itu ikut menyimpan ayat yang sedang tampil */
+ if(!e.ayat&&f!=="ayat"&&f!=="mood"&&jadi(e).slice(1).some(Boolean)){const a=ayatD(k);if(a)put(k,"ayat",{ref:a.ref,teks:a.teks})}
+ if(ada!==isi(k))tanda(k);clearTimeout(tm);tm=setTimeout(kirim,800)}
+let SEND=null;
+function kirim(){clearTimeout(tm);simpanL();if(UJI||!me||!db||window.__ownSw)return Promise.resolve();const u=me,l=[];
+ for(const k in JK){const f=JK[k].slice();if(!f.length||!JN[k]){delete JK[k];continue}if(!isi(k)&&!JN[k].upd)continue;
+  const e=JN[k],now=Date.now(),o={upd:now},v={};f.forEach(q=>{o[q]=e[q];v[q]=VER[k+q]||0});
+  l.push(db.doc("users/"+u+"/jurnal/"+k).set(JSON.parse(JSON.stringify(o)),{mergeFields:[...f,"upd"]}).then(()=>{if(me!==u)return;e.upd=now;JK[k]=(JK[k]||[]).filter(q=>!f.includes(q)||(VER[k+q]||0)!==v[q]);if(!JK[k].length)delete JK[k];simpanL()}).catch(()=>{}))}
+ return SEND=Promise.all(l)}
+/* ambil dari akun: hanya halaman yang berubah sejak tarikan terakhir (mundur 2 hari, untuk jam HP yang tidak sama). Kolom yang belum terkirim dari HP ini tidak ditimpa. */
+let TRK=0,TRKa=0;
+function tarik(){if(UJI||!me||!db||TRK)return TRK||Promise.resolve();const u=me,last=+lsGet("alkitabJurnalTarik",0)||0,c=db.collection("users/"+u+"/jurnal"),t0=Date.now();
+ return TRK=(last?c.where("upd",">",last-2*864e5):c).get().then(s=>{if(me!==u)return;let n=0;s.docs.forEach(d=>{if(!/^\d{4}$/.test(d.id))return;const b=bersih(d.data()),e=JN[d.id]||(JN[d.id]=kosong()),j=JK[d.id]||[];if(JSON.stringify(b)===JSON.stringify(e))return;n++;FLD.forEach(f=>{if(!j.includes(f))e[f]=b[f]});e.upd=Math.max(e.upd,b.upd)});
+  if(!(s.metadata&&s.metadata.fromCache)){lsSet("alkitabJurnalTarik",t0);TRKa=t0}simpanL();if(n){drawDays();if(buka_()&&!(D.activeElement&&D.activeElement.closest("#jrp")&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName)))gambar()}}).catch(()=>{}).then(()=>{TRK=0;if(Object.keys(JK).length)kirim();remSt()})}
+if(auth)auth.onAuthStateChanged(u=>{if(!u||window.__ownSw)return;const go=n=>me===u.uid?tarik():n&&setTimeout(()=>go(n-1),300);setTimeout(()=>go(20),0)});
+addEventListener("online",()=>{if(me)tarik()});
+D.addEventListener("visibilitychange",()=>{if(D.hidden)tutupTulis();else if(me&&Date.now()-TRKa>10*6e4)tarik()});addEventListener("pagehide",()=>tutupTulis());
+function tutupTulis(){if(P)doaKe(P.k);if(Object.keys(JK).length)kirim();else simpanL()}
+/* keluar akun menghapus salinan di HP, jadi kirim dulu; kalau belum bisa, beri tahu sekali sebelum benar-benar keluar */
+if(auth){const so=auth.signOut.bind(auth);let w=0;auth.signOut=async function(){if(me&&!UJI){tutupTulis();const n=()=>Object.keys(JK).filter(k=>isi(k)||JN[k]&&JN[k].upd).length;if(n()){await Promise.race([SEND,new Promise(r=>setTimeout(r,4000))]);if(n()&&Date.now()-w>6e4){w=Date.now();toastMsg(tr("Ada halaman jurnal yang belum sampai ke akunmu. Sambungkan internet dulu, atau ketuk Keluar sekali lagi untuk tetap keluar (halaman itu akan hilang).","Some journal pages haven't reached your account yet. Go online first, or tap Sign out again to leave anyway (those pages will be lost)."),"📔");return new Promise(()=>{})}}}return so()}}
+/* Jurnal doa: satu entri per halaman. Entri yang dihapus sendiri di Jurnal doa tidak dibuat lagi; yang sudah dijawab atau dibagikan tidak dihapus dari sini. */
+function doaKe(k){if(UJI||!me||!JN[k])return;const e=JN[k],x=T_(e.doa).slice(0,500),i=DOA.findIndex(q=>q.id==="jr"+k),q=DOA[i];
+ if(e.keDoa&&x){if(q){if(q.x!==x&&!q.a){q.x=x;saveStudy("doa")}if(!e.doaId)put(k,"doaId","jr"+k)}else if(!e.doaId){DOA.unshift({id:"jr"+k,t:Date.now(),x,a:0});put(k,"doaId","jr"+k);saveStudy("doa")}}
+ else{if(q&&!q.a&&!q.p){DOA.splice(i,1);saveStudy("doa")}if(e.doaId)put(k,"doaId","")}}
+
+const remSt=()=>{const r=window.remGet&&remGet();if(!r||!r.jr)return null;window.remState();return r};
+
+/* ---------- ayat ---------- */
+let KT=null,NO=null;const WB={},js=(f,ok)=>fetch(f).then(r=>r.ok?r.json():null).then(j=>j&&ok(j)?j:null).catch(()=>null);
+const siapA=()=>Promise.all([KT||js("kartu-2027.json",j=>!!j.v).then(j=>KT=j),NO||js("data/ayat-nomor.json",j=>!!j.n).then(j=>NO=j),loadPJ()]);
+const web=b=>WB[b]&&WB[b]!==1?Promise.resolve(WB[b]):js("data/web/"+b+".json",Array.isArray).then(j=>{if(j)WB[b]=j;return j});
+const uR=r=>{const m=String(r||"").match(/^(\w+) (\d+):(\d+)(?:-(\d+))?/);return m?{b:m[1],c:+m[2],v:+m[3],w:+(m[4]||m[3])}:null};
+/* nomor TB → nomor Alkitab Inggris */
+const enV=(b,c,v)=>{for(const r of(NO&&NO.b[b])||[])if(r[0]===c&&v>=r[1]&&v<r[1]+r[4])return[r[2],r[3]+v-r[1]];return[c,v]};
+const enR=r=>{const p=uR(r);if(!p)return r;const a=enV(p.b,p.c,p.v),z=enV(p.b,p.c,p.w);return p.b+" "+a[0]+":"+a[1]+(z+""===a+""?"":a[0]===z[0]?"-"+z[1]:"-"+z[0]+":"+z[1])};
+const lbl=(r,s)=>(s?refLblS:refLbl)(I()?r:enR(r)).replace(/^Psalms (?=\d+:)/,"Psalm ");
+const webT=r=>{const p=uR(r),w=p&&WB[p.b];if(!w||w===1)return"";const o=new Map();for(let v=p.v;v<=p.w;v++){const[c,n]=enV(p.b,p.c,v);o.set(c+":"+n,(w[c-1]||[])[n-1]||"")}return[...o.values()].filter(Boolean).join(" ")};
+const rapi=t=>String(t||"").replace(/\s*--\s*/g," – ").replace(/\s+/g," ").trim();
+/* teks menurut bahasa app; kalau belum ada, teks yang tersimpan di halaman itu */
+const teks=(r,o)=>rapi(I()?(KT&&KT.v[r])||o:webT(r)||o||(KT&&KT.v[r]));
+/* bacaan hari itu: [kitab,pasal,ayat awal,ayat akhir,jalur], nomor TB */
+function rentang(m,d){const raw=reading(m,d).raw,o=[],n=(b,c)=>(NO&&NO.n[b]&&NO.n[b][c-1])||0;["pl","pb","mz","am"].forEach(k=>String(raw[k]||"").split(";").forEach(q=>{q=q.trim();if(!q)return;const i=q.indexOf(" "),b=q.slice(0,i),r=q.slice(i+1).replace(/[ab]/g,"");let x;
+ if(x=r.match(/^(\d+):(\d+)-(\d+):(\d+)$/)){for(let c=+x[1];c<=+x[3];c++)o.push([b,c,c===+x[1]?+x[2]:1,c===+x[3]?+x[4]:n(b,c)||999,k])}else if(x=r.match(/^(\d+):(\d+)(?:-(\d+))?$/))o.push([b,+x[1],+x[2],+(x[3]||x[2]),k]);else if(x=r.match(/^(\d+)(?:-(\d+))?$/))for(let c=+x[1];c<=+(x[2]||x[1]);c++)o.push([b,c,1,n(b,c)||999,k])}));return o}
+const dlm=(l,r)=>{const p=uR(r);return p&&l.find(x=>x[0]===p.b&&x[1]===p.c&&p.v>=x[2]&&p.w<=x[3])};
+const pilihan=(m,d)=>{const l=rentang(m,d);return KT?Object.keys(KT.v).filter(r=>dlm(l,r)).sort((a,b)=>{const p=uR(a),q=uR(b);return l.indexOf(dlm(l,a))-l.indexOf(dlm(l,b))||p.v-q.v||p.w-q.w}):[]};
+/* ayat hari ini: kartu-2027 (d), lalu ayat renungan; hanya yang teksnya ada di app */
+function refHari(k){if(!KT)return null;const[m,d]=md(k),r=KT.d[k],n=PJ&&PJ.rn&&PJ.rn[k]&&PJ.rn[k][0];if(r&&KT.v[r])return r;if(n&&KT.v[n])return n;const l=pilihan(m,d),q=String(n||"").match(/^(\w+) (\d+)$/);return(q&&l.find(x=>{const p=uR(x);return p.b===q[1]&&p.c===+q[2]}))||l[0]||r||null}
+const ayatD=k=>{const r=refHari(k);return r?{ref:r,teks:teks(r,"")}:null},ayat=k=>E(k).ayat||ayatD(k);
+/* jalur bacaan (pl/pb/mz/am) tempat ayat itu berada */
+const jalur=(k,r)=>{const[m,d]=md(k),l=rentang(m,d),x=dlm(l,r)||l.find(q=>q[0]===(uR(r)||{}).b)||l[0];return x[4]};
+
+/* ---------- pertanyaan pemandu dari data/pasal-2027-MM.json; bulan yang belum ada memakai sebelum-membaca-2027-MM.json ---------- */
+const G=()=>window.mhApi?mhApi.data:{},p2=n=>String(n).padStart(2,"0"),tO=o=>o?typeof o==="string"?o:tr(o.id,o.en)||"":"",kal1=s=>{s=tO(s).split(/(?<=[^\d\s.][.;])\s/)[0].replace(/[.;]$/,"").trim();return s.length>70?s.slice(0,s.lastIndexOf(" ",68))+"…":s};
+const muatP=m=>window.mhApi?Promise.all([mhApi.ambil("pasal-2027-"+p2(m+1),j=>!!j.hari),mhApi.ambil("sebelum-membaca-2027-"+p2(m+1),j=>!!j.hari)]):Promise.resolve();
+function tanya(k){const[m]=md(k),j=G()["pasal-2027-"+p2(m+1)],h=j&&j.hari[k],a=ayat(k),p=a&&uR(a.ref),o=[];
+ if(h&&h.length){const l=[];h.forEach(x=>chaptersOf(reading(...md(k)).raw[x.jenis]).forEach(([b,c])=>{const q=x.pasal.find(z=>+z.pasal===c);if(q)l.push([b,c,q,x])}));const z=l.find(q=>p&&q[0]===p.b&&q[1]===p.c)||l[0];
+  if(z){const[b,c,q]=z,i=b+c+":";if((q.tokoh||[]).length)o.push([i+"tk",tr("Siapa saja tokohnya? ","Who is in it? ")+q.tokoh.slice(0,3).map(t=>tO(t.n)).join(", ")]);if(tO(q.tempat))o.push([i+"tp",tr("Di mana? ","Where? ")+kal1(q.tempat)]);
+   const ev=q.peristiwa||[],u=ev.find(e=>{const r=tO(e.ayat).match(/(\d+):(\d+)(?:[–-](\d+))?/);return r&&p&&p.b===b&&+r[1]===p.c&&p.v>=+r[2]&&p.v<=+(r[3]||r[2])})||ev[0];if(u)o.push([i+"pr",tr("Apa yang terjadi di "+tO(u.ayat)+"?","What happens in "+tO(u.ayat)+"?")])}}
+ else{const j2=G()["sebelum-membaca-2027-"+p2(m+1)],c=j2&&j2.hari[k]&&(j2.hari[k].kartu||[]),t=p&&jalur(k,a.ref),x=c&&(c.find(q=>q.jenis===t)||c[0]);o.push(["tk",tr("Siapa saja tokohnya?","Who is in it?")]);if(x&&tO(x.dimana))o.push(["tp",tr("Di mana? ","Where? ")+kal1(x.dimana)]);o.push(["pr",x?tr("Apa yang terjadi di "+tO(x.bacaan)+"?","What happens in "+tO(x.bacaan)+"?"):tr("Apa yang terjadi?","What happens?")])}
+ o.push(["ul",tr("Kata apa yang diulang?","Which word repeats?")]);return o}
+
+/* ---------- lembar layar penuh ---------- */
+let EL=null,P=null,ST=[],FK=null;/* P = {t:"hal"|"rak",k,ro,op,...}; ST = tumpukan untuk tombol kembali */
+const buka_=()=>!!EL&&!EL.hidden;
+function font(){if(D.getElementById("jrF"))return;const l=D.createElement("link");l.id="jrF";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap";D.head.appendChild(l);
+ /* Literata miring asli untuk ayat */
+ const i=D.createElement("link");i.rel="stylesheet";i.href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=swap";D.head.appendChild(i)}
+const susun=e=>e.mode==="singkat"?[0,3,4,"bk"]:e.mode==="bebas"?[0,1]:[0,1,2,3,4,"bk",5,6];
+const maju=e=>{const d=jadi(e),n=susun(e).filter(x=>x!=="bk"),c=n.filter(i=>d[i]).length;return{pct:Math.round(c/n.length*100),txt:c+"/"+n.length}};
+const awal=k=>{const e=E(k),d=jadi(e),n=susun(e).find(x=>x!=="bk"&&!d[x]);return n===undefined?-1:n};
+function masuk(p){if(!EL){EL=D.createElement("div");EL.id="jrp";EL.className="jr";EL.setAttribute("role","dialog");EL.setAttribute("aria-modal","true");EL.innerHTML="<div></div>";EL.hidden=true;pasangE()}
+ font();if(!buka_()){FK=D.activeElement;D.body.appendChild(EL);ST=[]}else P.y=EL.scrollTop;ST.push(p);P=p;try{history.pushState({...(history.state||{}),jr:ST.length},"")}catch(_){}EL.hidden=false;D.body.style.overflow="hidden";gambar();EL.scrollTop=0;const h=EL.querySelector("h2");if(h)h.focus({preventScroll:true})}
+function mundur(n){tutupTulis();ST.length=n;P=ST[n-1]||null;if(!P){EL.hidden=true;EL.firstChild.innerHTML="";D.body.style.overflow="";drawDays();if(FK&&FK.isConnected)FK.focus({preventScroll:true});FK=null}else{gambar();EL.scrollTop=P.y||0}}
+addEventListener("popstate",e=>{const s=e.state||{};if(!buka_()||s.sh)return;const n=s.jr||0;if(n<ST.length)mundur(n)});
+const _cs=closeSheet;closeSheet=function(){const r=_cs.apply(this,arguments);if(buka_())D.body.style.overflow="hidden";return r};
+D.addEventListener("keydown",e=>{if(e.key==="Escape"&&buka_()&&$("ov").hidden){e.stopImmediatePropagation();history.back()}},true);
+function hal(k,o={}){const p={t:"hal",k,op:0,...o};if(!p.ro){const e=E(k);if(o.mode&&e.mode!==o.mode)put(k,"mode",o.mode);p.op=awal(k)}siapkan(p);return p}
+function siapkan(p){const[m]=md(p.k),u=()=>{if(P===p&&!(D.activeElement&&EL.contains(D.activeElement)&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName)))gambar()};
+ siapA().then(()=>{const a=ayat(p.k);return a&&!I()?web(uR(a.ref).b):0}).then(()=>{p.ok=1;u()});muatP(m).then(u)}
+/* dibuka dari kalender, Pelajari, atau pengingat */
+function mulai(k,o){if(!me){askLogin();return}if(Date.now()-TRKa>5*6e4)tarik();const t=ini();k=k||t;if(!k||!dayOpen(...md(k))){masuk({t:"rak"});return}masuk(hal(k,o))}
+
+const sw=(a,on,l)=>`<button type="button" class="jw" role="switch" data-j="${a}" aria-checked="${!!on}" aria-label="${esc(l)}"></button>`;
+const ta=(f,v,r,ph,c="jru",n)=>`<textarea class="${c}" rows="${r}" data-f="${f}"${n?` maxlength="${n}"`:""} placeholder="${esc(ph)}" aria-label="${esc(ph)}">${esc(v)}</textarea>`;
+const ayatH=(a,k)=>a?`<div class="jve"><mark>${esc(teks(a.ref,a.teks)||tr("Memuat ayat…","Loading the verse…"))}</mark><span class="rf">${esc(lbl(a.ref))}${refHari(k)===a.ref?" · "+tr("ayat hari ini","verse of the day"):""}</span></div>`:`<p class="jmu">${P&&P.ok?tr("Ayat belum bisa dimuat. Coba lagi saat ada internet.","The verse could not load. Try again when you are online."):tr("Memuat ayat…","Loading the verse…")}</p>`;
+function pilihA(k,a){const[m,d]=md(k),l=pilihan(m,d),r=rentang(m,d);let h=l.map(x=>`<button type="button" data-j="av" data-v="${x}"><b>${esc(lbl(x,1))}</b>${esc((t=>t.length>90?t.slice(0,90)+"…":t)(teks(x,"")))}</button>`).join("");
+ const nm=r.map(x=>refLblS(x[0]+" "+x[1]));
+ if(!P.pc)h+=`<button type="button" class="jmu" data-j="ap">＋ ${esc(tr("Pilih ayat lain dari ","Pick another verse from ")+nm.slice(0,-1).join(", ")+(nm.length>1?tr(" atau "," or "):"")+nm[nm.length-1])}</button>`;
+ else{const x=r[P.pi||0],pilih=P.pv,seen=new Set();let g="";for(let v=x[2];v<=Math.min(x[3],200);v++){let n=String(v);if(!I()){const e=enV(x[0],x[1],v);n=e[0]===x[1]?String(e[1]):e.join(":")}if(seen.has(n))continue;seen.add(n);const ref=x[0]+" "+x[1]+":"+v;g+=`<button type="button" data-j="an" data-v="${ref}" class="${I()&&KT&&KT.v[ref]?"h":""}" aria-pressed="${pilih===ref}">${n}</button>`}
+  h+=`<div class="jvp"><div class="jch">${r.map((q,i)=>`<button type="button" class="jc" data-j="ac" data-v="${i}" aria-pressed="${i===(P.pi||0)}">${esc(nm[i])}</button>`).join("")}</div><div class="jng">${g}</div>`+
+  (pilih?`<div class="jow"><b>${esc(lbl(pilih))}</b><p class="jsm jmu" style="margin:2px 0">${tr("Teks ayat ini belum tersimpan di app. Buka di SABDA, lalu tulis atau tempel ayatnya di sini.","This verse's text is not in the app. Open it on Bible Gateway, then write or paste it here.")} <a href="${passUrl(I()?pilih:enR(pilih))}" target="_blank" rel="noopener">${tr("Buka di SABDA","Open on Bible Gateway")} ›</a></p><textarea rows="3" id="jaw" maxlength="2000" placeholder="${tr("Tulis ayatnya…","Write the verse…")}" aria-label="${tr("Tulis ayatnya","Write the verse")}">${esc(P.pt||"")}</textarea><button type="button" class="jpr" data-j="ao">${tr("Pakai ayat ini","Use this verse")}</button></div>`:"")+"</div>"}
+ return`<div class="jvl">${h}</div>`}
+const cuplik=(k,n)=>{const e=E(k),a=e.ayat;return[a?lbl(a.ref,1)+" · "+teks(a.ref,a.teks):"",e.amati,e.allah.map(attN).join(" · "),T_(e.hidup)||e.langkah,e.doa,e.syukur.filter(T_).join(" · "),T_(e.kata)?e.kata+" · "+W2(CAPN[e.cap]):""][n]||""};
+const isiB=(k,n)=>{const e=E(k),H=t=>`<p class="jhi">${esc(t)}</p>`;
+ if(n===0)return H(tr("Ayat mana yang paling berbicara kepadamu?","Which verse speaks to you most?"))+ayatH(ayat(k),k)+`<div style="margin-top:6px"><button type="button" class="jc" data-j="ag" aria-expanded="${!!P.pk}" aria-pressed="${!!P.pk}">${P.pk?tr("Tutup","Close"):tr("Ganti ayat","Change verse")}</button></div>`+(P.pk?pilihA(k):"");
+ if(n===1&&e.mode==="bebas")return ta("amati",e.amati,12,tr("Tulis apa saja: pertanyaan, gambar dengan kata, lagu, surat untuk Tuhan…","Write anything: questions, word pictures, a song, a letter to God…"));
+ if(n===1){const q=tanya(k),l=P.sq?q:q.slice(0,2);return H(tr("Apa yang terjadi? Apa yang kamu perhatikan?","What happens? What do you notice?"))+`<div class="jch" style="margin-bottom:6px">${l.map(([i,t])=>`<button type="button" class="jc" data-j="li" data-v="${esc(i)}" aria-pressed="${e.lihat.includes(i)}">${esc(t)}</button>`).join("")}${q.length>l.length?`<button type="button" class="jc" data-j="lq">+${q.length-l.length} ${tr("pertanyaan",q.length-l.length===1?"question":"questions")}</button>`:""}</div>`+ta("amati",e.amati,4,tr("Tulis pengamatanmu…","Write what you see…"))}
+ if(n===2){const sd=e.allah.filter(a=>!ATT.some(q=>q[0]===a)),x=P.sa||e.allah.some(a=>ATT.findIndex(q=>q[0]===a)>5),c=a=>`<button type="button" class="jc" data-j="al" data-v="${esc(a)}" aria-pressed="${e.allah.includes(a)}">${esc(attN(a))}</button>`;
+  return H(tr("Hari ini aku melihat Allah sebagai…","Today I see God as…"))+`<div class="jch">${ATT.slice(0,x?12:6).map(a=>c(a[0])).join("")}${sd.map(c).join("")}${x?"":`<button type="button" class="jc" data-j="a6">+6</button>`}<button type="button" class="jc" data-j="as" aria-expanded="${!!P.si}" aria-label="${tr("Tulis sifat sendiri","Add your own")}">＋</button></div>${P.si?`<div class="jst"><input id="jsi" maxlength="30" placeholder="${tr("Tulis sifat sendiri…","Write your own…")}" aria-label="${tr("Tulis sifat sendiri","Write your own")}"><button type="button" class="jnx" style="margin:0" data-j="at">${tr("Tambah","Add")}</button></div>`:""}<p class="jsm jmu" style="margin:6px 0 0">${tr('Pilih sampai 3. Terkumpul di Rak jurnal sebagai "Allah yang kukenal".','Pick up to 3. Collected in your shelf as "The God I know".')}</p>`}
+ if(n===3){const r=PJ&&PJ.rn&&PJ.rn[k],q=r&&(I()?r[7]:r[8]);return H(tr("Apa artinya untuk hidupku sekarang?","What does it mean for my life now?"))+(q?`<div class="jsm jmu" style="margin-bottom:4px">💭 ${tr("Pertanyaan renungan:","Reflection question:")} ${esc(q)}</div>`:"")+ta("hidup",e.hidup,3,tr("Tulis penerapanmu…","Write your application…"))+
+  `<div class="jst"><label class="jk" for="jla">${tr("Langkah kecil","Small step")}</label><input id="jla" data-f="langkah" maxlength="300" value="${esc(e.langkah)}" placeholder="${tr("Satu hal yang mau kulakukan…","One thing I will do…")}"></div><div class="jtg">${sw("in",e.ingat,tr("Tanyakan besok","Ask me tomorrow"))}<span>${tr('Tanyakan besok: "Sudah kamu lakukan?"','Ask me tomorrow: "Did you do it?"')}</span></div>`}
+ if(n===4)return H(tr("Ubah yang kamu pelajari menjadi doa","Turn what you learned into a prayer"))+ta("doa",e.doa,3,tr("Tuhan, …","Lord, …"))+`<div class="jtg">${sw("kd",e.keDoa,tr("Simpan juga ke Jurnal doa","Also save to Prayer journal"))}<span>${tr("Simpan juga ke Jurnal doa (bisa ditandai dijawab nanti)","Also save to Prayer journal (mark answered later)")}</span></div>`;
+ if(n===5)return H(tr("Tiga hal yang kusyukuri hari ini","Three things I'm thankful for today"))+`<div class="jth">${[0,1,2].map(i=>`<div><input data-f="syukur" data-i="${i}" maxlength="300" value="${esc(e.syukur[i])}" placeholder="…" aria-label="${tr("Syukur","Thanks")} ${i+1}"></div>`).join("")}</div>`;
+ return H(tr("Satu kata untuk hari ini","One word for today"))+`<input class="jwo" data-f="kata" maxlength="40" value="${esc(e.kata)}" placeholder="${tr("menyediakan","provide")}" aria-label="${tr("Satu kata untuk hari ini","One word for today")}"><p class="jhi" style="margin-top:12px">${tr("Cap halaman","Page stamp")}</p><div class="jcs">${Object.keys(ICO).map(c=>`<button type="button" data-j="cp" data-v="${c}" aria-pressed="${e.cap===c}" aria-label="${esc(W2(CAPN[c]))}" title="${esc(W2(CAPN[c]))}">${svg(c,20)}</button>`).join("")}</div>`};
+function bagian(k,n){const e=E(k),d=jadi(e)[n],o=P.op===n,p=rapi(cuplik(k,n)),l=susun(e).filter(x=>x!=="bk"),t=n===1&&e.mode==="bebas"?["Halaman bebas","Free page"]:JDL[n];
+ return`<section class="jse" data-s="${n}"><button type="button" class="jah" data-j="op" data-v="${n}" aria-expanded="${o}"><span class="jnu${d?" ok":""}">${d?"✓":n+1}</span><span class="at"><b>${W2(t)}</b>${o?"":`<small>${p?esc(p.slice(0,120)):tr("Ketuk untuk menulis","Tap to write")}</small>`}</span><span class="jcv" aria-hidden="true">${o?"−":"+"}</span></button>${o?`<div class="jab">${isiB(k,n)}${n!==l[l.length-1]?`<button type="button" class="jnx" data-j="nx" data-v="${l[l.indexOf(n)+1]}">${tr("Lanjut","Next")} ›</button>`:""}</div>`:""}</section>`}
+const bkT=e=>T_(e.bk.txt)||T_(e.hidup);
+/* berkat yang sudah dikirim dari halaman ini, kalau masih ada */
+const bkAda=e=>!!(e.bk.sent&&notes[me]&&notes[me][e.bk.sent]);
+function bkH(k){const e=E(k),a=ayat(k),o=e.bk.on;return`<div class="jbb"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:17px" aria-hidden="true">💗</span><h3>${tr("Jadikan berkat","Share as a blessing")}</h3><span style="margin-left:auto;display:flex">${sw("bo",o,tr("Jadikan berkat","Share as a blessing"))}</span></div>`+
+ (o?`<p class="jsm jmu" style="margin:0 0 6px">${tr("Tulisan ini masuk ke Berkat komsel bersama ayatmu. Teman bisa memberi 💗, membalas, dan membagikannya ke story. Bagian jurnal lain tetap pribadi.","This goes to the group's Blessings with your verse. Friends can 💗, reply and share it to a story. The rest of your journal stays private.")}</p>${ta("bk",e.bk.txt||e.hidup,3,tr('Diambil dari "Untuk hidupku". Boleh diubah…','Taken from "For my life". Edit if you like…'),"",2000)}${a?`<div class="jsm" style="color:var(--accent);font-weight:600;margin-top:4px">📖 ${esc(lbl(a.ref))} · ${tr("ayat ikut terlampir","verse attached")}</div>`:""}${bkAda(e)?`<div class="jsm jmu" style="margin-top:4px">✓ ${tr("Sudah terkirim. Mengirim lagi memperbarui berkat yang sama.","Already sent. Sending again updates the same blessing.")}</div>`:""}<div class="jac"><button type="button" class="jgh" data-j="bs">📤 ${tr("Bagikan ke story","Share to story")}</button><button type="button" class="jpr" data-j="bg">${bkAda(e)?tr("Perbarui berkat","Update blessing"):tr("Kirim berkat","Send blessing")}</button></div>`
+ :`<p class="jsm jmu" style="margin:-4px 0 0">${tr("Kirim satu tulisan ke Berkat komsel","Send one line to your group's Blessings")}</p>`)+"</div>"}
+function kepala(k,ro){const e=E(k),[m,d]=md(k),w=WD[new Date(2027,m,d).getDay()],r=reading(m,d).raw,b=["pl","pb","mz","am"].filter(x=>r[x]).flatMap(x=>r[x].split(";").map(q=>refLblS(q.trim()))).join(" · ");
+ return`<div class="jcap" role="img" aria-label="${esc(tr("Cap: ","Stamp: ")+W2(CAPN[e.cap]))}">${svg(e.cap,22,1.4)}<span>${MDs(m,d).toUpperCase()}</span></div><div class="jdd">${w}, ${MD(m,d)}</div><div class="jdy">${tr(`Hari ${doy(m,d)} dari 365`,`Day ${doy(m,d)} of 365`)}</div><div class="jdy o">📖 ${esc(b)}</div>
+ ${ro&&e.mood===null?"":`<div class="jmd"><span class="jsm jmu">${tr("Hatiku:","I feel:")} <b>${e.mood===null?"…":W2(MOOD[e.mood][1])}</b></span><span>${ro?MOOD[e.mood][0]:MOOD.map((x,i)=>`<button type="button" data-j="mo" data-v="${i}" aria-pressed="${e.mood===i}" aria-label="${W2(x[1])}" title="${W2(x[1])}">${x[0]}</button>`).join("")}</span></div>`}`}
+const langkahB=k=>{const e=E(k);return`<div class="jac"><button type="button" class="jgh" data-jl="0|${k}">${tr("Belum","Not yet")}</button><button type="button" class="jgh" data-jl="1|${k}">${tr("Sudah ✓","Done ✓")}</button></div>`};
+function baca(k){const e=E(k),d=jadi(e),t=(n,h)=>d[n]?`<section class="jrr"><h3><span class="jnu ok">${n+1}</span>${W2(n===1&&e.mode==="bebas"?["Halaman bebas","Free page"]:JDL[n])}</h3>${h}</section>`:"",p=s=>T_(s)?`<p>${esc(T_(s))}</p>`:"";
+ return`<div class="jpg">${kepala(k,1)}${t(0,ayatH(e.ayat,k))}${t(1,p(e.amati))}${t(2,`<div class="jch">${e.allah.map(a=>`<span class="jc on">${esc(attN(a))}</span>`).join("")}</div>`)}${t(3,p(e.hidup)+(T_(e.langkah)?`<div class="jst"><span class="jk">${tr("Langkah kecil","Small step")}</span><span>${esc(e.langkah)}${e.langkahDone===true?" ✓":""}</span></div>${e.langkahDone!==true&&k!==ini()?langkahB(k):""}`:""))}${t(4,p(e.doa))}${t(5,`<p>${e.syukur.filter(T_).map((x,i)=>i+1+". "+esc(x)).join("\n")}</p>`)}${t(6,`<div class="jwo">${esc(e.kata)}</div>`)}<div class="jft">🔒 ${tr("Hanya kamu yang bisa membaca jurnal ini.","Only you can read this journal.")}</div></div><div class="jac"><button type="button" class="jgh" data-j="sh">📤 ${tr("Bagikan halaman","Share page")}</button><button type="button" class="jpr" data-j="ub">${tr("Ubah","Edit")}</button></div>`}
+function halH(p){const k=p.k,e=E(k),[m,d]=md(k);if(p.ro)return baca(k);const g=maju(e);
+ return`<div class="jpo"><span>${k===ini()?tr("Halaman hari ini","Today's page"):tr("Halaman ","Page ")+MDs(m,d)}</span><div class="jbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.pct}" aria-label="${tr("Kemajuan","Progress")}"><i style="width:${g.pct}%"></i></div><span class="jpc">${g.txt}</span></div>
+ <div style="margin-bottom:10px"><div class="jseg" role="group" aria-label="${tr("Mode","Mode")}">${[["lengkap",["Lengkap","Full"]],["singkat",["3 menit","3 min"]],["bebas",["Bebas","Free"]]].map(([x,l])=>`<button type="button" data-j="md" data-v="${x}" aria-pressed="${e.mode===x}">${W2(l)}</button>`).join("")}</div></div>
+ <div class="jpg">${kepala(k)}${susun(e).map(n=>n==="bk"?bkH(k):bagian(k,n)).join("")}<div class="jft">🔒 ${tr("Tersimpan otomatis. Hanya kamu yang bisa membaca jurnal ini.","Saved automatically. Only you can read this journal.")}</div></div>
+ <div class="jac"><button type="button" class="jgh" data-j="sh">📤 ${tr("Bagikan halaman","Share page")}</button><button type="button" class="jpr" data-j="ok">${tr("Selesai","Done")}</button></div>`}
+function gambar(){if(!P||!EL)return;const y=EL.scrollTop,t=ini(),hk=P.t==="hal"?P.k:t&&dayOpen(...md(t))?t:null,sama=!hk||hk===t;EL.setAttribute("aria-label",tr("Jurnal Alkitab","Bible journal"));
+ EL.firstChild.innerHTML=`<button type="button" class="jbk" data-j="bk">‹ ${tr("Kembali","Back")}</button><h2 tabindex="-1">${P.t==="rak"?tr("Rak jurnal","Journal shelf"):tr("Jurnal Alkitab","Bible journal")}</h2><p class="jsu">${P.t==="rak"?tr("Semua halaman jurnalmu dalam satu tempat. Ketuk tanggal untuk membaca lagi.","All your journal pages in one place. Tap a date to read it again."):tr("Halaman pribadi setiap hari, dipandu dari bacaan hari itu.","A private page every day, guided by that day's reading.")}</p>
+ <div class="jtb" role="tablist">${hk?`<button type="button" role="tab" data-j="tb" data-v="hal" aria-selected="${P.t==="hal"}">${sama?tr("Halaman hari ini","Today's page"):tr("Halaman ","Page ")+MDs(...md(hk))}</button>`:""}<button type="button" role="tab" data-j="tb" data-v="rak" aria-selected="${P.t==="rak"}">${tr("Rak jurnal","Journal shelf")}</button></div>${P.t==="rak"?rakH():halH(P)}`;
+ EL.scrollTop=y;EL.querySelectorAll("textarea").forEach(tinggi)}
+/* kotak tulisan memanjang mengikuti isinya, kelipatan 28px */
+function tinggi(t){t.style.height="auto";const h=t.scrollHeight;t.style.height=(t.classList.contains("jru")?Math.ceil(h/28)*28:h)+"px"}
+function kemajuan(){const e=E(P.k),g=maju(e),d=jadi(e),b=EL.querySelector(".jbr");if(!b)return;b.firstChild.style.width=g.pct+"%";b.setAttribute("aria-valuenow",g.pct);EL.querySelector(".jpc").textContent=g.txt;EL.querySelectorAll(".jse").forEach(s=>{const n=+s.dataset.s,q=s.querySelector(".jnu");q.classList.toggle("ok",d[n]);q.textContent=d[n]?"✓":n+1})}
+const bukaB=n=>{P.op=n;P.pk=P.pc=P.pv=P.si=0;gambar();const s=EL.querySelector(`.jse[data-s="${n}"]`);if(s){const y=s.getBoundingClientRect().top-EL.getBoundingClientRect().top;if(y<44||y>EL.clientHeight*.55)EL.scrollTop+=y-48;s.querySelector(".jah").focus({preventScroll:true})}};
+const pakai=(k,r,t)=>{put(k,"ayat",{ref:r,teks:t});P.pk=P.pc=P.pv=0;P.pt="";gambar()};
+const cAyat=k=>{if(!E(k).ayat){const a=ayatD(k);if(a&&a.teks)put(k,"ayat",a)}};
+const AK={
+ bk:()=>history.back(),
+ tb:v=>{if(v===P.t)return;tutupTulis();if(v==="rak"){const p={t:"rak",k0:P.t==="hal"?P.k:0};ST[ST.length-1]=P=p}else ST[ST.length-1]=P=hal(ini());gambar();EL.scrollTop=0},
+ md:v=>{put(P.k,"mode",v);bukaB(awal(P.k))},
+ mo:v=>{put(P.k,"mood",E(P.k).mood===+v?null:+v);gambar()},
+ op:v=>{v=+v;if(P.op===4)doaKe(P.k);if(P.op===v){P.op=-1;gambar()}else bukaB(v)},
+ nx:v=>{if(P.op===0)cAyat(P.k);if(P.op===4)doaKe(P.k);bukaB(+v)},
+ ag:()=>{P.pk=!P.pk;P.pc=P.pv=0;gambar();if(P.pk&&!I()){const p=P;Promise.all([...new Set(rentang(...md(P.k)).map(x=>x[0]))].map(web)).then(()=>{if(P===p&&p.pk)gambar()})}},
+ ap:()=>{const l=rentang(...md(P.k)),p=uR((ayat(P.k)||{}).ref),i=l.findIndex(x=>p&&x[0]===p.b&&x[1]===p.c);P.pc=1;P.pi=Math.max(0,i);gambar();const g=EL.querySelector(".jvp");if(g)g.scrollIntoView({block:"nearest"})},
+ ac:v=>{P.pi=+v;P.pv=0;const s=EL.querySelector(".jvl").scrollTop;gambar();EL.querySelector(".jvl").scrollTop=s},
+ av:v=>pakai(P.k,v,teks(v,"")),
+ an:async v=>{let t=I()?KT&&KT.v[v]:"";if(!I()){await web(uR(v).b);t=webT(v)}if(t){pakai(P.k,v,rapi(t));return}const s=EL.querySelector(".jvl").scrollTop;P.pv=v;P.pt="";gambar();const l=EL.querySelector(".jvl"),q=$("jaw");l.scrollTop=q?l.scrollHeight:s;if(q)l.scrollIntoView({block:"nearest"})},
+ ao:()=>{const t=rapi($("jaw").value);if(!t){$("jaw").focus();return}pakai(P.k,P.pv,t)},
+ lq:()=>{P.sq=1;gambar()},
+ li:v=>{const l=E(P.k).lihat.slice(),i=l.indexOf(v);i>=0?l.splice(i,1):l.push(v);put(P.k,"lihat",l);gambar()},
+ a6:()=>{P.sa=1;gambar()},as:()=>{P.si=!P.si;P.sa=1;gambar();if(P.si)$("jsi").focus()},
+ al:v=>{const l=E(P.k).allah.slice(),i=l.indexOf(v);if(i>=0)l.splice(i,1);else{if(l.length>=3){toastMsg(tr("Maksimal 3","Up to 3"),"✋");return}l.push(v)}put(P.k,"allah",l);gambar()},
+ at:()=>{let v=rapi($("jsi").value).slice(0,30);if(!v)return;const x=ATT.find(q=>q.some(w=>w.toLowerCase()===v.toLowerCase()));if(x)v=x[0];if(!E(P.k).allah.includes(v))AK.al(v);if(E(P.k).allah.includes(v)){P.si=0;gambar()}},
+ in:()=>{put(P.k,"ingat",!E(P.k).ingat);gambar()},
+ kd:()=>{put(P.k,"keDoa",!E(P.k).keDoa);doaKe(P.k);gambar()},
+ cp:v=>{put(P.k,"cap",v);gambar()},
+ bo:()=>{const e=E(P.k);put(P.k,"bk",{...e.bk,on:!e.bk.on});gambar()},
+ bg:(v,b)=>kirimBk(P.k,b),bs:()=>bagi(P.k,"berkat"),sh:()=>bagi(P.k,"jurnal"),
+ ok:()=>{const k=P.k;if(P.op===0)cAyat(k);tutupTulis();if(isi(k)){toastMsg(tr("Halaman "+doy(...md(k))+" tersimpan","Page "+doy(...md(k))+" saved"))}ST[ST.length-1]=P={t:"rak"};gambar();EL.scrollTop=0;drawDays()},
+ ub:()=>{ST[ST.length-1]=P=hal(P.k);gambar();EL.scrollTop=0},
+ rm:v=>{RM=Math.max(0,Math.min(11,RM+ +v));gambar()},
+ rd:v=>{masuk(hal(v,isi(v)?{ro:1}:{}))},
+ va:()=>{P.va=1;gambar()},
+ pdf:(v,b)=>buku(b)};
+function pasangE(){EL.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(!b||b.disabled)return;const f=b.dataset.j,v=b.dataset.v;AK[f](v,b);
+  /* fokus tetap di tombol yang sama setelah digambar ulang */
+  if(P&&!b.isConnected&&(!D.activeElement||D.activeElement===D.body)){const n=[...EL.querySelectorAll(`[data-j="${f}"]`)].find(x=>x.dataset.v===v);if(n)n.focus({preventScroll:true})}});
+ EL.addEventListener("input",e=>{const t=e.target,f=t.dataset.f;if(t.tagName==="TEXTAREA")tinggi(t);if(t.id==="jaw"){P.pt=t.value;return}if(!f)return;const k=P.k;if(f==="syukur"){const l=E(k).syukur.slice();l[+t.dataset.i]=t.value;put(k,f,l)}else if(f==="bk")put(k,"bk",{...E(k).bk,txt:t.value});else put(k,f,t.value);kemajuan()});
+ EL.addEventListener("change",e=>{if(e.target.dataset.f==="doa"&&P)doaKe(P.k)});
+ EL.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="jsi"){e.preventDefault();AK.at()}})}
+
+/* ---------- Jadikan berkat: memakai catatan berkat yang sudah ada (noteOf + writeUser) ---------- */
+function bkAyat(k){const a=ayat(k);if(!a)return"";const r=lbl(a.ref);let t=teks(a.ref,a.teks).replace(/["“]([^"“”]*)["”]/g,"‘$1’").replace(/["“”]/g,""),n=200-r.length-3;if(!t)return r;if(t.length>n){t=t.slice(0,n-1);t=t.slice(0,t.lastIndexOf(" ")).replace(/[\s,;:.–-]+$/,"")+"…"}return ayClean("“"+t+"” "+r)}
+async function kirimBk(k,b){const e=E(k),t=bkT(e);if(!t){toastMsg(tr('Tulis dulu "Untuk hidupku" atau isi kotak berkatnya.','Write "For my life" or fill in the blessing box first.'),"✏️");return}if(!me||!canW)return;if(!nick[me]&&!names[me]){openName();return}
+ const u=me,tx=b.textContent;b.disabled=true;b.textContent=T.sending;
+ try{/* catatan berkat belum terbaca: baca dulu supaya berkat lain tidak tertimpa */
+  if(!notes[u]){const s=await db.doc("berkat/"+u).get(),x=s.exists&&s.data().notes;if(me!==u)return;if(!notes[u])notes[u]=x&&typeof x==="object"?x:{}}
+  const n=myNotes(u),lama=e.bk.sent&&n[e.bk.sent],a=ayat(k),nk=lama?e.bk.sent:k+"-"+(a?jalur(k,a.ref):"pl")+"-"+Date.now();n[nk]=noteOf(t,bkAyat(k));if(lama)n[nk].at=lama.at;
+  const w=writeUser(u,n),off=!navigator.onLine;if(off)w.catch(()=>{});else await w;if(me!==u)return;notes[u]=n;put(k,"bk",{...E(k).bk,sent:nk});drawDays();toastMsg(off?tr("Sedang offline. Berkat terkirim saat internet kembali.","You're offline. The blessing is sent when you're back online."):lama?tr("Berkat diperbarui","Blessing updated"):tr("Berkat terkirim ke komsel","Blessing sent to your group"),"💗");if(P&&P.k===k)gambar()}
+ catch(x){console.error(x);if(b.isConnected){b.disabled=false;b.textContent=tx}toastMsg(tr("Berkat belum terkirim. Coba lagi.","The blessing was not sent. Try again."),"⚠️")}}
+
+/* ---------- Rak ---------- */
+let RM=inYear?tM:lewat()?11:0;
+const akhirB=m=>+todayD()>=new Date(2027,m,S[m].length).getTime();
+function terbanyak(l,f){const n=new Map();l.forEach(k=>[].concat(f(E(k))).forEach(w=>{w=T_(w);if(!w)return;const q=w.toLowerCase(),x=n.get(q)||[w,0];x[1]++;n.set(q,x)}));return[...n.values()].sort((a,b)=>b[1]-a[1])}
+/* halaman favorit = bagian terisi paling banyak, lalu tulisan paling panjang */
+const pjg=e=>[e.amati,e.hidup,e.langkah,e.doa,...e.syukur,e.kata].join("").length,favorit=l=>l.slice().sort((a,b)=>jadi(E(b)).filter(Boolean).length-jadi(E(a)).filter(Boolean).length||pjg(E(b))-pjg(E(a)))[0];
+const doaJ=(a,z)=>DOA.filter(q=>q.a>=a&&q.a<z).sort((p,q)=>p.a-q.a);
+function kilas(l,a,z,h){if(!l.length)return"";const f=favorit(l),w=terbanyak(l,e=>e.kata)[0],d=doaJ(a,z);
+ return`<div class="jcd"><div class="jk">${esc(h)}</div><div class="jli" style="margin-top:4px"><button type="button" data-j="rd" data-v="${f}"><b>⭐ ${tr("Halaman favorit","Favourite page")}</b> <span class="jsm jmu">· ${MD(...md(f))}</span><p>${esc(rapi(E(f).hidup||E(f).amati||E(f).doa||cuplik(f,0)||E(f).kata))}</p></button></div>${w?`<div class="jli" style="border-top:1px solid var(--jl);padding:10px 0"><b>${tr("Kata terbanyak","Most frequent word")}</b> <span class="jsm jmu">· ${w[1]}×</span><div class="jcl" style="justify-content:flex-start;padding:0"><span style="font-size:26px">${esc(w[0])}</span></div></div>`:""}<div class="jli" style="border-top:1px solid var(--jl);padding:10px 0 0"><b>🙌 ${tr("Doa yang dijawab","Answered prayers")}</b> <span class="jsm jmu">· ${d.length}</span>${d.length?d.slice(0,10).map(q=>`<p style="white-space:normal">${esc(q.x.length>160?q.x.slice(0,160)+"…":q.x)}</p>`).join(""):`<p style="white-space:normal">${tr("Tandai doa yang dijawab di Jurnal doa, nanti muncul di sini.","Mark answered prayers in the Prayer journal and they show up here.")}</p>`}</div></div>`}
+function rakH(){const l=hari(),m=RM,lb=l.filter(k=>md(k)[0]===m),t=ini();
+ let run=0,q=t?doy(tM,tD):lewat()?365:0;const sd=new Set(l.map(k=>doy(...md(k))));if(q&&!sd.has(q))q--;while(sd.has(q)){run++;q--}
+ const ls=l.filter(k=>T_(E(k).langkah)),lx=ls.filter(k=>E(k).langkahDone===true).length;
+ let c=tr("Sen Sel Rab Kam Jum Sab Min","Mon Tue Wed Thu Fri Sat Sun").split(" ").map(h=>`<div class="h">${h}</div>`).join("")+"<div></div>".repeat((new Date(2027,m,1).getDay()+6)%7);
+ for(let d=1;d<=S[m].length;d++){const k=key(m,d),f=isi(k),e=E(k),op=dayOpen(m,d);c+=`<button type="button" class="d${f?" f":""}${k===t?" t":""}" data-j="rd" data-v="${k}"${op?"":" disabled"} aria-label="${esc(MD(m,d)+(f?", "+tr("ada jurnal","has a journal"):""))}">${f?`<small>${d}</small>${svg(e.cap,15)}${e.mood===null?"":`<span class="m">${MOOD[e.mood][0]}</span>`}`:d}</button>`}
+ const w=terbanyak(lb,e=>e.kata).slice(0,24),mx=w[0]?w[0][1]:1,at=terbanyak(l,e=>e.allah).slice(0,12),am=at[0]?at[0][1]:1,ay=l.filter(k=>E(k).ayat).reverse(),n0=P.va?ay.length:5,note=x=>`<p class="jsm jmu" style="margin:6px 0 0">${x}</p>`;
+ const thn=lewat()||inYear&&tM===11&&tD>=25,des=lewat()||inYear&&tM===11;
+ return(t||lewat()?"":`<div class="jcd jsm">${tr("Halaman pertama terbuka pada 1 Januari 2027.","The first page opens on 1 January 2027.")}</div>`)+`<div class="jsa"><div><b>${l.length}</b><span>${tr("halaman",l.length===1?"page":"pages")}</span></div><div><b>${run}</b><span>${tr("hari berturut-turut","day streak")}</span></div><div><b>${lx}/${ls.length}</b><span>${tr("langkah kecil dilakukan","small steps done")}</span></div></div>
+ <div class="jcd"><div class="jmn"><b>${MON[m]} 2027</b><span><button type="button" data-j="rm" data-v="-1" aria-label="${tr("Bulan sebelumnya","Previous month")}"${m?"":" disabled"}>‹</button><button type="button" data-j="rm" data-v="1" aria-label="${tr("Bulan berikutnya","Next month")}"${m<11?"":" disabled"}>›</button></span></div><div class="jca" id="jca">${c}</div>${note(tr("Ikon = cap halaman, emoji = suasana hati.","Icon = page stamp, emoji = mood."))}</div>
+ <div class="jcd"><div class="jk">${m===(inYear?tM:-1)?tr("Kata-kata bulan ini","Words this month"):tr("Kata-kata bulan ","Words in ")+MON[m]}</div>${w.length?`<div class="jcl">${w.map(([x,n])=>`<span style="font-size:${mx===1?20:Math.round(15+15*(n-1)/(mx-1))}px" title="${n}×">${esc(x)}</span>`).join("")}</div>`:note(tr('Kata dari "Satu kata" akan terkumpul di sini.','Words from "One word" gather here.'))}</div>
+ <div class="jcd"><div class="jk">${tr("Allah yang kukenal","The God I know")}</div>${at.length?`<div class="jbs" style="margin-top:6px">${at.map(([x,n])=>`<div><span>${esc(attN(x))}</span><em><i style="width:${Math.round(n/am*100)}%"></i></em><b class="jsm">${n}×</b></div>`).join("")}</div>`:note(tr('Sifat Allah yang kamu pilih akan terkumpul di sini.','The attributes of God you pick gather here.'))}</div>
+ <div class="jcd"><div class="jk">${tr("Ayat-ayat yang kustabilo","Verses I highlighted")}</div>${ay.length?`<div class="jli">${ay.slice(0,n0).map(k=>{const a=E(k).ayat;return`<button type="button" data-j="rd" data-v="${k}"><b>${esc(lbl(a.ref,1))}</b> <span class="jsm jmu">· ${MDs(...md(k))}</span><p>${esc(teks(a.ref,a.teks))}</p></button>`}).join("")}</div>${ay.length>n0?`<button type="button" class="jnx" style="margin:0" data-j="va">${tr("Lihat semua","See all")} (${ay.length}) ›</button>`:""}`:note(tr("Ayat yang kamu pilih akan terkumpul di sini.","The verses you pick gather here."))}</div>`+
+ (thn?kilas(l,new Date(2027,0,1).getTime(),new Date(2028,0,1).getTime(),tr("Kilas balik 2027","Look back at 2027")):"")+(akhirB(m)&&lb.length?kilas(lb,new Date(2027,m,1).getTime(),new Date(2027,m+1,1).getTime(),tr("Kilas balik ","Look back at ")+MON[m]):thn?"":`<div class="jcd"><div class="jk">${tr("Kilas balik","Look back")}</div>${note(tr('Setiap akhir bulan, Rak jurnal menampilkan halaman favoritmu, kata yang paling sering, dan doa-doa yang sudah dijawab. Di akhir tahun ada "Buku jurnal 2027" yang bisa diunduh sebagai PDF.','At each month\'s end, the shelf shows your favourite page, most frequent word and answered prayers. At year\'s end there is a "2027 Journal book" to download as a PDF.'))}</div>`)+
+ (des&&l.length?`<div class="jcd"><div class="jen"><div class="ic">${svg("pelita",24)}</div><div style="flex:1"><b>${tr("Buku jurnal 2027","2027 Journal book")}</b><span class="jsm jmu">${tr(l.length+" halaman, satu per hari yang berisi jurnal. Hanya kamu yang punya.",l.length+(l.length===1?" page":" pages")+", one per day with a journal. Only you have it.")}</span></div></div><div style="margin-top:10px;display:grid"><button type="button" class="jpr" data-j="pdf">⬇ ${tr("Unduh PDF","Download PDF")}</button></div></div>`:"")}
+/* geser kalender rak ke bulan lain */
+{let x=null,y=0;D.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest("#jca");x=null;if(c&&e.touches.length===1){x=e.touches[0].clientX;y=e.touches[0].clientY}},{passive:true});D.addEventListener("touchend",e=>{if(x===null)return;const t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;x=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&P&&P.t==="rak")AK.rm(dx<0?1:-1)},{passive:true})}
+
+/* ---------- gambar: kartu "Kertas jurnal" dan halaman buku PDF ---------- */
+const FC=s=>`700 ${s}px Caveat, Literata, Georgia, serif`,FL=s=>`600 ${s}px Literata, Georgia, serif`,FV=s=>`italic 500 ${s}px "Literata Berkat", Literata, Georgia, serif`,FG=w=>s=>`${w} ${s}px Figtree, system-ui, sans-serif`;
+/* warna tema app sebagai #rrggbb */
+function palet(){const q=D.createElement("span"),cv=D.createElement("canvas"),x=cv.getContext("2d",{willReadFrequently:true}),o={};q.className="jr";q.style.cssText="position:absolute;visibility:hidden";D.body.appendChild(q);cv.width=cv.height=1;
+ const f=(v,bg)=>{const s=D.createElement("i");s.style.color=v;q.appendChild(s);if(bg){x.fillStyle=bg;x.fillRect(0,0,1,1)}else x.clearRect(0,0,1,1);x.fillStyle=getComputedStyle(s).color;x.fillRect(0,0,1,1);const d=x.getImageData(0,0,1,1).data;return"#"+[d[0],d[1],d[2]].map(n=>n.toString(16).padStart(2,"0")).join("")};
+ o.bg=f("var(--jp)");o.a=f("var(--accent)");o.on=f("var(--jo)");o.ink=f("var(--ink)");o.mut=f("var(--mute)");o.pn=f("var(--card-c)");o.e=f("var(--jl)");o.soft=f("var(--tint)");o.hl=f("var(--jh)");o.mg=f("var(--jm)",o.bg);o.rl=f("var(--jr)",o.bg);q.remove();return o}
+const fontG=()=>{font();const l=["700 30px Caveat","600 20px Literata","italic 500 20px Literata","500 12px Figtree","600 12px Figtree","700 12px Figtree"];return Promise.race([Promise.all(l.map(f=>D.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))])};
+function bungkus(g,t,mw){const o=[];for(const p of String(t).split("\n")){let c="";for(let w of p.split(" ")){const q=c?c+" "+w:w;if(g.measureText(q).width<=mw){c=q;continue}if(c)o.push(c);while(g.measureText(w).width>mw&&w.length>1){let i=w.length-1;while(i>1&&g.measureText(w.slice(0,i)).width>mw)i--;o.push(w.slice(0,i));w=w.slice(i)}c=w}o.push(c)}return o}
+/* teks → baris-baris {h,d(x,y)}; mk = stabilo */
+function brs(g,C,t,o,z,mw){const s=o.s*z,f=o.f(s),lh=s*(o.lh||1.4),i=(o.in||0)*z;g.font=f;if(o.up)t=t.toUpperCase();return bungkus(g,t,mw-i).map((q,n)=>{const mt=n?0:(o.mt||0)*z;return{h:lh+mt,g:n===0&&o.gp,d(x,y){y+=mt;g.font=f;g.textBaseline="middle";const w=g.measureText(q).width,X=o.al==="center"?x+(mw-w)/2:x+i;if(o.mk&&q){g.fillStyle=C.hl;g.fillRect(X-2,y+lh*.45,w+4,lh*.45)}if(!n&&o.no){g.fillStyle=C.a;g.fillText(o.no,x,y+lh/2)}g.fillStyle=C[o.k||"ink"];g.fillText(q,X,y+lh/2)}}})}
+function chG(g,C,l,z,mw,mt,al){const s=10.5*z*1.333,h=s*1.75,f=FG(600)(s);g.font=f;const r=[[]];let x=0;l.forEach(t=>{const w=Math.min(mw,g.measureText(t).width+s*1.5);if(x&&x+w>mw){r.push([]);x=0}r[r.length-1].push([t,w]);x+=w+s*.45});return r.map((q,n)=>({h:h+(n?s*.4:mt*z),d(X,y){y+=n?s*.4:mt*z;const tw=q.reduce((a,b)=>a+b[1]+s*.45,-s*.45);let u=al?X+(mw-tw)/2:X;q.forEach(([t,w])=>{g.beginPath();g.roundRect(u,y,w,h,h/2);g.fillStyle=C.soft;g.fill();g.strokeStyle=C.a;g.lineWidth=1;g.stroke();g.font=f;g.fillStyle=C.a;g.textBaseline="middle";g.fillText(t,u+s*.75,y+h/2+.5);u+=w+s*.45})}}))}
+function capG(g,C,cx,cy,r,e,m,d){g.save();g.translate(cx,cy);g.rotate(-12*Math.PI/180);g.globalAlpha=.85;g.strokeStyle=C.a;g.fillStyle=C.a;g.lineWidth=r*.074;g.beginPath();g.arc(0,0,r-g.lineWidth/2,0,7);g.stroke();g.lineWidth=r*.037;g.setLineDash([r*.1,r*.1]);g.beginPath();g.arc(0,0,r*.8,0,7);g.stroke();g.setLineDash([]);
+ g.font=FG(700)(r*.27);g.textAlign="center";g.textBaseline="middle";g.fillText(MDs(m,d).toUpperCase(),0,r*.5);const k=r*.82/24;g.translate(-12*k,-r*.62);g.scale(k,k);g.lineWidth=1.4;g.lineCap=g.lineJoin="round";for(const x of ICO[e.cap].matchAll(/<path d="([^"]+)"|<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g)){if(x[1])g.stroke(new Path2D(x[1]));else{g.beginPath();g.arc(+x[2],+x[3],+x[4],0,7);g.stroke()}}g.restore()}
+const potong=(t,n)=>{t=rapi(t);return t.length>n?t.slice(0,t.lastIndexOf(" ",n)).replace(/[\s,;:.–-]+$/,"")+"…":t};
+/* kartu story (360×640); foot() digambar oleh blok kartu */
+function kartu(g,s,C){const e=E(s.k),[m,d]=md(s.k),a=s.pt.ayat&&(e.ayat||ayatD(s.k)),mw=290,x0=40;g.fillStyle=C.bg;g.fillRect(0,0,360,640);g.fillStyle=C.mg;g.fillRect(24,0,1.2,640);capG(g,C,301,62,37,e,m,d);
+ g.textAlign="left";g.textBaseline="middle";g.fillStyle=C.ink;g.font=FC(29);g.fillText(MD(m,d)+(I()?" 2027":", 2027"),x0,52);g.fillStyle=C.mut;g.font=FG(500)(13);g.fillText(tr("Jurnal Alkitab · Hari ","Bible journal · Day ")+doy(m,d),x0,76);
+ const top=112,room=640-62-16-top;let z=1,l,h;const K={s:11,f:FG(700),k:"mut",up:1,al:"center",mt:16,gp:1};
+ for(;;z-=.04){l=[];const ad=(t,o)=>l.push(...brs(g,C,t,o,z,mw));
+  if(a){const t=teks(a.ref,a.teks);if(t)ad(t,{s:18,f:FV,lh:1.6,mk:1});ad(lbl(a.ref),{s:12.5,f:FG(700),k:"a",up:1,mt:5})}
+  if(s.pt.kata&&T_(e.kata)){ad(tr("Satu kata","One word"),K);ad(T_(e.kata),{s:40,f:FC,k:"a",lh:1.15,al:"center"})}
+  if(s.pt.allah&&e.allah.length){ad(tr("Allah yang kulihat","The God I see"),K);l.push(...chG(g,C,e.allah.map(attN),z,mw,6,1))}
+  if(s.pt.doa&&T_(e.doa))ad("🙏 "+potong(e.doa,160),{s:16,f:FV,k:"mut",lh:1.5,mt:16,gp:1});
+  if(s.pt.syukur)e.syukur.filter(T_).forEach((t,i)=>ad(potong(t,80),{s:20,f:FC,lh:1.3,in:18,no:i+1+".",mt:i?0:14,gp:!i}));
+  h=l.reduce((q,b)=>q+b.h,0);if(h<=room||z<=.5)break}
+ const ng=l.filter(b=>b.g).length,gp=ng?Math.min(26,Math.max(0,room-h)/(ng+1)):0;let y=top;l.forEach(b=>{if(b.g)y+=gp;if(y+b.h<=top+room+4)b.d(x0,y);y+=b.h})}
+/* buku PDF: satu halaman per hari; tulisan mengecil dulu, halaman sambungan hanya kalau tetap tidak muat */
+function lembarPdf(k,C,tulis){const W=420,H=595,Z=2.2,e=E(k),[m,d]=md(k),j=jadi(e),x0=46,mw=W-x0-34,cv=D.createElement("canvas"),g=cv.getContext("2d");cv.width=W*Z;cv.height=Math.round(H*Z);
+ const kertas=()=>{g.setTransform(Z,0,0,Z,0,0);g.textAlign="left";g.fillStyle=C.bg;g.fillRect(0,0,W,H);g.fillStyle=C.rl;for(let y=28;y<H;y+=28)g.fillRect(0,y,W,.7);g.fillStyle=C.mg;g.fillRect(30,0,1,H);g.fillStyle=C.mut;g.font=FG(500)(8.5);g.textBaseline="middle";g.textAlign="right";g.fillText(tr("Jurnal Alkitab 2027 · Hari ","Bible journal 2027 · Day ")+doy(m,d),W-34,H-18);g.textAlign="left"};
+ kertas();capG(g,C,W-61,54,30,e,m,d);g.fillStyle=C.ink;g.font=FC(26);g.fillText(WD[new Date(2027,m,d).getDay()]+", "+MD(m,d),x0,44);const r=reading(m,d).raw,b=["pl","pb","mz","am"].filter(x=>r[x]).flatMap(x=>r[x].split(";").map(q=>refLblS(q.trim()))).join(" · ");g.fillStyle=C.mut;g.font=FG(500)(10.5);g.fillText(tr(`Hari ${doy(m,d)} dari 365`,`Day ${doy(m,d)} of 365`)+(e.mood===null?"":" · "+W2(MOOD[e.mood][1])+" "+MOOD[e.mood][0]),x0,64);g.fillText(b,x0,79);
+ const top=102,room=H-34-top;let z=1,l,h;for(;;z-=.05){l=[];const ad=(t,o)=>l.push(...brs(g,C,t,o,z,mw)),J=n=>ad(W2(n===1&&e.mode==="bebas"?["Halaman bebas","Free page"]:JDL[n]),{s:13.5,f:FL,k:"a",mt:11}),B={s:12,f:FG(500),lh:1.45,mt:2};
+  if(j[0]){const t=teks(e.ayat.ref,e.ayat.teks);if(t)ad(t,{s:13.5,f:FV,lh:1.55,mk:1});ad(lbl(e.ayat.ref),{s:9.5,f:FG(700),k:"a",up:1,mt:3})}
+  if(j[1]){J(1);ad(T_(e.amati),B)}if(j[2]){J(2);l.push(...chG(g,C,e.allah.map(attN),z*.8,mw,5))}if(j[3]){J(3);if(T_(e.hidup))ad(T_(e.hidup),B);if(T_(e.langkah))ad(tr("Langkah kecil: ","Small step: ")+T_(e.langkah)+(e.langkahDone===true?" ✓":""),{...B,f:FG(700)})}
+  if(j[4]){J(4);ad(T_(e.doa),B)}if(j[5]){J(5);e.syukur.filter(T_).forEach((t,i)=>ad(T_(t),{...B,mt:0,in:14,no:i+1+"."}))}if(j[6]){J(6);ad(T_(e.kata),{s:28,f:FC,k:"a",lh:1.15})}
+  h=l.reduce((q,x)=>q+x.h,0);if(h<=room||z<=.7)break}
+ let y=top,b0=H-34;for(const x of l){if(y+x.h>b0){tulis(cv);kertas();y=34}x.d(x0,y);y+=x.h}tulis(cv)}
+function sampul(C,l){const W=420,H=595,Z=2.2,cv=D.createElement("canvas"),g=cv.getContext("2d");cv.width=W*Z;cv.height=Math.round(H*Z);g.scale(Z,Z);g.fillStyle=C.soft;g.fillRect(0,0,W,H);g.fillStyle=C.mg;g.fillRect(30,0,1,H);g.fillStyle=C.a;g.textAlign="center";g.textBaseline="middle";g.font=FC(46);g.fillText(tr("Buku jurnal 2027","2027 Journal book"),W/2+10,250);g.fillStyle=C.ink;g.font=FL(17);g.fillText((nick[me]||names[me]||"").slice(0,34),W/2+10,296);g.fillStyle=C.mut;g.font=FG(500)(12);g.fillText(l.length+tr(" halaman",l.length===1?" page":" pages")+" · "+MD(...md(l[0]))+" – "+MD(...md(l[l.length-1])),W/2+10,322);return cv}
+function pdfB(pg){const en=new TextEncoder(),o=[],ps=[];let n=0;const w=x=>{if(typeof x==="string")x=en.encode(x);ps.push(x);n+=x.length},ob=(...x)=>{o.push(n);w(o.length+" 0 obj\n");x.forEach(w);w("\nendobj\n")};w("%PDF-1.4\n");ob("<</Type/Catalog/Pages 2 0 R>>");ob(`<</Type/Pages/Count ${pg.length}/Kids[${pg.map((_,i)=>3+i*3+" 0 R").join(" ")}]>>`);
+ pg.forEach((p,i)=>{const b=3+i*3,ct="q 420 0 0 595 0 0 cm /I Do Q";ob(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 420 595]/Resources<</XObject<</I ${b+1} 0 R>>>>/Contents ${b+2} 0 R>>`);ob(`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.j.length}>>\nstream\n`,p.j,"\nendstream");ob(`<</Length ${ct.length}>>\nstream\n${ct}\nendstream`)});
+ const x=n;w(`xref\n0 ${o.length+1}\n0000000000 65535 f \n`+o.map(p=>String(p).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size ${o.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(ps,{type:"application/pdf"})}
+async function buku(b){const l=hari(),t=b.textContent;b.disabled=true;const say=n=>{b.textContent=tr("Menyiapkan ","Preparing ")+n+"/"+l.length+"…"};say(0);
+ try{await Promise.all([siapA(),fontG()]);if(!I())await Promise.all([...new Set(l.filter(k=>E(k).ayat).map(k=>uR(E(k).ayat.ref).b))].map(web));const C=palet(),pg=[],jp=c=>{const s=atob(c.toDataURL("image/jpeg",.82).split(",")[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);pg.push({j:u,w:c.width,h:c.height})};jp(sampul(C,l));
+  for(let i=0;i<l.length;i++){lembarPdf(l[i],C,jp);if(i%4===3){say(i+1);await new Promise(r=>setTimeout(r))}}
+  const u=URL.createObjectURL(pdfB(pg)),a=D.createElement("a");a.href=u;a.download=tr("buku-jurnal-2027.pdf","journal-book-2027.pdf");D.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toastMsg(tr("Buku jurnal sudah diunduh","Journal book downloaded"),"📔")}
+ catch(e){console.error(e);toastMsg(tr("PDF belum bisa dibuat. Coba lagi.","The PDF could not be made. Try again."),"⚠️")}b.disabled=false;b.textContent=t}
+
+/* ---------- lembar bagikan ---------- */
+let SHR={ayat:1,kata:1,allah:1,doa:0,syukur:0};
+function bagi(k,g0){tutupTulis();const x=X(),B=window.kartuGaya;let g=g0==="berkat"?B.get():"jurnal",n=0;
+ const it=[["ayat",["Ayat","Verse"]],["kata",["Satu kata","One word"]],["allah",["Allah yang kulihat","The God I see"]],["doa",["Doa","Prayer"]],["syukur",["Syukur","Gratitude"]]],GN={jurnal:tr("Kertas jurnal","Journal page"),...B.nama()};
+ sheet(`<div class="jr jrS"><h3 style="margin:0 40px 4px 0">${tr("Bagikan halaman jurnal","Share a journal page")}</h3><p class="jsu" id="jS"></p><div class="jsm jmu" style="font-weight:600;margin-bottom:4px">${tr("Gaya","Style")}</div><div class="jseg" id="jG" role="group" style="margin-bottom:10px">${Object.entries(GN).map(([v,l])=>`<button type="button" data-v="${v}">${esc(l)}</button>`).join("")}</div>
+ <div id="jC"><div class="jch" style="justify-content:center;margin-bottom:10px">${it.map(([v,l])=>`<button type="button" class="jc" data-v="${v}" aria-pressed="${!!SHR[v]}">${W2(l)}</button>`).join("")}</div></div>
+ <div id="jW"><div class="jsm jmu" style="font-weight:600;margin-bottom:4px">${tr("Warna","Colour")}</div><div class="jseg" role="group" style="margin-bottom:10px">${Object.keys(x.dsg).filter(v=>B.warna[v]).map(v=>`<button type="button" data-v="${v}">${esc(x.dsg[v])}</button>`).join("")}</div></div>
+ <div class="prev"><canvas id="jcv" width="1080" height="1920" role="img" aria-label="${esc(x.preview)}"></canvas></div><p class="jsm jmu" id="jM" role="status" style="text-align:center;margin:8px 0"></p><div class="jac"><button type="button" class="jgh" id="jSv">${esc(x.saveImg)}</button><button type="button" class="jpr" id="jSh">${tr("Bagikan ke story","Share to story")}</button></div></div>`);
+ const cv=$("jcv"),live=()=>cv.isConnected,draw=()=>{const z=++n,j=g==="jurnal",e=E(k),a=e.ayat||ayatD(k),t=bkT(e);$("jC").hidden=!j;$("jW").hidden=j;$("jS").textContent=j?tr("Jurnal tetap pribadi. Kamu memilih gaya dan bagian yang ikut di gambar; sisanya tidak pernah dibagikan.","Your journal stays private. You choose the style and parts that go on the image; the rest is never shared."):tr('Gaya yang sama dengan kartu story Berkat. Isinya diambil dari "Jadikan berkat" (atau "Untuk hidupku") dan ayatmu.','The same styles as the Blessing story card. It uses your "Share as a blessing" text (or "For my life") and your verse.');
+  $("jG").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===g));$("jW").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===design));$("jC").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",!!SHR[b.dataset.v]);b.textContent=(SHR[b.dataset.v]?"✓ ":"")+W2(it.find(q=>q[0]===b.dataset.v)[1])});
+  const say=(s,off)=>{$("jM").textContent=s;$("jSh").disabled=$("jSv").disabled=off};cv.parentNode.hidden=!j&&!t;if(!j&&!t){say(tr('Tulis dulu "Untuk hidupku" atau "Jadikan berkat" di halaman jurnal.','Write "For my life" or "Share as a blessing" on the journal page first.'),true);return}say(tr("Menyiapkan gambar…","Preparing the image…"),true);
+  siapA().then(()=>a&&!I()?web(uR(a.ref).b):0).then(()=>j?fontG():0).then(()=>{const p=uR((a||{}).ref);if(z===n&&live())return window.kartuPaint(cv,j?{c:"jurnal",k,pt:{...SHR}}:{c:"berkat",u:me,nk:k+"-"+(a?jalur(k,a.ref):"pl")+"-0",x:{t,v:bkAyat(k)},ch:p?[p.b,p.c]:undefined},()=>z===n&&live())}).then(ok=>{if(ok&&z===n&&live())say("",false)}).catch(q=>{console.error(q);if(z===n&&live())say(tr("Gambar belum bisa dibuat. Coba lagi.","The image could not be made. Try again."),true)})};
+ $("jG").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;g=b.dataset.v;if(g!=="jurnal")B.set(g);draw()};
+ $("jW").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;design=b.dataset.v;try{localStorage.setItem("alkitabDesign",design)}catch(_){}draw()};
+ $("jC").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;SHR[b.dataset.v]=SHR[b.dataset.v]?0:1;draw()};
+ const fn=()=>(g==="jurnal"?"jurnal-alkitab-":"alkitab2027-berkat-")+k+".png";$("jSh").onclick=e=>shareCanvas(cv,fn(),e.currentTarget);$("jSv").onclick=e=>saveCanvas(cv,fn(),e.currentTarget);draw()}
+
+/* ---------- Kalender: kartu paling bawah dan titik kecil ---------- */
+const kmr=k=>{let[m,d]=md(k);if(--d<1){if(--m<0)return null;d=S[m].length}return key(m,d)};
+function kartuH(k){const e=E(k),d=jadi(e),n=d.filter(Boolean).length,y=kmr(k),q=y&&JN[y],tn=q&&T_(q.langkah)&&q.ingat&&q.langkahDone===null;
+ return`<div class="jen"><div class="ic">${svg(e.cap,24)}</div><div style="flex:1;min-width:0"><b>${tr("Jurnal Alkitab","Bible journal")}</b><span class="jsm jmu">${n?tr(n+" dari 7 bagian ditulis",n+" of 7 parts written"):tr("Tulis apa yang Tuhan ajarkan hari ini","Write what God taught you today")}</span><div class="jdt" aria-hidden="true">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</div></div></div><div class="jac"><button type="button" class="jgh" data-jb="singkat|${k}">⏱ ${tr("3 menit","3 min")}</button><button type="button" class="jpr" data-jb="|${k}">${isi(k)?tr("Lanjutkan","Continue"):tr("Mulai menulis","Start writing")}</button></div>${tn?`<div class="jst"><span class="jsm">${k===ini()?tr("Kemarin kamu mau:","Yesterday you planned:"):tr("Sehari sebelumnya kamu mau:","The day before, you planned:")} <b>${esc(q.langkah)}</b></span></div>${langkahB(y)}`:""}`}
+function kartuK(){const c=D.querySelector("#days .day"),k=key(cur,selK());let el=c&&c.querySelector(".jrk");if(!c||!me||status(...md(k))!=="f"){if(el)el.remove();return}if(!el){el=D.createElement("div");el.className="jr jcd jrk"}const h=kartuH(k);if(el._h!==h){el._h=h;el.innerHTML=h}if(c.lastElementChild!==el)c.appendChild(el)}
+/* hari yang sedang tampil di Kalender */
+const selK=()=>{const b=D.querySelector("#cgG .cgx.on");return b?+b.dataset.cgd:1};
+function titik(){D.querySelectorAll("#cgG .cgx").forEach(b=>{const on=!!me&&isi(key(cur,+b.dataset.cgd));if(on===b.classList.contains("jrd"))return;b.classList.toggle("jrd",on);const t=tr(", ada jurnal",", has a journal"),a=b.getAttribute("aria-label")||"";b.setAttribute("aria-label",on?a+t:a.replace(t,""))})}
+const kal=()=>{try{titik();kartuK()}catch(e){console.error(e)}};
+const _dd=drawDays;drawDays=function(){_dd.apply(this,arguments);kal()};
+D.addEventListener("click",e=>{const b=e.target.closest("[data-jb]");if(b){const[o,k]=b.dataset.jb.split("|"),m=E(k).mode;mulai(k,{mode:o||(m==="singkat"?"lengkap":m)});return}
+ const l=e.target.closest("[data-jl]");if(l){const[v,k]=l.dataset.jl.split("|");put(k,"langkahDone",v==="1");toastMsg(v==="1"?tr("Puji Tuhan!","Praise God!"):tr("Tidak apa-apa, coba lagi hari ini","That's okay, try again today"),v==="1"?"🙌":"🌱");kal();if(buka_())gambar()}});
+
+/* ---------- pengingat 20.00 ---------- */
+/* jurnal pertama hari ini: beri tahu pengingat (hanya tanggalnya, isi jurnal tidak ikut) */
+function tanda(k){if(k!==ini()||!isi(k)||UJI)return;setTimeout(()=>{const R=remSt();if(R&&R.on&&me&&ref2)ref2.set({push:{jd:"2027-"+k.slice(0,2)+"-"+k.slice(2)}},{mergeFields:["push.jd"]}).catch(()=>{})},0)}
+{let n=0;const q=new URLSearchParams(location.search);if(q.get("v")==="jurnal"){const go=()=>{if(me&&window.goMy27){history.replaceState(history.state,"",location.pathname+(TGLUJI?"?tglUji="+TGLUJI:""));mulai()}else if(++n<60)setTimeout(go,250)};setTimeout(go,300)}}
+window.jrApi={buka:mulai,ada:(m,d)=>isi(key(m,d)),kartu,palet,data:()=>JN,
+ /* pulihkan cadangan: hanya mengisi hari yang belum punya jurnal */
+ pulih:b=>{if(!b||typeof b!=="object")return;for(const k in b)if(/^\d{4}$/.test(k)&&S[+k.slice(0,2)-1]&&!isi(k)){const e=bersih(b[k]);JN[k]={...e,upd:0};if(isi(k)){JK[k]=FLD.slice();FLD.forEach(f=>VER[k+f]=(VER[k+f]||0)+1)}else delete JN[k]}kirim();drawDays()},uji:{ayatD,teks,lbl,enR,rentang,refHari,siapA,web,hari}};
+kal();
+/* salinan untuk offline */
+setTimeout(()=>{if(me&&navigator.onLine)siapA()},9000);
+}
 }
 </script>
 

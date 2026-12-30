@@ -14,8 +14,8 @@ const DAYS = JSON.parse(fs.readFileSync(new URL("../reminder-days.json", import.
 const WINDOW = 90; // minutes after the chosen time in which a late run may still send
 const mins = t => { const [h, m] = String(t || "").split(":"); return (+h || 0) * 60 + (+m || 0); };
 const TXT = {
-  id: { title: "Baca Alkitab 2027", body: (n, b, l) => `${l}\nHari ${n} · ${b}.`, test: "Ini notifikasi percobaan. Pengingat sudah siap, walaupun aplikasinya tertutup 🌱" },
-  en: { title: "Bible Reading 2027", body: (n, b, l) => `${l}\nDay ${n} · ${b}.`, test: "This is a test notification. Your reminder works even when the app is closed 🌱" },
+  id: { jurnal: "Bacaan hari ini sudah selesai 🌿 Tulis satu hal yang Tuhan ajarkan di Jurnal Alkitab.", title: "Baca Alkitab 2027", body: (n, b, l) => `${l}\nHari ${n} · ${b}.`, test: "Ini notifikasi percobaan. Pengingat sudah siap, walaupun aplikasinya tertutup 🌱" },
+  en: { jurnal: "Today's reading is done 🌿 Write one thing God taught you in your Bible journal.", title: "Bible Reading 2027", body: (n, b, l) => `${l}\nDay ${n} · ${b}.`, test: "This is a test notification. Your reminder works even when the app is closed 🌱" },
 };
 // My 2027 invitations (Liz, 11 Dec 2026). Sent 19:00–21:00 local (the first one from 14:00), only to members who have not written a vision yet.
 const VIS = {
@@ -129,10 +129,13 @@ for (const doc of snap.docs) {
       const read = isRead(+d.at >= Y27 ? d.checks : null, now.mmdd), s = p.sent || {};
       const slots = [["a", p.t || "06:00", !(p.only !== false) || !read]];
       if (p.eve && mins(p.t || "06:00") < mins("20:00")) slots.push(["e", "20:00", !read]);
+      // Bible journal at 20:00: reading checked, no journal yet. push.jd is only the date of the last journal page; its content is never read here.
+      if (p.jr) slots.push(["j", "20:00", read && p.jd !== now.date]);
       for (const [k, t, want] of slots) {
         const a = mins(t);
         if (now.min >= a && now.min < a + WINDOW && s[k] !== now.date) {
-          if (want) { await sendAll(p, upd, lang, TXT[lang].body(DAYS.doy[now.mmdd], DAYS[lang][now.mmdd], DAYS[lang === "en" ? "len" : "lid"][now.mmdd]), `alkitab-${now.date}-${k}`); sent++; } else skipped++;
+          if (want && k === "j") { await sendAll(p, upd, lang, TXT[lang].jurnal, `alkitab-${now.date}-j`, TXT[lang].title, "./?v=jurnal"); sent++; }
+          else if (want) { await sendAll(p, upd, lang, TXT[lang].body(DAYS.doy[now.mmdd], DAYS[lang][now.mmdd], DAYS[lang === "en" ? "len" : "lid"][now.mmdd]), `alkitab-${now.date}-${k}`); sent++; } else skipped++;
           upd[`push.sent.${k}`] = now.date;
         }
       }
