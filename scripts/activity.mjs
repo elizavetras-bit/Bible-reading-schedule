@@ -25,6 +25,9 @@ export async function collectActivity(db) {
   const today = todayJkt();
   const ev = new Map(), oldJ = []; // key -> {ty, f, to, x}
   const add = (k, ty, f, to, x, t) => { if (to && f !== to) ev.set(k, { ty, f, to, x: x || "", t: +t || 0 }); };
+  // v198 one reply, one key, several receivers: tos = {uid: variant}; the writer never hears about it, and one person gets it once
+  const addR = (k, ty, f, tos, t) => { delete tos[f]; if (Object.keys(tos).length) ev.set(k, { ty, f, tos, x: "", t: +t || 0 }); };
+  const RS = {}, SR = {}; // existing replies: blessing id -> Set("uid|ts"), board message "owner|id" -> Set("uid|replyId")
   for (const A in M) {
     const d = M[A];
     if (d.doaK && typeof d.doaK === "object") for (const t in d.doaK) add(`w:${A}:${t}:${d.doaK[t]}`, "siram", A, t);
@@ -48,11 +51,26 @@ export async function collectActivity(db) {
       if (today >= Y0 && n > 0 && g >= 3 && g < 7) add(`l:${A}:${k.a}`, "layu", A, "*");
     }
   }
+  // v198 replies on the encouragement board: berkat/{uid}.smgr [{id, m: "owner|messageId", to?: "uid|replyId", x, at}]
+  const srs = A => (Array.isArray(M[A].smgr) ? M[A].smgr : []).filter(e => e && e.id && typeof e.m === "string");
+  for (const A in M) for (const e of srs(A)) (SR[e.m] = SR[e.m] || new Set()).add(A + "|" + e.id);
+  for (const A in M) for (const e of srs(A)) {
+    const i = e.m.indexOf("|"), o = e.m.slice(0, i), m = ((M[o] && Array.isArray(M[o].smgt) && M[o].smgt) || []).find(x => x && x.id === e.m.slice(i + 1));
+    if (!m) continue;
+    const tos = { [o]: "m" };
+    if (typeof e.to === "string" && SR[e.m].has(e.to)) tos[e.to.split("|")[0]] = "b";
+    addR(`sr:${A}:${e.id}`, "smg", A, tos, e.at);
+  }
+  rs.forEach(doc => { const r = doc.data() || {}; if (r.o && r.u && r.r && typeof r.r === "object") for (const ts in r.r) (RS[r.o + "__" + r.nk] = RS[r.o + "__" + r.nk] || new Set()).add(r.u + "|" + ts); });
   rs.forEach(doc => {
     const r = doc.data() || {};
-    if (!r.o || !r.u || r.o === r.u) return;
+    if (!r.o || !r.u) return;
     if (r.pray) add(`rp:${doc.id}`, "pray", r.u, r.o);
-    if (r.r && typeof r.r === "object") for (const ts in r.r) add(`rr:${doc.id}:${ts}`, "balas", r.u, r.o, "", (r.r[ts] && r.r[ts].at) || ts);
+    if (r.r && typeof r.r === "object") for (const ts in r.r) {
+      const v = r.r[ts] || {}, tos = { [r.o]: "" };
+      if (typeof v.to === "string" && RS[r.o + "__" + r.nk].has(v.to)) tos[v.to.split("|")[0]] = "b";
+      addR(`rr:${doc.id}:${ts}`, "balas", r.u, tos, v.at || ts);
+    }
     if (!names[r.u] && r.nama) names[r.u] = String(r.nama).trim().slice(0, 40);
   });
   // blessing shared to a story (bagi/{o__nk__u})
@@ -77,8 +95,8 @@ export async function collectActivity(db) {
   const fresh = keys.filter(k => !prev.has(k));
   const byUser = {}, now = Date.now(), all = Object.keys(M).filter(u => { const h = M[u].hide; return !(h && h.t && h.s && h.b); });
   for (const k of fresh) {
-    const e = ev.get(k), to = e.to === "*" ? all.filter(u => u !== e.f) : [e.to];
-    for (const u of to) (byUser[u] = byUser[u] || []).push({ k, ty: e.ty, f: e.f, x: e.x, at: now });
+    const e = ev.get(k), to = e.tos ? Object.keys(e.tos) : e.to === "*" ? all.filter(u => u !== e.f) : [e.to];
+    for (const u of to) (byUser[u] = byUser[u] || []).push({ k, ty: e.ty, f: e.f, x: e.x, at: now, ...(e.tos && e.tos[u] ? { v: e.tos[u] } : {}) });
   }
   // inbox: keep the newest 50 per member, nothing older than 30 days
   for (const u in byUser) {
@@ -101,6 +119,9 @@ const T = {
     doa: w => `🤲 ${w} mendoakan pokok doamu`,
     pray: w => `🙏 ${w} mendoakan berkatmu`,
     balas: w => `💬 ${w} membalas berkatmu`,
+    balas_b: w => `💬 ${w} membalas balasanmu di berkat`,
+    smg_m: w => `💬 ${w} membalas pesan semangatmu`,
+    smg_b: w => `💬 ${w} membalas balasanmu di papan semangat`,
     bks: w => `💗 ${w} membagikan berkatmu ke story`,
     minta: w => `🙏 ${w} membagikan permintaan doa`,
     berkat: w => `💗 ${w} menulis berkat baru`,
@@ -120,6 +141,9 @@ const T = {
     doa: w => `🤲 ${w} prayed for your prayer request`,
     pray: w => `🙏 ${w} prayed for your blessing`,
     balas: w => `💬 ${w} replied to your blessing`,
+    balas_b: w => `💬 ${w} replied to your reply on a blessing`,
+    smg_m: w => `💬 ${w} replied to your encouragement`,
+    smg_b: w => `💬 ${w} replied to your reply on the encouragement board`,
     bks: w => `💗 ${w} shared your blessing to a story`,
     minta: w => `🙏 ${w} shared a prayer request`,
     berkat: w => `💗 ${w} wrote a new blessing`,
@@ -132,10 +156,10 @@ const T = {
     layu: w => `🥀 ${w}'s tree is wilting. Water it with prayer?`,
   },
 };
-const ORDER = ["minta", "jawab", "berkat", "siram", "petik", "buah", "doa", "pray", "balas", "bks", "smg", "sungai", "tumbuh", "sarang", "setor", "layu"];
+const ORDER = ["minta", "jawab", "berkat", "siram", "petik", "buah", "doa", "pray", "balas", "balas_b", "bks", "smg", "smg_m", "smg_b", "sungai", "tumbuh", "sarang", "setor", "layu"];
 export function bundle(items, lang, names) {
   const t = T[lang] || T.id, g = {};
-  for (const e of items) (g[e.ty] = g[e.ty] || []).push(e);
+  for (const e of items) { const y = e.ty + (e.v ? "_" + e.v : ""); (g[y] = g[y] || []).push(e); }
   const lines = [];
   for (const ty of ORDER) {
     const l = g[ty]; if (!l || !t[ty]) continue;
