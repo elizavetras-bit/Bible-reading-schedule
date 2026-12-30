@@ -1387,6 +1387,10 @@ html.aload .ntb{visibility:hidden}
 .stSh ol{padding-left:20px;line-height:1.55;margin:6px 0 0}.stSh ol li{margin:0 0 8px}
 body.novid a[href*="youtube.com/watch"],body.novid a[href*="youtube.com/results"],body.novid a[href*="bibleproject.com/videos"],body.novid a[href*="stream.mux.com"]{display:none!important}
 </style>
+<script>/* v189: tangkap tawaran pasang dari browser sedini mungkin (sebelum Firebase). Satu salinan (DIP2) dipakai banner, Pengaturan, dan halaman Pengingat, karena tawaran ini hanya bisa dipakai sekali. */
+window.DIP2=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.DIP2=e});
+addEventListener("appinstalled",()=>{window.DIP2=null;try{localStorage.setItem("alkitabPasangOk","1")}catch(_){}});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)try{localStorage.setItem("alkitabPasangOk","1")}catch(_){}</script>
 <script>/* v153: keadaan MEMUAT sampai status login pertama terbaca */document.documentElement.classList.add("aload");try{const t=JSON.parse(localStorage.getItem("alkitabTheme")||"null");if(t&&(t.m==="light"||t.m==="dark"))document.documentElement.dataset.theme=t.m;else if(t&&t.m==="time"){const h=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},d=new Date(),n=d.getHours()*60+d.getMinutes(),a=h(t.a),b=h(t.b);document.documentElement.dataset.theme=(a>b?(n>=a||n<b):(n>=a&&n<b))?"dark":"light"}}catch(e){}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -4529,10 +4533,10 @@ let REM={...REMDEF,...lsGet("alkitabRem",{})};
 const cleanRem=o=>{const r={...REMDEF};if(o&&typeof o==="object"){r.on=!!o.on;if(/^\d\d:\d\d$/.test(o.t||""))r.t=o.t;r.only=o.only!==false;r.eve=!!o.eve;r.ka=o.ka!==false;r.kx=Array.isArray(o.kx)?o.kx.filter(k=>typeof k==="string").slice(0,20):[];r.kb=!!o.kb;r.at=+o.at||0}return r};
 REM=cleanRem(REM);
 const saveRem=()=>{REM.at=Date.now();lsSet("alkitabRem",REM);if(me&&ref2)ref2.set({rem:REM},{mergeFields:["rem"]}).catch(()=>{});remState();if(typeof pushSync==="function")pushSync()};
-let remMsg="",DIP=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let remMsg="";const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const isStand=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e;if(D.body.dataset.view==="rem")drawRem()});
-addEventListener("appinstalled",()=>{DIP=null;if(D.body.dataset.view==="rem")drawRem()});
+addEventListener("beforeinstallprompt",()=>{if(D.body.dataset.view==="rem")drawRem()});
+addEventListener("appinstalled",()=>{if(D.body.dataset.view==="rem")drawRem()});
 const BKN=code=>(BK[code]||code);
 function dayBooks(m,d){const r=reading(m,d).raw;return K.filter(k=>r[k]).map(k=>{const p=r[k].split(";")[0];return BKN(p.slice(0,p.indexOf(" ")))}).join(", ")}
 let RDJ=null;function loadRDJ(){if(RDJ)return;RDJ={};fetch("reminder-days.json").then(r=>r.json()).then(j=>{RDJ=j;remState()}).catch(()=>{RDJ=null})}loadRDJ();
@@ -4599,7 +4603,7 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  if(D.body.dataset.view!=="rem"){return}
  const x=C(),phone=innerWidth<768,[m0,d0]=realToday()||[0,1],sw=(id,on,lbl)=>`<button class="sw" role="switch" id="${id}" aria-checked="${on}" aria-label="${esc(lbl)}"></button>`;
  const pre=REM.t===("06:00")||REM.t==="12:00"||REM.t==="20:00";
- const inst=isStand()?`<div class="ok">✓ ${esc(x.installed)}</div>`:(isIOS?`<p style="margin:0">${esc(x.ios)}</p>`:`<button class="dbt pri" id="rmI">${esc(x.inst)}</button><p class="rmNote" id="rmIN">${esc(phone?(DIP?"":x.noPrompt):x.edge)}</p>`);
+ const inst=isStand()?`<div class="ok">✓ ${esc(x.installed)}</div>`:(isIOS?`<p style="margin:0">${esc(x.ios)}</p>`:`<button class="dbt pri" id="rmI">${esc(x.inst)}</button><p class="rmNote" id="rmIN">${esc(phone?(window.DIP2?"":x.noPrompt):x.edge)}</p>`);
  el.setAttribute("aria-label",x.rem);
  el.innerHTML=`<button class="pback rmBack" id="rmBk">‹ ${esc(x.set)}</button><div class="rmG"><div class="rmC">
  <h2 class="rmT">${esc(x.rem)}</h2>
@@ -4628,7 +4632,7 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  const ct=$("rmCt");if(ct)ct.onchange=()=>{if(/^\d\d:\d\d$/.test(ct.value)){REM.t=ct.value;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(REM.t);drawRem()}};
  drawPs();
  $("rmIcs").onclick=()=>dlFile("pengingat-baca-alkitab-2027.ics",icsText(L,REM.t),"text/calendar");
- const ib=$("rmI");if(ib)ib.onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;drawRem()}else{const n=$("rmIN");if(n){n.textContent=x.noPrompt;n.focus&&n.setAttribute("tabindex","-1")}}}}
+ const ib=$("rmI");if(ib)ib.onclick=async()=>{if(window.DIP2){await window.pasangTawar();drawRem()}else{const n=$("rmIN");if(n){n.textContent=x.noPrompt;n.focus&&n.setAttribute("tabindex","-1")}}}}
 window.openRem=()=>{if(!me){askLogin();return}const o=$("ov"),was=o&&!o.hidden;closeSheet();const go=()=>{window.setView("rem");scrollTo({top:0})};was?setTimeout(go,300):go()};
 function drawNt(){let el=$("ntInv");const row=D.querySelector("#dMn>.dhome.drow");if(!row)return false;
  if(!el){el=D.createElement("section");el.className="cuInv dhome dcd";el.id="ntInv";row.after(el)}
@@ -5216,7 +5220,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v188";
+window.APPV="v189";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -5253,8 +5257,8 @@ async function setShare(n){const was={...SHR};SHR={...SHR,...n};lsSet("alkitabSh
 /* video links + translation */
 let VOFF=!!lsGet("alkitabVidOff",0);D.body.classList.toggle("novid",VOFF);
 const trNow=()=>TRP||(L==="id"?"tb":"niv");
-/* install prompt (kept here too; the reminder page keeps its own copy) */
-let DIP2=null;addEventListener("beforeinstallprompt",e=>{DIP2=e});addEventListener("appinstalled",()=>{DIP2=null;if(D.body.dataset.view==="set")drawSet()});
+/* install prompt: v189 window.DIP2 is caught at the top of the page */
+addEventListener("appinstalled",()=>{if(D.body.dataset.view==="set")drawSet()});
 const stand=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ios=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let OFFR=null;async function offCheck(){let ok=false;try{if(navigator.serviceWorker&&navigator.serviceWorker.controller&&window.caches){const ks=await caches.keys(),c=ks.find(k=>/^alkitab2027-/.test(k));if(c){const m=await(await caches.open(c)).match("./index.html")||await(await caches.open(c)).match("./");ok=!!m}}}catch(e){}
@@ -5344,7 +5348,7 @@ function openCal(){const x=X(),ct=lsGet("alkitabIcsT","06:00"),gcal="https://cal
  sheet(`<div class="stSh"><h3>📅 ${esc(x.cal)}</h3><p class="shs">${esc(x.calP)}</p><div class="shb"><a class="btn pri" href="${gcal}" target="_blank" rel="noopener">${esc(x.gcal)}</a><a class="btn" href="webcal://${APPURL}/jadwal-2027-${L}.ics">${esc(x.ical)}</a></div>
  <div class="row2" style="margin-top:10px"><label class="shs" for="icT">${esc(x.icsL)}</label><input type="time" id="icT" value="${esc(ct)}"><button class="btn" id="icD">⬇ .ics</button></div></div>`);
  $("icD").onclick=()=>{const t=$("icT").value||"06:00";lsSet("alkitabIcsT",t);dlFile("jadwal-baca-alkitab-2027.ics",icsText(L,t),"text/calendar")}}
-async function install(){const x=X();if(stand())return;if(DIP2){const e=DIP2;DIP2=null;try{e.prompt();await e.userChoice}catch(_){}drawSet();return}
+async function install(){const x=X();if(stand())return;if(window.DIP2&&await window.pasangTawar()){drawSet();return}
  sheet(`<div class="stSh"><h3>📲 ${esc(x.instH)}</h3><p>${esc(ios()?x.instIos:innerWidth<768?x.instAnd:x.instDesk)}</p>${ios()?"":`<p class="shs">${esc(innerWidth<768?x.instDesk:x.instAnd)}</p>`}</div>`)}
 function openRs(){const x=X(),h=lsGet("alkitabMyBk",[]);
  sheet(`<div class="stSh"><h3>⬆ ${esc(x.rsH)}</h3><p class="shs">${esc(x.rsP)}</p><p class="stL" style="margin:12px 0 4px;font-weight:700">${esc(x.rsAuto)}</p>${h.length?h.map((b,i)=>`<div class="bkr"><span>${fmtD(b.at)} · ${Object.keys(b.checks||{}).length} ${esc(x.days)}</span><button class="tx2" data-bkr="${i}">${esc(x.restore)}</button></div>`).join(""):`<p class="shs">${esc(x.rsNone)}</p>`}
@@ -7376,6 +7380,67 @@ const _dpH=window.drawPages;window.drawPages=function(){if(_dpH)_dpH();try{pintu
 window.mhApi={buka,data:G,silang};
 siapHari(cur).then(gambar);siapAdat(cur).then(gambar);const mh0=(inYear?tM:0);if(mh0!==cur)siapHari(mh0).then(gambar);gambar();pintu();
 }
+/* v189: banner "Pasang aplikasi" */
+(()=>{const D=document,UA=navigator.userAgent,KT="alkitabPasangTutup",KO="alkitabPasangOk",MINGGU=7*864e5;
+const IOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),AND=/android/i.test(UA);
+const DALAM=(IOS||AND)&&/Instagram|FBAN|FBAV|Barcelona|\bThreads\b|\bLine\/|WhatsApp|TikTok|musical_ly|BytedanceWebview/i.test(UA);
+const tr=(a,b)=>L==="id"?a:b;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const pasang=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||get(KO)==="1";
+const tutupan=()=>{try{const o=JSON.parse(get(KT)||"null");return{n:o&&+o.n||0,t:o&&+o.t||0}}catch(e){return{n:0,t:0}}};
+const boleh=()=>{if(!(IOS||AND)||pasang())return false;const c=tutupan();return c.n<3&&!(c.n&&Date.now()-c.t<MINGGU)};
+/* jendela login, lembar bawah, atau layar penuh apa pun yang sedang tampil */
+const sibuk=()=>{const o=$("ov");return(o&&!o.hidden)||!!$("nyCur")||[...D.querySelectorAll("[role=dialog]")].some(e=>e.getClientRects().length)};
+/* tawaran bawaan browser; hasil: "accepted", "dismissed", atau null kalau tidak bisa dibuka */
+window.pasangTawar=async()=>{const e=window.DIP2;if(!e)return null;window.DIP2=null;let h=null;
+ try{await e.prompt();h=(await e.userChoice).outcome}catch(_){}
+ if(h==="accepted"){put(KO,"1");sembunyi();toastMsg(tr("Aplikasi sedang dipasang ✓","Installing the app ✓"),"📲")}return h};
+let el=null,siap=false,RO=null;
+function ukur(){if(!el)return;const n=$("dBn"),s=$("dSb"),r=D.documentElement.style,nh=n?n.offsetHeight:0;
+ r.setProperty("--pbB",nh?nh+"px":"env(safe-area-inset-bottom,0px)");r.setProperty("--pbL",(s?s.offsetWidth:0)+"px");
+ const h=el.offsetHeight;r.setProperty("--pbH",h+"px");r.scrollPaddingBottom=h?h+nh+"px":""}
+function isi(){el.setAttribute("aria-label",tr("Pasang aplikasi","Install the app"));
+ el.innerHTML=`<div class="pbC"><img src="icon-192.png" alt="" width="44" height="44"><div class="pbT"><b>${tr("Pasang aplikasi","Install the app")}</b><small>${DALAM?tr("Buka di Chrome/Safari untuk memasang","Open in Chrome/Safari to install"):tr("Gratis, bisa dibuka tanpa internet","Free, works offline")}</small></div><button type="button" class="pbGo">${DALAM?tr("Caranya","How"):tr("Pasang","Install")}</button><button type="button" class="pbX" aria-label="${tr("Tutup","Close")}">×</button></div>`;
+ el.querySelector(".pbX").onclick=tutup;el.querySelector(".pbGo").onclick=tekan}
+function tampil(){if(el||!siap||!boleh()||sibuk())return;el=D.createElement("div");el.className="pbn";el.id="pbn";el.setAttribute("role","region");isi();D.body.appendChild(el);D.body.classList.add("pbOn");ukur();
+ if(window.ResizeObserver){RO=new ResizeObserver(ukur);RO.observe(el);if($("dBn"))RO.observe($("dBn"))}addEventListener("resize",ukur)}
+function sembunyi(){if(!el)return;if(RO)RO.disconnect();RO=null;removeEventListener("resize",ukur);el.remove();el=null;D.body.classList.remove("pbOn");const r=D.documentElement.style;["--pbB","--pbL","--pbH","scroll-padding-bottom"].forEach(k=>r.removeProperty(k))}
+function tutup(){put(KT,JSON.stringify({n:tutupan().n+1,t:Date.now()}));sembunyi()}
+async function tekan(ev){if(DALAM)return caraDalam();if(IOS)return caraIos();
+ if(!window.DIP2)return caraAndroid();const b=ev.currentTarget;b.disabled=true;const h=await window.pasangTawar();b.disabled=false;
+ if(h==="dismissed")tutup();else if(!h)caraAndroid()}
+/* ---- petunjuk bergambar ---- */
+const HI='fill="none" stroke="var(--wine)" stroke-width="3"',G='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const bagi=(x,y)=>`<g transform="translate(${x} ${y})" ${G}><path d="M-5-3h-4v13H9V-3H5M0 4v-15M-5-7l5-5 5 5"/></g>`;
+const plus=(x,y)=>`<g transform="translate(${x} ${y})" ${G}><rect x="-9" y="-9" width="18" height="18" rx="4"/><path d="M0-4v8M-4 0h8"/></g>`;
+const titik=(x,y,v)=>`<g transform="translate(${x} ${y})" fill="currentColor">${[-6,0,6].map(d=>v?`<circle cy="${d}" r="2"/>`:`<circle cx="${d}" r="2"/>`).join("")}</g>`;
+const kotak=(h,b)=>`<svg viewBox="0 0 320 ${h}" aria-hidden="true"><rect x="1" y="1" width="318" height="${h-2}" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>${b}</svg>`;
+const alamat=(x,w)=>`<rect x="${x}" y="13" width="${w}" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text x="${x+w/2}" y="32.5" text-anchor="middle" font-size="12" fill="var(--mute)">github.io</text>`;
+const garis=(y,w)=>`<rect x="24" y="${y}" width="${w}" height="8" rx="4" fill="var(--line)"/>`;
+const pilih=(t,ic)=>kotak(112,garis(20,120)+`<rect x="12" y="38" width="296" height="40" rx="11" fill="var(--card)"/><rect x="12" y="38" width="296" height="40" rx="11" ${HI}/><text x="26" y="63" font-size="15" font-weight="600" fill="currentColor">${esc(t)}</text>${ic||""}`+garis(90,90));
+const lembar=(j,ls,n,x)=>{sheet(`<div class="stSh"><h3>📲 ${esc(j)}</h3><ol class="pgS">${ls.map(([t,g],i)=>`<li><p><i>${i+1}</i><span>${esc(t)}</span></p>${g}</li>`).join("")}</ol>${n?`<p class="pgN">${esc(n)}</p>`:""}${x||""}</div>`)};
+const judul=()=>tr("Cara memasang aplikasi","How to install the app");
+function caraIos(){const a=tr("Tambahkan ke Layar Utama","Add to Home Screen");
+ lembar(judul(),[[tr("Ketuk ikon Bagikan (kotak dengan panah ke atas).","Tap the Share icon (a square with an arrow pointing up)."),kotak(56,`<path d="M30 20l-8 8 8 8M58 20l8 8-8 8" ${G} opacity=".45"/>`+alamat(86,142)+bagi(272,29)+`<circle cx="272" cy="28" r="21" ${HI}/>`)],
+  [tr("Pilih “Tambahkan ke Layar Utama”.","Choose “Add to Home Screen”."),pilih(a,plus(284,58))],[tr("Ketuk “Tambah” di pojok kanan atas.","Tap “Add” in the top right corner."),""]],
+  tr("Ikon Bagikan tidak terlihat? Ketuk ⋯ dulu, lalu Bagikan. Kalau pilihannya belum tampak, gulir daftarnya ke bawah.","Can't see the Share icon? Tap ⋯ first, then Share. If the option isn't showing, scroll down the list."))}
+function caraAndroid(){lembar(judul(),[[tr("Ketuk menu ⋮ di pojok kanan atas browser.","Tap the ⋮ menu in the top right corner of the browser."),kotak(56,alamat(16,240)+titik(284,28,1)+`<circle cx="284" cy="28" r="20" ${HI}/>`)],
+  [tr("Pilih “Instal aplikasi”.","Choose “Install app”."),pilih(tr("Instal aplikasi","Install app"))]],tr("Di sebagian HP tulisannya “Tambahkan ke layar utama”.","On some phones it says “Add to Home screen”."))}
+function caraDalam(){const u=location.host+location.pathname+location.search,it=`intent://${u}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent("https://"+u)};end`;
+ lembar(tr("Buka di browser dulu","Open in your browser first"),[[tr("Ketuk menu ⋯ di pojok kanan atas.","Tap the ⋯ menu in the top right corner."),kotak(56,alamat(16,240)+titik(284,28)+`<circle cx="284" cy="28" r="20" ${HI}/>`)],
+  [tr("Pilih “Buka di browser”.","Choose “Open in browser”."),pilih(tr("Buka di browser","Open in browser"))],[tr("Setelah terbuka di Chrome atau Safari, ketuk “Pasang” lagi.","Once it opens in Chrome or Safari, tap “Install” again."),""]],
+  tr("Tulisannya bisa sedikit berbeda, misalnya “Buka di browser eksternal” atau “Buka di Safari”.","The wording can differ a little, such as “Open in external browser” or “Open in Safari”."),
+  AND?`<a class="pgA" href="${esc(it)}">${tr("Buka di Chrome","Open in Chrome")}</a>`:"")}
+/* ---- kapan muncul: 8 detik, atau setelah menggulir lebih dari 300px ---- */
+if(!boleh())return;
+let iv=0;const y0=scrollY,mulai=()=>{if(siap)return;siap=true;clearTimeout(tm);removeEventListener("scroll",gulir);tampil();
+ /* tertahan jendela yang sedang terbuka: coba lagi sampai jendela itu ditutup */
+ if(!el)iv=setInterval(()=>{if(!boleh())return clearInterval(iv);tampil();if(el)clearInterval(iv)},700)},
+ gulir=()=>{if(Math.abs(scrollY-y0)>300)mulai()},tm=setTimeout(mulai,Math.max(0,8000-performance.now()));
+addEventListener("scroll",gulir,{passive:true});
+addEventListener("appinstalled",sembunyi);
+new MutationObserver(()=>{if(el){isi();ukur()}}).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
 }
 </script>
 
@@ -7449,4 +7514,26 @@ siapHari(cur).then(gambar);siapAdat(cur).then(gambar);const mh0=(inYear?tM:0);if
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(want&&ctx)start()});
 })();
 </script>
+<style>/* v189: banner Pasang aplikasi, menempel di atas menu bawah; halaman diberi ruang setinggi banner supaya isi bacaan tidak tertutup */
+.pbn{position:fixed;left:var(--pbL,0px);right:0;bottom:calc(var(--vvb,0px) + var(--pbB,0px));z-index:19;background:var(--card);border-top:1px solid var(--line);padding:8px 10px}
+.pbn[hidden]{display:none}
+.pbC{display:flex;align-items:center;gap:10px;max-width:620px;margin:0 auto;padding:8px 4px 8px 10px;border-radius:16px;background:color-mix(in srgb,var(--wine) 10%,var(--card));color:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.pbC img{width:44px;height:44px;border-radius:11px;flex:none}
+.pbT{flex:1;min-width:0;line-height:1.3}.pbT b{display:block;font-size:15px;font-weight:700}.pbT small{display:block;font-size:12.5px;color:var(--mute)}
+.pbGo{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--wine);color:var(--bg);font:700 14px Figtree,system-ui,sans-serif;cursor:pointer}.pbGo:disabled{opacity:.6}
+.pbX{flex:none;width:44px;height:44px;margin-left:-6px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+.pbn button:focus-visible,.pgA:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+body.pbOn{padding-bottom:var(--pbH,0px)}
+body.pbOn .toast{bottom:calc(16px + var(--pbH,0px) + env(safe-area-inset-bottom,0px))}
+@media (max-width:767px){body.pbOn .toast{bottom:calc(84px + var(--pbH,0px))}body.pbOn .tglUji{bottom:calc(74px + var(--pbH,0px) + env(safe-area-inset-bottom))}}
+body.pbOn .updb{bottom:calc(84px + var(--pbH,0px) + env(safe-area-inset-bottom))}
+@media (max-height:420px){.pbn{display:none}}/* papan ketik terbuka atau layar rebah: jangan makan tempat */
+@media (prefers-reduced-motion:no-preference){.pbn{animation:pbIn .3s ease-out}@keyframes pbIn{from{transform:translateY(100%);opacity:0}}}
+.sh .pgS{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.sh .pgS li{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px}
+.pgS p{margin:0;font-size:15.5px;line-height:1.45;display:flex;gap:10px}.pgS p i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--wine);color:var(--bg);font:700 14px/26px Figtree,sans-serif;text-align:center}
+.pgS svg{display:block;width:100%;max-width:340px;height:auto;margin:10px auto 0;color:var(--ink)}
+.pgS text{font-family:Figtree,system-ui,sans-serif}
+.pgN{font-size:13.5px;color:var(--mute);line-height:1.5;margin:12px 0 0}
+.pgA{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;border-radius:999px;background:var(--wine);color:var(--bg);font:700 15px Figtree,sans-serif;text-decoration:none}</style>
 </body></html>
