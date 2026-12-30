@@ -1544,7 +1544,6 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 .jr h2{font:700 21px/1.3 Literata,Georgia,serif;margin:0 0 2px;outline:none}.jr .jsu{color:var(--mute);font-size:13.5px;margin:0 0 12px}
 .jr .jmu{color:var(--mute)}.jr .jsm{font-size:12.5px}
 .jseg{display:inline-flex;background:var(--jl);border-radius:999px;padding:3px;max-width:100%}.jr .jseg button{padding:5px 11px;min-height:32px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--mute)}.jr .jseg [aria-pressed=true]{background:var(--card-c);color:var(--ink);box-shadow:0 1px 2px #0001}
-.jtb{display:flex;gap:6px;margin:4px 0 12px}.jr .jtb button{padding:7px 12px;min-height:38px;border:1px solid var(--jl);border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);background:var(--card-c)}.jr .jtb [aria-selected=true]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .jcd{background:var(--card-c);border:1px solid var(--jl);border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .jk{font:700 10.5px Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .jr .jpr{background:var(--accent);color:var(--jo);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:700;font-size:13.5px;text-align:center}.jr .jgh{border:1px solid var(--jl);border-radius:999px;padding:9px 14px;min-height:42px;font-weight:600;font-size:13.5px;text-align:center}.jr button:disabled{opacity:.55;cursor:default}
@@ -1552,7 +1551,9 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 /* kartu di kalender */
 .day>.jrk{grid-column:1/-1;margin:0;width:100%}
 .jen{display:flex;gap:12px;align-items:center}.jen .ic{width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;flex:none}.jen b{display:block;font-size:15px;line-height:1.35}
-.jdt{display:flex;gap:4px;margin-top:5px}.jdt i{width:18px;height:4px;border-radius:2px;background:var(--jl)}.jdt i.on{background:var(--accent)}
+.jr .jkt{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 10px 0 12px;background:var(--card-c);border:1px solid var(--jl);border-radius:14px;text-align:left;line-height:1.4}.jkt .ic{width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--accent);display:grid;place-items:center;flex:none}.jkt .tx{flex:1;min-width:0}.jkt b{display:block;font-size:14.5px;font-weight:700}.jkt small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jkr{position:relative;width:30px;height:30px;flex:none}.jkr svg{display:block}.jkr em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;line-height:1;color:var(--accent)}
+.jkm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:0 12px;border:1px dashed var(--accent);border-radius:12px;font-size:12.5px;line-height:1.4;background:var(--card-c)}.jkm span{padding:7px 0;overflow-wrap:anywhere;min-width:0}.jr .jkm button{font-weight:700;color:var(--accent);flex:none;min-height:40px;padding-left:8px}
 .jst{display:flex;align-items:center;gap:8px;border:1px dashed var(--accent);border-radius:12px;padding:6px 10px;margin-top:8px;background:var(--card-c)}.jst .jk{flex:none}
 /* titik kecil di sel kalender (hari yang punya jurnal) */
 .cgx.jrd::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--accent,var(--wine));pointer-events:none}.cgx.t.jrd::after{background:light-dark(#fff,#131722)}
@@ -1578,7 +1579,7 @@ html[data-color] .ov a:not([class]){color:var(--accent)}
 .jr .jnx{display:block;margin:4px 0 -6px auto;padding:0 2px;min-height:36px;font-size:12.5px;font-weight:700;color:var(--accent)}
 .jbb{margin:10px 0;border:1px solid var(--jl);border-radius:14px;background:var(--card-c);padding:4px 12px 8px}.jbb h3{margin:0;font:600 15px Literata,serif}.jbb textarea{min-height:72px}.jr .jbb .jac button{padding:9px 6px}.jr span.jc{display:inline-flex;align-items:center}
 .jft{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin-top:12px;border-top:1px solid var(--jl);padding-top:10px}
-.jpo{position:sticky;top:0;z-index:3;background:var(--bg-top);padding:6px 14px 8px;margin:0 -14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}.jbr{flex:1;height:5px;border-radius:3px;background:var(--jl);overflow:hidden}.jbr i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.jpo{position:sticky;top:0;z-index:3;background:var(--bg-top);padding:6px 14px 8px;margin:0 -14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}.jr .jpo .jc{min-height:32px;padding:3px 9px;position:relative}.jr .jpo .jc::after{content:"";position:absolute;inset:-6px -4px}.jbr{flex:1;height:5px;border-radius:3px;background:var(--jl);overflow:hidden}.jbr i{display:block;height:100%;background:var(--accent);transition:width .3s}
 .jrr{padding:10px 0;border-bottom:1px solid var(--jr)}.jrr h3{margin:0 0 4px;display:flex;gap:10px;align-items:center;font:600 15px Literata,serif}.jrr p{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.6}.jrr .jwo{font:700 30px/1.2 var(--jt);text-align:center;color:var(--accent)}
 /* rak */
 .jca{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.jca .h{font-size:10.5px;color:var(--mute);text-align:center;font-weight:700}.jr .jca .d{aspect-ratio:1;border-radius:10px;border:1px solid var(--jl);position:relative;display:grid;place-items:center;font-size:11px;color:var(--mute);background:var(--card-c)}.jr .jca .d.f{border-color:var(--accent);color:var(--accent)}.jca .d.f small{position:absolute;top:2px;left:4px;font-size:9px;line-height:1.2}.jca .m{position:absolute;bottom:1px;right:2px;font-size:9px;line-height:1.3}.jr .jca .d.t{box-shadow:inset 0 0 0 1.5px var(--accent)}.jr .jca .d:disabled{opacity:.6}
@@ -4671,8 +4672,8 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  <div class="pc rmSet"><div class="rmRow rmBig"><div><b id="rmOnL">${esc(x.remOn)}</b></div>${sw("rmOn",REM.on,x.remOn)}</div>
   <div class="${REM.on?"":"off"}"><div class="rmLbl" id="rmTL">${esc(x.time)}</div><div class="rmTm" role="group" aria-labelledby="rmTL">${["06:00","12:00","20:00"].map(t=>`<button data-rt="${t}" aria-pressed="${REM.t===t}">${t}</button>`).join("")}<button data-rt="c" aria-pressed="${!pre}">${esc(x.custom)}</button>${pre?"":`<input type="time" id="rmCt" value="${esc(REM.t)}" aria-label="${esc(x.custom)}">`}</div>
   <div class="rmRow"><div><b>${esc(x.only)}</b><small>${esc(x.onlyS)}</small></div>${sw("rmOnly",REM.only,x.only)}</div>
-  <div class="rmRow"><div><b>${esc(x.eve)}</b><small>${esc(x.eveS)}</small></div>${sw("rmEve",REM.eve,x.eve)}</div>
-  <div class="rmRow"><div><b>${esc(I()?"Pengingat Jurnal Alkitab jam 20:00":"Bible journal reminder at 20:00")}</b><small>${esc(I()?"Kalau bacaan sudah dicentang tapi jurnal belum ditulis":"If the reading is checked but no journal yet")}</small></div>${sw("rmJr",REM.jr,I()?"Pengingat Jurnal Alkitab":"Bible journal reminder")}</div></div>
+  <div class="rmRow"><div><b>${esc(x.eve)}</b><small>${esc(x.eveS)}</small></div>${sw("rmEve",REM.eve,x.eve)}</div>${me?`
+  <div class="rmRow"><div><b>${esc(I()?"Pengingat Jurnal Alkitab jam 20:00":"Bible journal reminder at 20:00")}</b><small>${esc(I()?"Kalau bacaan sudah dicentang tapi jurnal belum ditulis":"If the reading is checked but no journal yet")}</small></div>${sw("rmJr",REM.jr,I()?"Pengingat Jurnal Alkitab":"Bible journal reminder")}</div>`:""}</div>
   <p class="rmMsg" role="status">${esc(remMsg)}</p>
   <p class="rmNote">${esc(x.howNote)}</p></div>
  <div class="pc rmKa"><div class="rmRow rmBig" style="border-top:0"><div><b>${esc(x.kaT)}</b><small>${esc(x.kaS)}</small></div>${sw("rmKa",REM.ka,x.kaOn)}</div>
@@ -4688,7 +4689,7 @@ function drawRem(){let el=$("dRem");if(!el){el=D.createElement("section");el.cla
  $("rmKa").onclick=()=>{REM.ka=!REM.ka;saveRem();drawRem();$("rmKa").focus()};
  el.querySelectorAll("[data-kt]").forEach(b=>b.onclick=()=>{const k=b.dataset.kt,g=KGRP[k]||[k],off=REM.kx.includes(k);if(k==="berkat")REM.kb=!REM.kb;else REM.kx=off?REM.kx.filter(z=>!g.includes(z)):[...new Set([...REM.kx,...g])];saveRem();drawRem();const nb=el.querySelector(`[data-kt="${k}"]`);if(nb)nb.focus()});
  $("rmOnly").onclick=()=>{REM.only=!REM.only;saveRem();drawRem();$("rmOnly").focus()};
- $("rmJr").onclick=()=>{REM.jr=!REM.jr;saveRem();drawRem();$("rmJr").focus()};
+ if($("rmJr"))$("rmJr").onclick=()=>{REM.jr=!REM.jr;saveRem();drawRem();$("rmJr").focus()};
  $("rmEve").onclick=()=>{REM.eve=!REM.eve;saveRem();drawRem();$("rmEve").focus()};
  el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{const v=b.dataset.rt;if(v==="c"){REM.t=REM.t==="06:00"?"07:00":REM.t==="12:00"?"13:00":REM.t==="20:00"?"21:00":REM.t;saveRem();drawRem();const i=$("rmCt");if(i)i.focus();return}REM.t=v;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(v);drawRem();const nb=el.querySelector(`[data-rt="${v}"]`);if(nb)nb.focus()});
  const ct=$("rmCt");if(ct)ct.onchange=()=>{if(/^\d\d:\d\d$/.test(ct.value)){REM.t=ct.value;lsSet("alkitabRemSent",{});saveRem();if(REM.on)remMsg=x.mOn(REM.t);drawRem()}};
@@ -5282,7 +5283,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v190";
+window.APPV="v191";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -7307,7 +7308,7 @@ try{drawB();drawL()}catch(e){console.error(e)}
 {const D=document,I=()=>L==="id",tr=(a,b)=>I()?a:b;
 const V={
  jenis:{kutip:["Dikutip di Perjanjian Baru","Quoted in the New Testament"],genap:["Janji yang digenapi","A promise fulfilled"],gambar:["Gambaran tentang Yesus","A picture of Jesus"],gema:["Kata yang muncul lagi","An echo later in Scripture"],teladan:["Disebut lagi sebagai teladan","Named again as an example"]},
- menu:[["kamus","📚",["Kamus kata","Word guide"],["Arti kata-kata penting di Alkitab","What key Bible words mean"]],["adat","🏺",["Adat dan budaya","Customs and culture"],["Kebiasaan zaman Alkitab yang membantu memahami bacaan","Customs of Bible times that help you understand the reading"]],["kitab","📘",["Pengantar kitab","Book introductions"]],["waktu","🕰️",["Garis waktu","Timeline"],["12 era, dengan tanda bacaan hari ini","12 eras, with today's reading marked"]],["raja","👑",["Raja & nabi","Kings & prophets"],["Siapa memerintah, siapa bernubuat","Who reigned, who prophesied"]],["sil","🌳",["Silsilah","Family line"],["Adam sampai Yesus","Adam to Jesus"]],["denah","⛺",["Denah Kemah Suci","Tabernacle layout"],["Ketuk tiap benda","Tap each item"]],["nubuat","📜",["Nubuat","Prophecies"]],["fav","⭐",["Ayat favorit","Favourite verses"]],["doa","🙏",["Jurnal doa","Prayer journal"]],["jurnal","📔",["Jurnal Alkitab","Bible journal"],["Halaman hari ini dan Rak jurnal","Today's page and the Journal shelf"]]]};
+ menu:[["kamus","📚",["Kamus kata","Word guide"],["Arti kata-kata penting di Alkitab","What key Bible words mean"]],["adat","🏺",["Adat dan budaya","Customs and culture"],["Kebiasaan zaman Alkitab yang membantu memahami bacaan","Customs of Bible times that help you understand the reading"]],["kitab","📘",["Pengantar kitab","Book introductions"]],["waktu","🕰️",["Garis waktu","Timeline"],["12 era, dengan tanda bacaan hari ini","12 eras, with today's reading marked"]],["raja","👑",["Raja & nabi","Kings & prophets"],["Siapa memerintah, siapa bernubuat","Who reigned, who prophesied"]],["sil","🌳",["Silsilah","Family line"],["Adam sampai Yesus","Adam to Jesus"]],["denah","⛺",["Denah Kemah Suci","Tabernacle layout"],["Ketuk tiap benda","Tap each item"]],["nubuat","📜",["Nubuat","Prophecies"]],["fav","⭐",["Ayat favorit","Favourite verses"]],["doa","🙏",["Jurnal doa","Prayer journal"]]]};
 /* teks {id,en}, [id,en], atau string */
 const tx=o=>o==null?"":typeof o==="string"?o:Array.isArray(o)?o[I()?0:1]||o[0]||"":o[I()?"id":"en"]||o.id||"";
 /* satu bagian dari baris data: larik menurut urutan, atau objek menurut nama */
@@ -7410,7 +7411,7 @@ function denahSvg(){const a=Object.fromEntries(benda().map(b=>[b.k,b])),lb=(x,y,
  return`<svg class="mhD" viewBox="0 0 400 220" role="group" aria-label="${tr("Denah Kemah Suci dari atas","The tabernacle seen from above")}"><rect x="6" y="20" width="388" height="194" rx="6" fill="#f1e4cc" stroke="#b39064" stroke-dasharray="4 3"/>${lb(14,37,tr("Pelataran 100 × 50 hasta","Courtyard 100 × 50 cubits"),11,"start")}${lb(200,14,tr("UTARA","NORTH"))}<g transform="rotate(90 368 121)">${lb(368,121,tr("TIMUR","EAST"))}</g><rect x="30" y="62" width="160" height="110" fill="#fff8ea" stroke="#7a5a2e" stroke-width="1.5"/><rect x="30" y="62" width="55" height="110" fill="#f3e0bd" stroke="#7a5a2e" stroke-width="1.5"/>${lb(57,187,tr("Maha kudus","Most holy"),10)}${lb(140,187,tr("Tempat kudus","Holy place"),10)}${g("tabut",41,100,30,34,"#d9a93a","📦")}${g("tabir",82,62,6,110,"#8a3b5a","",1,4)}${g("ukupan",100,106,22,22,"#d9a93a","🔥")}${g("roti",130,70,44,22,"#d9a93a","🍞")}${g("kandil",136,144,32,22,"#d9a93a","🕎")}${g("bejana",224,102,30,30,"#c98d5a","💧",15)}${g("mezbah",284,94,46,46,"#b0703f","🔥")}${g("pintu",381,86,12,70,"#3f6fae","",2,4)}${lb(200,208,tr("SELATAN","SOUTH"))}</svg>`}
 const PG={
  adat:()=>[tr("Adat dan budaya","Customs and culture"),"🏺",`<p class="s">${tr("Kebiasaan zaman Alkitab yang membantu memahami bacaan. Urut sesuai jadwal bacaan. Setiap adat terbuka pada hari bacaannya.","Customs of Bible times that help you understand the reading. In reading order. Each custom opens on its reading day.")}</p>${adatKitab().map(([b,l])=>`<h3 class="mhAg">${esc(BK[b]||b)}</h3><div class="mhAl">${l.map(adatP).join("")}</div>`).join("")}`],
- menu:()=>[tr("Pelajari","Learn"),"📚",`<p class="s">${tr("Rujukan yang bisa dibuka kapan saja.","Reference tools you can open any time.")}</p><div class="mhM">${V.menu.map(([k,i,t,s])=>`<button type="button" data-mh="menu" data-v="${k}"><span class="i" aria-hidden="true">${i}</span><div><b>${esc(tx(t))}</b>${s?`<small>${esc(tx(s))}</small>`:""}</div><span aria-hidden="true">${!me&&["kitab","nubuat","fav","doa","jurnal"].includes(k)?"🔒 ":""}›</span></button>`).join("")}</div>`],
+ menu:()=>[tr("Pelajari","Learn"),"📚",`<p class="s">${tr("Rujukan yang bisa dibuka kapan saja.","Reference tools you can open any time.")}</p><div class="mhM">${V.menu.map(([k,i,t,s])=>`<button type="button" data-mh="menu" data-v="${k}"><span class="i" aria-hidden="true">${i}</span><div><b>${esc(tx(t))}</b>${s?`<small>${esc(tx(s))}</small>`:""}</div><span aria-hidden="true">${!me&&["kitab","nubuat","fav","doa"].includes(k)?"🔒 ":""}›</span></button>`).join("")}</div>`],
  kamus:()=>{const l=kamusL();return[tr("Kamus kata","Word guide"),"📚",`<p class="s">${tr(l.length+" kata. Ketuk untuk melihat arti lengkapnya.",l.length+" words. Tap one to see its full meaning.")}</p><input type="search" id="mhQ" autocomplete="off" placeholder="${tr("Cari kata…","Search a word…")}" aria-label="${tr("Cari kata","Search a word")}"><div class="mhG"></div>`,el=>{const q=$("mhQ"),g=el.querySelector(".mhG"),f=()=>{const s=q.value.trim().toLowerCase(),r=l.filter(w=>!s||[w.kata.id,w.kata.en,tx(w.arti)].join(" ").toLowerCase().includes(s));g.innerHTML=r.length?r.map(w=>`<button type="button" data-w="${l.indexOf(w)}"><b>${esc(tx(w.kata))}</b><span>${esc(tx(w.arti))}</span></button>`).join(""):`<p class="s">${tr("Tidak ditemukan.","Nothing found.")}</p>`};f();q.oninput=f;g.onclick=e=>{const b=e.target.closest("[data-w]");if(b)kataLembar(l[+b.dataset.w])}}]},
  waktu:()=>{const h=hariD(...hariIni()),e=h&&h.era||{};return[tr("Garis waktu","Timeline"),"🕰️",`<p class="s">${tr("Seluruh Alkitab dalam 12 bagian. Ketuk sebuah bagian untuk ringkasannya.","The whole Bible in 12 parts. Tap a part for its summary.")}</p><div class="mhE">${G[fS].era.map((x,i)=>`<button type="button" class="${i===e.pl||i===e.pb?"on":""}${i===e.pl?" pl":""}${i===e.pb?" pb":""}" data-mh="era" data-v="${i}"><span class="d">${i+1}</span><span><b>${esc(tx(pk(x,0,"nama")))}</b><small>${esc(tx(pk(x,3,"waktu","kapan")))}</small>${i===e.pl?`<em>📍 ${tr("Bacaan PL hari ini","Today's OT reading")}</em>`:""}${i===e.pb?`<em class="b">📍 ${tr("Bacaan PB hari ini","Today's NT reading")}</em>`:""}</span></button>`).join("")}</div>`]},
  raja:o=>{const[m,d]=o.h||hariIni(),h=hariD(m,d),hi=(h&&h.sorot||[]).map(nmId),bk=(G[fS].rajaBaik||[]).map(nmId),s=[m,d]+""===hariIni()+"";
@@ -7429,7 +7430,7 @@ addEventListener("popstate",e=>{const s=e.state||{};if(!HL.length||s.sh)return;c
 const _csM=closeSheet;closeSheet=function(){const r=_csM.apply(this,arguments);if(HL.length)D.body.style.overflow="hidden";return r};
 const AKSI={
  kata:v=>{const w=kata(v);if(w)kataLembar(w)},raja:(v,el)=>{const id=el.closest(".day").id.slice(1);buka("raja",{n:v,h:[+id.slice(0,2)-1,+id.slice(2)]})},denah:()=>buka("denah"),
- menu:v=>({kitab:()=>openKitab(),nubuat:()=>openNubuat(),fav:()=>openFav(null),doa:()=>openDoa(),jurnal:()=>jrApi.buka()}[v]||(()=>buka(v)))(),kembali:()=>history.back(),
+ menu:v=>({kitab:()=>openKitab(),nubuat:()=>openNubuat(),fav:()=>openFav(null),doa:()=>openDoa()}[v]||(()=>buka(v)))(),kembali:()=>history.back(),
  adat:adatLembar,
  era:v=>{const x=G[fS].era[v];lembar(`<h3>${esc(tx(pk(x,0,"nama")))}</h3><p>${esc(tx(pk(x,1,"ringkasan","ringkas","isi")))}</p><p>🕰️ ${esc(tx(pk(x,3,"waktu","kapan")))}</p><div class="rq">${refH(pk(x,2,"rujukan","ref"))}</div>`)},
  nabi:v=>{const[n,r]=JSON.parse(v);lembar(`<h3>${esc(nm(n))}</h3><div class="rq">${refH(r)}</div>`)},
@@ -7624,14 +7625,15 @@ const awal=k=>{const e=E(k),d=jadi(e),n=susun(e).find(x=>x!=="bk"&&!d[x]);return
 function masuk(p){if(!EL){EL=D.createElement("div");EL.id="jrp";EL.className="jr";EL.setAttribute("role","dialog");EL.setAttribute("aria-modal","true");EL.innerHTML="<div></div>";EL.hidden=true;pasangE()}
  font();if(!buka_()){FK=D.activeElement;D.body.appendChild(EL);ST=[]}else P.y=EL.scrollTop;ST.push(p);P=p;try{history.pushState({...(history.state||{}),jr:ST.length},"")}catch(_){}EL.hidden=false;D.body.style.overflow="hidden";gambar();EL.scrollTop=0;const h=EL.querySelector("h2");if(h)h.focus({preventScroll:true})}
 function mundur(n){tutupTulis();ST.length=n;P=ST[n-1]||null;if(!P){EL.hidden=true;EL.firstChild.innerHTML="";D.body.style.overflow="";drawDays();if(FK&&FK.isConnected)FK.focus({preventScroll:true});FK=null}else{gambar();EL.scrollTop=P.y||0}}
-addEventListener("popstate",e=>{const s=e.state||{};if(!buka_()||s.sh)return;const n=s.jr||0;if(n<ST.length)mundur(n)});
+addEventListener("popstate",e=>{const s=e.state||{};if(!buka_()){if(s.jr&&!me&&!s.sh)tamu();return}if(s.sh)return;const n=s.jr||0;if(n<ST.length)mundur(n)});
 const _cs=closeSheet;closeSheet=function(){const r=_cs.apply(this,arguments);if(buka_())D.body.style.overflow="hidden";return r};
 D.addEventListener("keydown",e=>{if(e.key==="Escape"&&buka_()&&$("ov").hidden){e.stopImmediatePropagation();history.back()}},true);
-function hal(k,o={}){const p={t:"hal",k,op:0,...o};if(!p.ro){const e=E(k);if(o.mode&&e.mode!==o.mode)put(k,"mode",o.mode);p.op=awal(k)}siapkan(p);return p}
+function hal(k,o={}){const p={t:"hal",k,op:0,...o};if(!p.ro)p.op=awal(k);siapkan(p);return p}
 function siapkan(p){const[m]=md(p.k),u=()=>{if(P===p&&!(D.activeElement&&EL.contains(D.activeElement)&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName)))gambar()};
  siapA().then(()=>{const a=ayat(p.k);return a&&!I()?web(uR(a.ref).b):0}).then(()=>{p.ok=1;u()});muatP(m).then(u)}
-/* dibuka dari kalender, Pelajari, atau pengingat */
-function mulai(k,o){if(!me){askLogin();return}if(Date.now()-TRKa>5*6e4)tarik();const t=ini();k=k||t;if(!k||!dayOpen(...md(k))){masuk({t:"rak"});return}masuk(hal(k,o))}
+/* dibuka dari kartu di kalender atau dari pengingat. Belum login: ajak masuk, lalu tetap di kalender */
+const tamu=()=>{try{window.setView("cal")}catch(_){}askLogin()};
+function mulai(k,o){if(!me){tamu();return}if(Date.now()-TRKa>5*6e4)tarik();const t=ini();k=k||t;if(!k||!dayOpen(...md(k))){window.setView("cal");return}masuk(hal(k,o))}
 
 const sw=(a,on,l)=>`<button type="button" class="jw" role="switch" data-j="${a}" aria-checked="${!!on}" aria-label="${esc(l)}"></button>`;
 const ta=(f,v,r,ph,c="jru",n)=>`<textarea class="${c}" rows="${r}" data-f="${f}"${n?` maxlength="${n}"`:""} placeholder="${esc(ph)}" aria-label="${esc(ph)}">${esc(v)}</textarea>`;
@@ -7670,13 +7672,13 @@ const langkahB=k=>{const e=E(k);return`<div class="jac"><button type="button" cl
 function baca(k){const e=E(k),d=jadi(e),t=(n,h)=>d[n]?`<section class="jrr"><h3><span class="jnu ok">${n+1}</span>${W2(n===1&&e.mode==="bebas"?["Halaman bebas","Free page"]:JDL[n])}</h3>${h}</section>`:"",p=s=>T_(s)?`<p>${esc(T_(s))}</p>`:"";
  return`<div class="jpg">${kepala(k,1)}${t(0,ayatH(e.ayat,k))}${t(1,p(e.amati))}${t(2,`<div class="jch">${e.allah.map(a=>`<span class="jc on">${esc(attN(a))}</span>`).join("")}</div>`)}${t(3,p(e.hidup)+(T_(e.langkah)?`<div class="jst"><span class="jk">${tr("Langkah kecil","Small step")}</span><span>${esc(e.langkah)}${e.langkahDone===true?" ✓":""}</span></div>${e.langkahDone!==true&&k!==ini()?langkahB(k):""}`:""))}${t(4,p(e.doa))}${t(5,`<p>${e.syukur.filter(T_).map((x,i)=>i+1+". "+esc(x)).join("\n")}</p>`)}${t(6,`<div class="jwo">${esc(e.kata)}</div>`)}<div class="jft">🔒 ${tr("Hanya kamu yang bisa membaca jurnal ini.","Only you can read this journal.")}</div></div><div class="jac"><button type="button" class="jgh" data-j="sh">📤 ${tr("Bagikan halaman","Share page")}</button><button type="button" class="jpr" data-j="ub">${tr("Ubah","Edit")}</button></div>`}
 function halH(p){const k=p.k,e=E(k),[m,d]=md(k);if(p.ro)return baca(k);const g=maju(e);
- return`<div class="jpo"><span>${k===ini()?tr("Halaman hari ini","Today's page"):tr("Halaman ","Page ")+MDs(m,d)}</span><div class="jbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.pct}" aria-label="${tr("Kemajuan","Progress")}"><i style="width:${g.pct}%"></i></div><span class="jpc">${g.txt}</span></div>
+ return`<div class="jpo"><span>${k===ini()?tr("Halaman hari ini","Today's page"):tr("Halaman ","Page ")+MDs(m,d)}</span><div class="jbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.pct}" aria-label="${tr("Kemajuan","Progress")}"><i style="width:${g.pct}%"></i></div><span class="jpc">${g.txt}</span><button type="button" class="jc" data-j="rk">📚 ${tr("Rak","Shelf")}</button></div>
  <div style="margin-bottom:10px"><div class="jseg" role="group" aria-label="${tr("Mode","Mode")}">${[["lengkap",["Lengkap","Full"]],["singkat",["3 menit","3 min"]],["bebas",["Bebas","Free"]]].map(([x,l])=>`<button type="button" data-j="md" data-v="${x}" aria-pressed="${e.mode===x}">${W2(l)}</button>`).join("")}</div></div>
  <div class="jpg">${kepala(k)}${susun(e).map(n=>n==="bk"?bkH(k):bagian(k,n)).join("")}<div class="jft">🔒 ${tr("Tersimpan otomatis. Hanya kamu yang bisa membaca jurnal ini.","Saved automatically. Only you can read this journal.")}</div></div>
  <div class="jac"><button type="button" class="jgh" data-j="sh">📤 ${tr("Bagikan halaman","Share page")}</button><button type="button" class="jpr" data-j="ok">${tr("Selesai","Done")}</button></div>`}
-function gambar(){if(!P||!EL)return;const y=EL.scrollTop,t=ini(),hk=P.t==="hal"?P.k:t&&dayOpen(...md(t))?t:null,sama=!hk||hk===t;EL.setAttribute("aria-label",tr("Jurnal Alkitab","Bible journal"));
+function gambar(){if(!P||!EL)return;const y=EL.scrollTop;EL.setAttribute("aria-label",tr("Jurnal Alkitab","Bible journal"));
  EL.firstChild.innerHTML=`<button type="button" class="jbk" data-j="bk">‹ ${tr("Kembali","Back")}</button><h2 tabindex="-1">${P.t==="rak"?tr("Rak jurnal","Journal shelf"):tr("Jurnal Alkitab","Bible journal")}</h2><p class="jsu">${P.t==="rak"?tr("Semua halaman jurnalmu dalam satu tempat. Ketuk tanggal untuk membaca lagi.","All your journal pages in one place. Tap a date to read it again."):tr("Halaman pribadi setiap hari, dipandu dari bacaan hari itu.","A private page every day, guided by that day's reading.")}</p>
- <div class="jtb" role="tablist">${hk?`<button type="button" role="tab" data-j="tb" data-v="hal" aria-selected="${P.t==="hal"}">${sama?tr("Halaman hari ini","Today's page"):tr("Halaman ","Page ")+MDs(...md(hk))}</button>`:""}<button type="button" role="tab" data-j="tb" data-v="rak" aria-selected="${P.t==="rak"}">${tr("Rak jurnal","Journal shelf")}</button></div>${P.t==="rak"?rakH():halH(P)}`;
+ ${P.t==="rak"?rakH():halH(P)}`;
  EL.scrollTop=y;EL.querySelectorAll("textarea").forEach(tinggi)}
 /* kotak tulisan memanjang mengikuti isinya, kelipatan 28px */
 function tinggi(t){t.style.height="auto";const h=t.scrollHeight;t.style.height=(t.classList.contains("jru")?Math.ceil(h/28)*28:h)+"px"}
@@ -7686,7 +7688,8 @@ const pakai=(k,r,t)=>{put(k,"ayat",{ref:r,teks:t});P.pk=P.pc=P.pv=0;P.pt="";gamb
 const cAyat=k=>{if(!E(k).ayat){const a=ayatD(k);if(a&&a.teks)put(k,"ayat",a)}};
 const AK={
  bk:()=>history.back(),
- tb:v=>{if(v===P.t)return;tutupTulis();if(v==="rak"){const p={t:"rak",k0:P.t==="hal"?P.k:0};ST[ST.length-1]=P=p}else ST[ST.length-1]=P=hal(ini());gambar();EL.scrollTop=0},
+ /* dari halaman ke Rak; tombol kembali membawa pulang ke halaman itu */
+ rk:()=>{tutupTulis();const q=ST[ST.length-2];if(q&&q.t==="rak")history.back();else masuk({t:"rak"})},
  md:v=>{put(P.k,"mode",v);bukaB(awal(P.k))},
  mo:v=>{put(P.k,"mood",E(P.k).mood===+v?null:+v);gambar()},
  op:v=>{v=+v;if(P.op===4)doaKe(P.k);if(P.op===v){P.op=-1;gambar()}else bukaB(v)},
@@ -7821,21 +7824,23 @@ function bagi(k,g0){tutupTulis();const x=X(),B=window.kartuGaya;let g=g0==="berk
 
 /* ---------- Kalender: kartu paling bawah dan titik kecil ---------- */
 const kmr=k=>{let[m,d]=md(k);if(--d<1){if(--m<0)return null;d=S[m].length}return key(m,d)};
-function kartuH(k){const e=E(k),d=jadi(e),n=d.filter(Boolean).length,y=kmr(k),q=y&&JN[y],tn=q&&T_(q.langkah)&&q.ingat&&q.langkahDone===null;
- return`<div class="jen"><div class="ic">${svg(e.cap,24)}</div><div style="flex:1;min-width:0"><b>${tr("Jurnal Alkitab","Bible journal")}</b><span class="jsm jmu">${n?tr(n+" dari 7 bagian ditulis",n+" of 7 parts written"):tr("Tulis apa yang Tuhan ajarkan hari ini","Write what God taught you today")}</span><div class="jdt" aria-hidden="true">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</div></div></div><div class="jac"><button type="button" class="jgh" data-jb="singkat|${k}">⏱ ${tr("3 menit","3 min")}</button><button type="button" class="jpr" data-jb="|${k}">${isi(k)?tr("Lanjutkan","Continue"):tr("Mulai menulis","Start writing")}</button></div>${tn?`<div class="jst"><span class="jsm">${k===ini()?tr("Kemarin kamu mau:","Yesterday you planned:"):tr("Sehari sebelumnya kamu mau:","The day before, you planned:")} <b>${esc(q.langkah)}</b></span></div>${langkahB(y)}`:""}`}
-function kartuK(){const c=D.querySelector("#days .day"),k=key(cur,selK());let el=c&&c.querySelector(".jrk");if(!c||!me||status(...md(k))!=="f"){if(el)el.remove();return}if(!el){el=D.createElement("div");el.className="jr jcd jrk"}const h=kartuH(k);if(el._h!==h){el._h=h;el.innerHTML=h}if(c.lastElementChild!==el)c.appendChild(el)}
+function kartuH(k){const e=E(k),d=jadi(e),n=d.filter(Boolean).length,f=n===7,h=k===ini(),y=h&&kmr(k),q=y&&JN[y],tn=q&&T_(q.langkah)&&q.ingat&&q.langkahDone===null;
+ return`<button type="button" class="jkt" data-jb="${k}"><span class="ic">${svg(e.cap,19)}</span><span class="tx"><b>${tr("Jurnal Alkitab","Bible journal")}</b><small>${f?h?tr("Halaman hari ini selesai ✓","Today's page done ✓"):tr("Halaman hari itu selesai ✓","That day's page done ✓"):n?n+"/7 · "+tr("lanjutkan menulis","keep writing"):h?tr("Tulis yang Tuhan ajarkan hari ini","Write what God taught you today"):tr("Tulis yang Tuhan ajarkan hari itu","Write what God taught you that day")}</small></span><span class="jkr" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 36 36" fill="none" stroke-width="3"><circle cx="18" cy="18" r="15" style="stroke:var(--jl)"/>${n?`<circle cx="18" cy="18" r="15" style="stroke:var(--accent)" stroke-linecap="round" stroke-dasharray="${(n/7*94.25).toFixed(1)} 94.25" transform="rotate(-90 18 18)"/>`:""}</svg><em>${f?"✓":"›"}</em></span></button>${tn?`<div class="jkm"><span>↺ ${tr("Kemarin:","Yesterday:")} <b>${esc(q.langkah)}</b></span><button type="button" data-jl="1|${y}">${tr("Sudah ✓","Done ✓")}</button></div>`:""}`}
+function kartuK(){const c=D.querySelector("#days .day"),k=key(cur,selK());let el=c&&c.querySelector(".jrk");if(!c||!me||status(...md(k))!=="f"){if(el)el.remove();return}if(!el){el=D.createElement("div");el.className="jr jrk"}const h=kartuH(k);if(el._h!==h){el._h=h;el.innerHTML=h}if(c.lastElementChild!==el)c.appendChild(el)}
 /* hari yang sedang tampil di Kalender */
 const selK=()=>{const b=D.querySelector("#cgG .cgx.on");return b?+b.dataset.cgd:1};
 function titik(){D.querySelectorAll("#cgG .cgx").forEach(b=>{const on=!!me&&isi(key(cur,+b.dataset.cgd));if(on===b.classList.contains("jrd"))return;b.classList.toggle("jrd",on);const t=tr(", ada jurnal",", has a journal"),a=b.getAttribute("aria-label")||"";b.setAttribute("aria-label",on?a+t:a.replace(t,""))})}
 const kal=()=>{try{titik();kartuK()}catch(e){console.error(e)}};
 const _dd=drawDays;drawDays=function(){_dd.apply(this,arguments);kal()};
-D.addEventListener("click",e=>{const b=e.target.closest("[data-jb]");if(b){const[o,k]=b.dataset.jb.split("|"),m=E(k).mode;mulai(k,{mode:o||(m==="singkat"?"lengkap":m)});return}
+D.addEventListener("click",e=>{const b=e.target.closest("[data-jb]");if(b){mulai(b.dataset.jb);return}
  const l=e.target.closest("[data-jl]");if(l){const[v,k]=l.dataset.jl.split("|");put(k,"langkahDone",v==="1");toastMsg(v==="1"?tr("Puji Tuhan!","Praise God!"):tr("Tidak apa-apa, coba lagi hari ini","That's okay, try again today"),v==="1"?"🙌":"🌱");kal();if(buka_())gambar()}});
 
 /* ---------- pengingat 20.00 ---------- */
 /* jurnal pertama hari ini: beri tahu pengingat (hanya tanggalnya, isi jurnal tidak ikut) */
 function tanda(k){if(k!==ini()||!isi(k)||UJI)return;setTimeout(()=>{const R=remSt();if(R&&R.on&&me&&ref2)ref2.set({push:{jd:"2027-"+k.slice(0,2)+"-"+k.slice(2)}},{mergeFields:["push.jd"]}).catch(()=>{})},0)}
-{let n=0;const q=new URLSearchParams(location.search);if(q.get("v")==="jurnal"){const go=()=>{if(me&&window.goMy27){history.replaceState(history.state,"",location.pathname+(TGLUJI?"?tglUji="+TGLUJI:""));mulai()}else if(++n<60)setTimeout(go,250)};setTimeout(go,300)}}
+{let n=0;const q=new URLSearchParams(location.search);if(q.get("v")==="jurnal"){const go=()=>{if(me?window.goMy27:AUST!=="load"){history.replaceState(history.state,"",location.pathname+(TGLUJI?"?tglUji="+TGLUJI:""));mulai()}else if(++n<60)setTimeout(go,250)};setTimeout(go,300)}
+ /* halaman dimuat ulang di riwayat jurnal setelah keluar akun */
+ else if((history.state||{}).jr){const go=()=>{if(AUST==="load"){if(++n<60)setTimeout(go,250)}else if(!me)tamu()};setTimeout(go,300)}}
 window.jrApi={buka:mulai,ada:(m,d)=>isi(key(m,d)),kartu,palet,data:()=>JN,
  /* pulihkan cadangan: hanya mengisi hari yang belum punya jurnal */
  pulih:b=>{if(!b||typeof b!=="object")return;for(const k in b)if(/^\d{4}$/.test(k)&&S[+k.slice(0,2)-1]&&!isi(k)){const e=bersih(b[k]);JN[k]={...e,upd:0};if(isi(k)){JK[k]=FLD.slice();FLD.forEach(f=>VER[k+f]=(VER[k+f]||0)+1)}else delete JN[k]}kirim();drawDays()},uji:{ayatD,teks,lbl,enR,rentang,refHari,siapA,web,hari}};
