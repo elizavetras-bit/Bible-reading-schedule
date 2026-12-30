@@ -2031,6 +2031,9 @@ input,textarea,select{border-radius:var(--rS)!important}
 .jr .jseg,.seg,.adgSeg{border-radius:var(--rS)!important;background:var(--sky)!important}.jr .jseg button,.seg button,.adgSeg button{border-radius:calc(var(--rS)*.75)!important}
 .a7toast{color:var(--on-accent)!important}.b2d{color:var(--ink)!important}
 #pNat .pk{color:var(--ak)!important}
+.stAv~.t{min-width:0!important}.stAv~.t small{overflow-wrap:anywhere!important;white-space:normal!important}
+.dtrk{position:relative!important}.dtrk::after{content:""!important;position:absolute!important;inset:-10px -8px!important}
+@media (min-width:768px){.dg .gi{align-self:flex-start!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important}.drw3 .dsum{grid-column:1/-1!important}}
 }
 </style>
 <style id="gaya-latte">/* v195: gaya Latte */
@@ -2100,6 +2103,7 @@ small,label,.dmu,.shs,.jsu,.jdy,.psub,.pk,.lk,.stK,.dbn button,.dg .gs,.dpwd spa
 #dPray .ptt button[aria-selected=true],#dLearn .ltt button[aria-selected=true]{background:none!important;color:var(--ak)!important;box-shadow:inset 0 -2px 0 var(--accent)!important;font-weight:600!important}
 .seg button[aria-pressed=true],.jr .jseg button[aria-pressed=true]{background:var(--pop)!important;border-color:var(--accent)!important;box-shadow:none!important}
 .pc,.mhAll,.pmAll,.lc{border-radius:20px!important}#pNat,.lc.lvc{text-align:center!important}#pNat .pnt,#pNat .pk,.lvh{justify-content:center!important}
+.clg small,.seg button{letter-spacing:0!important}.clg small{font-size:11px!important}
 /* beranda: lengkung, bingkai putih, pita */
 .dAdgH{margin:4px 0 34px!important}.dAdgH .adgB{height:196px!important;background:none!important;overflow:visible!important;border-radius:0!important}
 .dAdgH .adgSv{left:50%!important;right:auto!important;top:7px!important;bottom:0!important;width:220px!important;height:auto!important;margin-left:-110px!important;border-radius:110px 110px 0 0!important;overflow:hidden!important;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--accent)!important;filter:saturate(.7) brightness(1.05)!important}
@@ -2164,6 +2168,7 @@ small,label,.dmu,.shs,.jsu,.jdy,.psub,.pk,.lk,.stK,.dbn button,.dg .gs,.dpwd spa
 .dpwd i,.dwd i{border-radius:4px!important}.dpwd i.t:not(.f){box-shadow:inset 0 0 0 2px var(--accent)!important}
 .stC .stR,.vRw{border-color:var(--line)!important}
 @media (min-width:768px){.dhd h1{background:var(--paper)!important;border:1.5px solid var(--g)!important;padding:7px 14px!important}.dgrp,.dhd .lang{border:1.5px solid var(--g)!important}#dPray,#dLearn{margin-top:26px!important}}
+@media (min-width:768px){.dg{border:1.5px solid var(--g)!important;border-radius:0!important;background:var(--paper)!important}}
 }
 </style>
 <style id="gaya-swiss">/* v195: gaya Swiss */
@@ -2240,6 +2245,7 @@ small,label,.dmu,.shs,.jsu,.jdy,.psub,.pk,.lk,.stK,.dbn button,.dg .gs,.dpwd spa
 @media (max-width:767px){.top .wrap{display:block!important}}
 .dgrp,.dgrp>button,.lang,.lang button{border-radius:0!important}
 @media (min-width:768px){.dhd h1{font-size:clamp(36px,4.6vw,62px)!important}.cgt h2::before,.cgt h2::after{font-size:64px!important}.dAdgH .adgB{height:180px!important}#dPray .ptt,#dLearn .ltt{border-top:2px solid var(--g)!important}}
+@media (min-width:768px){.dg{border:0!important;border-top:2px solid var(--g)!important;border-radius:0!important;background:none!important}.dg .gi{height:30px!important}}
 }
 </style>
 </head><body>
@@ -4275,7 +4281,7 @@ D.addEventListener("click",e=>{const a=e.target.closest("[data-da]");if(a){e.pre
  if(e.target.closest("[data-acc]")){if(!me&&AUST==="load")return;if(!me){const b=$("login");if(b)b.click();else askLogin();return}$("dDisp").hidden=true;$("dAccP").hidden=true;openProfile(me);return}
  if(e.target.closest("[data-disp]")){$("dAccP").hidden=true;$("dDisp").hidden=!$("dDisp").hidden;return}
  if(e.target.closest("[data-dmus]")){$("mus").click();setTimeout(drawDash,0);return}
- const dpb=e.target.closest("#dDisp [data-dx]");if(dpb){const x=dpb.dataset.dx;if(x==="bg")$("bgBtn").click();else if(x==="dark")dk.click();else if(x==="scrap")dsc.click();else if(GAYA[x])setGaya(x);setTimeout(drawDash,0);return}
+ const dpb=e.target.closest("#dDisp [data-dx]");if(dpb){const x=dpb.dataset.dx;if(x==="bg")$("bgBtn").click();else if(x==="dark")dk.click();else if(x==="scrap")dsc.click();else if(GAYA[x]){setGaya(x);$("dDisp").hidden=true}setTimeout(drawDash,0);return}
  const p=$("dAccP");if(p&&!p.hidden&&!e.target.closest(".dacp"))p.hidden=true;
  const q=$("dDisp");if(q&&!q.hidden&&!e.target.closest(".ddp"))q.hidden=true});
 $("dToday").onclick=()=>$("goToday").click();
