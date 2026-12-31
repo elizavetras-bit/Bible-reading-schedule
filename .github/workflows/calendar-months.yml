@@ -10,18 +10,27 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  pages: write
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bacaalkitab2027/bacaalkitab2027.github.io
+          ref: main
+          path: baru
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Rebuild calendar files
-        run: node scripts/build-ics.mjs
+        # people who subscribed through the old link still read the files here
+        run: node baru/scripts/build-ics.mjs && mv -f baru/jadwal-2027-*.ics . && rm -rf baru
       - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- jadwal-2027-id.ics jadwal-2027-en.ics; then echo "No change today."; exit 0; fi
           git config user.name "github-actions[bot]"
@@ -29,3 +38,4 @@ jobs:
           git add jadwal-2027-id.ics jadwal-2027-en.ics
           git commit -m "Calendar: open this month's readings"
           git push
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"
