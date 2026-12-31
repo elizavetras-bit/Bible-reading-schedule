@@ -20,8 +20,12 @@ jobs:
       - name: Skip when the secret is not set yet
         if: env.FIREBASE_SERVICE_ACCOUNT == ''
         run: echo "FIREBASE_SERVICE_ACCOUNT is not set; nothing to send."
+      # the app lives in the new repository; this one only keeps the secret and the schedule
       - uses: actions/checkout@v4
         if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        with:
+          repository: bacaalkitab2027/bacaalkitab2027.github.io
+          ref: main
       - uses: actions/setup-node@v4
         if: env.FIREBASE_SERVICE_ACCOUNT != ''
         with:
